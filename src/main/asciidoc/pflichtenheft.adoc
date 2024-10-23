@@ -14,8 +14,12 @@
 Dieses Dokument benötigt ein Inhaltsverzeichnis. Es existieren mehrere Einbindungsmöglichkeiten.
 
 == Zusammenfassung
-Eine kurze Beschreibung des Dokuments. Wenige Absätze.
-
+-Lotterie "Mach dein Glück" plant Einstieg in die "virtuelle Lotterie"
+-Wöchentliche Ziehungen (6 aus 49 mit Zusatzzahl) --> Tippscheine können bis Samstag eingereicht werden. Am Sonntag werden die Zahlen gezogen
+-Fußballtoto, dass sich auf die oberen beiden Klassen der deutschen Bundesliga bezieht.
+-Gewinngemeinschaften werden unterstützt 
+-Lastschriftzahlung soll als Option hinzugefügt werden
+-->Fußballtoto Daten sollen aus dem Internet bezogen werden
 == Aufgabenstellung und Zielsetzung
 Text aus Aufgabenstellung kopieren und ggfs. präzisieren.
 Insbesondere ergänzen, welche Ziele mit dem Abschluss des Projektes erreicht werden sollen.
