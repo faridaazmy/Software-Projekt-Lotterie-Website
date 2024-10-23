@@ -25,8 +25,8 @@ Text aus Aufgabenstellung kopieren und ggfs. präzisieren.
 Insbesondere ergänzen, welche Ziele mit dem Abschluss des Projektes erreicht werden sollen.
 
 == Produktnutzung
-In welchem Kontext soll das System später genutzt werden? Welche Rahmenbedingungen gelten?
-Zusätzlich kurze Einleitung für fachfremde Personen
+Es soll eine ganz konventionelle Lotterie „6 aus 49 mit Zusatzzahl“ als Online-Lotterie umgesetzt werden. Dabei gibt es neben Einzeltippscheinen auch Dauertippscheine (monatlich, halb- bzw. ganzjährig). Außerdem soll ein Fußballtoto implementiert werden, welches sich auf die oberen beiden Klassen der deutschen Bundesliga bezieht. Hierbei werden Gewinngemeinschaften angeboten.
+Das übergeordnete Ziel dabei ist es die Lotter online umzusetzen um neue Kunden aus anderen Ländern gewinne zu können.
 
 == Interessensgruppen (Stakeholders)
 Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
