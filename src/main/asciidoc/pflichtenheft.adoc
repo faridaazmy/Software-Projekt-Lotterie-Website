@@ -1,4 +1,4 @@
-:project_name: Name des Projekts
+:project_name: Loterie
 :toc: left
 :numbered:
 = Pflichtenheft __{project_name}__
