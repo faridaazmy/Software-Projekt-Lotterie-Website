@@ -75,13 +75,6 @@ Anforderungen die das Programm leisten können soll, aber für den korrekten Bet
 
 === Qualitätsziele
 
-Dokumentieren Sie in einer Tabelle die Qualitätsziele, welche das System erreichen soll, sowie deren Priorität.
-
-=== Konkrete Nicht-Funktionale Anforderungen
-
-Beschreiben Sie Nicht-Funktionale Anforderungen, welche dazu dienen, die zuvor definierten Qualitätsziele zu erreichen.
-Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein muss.
-
 1 = Not Important ..
 5 = Very Important
 [options="header", cols="3h, ^1, ^1, ^1, ^1, ^1"]
@@ -105,7 +98,10 @@ Die Compatibility ist unwichtig, da es nicht wirklich einen Austausch mit andere
 Flexibility ist mittel wichtig, da die Software nicht ein ganz anderen Nutzen haben soll sondern nur kleine Anpassungen vorgenommen werden sollen.
 Reliability ist eher wichtig, da es ein finanizieller Verlust wäre, wenn die Seite down ist.
 
+=== Konkrete Nicht-Funktionale Anforderungen
 
+Beschreiben Sie Nicht-Funktionale Anforderungen, welche dazu dienen, die zuvor definierten Qualitätsziele zu erreichen.
+Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein muss.
 
 == GUI Prototyp
 
