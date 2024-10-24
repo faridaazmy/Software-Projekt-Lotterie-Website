@@ -66,7 +66,27 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 == Funktionale Anforderungen
 
 === Muss-Kriterien
-Was das zu erstellende Programm auf alle Fälle leisten muss.
+-Man muss sich einen Account erstellen können+
+-Man muss sich anmelden können+
+-Man muss sich Wettangebote ansehen können.+
+-Man muss Wetten setzten können+
+-Man muss sich Ergebnisse anschauen können+
+-Bis Samstag können Wetten eingereicht werden+
+-Unter 24std vor Beginn des Spieltages können keine Wetten mehr eingereicht werden+
+-Für Zahlenlotterie können Einzel- und Dauertippscheine (monatlich-, halb-, und Ganzjährig) erworben werden+
+-Tippscheine (Fußballtoto) können ab Veröffentlichung der Spielkalender ausgefüllt und abgegben werden+
+-Gewinngemeinschaften können erstellt werden -->(Lotterie vergibt dann Gemeinschafts-Passwort)+
+-Mitglieder mit Gemeinschaftspasswort können Tipp für die Gemeinschaft abgeben +
+-Mitglieder mit Gemeinschaftspasswort können anderen Mitgliedern Mitglieder-Passwörter vergeben+
+-Mitglieder mit Mitglieder-Passwort können Anteile um ein Vielfaches erhöhen oder senken (bis zu 5min vor Ausloßung bzw. Spieltag möglich)+
+-Man muss seinem Account ein Bankkonto hinzufügen können+
+-Man muss der Lotteriebank Geld hinzufügen können (Bar, Lastschrift)+
+-Man muss von der Lotteriebank Geld ausgezahlt bekommen können+
+-Geld wird von der Lotteriebank in der Reihenfolge der Auslosungen abgebucht+
+-Ist die Lotteriebank nicht ausreichend gedeckt erhält der Kunde eine Benachrichtigung und nimmt nicht mehr an der Auslosung teil (Kunde muss eine Gebühr von 2€ zahlen)+
+-Nach 10 Mitteilungen wird das Mitglied vorläufig aus seinen Gewinngemeinschaften entfernt+
+-Admins der Lotterie haben eine übersicht Wetten der Kunden und die finanzielle Situation (Gewinne/Verluste) der Lotterie+
+-Fußballtoto-Daten können in Echtzeit aus dem Internet bezogen werden+
 
 === Kann-Kriterien
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
