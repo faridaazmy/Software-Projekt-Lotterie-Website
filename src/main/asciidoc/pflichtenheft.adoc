@@ -88,9 +88,24 @@ Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein m
 |===
 |Quality Demand           | 1 | 2 | 3 | 4 | 5
 |Maintainability          |   |   | x |   |
-|Usability                |   |   | x |   | 
+|Usability                |   |   |   | x | 
 |Security                 |   |   |   |   | x
+|Functional suitability   |   |   |   |   | x
+|Performance              |   | x |   |   | 
+|Compatibility            | x |   |   |   | 
+|Felxibility              |   |   |   | x | 
+|Reliabilty               |   |   |   | x | 
 |===
+
+Maintainability ist mittel wichtig, da die Sowftware bei Fehlern im Code relativ einfach gewartet werden muss.
+Usability ist eher wichtig, da es gut benutzbar sein muss, um Nutzer auf der Platform zuhalten.
+Security ist sehr wichtig, da es sich bei der Lotterie um wichtige personenbezogene Daten wie die IBAN handelt.
+Die Performance ist ehr nicht so wichtig, da es keine Echtzeitberechnugen gibt und dadurch die Server nicht sehr beansprucht werden.
+Die Compatibility ist unwichtig, da es nicht wirklich einen Austausch mit anderen programmen geben wird.
+Flexibility ist mittel wichtig, da die Software nicht ein ganz anderen Nutzen haben soll sondern nur kleine Anpassungen vorgenommen werden sollen.
+Reliability ist eher wichtig, da es ein finanizieller Verlust wäre, wenn die Seite down ist.
+
+
 
 == GUI Prototyp
 
