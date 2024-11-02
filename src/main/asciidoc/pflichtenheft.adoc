@@ -164,9 +164,9 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |===
 |ID            |<<AT0100>>
 |Use Case      |<<UC0100>>
-|{Preconditions}        a|A user is using the system
-|{Event}      a|The user presses "DVD Katalog" in the navigation bar
-|{Result}     a|The user is shown an overview of all existing discs that are DVDs (8 different discs)
+|{Preconditions}        a|Ein user ist noch nicht registriert 
+|{Event}      a|Der User klickt auf "registrieren" und gibt seine Daten ein
+|{Result}     a|Ein account mit den Daten des users wird erstellt
 |===
 
 == Glossar
