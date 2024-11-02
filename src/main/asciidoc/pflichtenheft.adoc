@@ -89,7 +89,9 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 -Fußballtoto-Daten können in Echtzeit aus dem Internet bezogen werden
 
 === Kann-Kriterien
-Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
+-Passwort vergessen funktion +
+-Profilbilder funktion +
+-Dark mode +
 
 == Nicht-Funktionale Anforderungen
 
