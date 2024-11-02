@@ -164,7 +164,7 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |===
 |ID            |<<AT0100>>
 |Use Case      |<<UC0100>>
-|{Pre}        a|A user is using the system
+|{Preconditions}        a|A user is using the system
 |{Event}      a|The user presses "DVD Katalog" in the navigation bar
 |{Result}     a|The user is shown an overview of all existing discs that are DVDs (8 different discs)
 |===
