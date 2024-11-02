@@ -205,8 +205,8 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 [[AT0400]]
 [cols="1h, 4"]
 |===
-|ID            |AT0400
-|Use Case      |UC0400
+|ID            |AT0500
+|Use Case      |UC0500
 |{Preconditions}        a|Lotteriebank des Kunden hat den Betrag A
 |{Event}      a|Der Kunde bucht den Betrag B von seiner Lotteriebank ab.
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A-B
@@ -215,8 +215,8 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 [[AT0400]]
 [cols="1h, 4"]
 |===
-|ID            |AT0400
-|Use Case      |UC0400
+|ID            |AT0600
+|Use Case      |UC0600
 |{Preconditions}        a|Lotteriebank des Kunden hat den Betrag A. Der Kunde hat vorher bei einer Wette den Betrag B gesetzt.
 |{Event}      a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
 |{Result}     a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Die Anzhal an der Mittelingen für den Kunden werden im                   System gespeichert 
@@ -225,8 +225,8 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 [[AT0400]]
 [cols="1h, 4"]
 |===
-|ID            |AT0400
-|Use Case      |UC0400
+|ID            |AT0700
+|Use Case      |UC0700
 |{Preconditions}        a|Lotteriebank des Kunden hat den Betrag A. Der Kunde hat bereits 9x die Mitteilung erhalten, dass sein Konto nicht ausreichend gedeckt ist. 
 |{Event}      a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
 |{Result}     a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Er wird aus seinen Gemeinschaften entfernt.
