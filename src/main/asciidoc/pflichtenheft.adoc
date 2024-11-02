@@ -252,6 +252,16 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Dem Account des Kunden wird der Tippschein hinzugefügt
 |===
 
+[[AT0900]]
+[cols="1h, 4"]
+|===
+|ID            |AT0900
+|Use Case      |UC0900
+|{Preconditions}        a| Es sind weniger als 24std bis zum Spieltag
+|{Event}      a|Der Kunde will einen Tippschein erwerben
+|{Result}     a|Dem Account des Kunden wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zietpunkt nicht mehr möglich ist
+|===
+
 
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
