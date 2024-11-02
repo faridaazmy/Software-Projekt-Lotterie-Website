@@ -38,7 +38,7 @@ Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur U
 
 === Top-Level-Architektur
 [TLA_c4]]
-image::./models/design/component.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
+image::./models/design/components.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
 == Anwendungsfälle
 
 === Akteure
