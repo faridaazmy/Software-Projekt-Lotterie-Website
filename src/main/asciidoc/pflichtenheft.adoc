@@ -34,7 +34,8 @@ Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforde
 == Systemgrenze und Top-Level-Architektur
 
 === Kontextdiagramm
-Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur Umgebung gehören alle Nutzergruppen des Systems und Nachbarsysteme. Die Grafik kann auch informell gehalten sein. Überlegen Sie sich dann geeignete Symbole. Die Grafik kann beispielsweise mit Visio erstellt werden. Wenn nötig, erläutern Sie diese Grafik.
+[TLA_c4]]
+image::./models/design/components2.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
 
 === Top-Level-Architektur
 [TLA_c4]]
