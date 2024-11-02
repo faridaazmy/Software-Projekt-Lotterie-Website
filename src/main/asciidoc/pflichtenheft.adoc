@@ -242,15 +242,7 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Dem Account des Kunden wird der Tippschein hinzugefügt
 |===
 
-[[AT0800]]
-[cols="1h, 4"]
-|===
-|ID            |AT0800
-|Use Case      |UC0800
-|{Preconditions}        a| Es sind noch mehr als 24std bis zum Spieltag
-|{Event}      a|Der Kunde erwirbt einen Tippschein
-|{Result}     a|Dem Account des Kunden wird der Tippschein hinzugefügt
-|===
+
 
 [[AT0900]]
 [cols="1h, 4"]
