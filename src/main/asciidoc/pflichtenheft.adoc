@@ -202,7 +202,7 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
 |===
 
-[[AT0400]]
+[[AT0500]]
 [cols="1h, 4"]
 |===
 |ID            |AT0500
@@ -212,7 +212,7 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A-B
 |===
 
-[[AT0400]]
+[[AT0600]]
 [cols="1h, 4"]
 |===
 |ID            |AT0600
@@ -222,7 +222,7 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Es wird eine Gebühr von 2€ erhoben. Die Anzhal an der Mittelingen für den Kunden werden im System gespeichert 
 |===
 
-[[AT0400]]
+[[AT0700]]
 [cols="1h, 4"]
 |===
 |ID            |AT0700
@@ -230,6 +230,26 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Preconditions}        a|Lotteriebank des Kunden hat den Betrag A. Der Kunde hat bereits 9x die Mitteilung erhalten, dass sein Konto nicht ausreichend gedeckt ist. 
 |{Event}      a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
 |{Result}     a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Er wird aus seinen Gemeinschaften entfernt.
+|===
+
+[[AT0800]]
+[cols="1h, 4"]
+|===
+|ID            |AT0800
+|Use Case      |UC0800
+|{Preconditions}        a| Es sind noch mehr als 24std bis zum Spieltag
+|{Event}      a|Der Kunde erwirbt einen Tippschein
+|{Result}     a|Dem Account des Kunden wird der Tippschein hinzugefügt
+|===
+
+[[AT0800]]
+[cols="1h, 4"]
+|===
+|ID            |AT0800
+|Use Case      |UC0800
+|{Preconditions}        a| Es sind noch mehr als 24std bis zum Spieltag
+|{Event}      a|Der Kunde erwirbt einen Tippschein
+|{Result}     a|Dem Account des Kunden wird der Tippschein hinzugefügt
 |===
 
 
