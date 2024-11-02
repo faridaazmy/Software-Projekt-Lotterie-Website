@@ -150,6 +150,7 @@ Für jeden Dialog:
 
 === Überblick: Klassendiagramm
 UML-Analyseklassendiagramm
+[TLA_c4]]
 image::./models/design/KlassenDiagramm.png [KlassenDiagramm, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm von der Lotterie", align=center]
 
 === Klassen und Enumerationen
