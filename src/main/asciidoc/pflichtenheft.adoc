@@ -180,6 +180,16 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Der user wird in seinem account angemeldet 
 |===
 
+[[AT0300]]
+[cols="1h, 4"]
+|===
+|ID            |AT0300
+|Use Case      |UC0300
+|{Preconditions}        a|Lotteriebank des Kunden hat den Betrag A
+|{Event}      a|Der User zahlt auf seine Lotteriebank den Betrag B ein. 
+|{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
+|===
+
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
 Stakeholder essenziell ist, sollten hier aufgeführt werden.
