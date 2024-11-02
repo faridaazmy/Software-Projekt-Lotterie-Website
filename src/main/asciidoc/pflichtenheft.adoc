@@ -210,6 +210,16 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A-B
 |===
 
+[[AT0400]]
+[cols="1h, 4"]
+|===
+|ID            |AT0400
+|Use Case      |UC0400
+|{Preconditions}        a|Lotteriebank des Kunden hat den Betrag A. Der User hat vorher bei einer Wette den Betrag B gesetzt.
+|{Event}      a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
+|{Result}     a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Die Anzhal an der Mittelingen für den Kunden werden im                   System gespeichert 
+|===
+
 
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
