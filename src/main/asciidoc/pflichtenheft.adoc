@@ -169,15 +169,6 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Ein account mit den Daten des users wird erstellt
 |===
 
-[[AT0100]]
-[cols="1h, 4"]
-|===
-|ID            |<<AT0100>>
-|Use Case      |<<UC0100>>
-|{Preconditions}        a|Ein user ist noch nicht registriert 
-|{Event}      a|Der User klickt auf "registrieren" und gibt seine Daten ein
-|{Result}     a|Ein account mit den Daten des users wird erstellt
-|===
 
 [[AT0100]]
 [cols="1h, 4"]
