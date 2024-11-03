@@ -156,6 +156,8 @@ Fall für Nutzer:
 3. Gibt den Betrag zum Wetten ein
 4. Klickt auf bestätigen
 
+|===
+
 [cols="1h,3"]
 [[UC0120]]
 |===
