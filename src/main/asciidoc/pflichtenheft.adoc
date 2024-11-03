@@ -446,13 +446,14 @@ image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/as
 |Customer                  |Eine Art von Consumer, die Gemeinschaftsgruppen beitreten kann            |
 |Unregistered user                 |Nutzer der noch keinen account erstellt hat           |
 |Registered user                  |Nutzer der in einem account angemeldet ist          |
+|Login         | Erfolgreiche Authentifizierung nach Eingabe der korrekten (d.h. vorhandenen) Anmeldedaten eines Benutzers |
 |Mitarbeiter                  | Mitarbeiter von Mach Dein Gluck, die Funktionen auf der Website steuern, wie z.B. Einsicht in Kundenlisten und deren Konten, sowie das Hinzufügen von Einzahlungen auf deren Konten und das Hinzufügen von Wettangeboten zum Shop            |
 |Admin                  | Chefs von Mach Dein Gluck mit einer Sonderstellung gegenüber den Mitarbeitern mit mehr Zugang zum Management. Sie kontrollieren die Benutzerkonten und verschaffen sich einen Überblick über die von den Kunden abgegebenen Wetten und die finanzielle Situation der Lotterie.            |
 |Fußballwetten                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
 |Lotto                  |Eine Wette, die genauer auf Lotto zugeschnitten ist            |
 |Tipp                  |Ein Kunde kann einen Tipp mit einem bestimmten Betrag für eine Wette abgeben           |
 |Management                  | Mitarbeiter und Administratoren, die die Website für die Verbraucher verwalten. |
-Catalog | Wettangebote Anzeige Seite |
+|Catalog | Wettangebote Anzeige Seite |
 |===
 == Offene Punkte
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
