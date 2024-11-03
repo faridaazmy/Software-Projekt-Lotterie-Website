@@ -116,7 +116,22 @@ Fall für Mitarbeiter:
 4. Klickt auf bestätigen 
 
 |===
-== Funktionale Anforderungen
+
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |Geld ausnzahlen
+|Description                |Dem Kunden soll Geld überwiesen werden
+|Actors                     |Customer
+|Trigger                    |Es wird auf Geld auszahlen geklickt
+|Precondition(s)           a|Nutzer ist eingeloggt
+|Essential Steps           a|
+1. Nutzer klickt auf "Geld auszahlen"
+2. Nutzer gibt den Betrag zum auszahlen ein
+3. Es wird geprüft ob der Betrag auf seiner Lotteriebank ausreichend ist
+
+|===
+
 
 [cols="1h,3"]
 [[UC0120]]
