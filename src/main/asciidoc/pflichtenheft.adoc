@@ -414,7 +414,7 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |===
 
  
-image::https://raw.githubusercontent.com/st-tu-dresden-praktikum/swt24w24/refs/heads/main/src/main/asciidoc/models/design/AT0600_AT0700.png?raw=true[]
+image::https://raw.githubusercontent.com/st-tu-dresden-praktikum/swt24w24/refs/heads/main/src/main/asciidoc/models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX7IZZHUQZA[]
 
 [[AT0800]]
 [cols="1h, 4"]
