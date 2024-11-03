@@ -61,10 +61,20 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 == Use-Cases
 
 === Anwendungsfallbeschreibungen
-Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
-Für komplexere Anwendungsfälle ein UML-Sequenzdiagramm ergänzen.
-Einfache Anwendungsfälle mit einem Absatz beschreiben.
-Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem einzigen zusammengefasst werden.
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |login
+|Description                |Ein Nuter gibt seine Daten (Name und Passwort ein) und wird in sienem Account eingeloggt
+|Actors                     |User
+|Trigger                    |Nutzer klickt auf den login button
+|Precondition(s)           a|Nutzer ist auf der STartseite
+|Essential Steps           a|
+1.  Nutzer klickt auf "login"
+2.  Nutzer gibt seinen Namen ein
+3.  Nutzer gibt sein Passwort ein
+4.  Name existiert und Passwort gehört zu diesem Namen
+
 
 == Funktionale Anforderungen
 
