@@ -256,8 +256,12 @@ Reliability ist eher wichtig, da es ein finanizieller Verlust wäre, wenn die Se
 
 === Konkrete Nicht-Funktionale Anforderungen
 
-Beschreiben Sie Nicht-Funktionale Anforderungen, welche dazu dienen, die zuvor definierten Qualitätsziele zu erreichen.
-Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein muss.
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Passwort sicherheit                        |Passwörter sollten verschlüsselt als Hashwerte gespeichert werden
+|Uptime                   |Die Seite sollte eine hohe Uptime haben und stehts erreichbar sein
+|===
 
 == GUI Prototyp
 
