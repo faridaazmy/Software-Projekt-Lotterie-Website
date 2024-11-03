@@ -132,6 +132,19 @@ Fall für Mitarbeiter:
 
 |===
 
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |View Customor
+|Description                |Der Mitarbeiter erhält Informationen über den Account eines Kunden
+|Actors                     |Mitarbeiter
+|Trigger                    |Der Mitarbeiter klickt auf den Account eines Nutzers
+|Precondition(s)           a|Mitarbeiter ist auf einer Liste der Kunden
+|Essential Steps           a|
+1. Mitarbeiter klickt auf "Nutzer ansehen"
+
+
+|===
 
 [cols="1h,3"]
 [[UC0120]]
