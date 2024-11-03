@@ -351,6 +351,7 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Event}      a|Der User klickt auf "registrieren" und gibt seine Daten ein
 |{Result}     a|Ein account mit den Daten des users wird erstellt
 |===
+image::./models/design/AT0100.png[]
 
 
 [[AT0200]]
@@ -362,6 +363,7 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Event}      a|Der User klickt auf "anmelden" und gibt seine Daten ein
 |{Result}     a|Der user wird in seinem account angemeldet 
 |===
+image::./models/design/AT0200.png[]
 
 [[AT0300]]
 [cols="1h, 4"]
@@ -373,6 +375,8 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
 |===
 
+image::./models/design/AT0300_Sequenz.png[]
+
 [[AT0400]]
 [cols="1h, 4"]
 |===
@@ -383,6 +387,8 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
 |===
 
+image::./models/design/AT0400_Sequenz.png[]
+
 [[AT0500]]
 [cols="1h, 4"]
 |===
@@ -392,6 +398,9 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Event}      a|Der Kunde bucht den Betrag B von seiner Lotteriebank ab.
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A-B
 |===
+
+image::./models/design/AT0500_Sequenz.png[]
+
 
 [[AT0600]]
 [cols="1h, 4"]
@@ -415,7 +424,7 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |===
 
  
-image::https://raw.githubusercontent.com/st-tu-dresden-praktikum/swt24w24/refs/heads/main/src/main/asciidoc/models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX7IZZHUQZA[]
+image::./models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX7IZZHUQZA[]
 
 [[AT0800]]
 [cols="1h, 4"]
@@ -443,10 +452,18 @@ image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/as
 
 
 == Glossar
-Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten
-Stakeholder essenziell ist, sollten hier aufgeführt werden.
-Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
-Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
-
+|===
+|Customer                  |Ein Nutzer des Lotteriesystems, der Gemeinschaftsgruppen beitreten und Wetten abschließen kann            |
+|Unregistered user                 |Nutzer der noch keinen account erstellt hat           |
+|Registered user                  |Nutzer der in einem account angemeldet ist          |
+|Login         | Erfolgreiche Authentifizierung nach Eingabe der korrekten (d.h. vorhandenen) Anmeldedaten eines Benutzers |
+|Management                  | Mitarbeiter und Administratoren, die die Website für die Verbraucher verwalten. |
+|Mitarbeiter                  | Mitarbeiter von Mach Dein Gluck, die Funktionen auf der Website steuern, wie z.B. Einsicht in Kundenlisten und deren Konten, sowie das Hinzufügen von Einzahlungen auf deren Konten und das Hinzufügen von Wettangeboten zum Shop            |
+|Admin                  | Chefs von Mach Dein Gluck mit einer Sonderstellung gegenüber den Mitarbeitern mit mehr Zugang zum Management. Sie kontrollieren die Benutzerkonten und verschaffen sich einen Überblick über die von den Kunden abgegebenen Wetten und die finanzielle Situation der Lotterie.            |
+|Fußballwetten                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
+|Lotto                  |Eine Wette, die genauer auf Lotto zugeschnitten ist            |
+|Tipp                  |Ein Kunde kann einen Tipp mit einem bestimmten Betrag für eine Wette abgeben           |
+|Catalog | Wettangebote Anzeige Seite |
+|===
 == Offene Punkte
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
