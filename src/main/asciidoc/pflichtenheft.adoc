@@ -392,6 +392,9 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A-B
 |===
 
+image::./models/design/AT0500_Sequenz.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "AT0500_Sequenz.png", align=center]
+
+
 [[AT0600]]
 [cols="1h, 4"]
 |===
