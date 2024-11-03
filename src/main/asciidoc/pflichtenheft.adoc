@@ -177,6 +177,26 @@ Fall für Mitarbeiter:
 
 
 |===
+
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |add Wettangebote
+|Description                |Der Mitarbeiter fügt dem Shop neue Wettangebote hinzu
+|Actors                     |Mitarbeiter
+|Trigger                    |Mitarbeiter klickt auf "Wettangebote hinzufügen"
+|Precondition(s)           a|Mitarbeiter ist eingeloggt
+|Essential Steps           a|
+
+1. Mitarbeiter klickt auf "Angebot hinzufügen"
+2. Mitarbeiter wählt aus ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
+3. Mitarbeiter gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
+4. Mitarbeiter klickt auf bestätigen
+
+
+
+
+|===
 == Funktionale Anforderungen
 
 === Muss-Kriterien
