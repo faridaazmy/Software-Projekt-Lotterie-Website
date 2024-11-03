@@ -102,7 +102,7 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 |Description                |Der Lotteriebank eines Nutzers soll Geld hinzugefügt werden
 |Actors                     |Customer, Mitarbeiter
 |Trigger                    |Es wird auf Geld einzahlen geklickt
-|Precondition(s)           a|Nutzer ist auf der STartseite
+|Precondition(s)           a|Nutzer ist auf der Startseite bzw Mitarbeiter ist auf einem Mitarbeiter account eingeloggt
 |Essential Steps           a|
 Fall für Nutzer:
 1. Klickt auf Geld einzahlen
@@ -114,6 +114,26 @@ Fall für Mitarbeiter:
 2. Klickt auf Geld einzahlen
 3.  Gibt den Betrag ein 
 4. Klickt auf bestätigen 
+
+|===
+== Funktionale Anforderungen
+
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |Wetten
+|Description                |Der Nutzer kann eine Wette für ein Spiel oder das Lotto abgeben
+|Actors                     |Customer
+|Trigger                    |Nutzer klickt auf "Wette abgeben"
+|Precondition(s)           a|Nutzer ist auf der Shopseite
+|Essential Steps           a|
+Fall für Nutzer:
+1. Wählt ein Spiel bzw die Lotterie aus
+2. Gibt ein, worauf er setzen möchte
+3. Gibt den Betrag zum Wetten ein
+4. Klickt auf bestätigen
+
+
 
 |===
 == Funktionale Anforderungen
