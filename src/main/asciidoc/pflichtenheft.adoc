@@ -100,20 +100,15 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 |===
 |Name                       |Geld einzahlen
 |Description                |Der Lotteriebank eines Nutzers soll Geld hinzugefügt werden
-|Actors                     |Customer, Mitarbeiter
+|Actors                     |Customer
 |Trigger                    |Es wird auf Geld einzahlen geklickt
-|Precondition(s)           a|Nutzer ist auf der Startseite bzw Mitarbeiter ist auf einem Mitarbeiter account eingeloggt
+|Precondition(s)           a|Nutzer ist auf der Startseite
 |Essential Steps           a|
 Fall für Nutzer:
 1. Klickt auf Geld einzahlen
 2. Gibt den Betrag ein
 3. Klickt auf Bestätigen
 
-Fall für Mitarbeiter:
-1. Wählt aus einer Liste den Account des Kunden aus
-2. Klickt auf Geld einzahlen
-3.  Gibt den Betrag ein 
-4. Klickt auf bestätigen 
 
 |===
 
@@ -160,6 +155,22 @@ Fall für Nutzer:
 2. Gibt ein, worauf er setzen möchte
 3. Gibt den Betrag zum Wetten ein
 4. Klickt auf bestätigen
+
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |add Geld zu Konto
+|Description                |Der Mitarbeiter fügt der Lotteribank des Kunden Geld hinzu(da dieses vorher per Bargeld eingezahlt wurde)
+|Actors                     |Mitarbeiter
+|Trigger                    |Mitarbeiter klickt auf "Geld hinzufügen"
+|Precondition(s)           a|Mitarbeiter ist eingeloggt
+|Essential Steps           a|
+Fall für Mitarbeiter:
+1. Wählt aus einer Liste den Account des Kunden aus
+2. Klickt auf Geld hinzufügen
+3.  Gibt den Betrag ein 
+4. Klickt auf bestätigen 
+
 
 
 
