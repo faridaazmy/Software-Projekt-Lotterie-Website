@@ -58,9 +58,23 @@ image::./models/design/components.png[top-level architecture, 100%, 100%, pdfwid
 === Überblick Anwendungsfalldiagramm
 [TLA_c4]]
 image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Use-Case-Diagramm", align=center]
+
 == Use-Cases
 
-
+=== Anwendungsfallbeschreibungen
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |login
+|Description                |Ein Nuter gibt seine Daten (Name und Passwort ein) und wird in sienem Account eingeloggt
+|Actors                     |User
+|Trigger                    |Nutzer klickt auf den login button
+|Precondition(s)           a|Nutzer ist auf der STartseite
+|Essential Steps           a|
+1.  Nutzer klickt auf "login"
+2.  Nutzer gibt seinen Namen ein
+3.  Nutzer gibt sein Passwort ein
+4.  Name existiert und Passwort gehört zu diesem Namen
 
 
 == Funktionale Anforderungen
