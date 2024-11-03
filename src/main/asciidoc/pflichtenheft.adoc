@@ -63,7 +63,7 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 === Anwendungsfallbeschreibungen
 [cols="1h,3"]
-[[UC0120]]
+
 |===
 |Name                       |login
 |Description                |Ein Nuter gibt seine Daten (Name und Passwort ein) und wird in sienem Account eingeloggt
@@ -79,7 +79,7 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 |===
 
 [cols="1h,3"]
-[[UC0120]]
+
 |===
 |Name                       |register
 |Description                |Ein unregistriter Nuter gibt seine Daten (Name und Passwort ein) und ein mAccount wird erstellt
@@ -96,7 +96,7 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 |===
 
 [cols="1h,3"]
-[[UC0120]]
+
 |===
 |Name                       |Geld einzahlen
 |Description                |Der Lotteriebank eines Nutzers soll Geld hinzugefügt werden
@@ -113,7 +113,7 @@ Fall für Nutzer:
 |===
 
 [cols="1h,3"]
-[[UC0120]]
+
 |===
 |Name                       |Geld ausnzahlen
 |Description                |Dem Kunden soll Geld überwiesen werden
@@ -128,7 +128,7 @@ Fall für Nutzer:
 |===
 
 [cols="1h,3"]
-[[UC0120]]
+
 |===
 |Name                       |View Customor
 |Description                |Der Mitarbeiter erhält Informationen über den Account eines Kunden
@@ -142,7 +142,7 @@ Fall für Nutzer:
 |===
 
 [cols="1h,3"]
-[[UC0120]]
+
 |===
 |Name                       |Wetten
 |Description                |Der Nutzer kann eine Wette für ein Spiel oder das Lotto abgeben
@@ -159,7 +159,7 @@ Fall für Nutzer:
 |===
 
 [cols="1h,3"]
-[[UC0120]]
+
 |===
 |Name                       |add Geld zu Konto
 |Description                |Der Mitarbeiter fügt der Lotteribank des Kunden Geld hinzu(da dieses vorher per Bargeld eingezahlt wurde)
@@ -179,7 +179,7 @@ Fall für Mitarbeiter:
 |===
 
 [cols="1h,3"]
-[[UC0120]]
+
 |===
 |Name                       |add Wettangebote
 |Description                |Der Mitarbeiter fügt dem Shop neue Wettangebote hinzu
