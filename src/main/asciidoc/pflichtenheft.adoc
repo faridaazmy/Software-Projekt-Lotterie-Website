@@ -29,7 +29,7 @@ Es soll eine ganz konventionelle Lotterie „6 aus 49 mit Zusatzzahl“ als Onli
 Das übergeordnete Ziel dabei ist es die Lotter online umzusetzen um neue Kunden aus anderen Ländern gewinne zu können.
 
 == Interessensgruppen (Stakeholders)
-Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
+ Gemeinschaftsgruppen, Kunden, Kunden aus dem Ausland, Wirtschaftsminister, Staat Gamblien, Notar, deutscher Bundesliga 
 
 == Systemgrenze und Top-Level-Architektur
 
