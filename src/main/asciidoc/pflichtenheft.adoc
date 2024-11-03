@@ -350,7 +350,7 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Event}      a|Der User klickt auf "registrieren" und gibt seine Daten ein
 |{Result}     a|Ein account mit den Daten des users wird erstellt
 |===
-image::./models/design/AT0100.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
+image::./models/design/AT0100.png[]
 
 
 [[AT0200]]
@@ -362,7 +362,7 @@ image::./models/design/AT0100.png[top-level architecture, 100%, 100%, pdfwidth=1
 |{Event}      a|Der User klickt auf "anmelden" und gibt seine Daten ein
 |{Result}     a|Der user wird in seinem account angemeldet 
 |===
-image::./models/design/AT0200.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
+image::./models/design/AT0200.png[]
 
 [[AT0300]]
 [cols="1h, 4"]
