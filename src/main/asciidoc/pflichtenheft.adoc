@@ -78,6 +78,23 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |register
+|Description                |Ein unregistriter Nuter gibt seine Daten (Name und Passwort ein) und ein mAccount wird erstellt
+|Actors                     |unregistered User
+|Trigger                    |unregistrierter Nutzer klickt auf den registrieren button
+|Precondition(s)           a|Nutzer ist auf der STartseite
+|Essential Steps           a|
+1.  Nutzer klickt auf "registrieren"
+2.  Nutzer gibt seinen Namen ein
+3.  Nutzer gibt sein Passwort ein
+4.  Name existiert noch nicht
+5. Passwort erfüllt anfdorderungen (mindestlänge etc)
+
+|===
+
 == Funktionale Anforderungen
 
 === Muss-Kriterien
