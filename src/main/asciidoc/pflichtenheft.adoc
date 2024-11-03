@@ -151,7 +151,7 @@ Für jeden Dialog:
 === Überblick: Klassendiagramm
 UML-Analyseklassendiagramm
 [TLA_c4]]
-image::./models/design/KlassenDiagramm.png
+image::./models/design/KlassenDiagramm.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Use-Case-Diagramm", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
