@@ -48,11 +48,13 @@ Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darau
 Weitere relevante Spalten können bei Bedarf ergänzt werden.
 
 // See http://asciidoctor.org/docs/user-manual/#tables
-[options="header"]
-[cols="1,4"]
+[cols="1h, 4"]
 |===
-|Name |Beschreibung
-|...  |...
+|User          |Alle Nutzer des Systems
+|unregistered User      | Nutzer der noch keinen account erstellt hat bzw nicht eingeloggt ist
+|registered User        a|Nutzer der in einem account angemeldet ist
+|Mitarbeiter      a|Mitarbeiter von Mach dein Glück welcher funktionen übernehmen kann wie mit Bargeld eingezahlte s Geld auf die Lotteriebank hinzuzufügen 
+|Admin     a|Mitarbeiter von "Mach dein Glück" mit besonderer Stellung. Kann Nutzer und Mitarbeiter accounts sperren. Hat eine Übersicht über abgegebne Wetten der Kunden und die finanzielle Situation der Lotterie zu erhalten.
 |===
 
 === Überblick Anwendungsfalldiagramm
