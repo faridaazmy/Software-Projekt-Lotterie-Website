@@ -451,7 +451,7 @@ image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/as
 |Fußballwetten                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
 |Lotto                  |Eine Wette, die genauer auf Lotto zugeschnitten ist            |
 |Tipp                  |Ein Kunde kann einen Tipp mit einem bestimmten Betrag für eine Wette abgeben           |
-|Management                  | Mitarbeiter und Administratoren, die die Website für die Verbraucher verwalten. 
+|Management                  | Mitarbeiter und Administratoren, die die Website für die Verbraucher verwalten. |
 Catalog | Wettangebote Anzeige Seite |
 |===
 == Offene Punkte
