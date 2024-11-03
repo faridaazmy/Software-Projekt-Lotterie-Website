@@ -443,7 +443,7 @@ image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/as
 
 == Glossar
 |===
-|Customer                  |Eine Art von Consumer, die Gemeinschaftsgruppen beitreten kann            |
+|Customer                  |Ein Nutzer des Lotteriesystems, der Gemeinschaftsgruppen beitreten und Wetten abschließen kann            |
 |Unregistered user                 |Nutzer der noch keinen account erstellt hat           |
 |Registered user                  |Nutzer der in einem account angemeldet ist          |
 |Login         | Erfolgreiche Authentifizierung nach Eingabe der korrekten (d.h. vorhandenen) Anmeldedaten eines Benutzers |
