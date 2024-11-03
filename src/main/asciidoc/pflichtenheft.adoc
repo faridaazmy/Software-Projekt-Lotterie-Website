@@ -115,7 +115,7 @@ Fall für Nutzer:
 [cols="1h,3"]
 
 |===
-|Name                       |Geld ausnzahlen
+|Name                       |Geld auszahlen
 |Description                |Dem Kunden soll Geld überwiesen werden
 |Actors                     |Customer
 |Trigger                    |Es wird auf Geld auszahlen geklickt
