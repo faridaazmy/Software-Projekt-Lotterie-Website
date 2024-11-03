@@ -392,7 +392,7 @@ image::https://raw.githubusercontent.com/st-tu-dresden-praktikum/swt24w24/refs/h
 |{Result}     a|Dem Account des Kunden wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zietpunkt nicht mehr möglich ist
 |===
 
-image::https://cdn.discordapp.com/attachments/1183455352210075682/1302633994814488666/AT0800_AT0900.png?ex=6728d3f2&is=67278272&hm=5dafe9b258d92209f19c706da6b77c6bd210da4397bfa00bd3de01c771084aae&[]
+image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/asciidoc/models/design/AT0800_AT0900.png?raw=true[]
 
 
 == Glossar
