@@ -259,8 +259,9 @@ Reliability ist eher wichtig, da es ein finanizieller Verlust wäre, wenn die Se
 [cols="1h,3"]
 [[UC0120]]
 |===
-|Passwort sicherheit                        |Passwörter sollten verschlüsselt als Hashwerte gespeichert werden
+|Passwort Sicherheit                        |Passwörter sollten verschlüsselt als Hashwerte gespeichert werden
 |Uptime                   |Die Seite sollte eine hohe Uptime haben und stehts erreichbar sein
+|Daten Sicherheit                   |IBAN sollten nicht zugänglich sein
 |===
 
 == GUI Prototyp
