@@ -225,7 +225,6 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |{Result}     a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Es wird eine Gebühr von 2€ erhoben. Die Anzhal an der Mittelingen für den Kunden werden im System gespeichert 
 |===
 
-image::https://cdn.discordapp.com/attachments/1183455352210075682/1302624151315419156/AT0600_AT0700.png?ex=6728cac7&is=67277947&hm=a5bee7c321b5b8decdff0c18e91b1f09a95563d44595bcaf271da628386aa8af&[]
 
 [[AT0700]]
 [cols="1h, 4"]
@@ -236,6 +235,8 @@ image::https://cdn.discordapp.com/attachments/1183455352210075682/13026241513154
 |{Event}      a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
 |{Result}     a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Er wird aus seinen Gemeinschaften entfernt.
 |===
+
+image::"C:\Users\dmodo\Studium\e. Semester\SWP\Sequenzdiagramme\AT0600_AT0700.png"[]
 
 [[AT0800]]
 [cols="1h, 4"]
