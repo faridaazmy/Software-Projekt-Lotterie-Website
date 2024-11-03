@@ -294,6 +294,13 @@ image::./images/Lotto.png[lotto page, 100%, 100%, pdfwidth=100%, title= "Lotto p
 [[gewinngemeinschaft_image]]
 image::./images/Gewinngemeinschaft.png[Gewinngeinschaft page, 100%, 100%, pdfwidth=100%, title= "Gewinngemeinschaft page of {project_name}", align=center]
 
+[[admin_image]]
+image::./images/Admin.png[Admin page, 100%, 100%, pdfwidth=100%, title= "Administrator page of {project_name}", align=center]
+
+[[mitarbeiter_image]]
+image::./images/Mitarbeiter.png[Mitarbeiter page, 100%, 100%, pdfwidth=100%, title= "Mitarbeiter page of {project_name}", align=center]
+
+
 Für jeden Dialog:
 
 1. Kurze textuelle Dialogbeschreibung eingefügt: Was soll der jeweilige Dialog? Was kann man damit tun? Überblick?
