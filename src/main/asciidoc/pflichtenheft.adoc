@@ -76,6 +76,7 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 3.  Nutzer gibt sein Passwort ein
 4.  Name existiert und Passwort gehört zu diesem Namen
 
+|===
 
 == Funktionale Anforderungen
 
