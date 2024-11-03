@@ -95,6 +95,27 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 
+[cols="1h,3"]
+[[UC0120]]
+|===
+|Name                       |Geld einzahlen
+|Description                |Der Lotteriebank eines Nutzers soll Geld hinzugefügt werden
+|Actors                     |Customer, Mitarbeiter
+|Trigger                    |Es wird auf Geld einzahlen geklickt
+|Precondition(s)           a|Nutzer ist auf der STartseite
+|Essential Steps           a|
+Fall für Nutzer:
+1. Klickt auf Geld einzahlen
+2. Gibt den Betrag ein
+3. Klickt auf Bestätigen
+
+Fall für Mitarbeiter:
+1. Wählt aus einer Liste den Account des Kunden aus
+2. Klickt auf Geld einzahlen
+3.  Gibt den Betrag ein 
+4. Klickt auf bestätigen 
+
+|===
 == Funktionale Anforderungen
 
 === Muss-Kriterien
