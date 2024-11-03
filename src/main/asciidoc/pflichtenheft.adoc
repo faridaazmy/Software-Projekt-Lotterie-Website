@@ -277,7 +277,7 @@ Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur La
 Für jeden Dialog:
 
 [[login_image]]
-image::./images/Login.PNG[Login page, 100%, 100%, pdfwidth=100%, title= "Login page of {project_name}", align=center]
+image::./images/Login.png[Login page, 100%, 100%, pdfwidth=100%, title= "Login page of {project_name}", align=center]
 
 1. Kurze textuelle Dialogbeschreibung eingefügt: Was soll der jeweilige Dialog? Was kann man damit tun? Überblick?
 2. Maskenentwürfe (Screenshot, Mockup)
