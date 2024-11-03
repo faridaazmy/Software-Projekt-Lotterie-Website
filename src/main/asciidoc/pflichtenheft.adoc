@@ -315,7 +315,22 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 [options="header"]
 |===
 |Klasse/Enumeration |Beschreibung |
-|…                  |…            |
+|Wettrepository                  |Klasse, um Wetten in der Datenbank anlegen/löschen und weitere Operationen auf dieser auszuführen            |
+|Catalog                  |Klasse, die alle Wettangebote richtig formatiert widergibt und anzeigt            |
+|UserInterface                  |Beschreibt einen registrierten User, mit Attributen, die diesen eindeutig beschreiben            |
+|Consumer                  |Eine Art von User, mit der Fähigkeit Wetten zu kaufen und abzuschließen            |
+|Customer                  |Eine Art von Consumer, die Gemeinschaftsgruppen beitreten kann            |
+|Mitarbeiter                  |Eine Art von User, die mehr Rechte und Zugriff auf Management hat.            |
+|Admin                  |Eine Art von User, die mehr Rechte und Zugriff auf Management hat. Standardmäßig über dem Mitarbeiter.            |
+|Gewinngemeinschaft                  |Eine Art von Consumer, der mehrere Customer beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.            |
+|Wetten                  |Klasse, die alle Arten von Wetten beschreibt            |
+|Fußballwetten                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
+|Lotto                  |Eine Wette, die genauer auf Lotto zugeschnitten ist            |
+|Tipp                  |Eine Assoziationsklasse, die die Beziehung zwischen Consumer und Wetten genauer beschreibt. Hierbei kann ein Customer zu einer Wette einen Tipp mit bestimmten Betrag abgeben.            |
+|Management                  |Eine Klasse, die von Mitarbeitern und Admin genutzt werden kann, um je nach Rechten, auf das Unternehmenskonto zuzugreifen, Consumer aufzulösen/löschen, oder Wetten hinzuzufügen/verändern.
+Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.            |
+|Konto                  |Eine Klasse, die Zugriff auf das Unternehmenskonto hat, Überweisungen abrufen kann, und darüber Auskunft über den Stand von Bilanzen einzelner Consumer etc liefern kann.             |
+
 |===
 
 == Akzeptanztestfälle
