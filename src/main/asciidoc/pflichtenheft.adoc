@@ -368,7 +368,7 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |===
 
  
-image::https://cdn.discordapp.com/attachments/1183455352210075682/1302624151315419156/AT0600_AT0700.png?ex=6728cac7&is=67277947&hm=a5bee7c321b5b8decdff0c18e91b1f09a95563d44595bcaf271da628386aa8af&[]
+image::https://raw.githubusercontent.com/st-tu-dresden-praktikum/swt24w24/refs/heads/main/src/main/asciidoc/models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX7IZZHUQZA[]
 
 [[AT0800]]
 [cols="1h, 4"]
