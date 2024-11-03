@@ -372,6 +372,8 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
 |===
 
+image::./models/design/AT0300_Sequenz.png[]
+
 [[AT0400]]
 [cols="1h, 4"]
 |===
@@ -381,6 +383,8 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |{Event}      a|Der Mitarbeiter fügt der Lotteirbank des Kunden den Betrag B hinzu (da er mit Barzahlung gezahlt hat)
 |{Result}     a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
 |===
+
+image::./models/design/AT0400_Sequenz.png[]
 
 [[AT0500]]
 [cols="1h, 4"]
