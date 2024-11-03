@@ -9,7 +9,7 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 |Woche |Darius |Matthias |Farida |Elias |Kidus |Denis | Marlon |Meeting
 |1  |40   |40  |30   |90    |40    |60    |20  |20
 |2  |340  |400    |310    |300    |220    |360  |150 |70    
-|3  |380  |180     |…    |…    |…    |…    |…   |
+|3  |590  |180     |…    |…    |…    |…    |…   |
 |4  |…   |…    |…    |…    |…    |…    |…    |
 |5  |…   |…    |…    |…    |…    |…    |…    |
 |6  |…   |…    |…    |…    |…    |…    |…    |
