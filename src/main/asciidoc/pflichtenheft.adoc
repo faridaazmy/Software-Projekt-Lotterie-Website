@@ -259,8 +259,10 @@ Reliability ist eher wichtig, da es ein finanizieller Verlust wäre, wenn die Se
 [cols="1h,3"]
 [[UC0120]]
 |===
-|Passwort sicherheit                        |Passwörter sollten verschlüsselt als Hashwerte gespeichert werden
+|Passwort Sicherheit                        |Passwörter sollten verschlüsselt als Hashwerte gespeichert werden
 |Uptime                   |Die Seite sollte eine hohe Uptime haben und stehts erreichbar sein
+|Daten Sicherheit                   |IBAN sollten nicht zugänglich sein
+|Codestyle                   |Code sollte leich erweiterbar sein
 |===
 
 == GUI Prototyp
@@ -270,31 +272,30 @@ Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wi
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
 === Überblick: Dialoglandkarte
-Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur Laufzeit darstellt. Also mit welchen Aktionen zwischen den Masken navigiert wird.
-//Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
+image::./models/design/Dialoglandkarte.png[Dialoglandkarte, 100%, 100%, pdfwidth=100%, align=center]
 
 === Dialogbeschreibung
 
-[[login_image]]
-image::./images/login.PNG[Login page, 100%, 100%, pdfwidth=100%, title= "Login page of {project_name}", align=center]
-
 [[register_image]]
-image::./images/registrierung.PNG[register page, 100%, 100%, pdfwidth=100%, title= "Register page of {project_name}", align=center]
+image::./images/registrierung.png[register page, 100%, 100%, pdfwidth=100%, title= "Register page of {project_name}", align=center]
+
+[[login_image]]
+image::./images/Login.png[Login page, 100%, 100%, pdfwidth=100%, title= "Login page of {project_name}", align=center]
 
 [[konto_image]]
 image::./images/konto.PNG[konto page, 100%, 100%, pdfwidth=100%, title= "konto page of the customer", align=center]
 
 [[gewinngemeinschaft_image]]
-image::./images/gewinngemeinschaft.PNG[Gewinngeinschaft page, 100%, 100%, pdfwidth=100%, title= "Gewinngemeinschaft page of {project_name}", align=center]
+image::./images/Gewinngemeinschaft.png[Gewinngeinschaft page, 100%, 100%, pdfwidth=100%, title= "Gewinngemeinschaft page of {project_name}", align=center]
 
 [[fussballtoto_image]]
-image::./images/fußballtoto.PNG[Fußballtoto page, 100%, 100%, pdfwidth=100%, title= "Fußballtoto page of {project_name}", align=center]
+image::./images/Fußballtoto.png[Fußballtoto page, 100%, 100%, pdfwidth=100%, title= "Fußballtoto page of {project_name}", align=center]
 
 [[spiel_details_image]]
-image::./images/spiel_details.PNG[Spiel_details page, 100%, 100%, pdfwidth=100%, title= "Details page of every game", align=center]
+image::./images/Spiel_details.png[Spiel_details page, 100%, 100%, pdfwidth=100%, title= "Details page of every game", align=center]
 
 [[lotterie_image]]
-image::./images/lotto.PNG[lotto page, 100%, 100%, pdfwidth=100%, title= "Lotto page of {project_name}", align=center]
+image::./images/Lotto.png[lotto page, 100%, 100%, pdfwidth=100%, title= "Lotto page of {project_name}", align=center]
 
 [[admin_image]]
 image::./images/Admin.png[Admin page, 100%, 100%, pdfwidth=100%, title= "Administrator page of {project_name}", align=center]
