@@ -37,7 +37,45 @@ Die Software wird keine technische Wartung benötigen, da das Land dafür kein G
 Alle benötigten Daten für Administratoren und Mitarbeiter werden über die Website zur Verfügung gestellt und erfordern keine Programmiererfahrung.
 
 == Interessensgruppen (Stakeholders)
- Gemeinschaftsgruppen, Kunden, Kunden aus dem Ausland, Wirtschaftsminister, Staat Gamblien, Notar, deutscher Bundesliga 
+[options="header", cols="2, ^1, 4, 4"]
+|===
+|Name
+|Priorität (1..5)
+|Beschreibung
+|Ziele
+
+|Gemeinschaftsgruppen
+|4
+|Eine Art von Consumer, der mehrere Customer beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.
+a|
+- Mitglieder passwort verteilen
+- Mitglieder ermahnen
+- Mitglieder entfernen
+
+|Kunden/ausländische Kunden
+|4
+|Hauptnutzer der Website
+- Gemeinschaften beitreten 
+- Wetten
+
+|Administratoren
+|2
+|Nutzer, die die Website verwalten
+a|
+- Nutzer- und Mitarbeiterkonten sperren 
+- Einen Überblick über die abgegebenen Wetten haben 
+- Einen Überblick über die finanyielle Situation nach Abschluss der Wetten haben 
+
+|Wirtschaftsminister
+|5
+|Der Hauptauftraggeber dieses Projekts
+a|
+- Bereitstellung einer Online-Lotterie-Website für Kunden in der ganzen Welt
+- Testen neuer Dienstleistungen nach der Umstellung der Lotterie auf Computer
+
+|===
+
+ Kunden aus dem Ausland, Wirtschaftsminister, Staat Gamblien, Notar, deutscher Bundesliga 
 
 == Systemgrenze und Top-Level-Architektur
 
