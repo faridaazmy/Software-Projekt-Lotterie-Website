@@ -51,6 +51,13 @@ a|
 - Bereitstellung einer Online-Lotterie-Website für Kunden in der ganzen Welt
 - Testen neuer Dienstleistungen nach der Umstellung der Lotterie auf Computer
 
+|Kunden/ausländische Kunden
+|4
+|Hauptnutzer der Website
+a|
+- Gemeinschaften beitreten 
+- Wetten
+
 |Gemeinschaftsgruppen
 |4
 |Eine Art von Consumer, der mehrere Customer beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.
@@ -58,13 +65,6 @@ a|
 - Mitglieder passwort verteilen
 - Mitglieder ermahnen
 - Mitglieder entfernen
-
-|Kunden/ausländische Kunden
-|4
-|Hauptnutzer der Website
-a|
-- Gemeinschaften beitreten 
-- Wetten
 
 |Administratoren
 |2
