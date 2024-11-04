@@ -19,10 +19,7 @@ Dieses Dokument benötigt ein Inhaltsverzeichnis. Es existieren mehrere Einbindu
 - Fußballtoto, dass sich auf die oberen beiden Klassen der deutschen Bundesliga bezieht. +
 - Gewinngemeinschaften werden unterstützt  +
 - Lastschriftzahlung soll als Option hinzugefügt werden +
-- Fußballtoto Daten sollen aus dem Internet bezogen werden +
-== Aufgabenstellung und Zielsetzung
-Text aus Aufgabenstellung kopieren und ggfs. präzisieren. +
-Insbesondere ergänzen, welche Ziele mit dem Abschluss des Projektes erreicht werden sollen.
+- Fußballtoto Daten sollen aus dem Internet bezogen werden
 
 == Produktnutzung
 Es soll eine ganz konventionelle Lotterie „6 aus 49 mit Zusatzzahl“ als Online-Lotterie umgesetzt werden. Dabei gibt es neben Einzeltippscheinen auch Dauertippscheine (monatlich, halb- bzw. ganzjährig). Außerdem soll ein Fußballtoto implementiert werden, welches sich auf die oberen beiden Klassen der deutschen Bundesliga bezieht. Hierbei werden Gewinngemeinschaften angeboten.
