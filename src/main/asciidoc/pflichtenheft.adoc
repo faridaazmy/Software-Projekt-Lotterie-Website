@@ -1,4 +1,4 @@
-:project_name: Lotterie
+:project_name: Mach dein Glück
 :toc: left
 :numbered:
 :toc-title: Inhalstverzeichnis
