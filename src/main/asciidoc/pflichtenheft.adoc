@@ -272,7 +272,8 @@ Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wi
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
 === Überblick: Dialoglandkarte
-image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/asciidoc/models/design/%C3%BCberblick.jpg[]
+image::./models/design/Dialoglandkarte.png[Dialoglandkarte, 100%, 100%, pdfwidth=100%, align=center]
+
 === Dialogbeschreibung
 
 [[register_image]]
