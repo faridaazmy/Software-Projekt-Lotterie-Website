@@ -67,8 +67,6 @@ image::./models/design/components.png[top-level architecture, 100%, 100%, pdfwid
 [TLA_c4]]
 image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Use-Case-Diagramm", align=center]
 
-== Use-Cases
-
 === Anwendungsfallbeschreibungen
 [cols="1h,3"]
 
