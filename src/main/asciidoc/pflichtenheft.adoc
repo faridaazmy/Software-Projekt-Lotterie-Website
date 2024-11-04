@@ -1,6 +1,7 @@
 :project_name: Lotterie
 :toc: left
 :numbered:
+:toc-title: Inhalstverzeichnis
 = Pflichtenheft __{project_name}__
 
 [options="header"]
@@ -10,20 +11,30 @@
 |0.1     | In Arbeit   | 10.10.2021          | Autor       | Initiale Version
 |===
 
-== Inhaltsverzeichnis
-Dieses Dokument benötigt ein Inhaltsverzeichnis. Es existieren mehrere Einbindungsmöglichkeiten.
-
 == Zusammenfassung
 - Lotterie "Mach dein Glück" plant Einstieg in die "virtuelle Lotterie" +
 - Wöchentliche Ziehungen (6 aus 49 mit Zusatzzahl) -> Tippscheine können bis Samstag eingereicht werden. Am Sonntag werden die Zahlen gezogen +
 - Fußballtoto, dass sich auf die oberen beiden Klassen der deutschen Bundesliga bezieht. +
-- Gewinngemeinschaften werden unterstützt  +
+- Gewinngemeinschaften werden unterstützt +
 - Lastschriftzahlung soll als Option hinzugefügt werden +
 - Fußballtoto Daten sollen aus dem Internet bezogen werden
 
 == Produktnutzung
-Es soll eine ganz konventionelle Lotterie „6 aus 49 mit Zusatzzahl“ als Online-Lotterie umgesetzt werden. Dabei gibt es neben Einzeltippscheinen auch Dauertippscheine (monatlich, halb- bzw. ganzjährig). Außerdem soll ein Fußballtoto implementiert werden, welches sich auf die oberen beiden Klassen der deutschen Bundesliga bezieht. Hierbei werden Gewinngemeinschaften angeboten.
-Das übergeordnete Ziel dabei ist es die Lotter online umzusetzen um neue Kunden aus anderen Ländern gewinne zu können.
+
+Das System wird eine virtuelle Glücksspielplattform sein, die eine Lotterie und ein Fußballtoto anbietet.
+Es wird sich and Jugendlich und Kinder richten, um sie schon von einem frühen alter an uns zu binden.
+Die Software soll am Ende auf einem Server laufen und per Browser 24/7 auf rufbar sein
+
+Das System soll für die folgen Browser erreichbar und visuell angepasst sein:
+
+- Google Chrome, Version 130.0.6723.92+
+- Mozilla Firefox, Version 132.0+
+
+Die primäre Zielgruppe dieser Website sind Erwachsene mit Grundkenntnissen im Umgang mit dem Internet.
+Darüber hinaus wird der Zugriff auf das System auch für Administratoren und Mitarbeiter möglich sein, die über keine technischen Kenntnisse verfügen müssen.
+
+Die Software wird keine technische Wartung benötigen, da das Land dafür kein Geld hat.
+Alle benötigten Daten für Administratoren und Mitarbeiter werden über die Website zur Verfügung gestellt und erfordern keine Programmiererfahrung.
 
 == Interessensgruppen (Stakeholders)
  Gemeinschaftsgruppen, Kunden, Kunden aus dem Ausland, Wirtschaftsminister, Staat Gamblien, Notar, deutscher Bundesliga 
