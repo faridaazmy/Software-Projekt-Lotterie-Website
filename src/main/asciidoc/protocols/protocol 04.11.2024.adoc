@@ -1,0 +1,94 @@
+= Protokoll Gruppe 24
+
+Treffen am 04.11.2024
+
+Ort:      Apb +
+Beginn:   09:50 Uhr +
+Ende:     11:00 Uhr
+
+__Schriftführer:__ Matthias
+
+
+*Nächstes Treffen:* +
+11.11.2024, 09:50 Uhr, Apb
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Kidus
+- Elias
+- Denis
+- Matthias
+- Darius
+- Farida
+- Arthur
+
+== Bemerkungen
+__Pflichtenheft:__
+
+- Überschriften
+- Zusammenfassung neu machen
+- Produktnutzung = wer und wie darauf zugegriffen wird
+- Interessen Gruppen zu kurz gehalten
+- generelle inkonsistens
+- 6.2 Lotterie Name =/= mach dein Glück
+- Vererbung pfeile bei 6.2
+- Mitarbeiter und admin sind keine Nutzer in 6.2
+- Einheitliche Beschriftung
+- 6 anwendungsfälle und 7 use cases(?)
+- 7 unvollständig
+- 8.1 bullet points
+- Id für die muss kriterien soll auf use cases verweisen
+- Analysediagramm kein Klassendiagramm
+* nur essenzielle Methode
+* auf Videoshop schauen
+* "Es ist nicht zu viel, es sollte einfach nur ganz anders sein"
+- {...} sind Variablen die mit Text befüllt werden sollten
+
+
+__Nächste Aufgabe__
+
+- pair Programming
+* entwickler Doku
+- Unterteilen in
+* Repository
+* Service
+* Controller
+- Anwendungsprototyp
+- Bis zum Ende der woche:
+* in Paaren zusammen finden
+* aufgaben verteilen
+* anfangen mit Prototyp
+* jeder sollte full stack arbeiten also jeder front end and backend
+
+
+
+
+
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+Anmerkungen und Kritik zum aktuellen Stand der Software, den Diagrammen und den
+Dokumenten.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===
