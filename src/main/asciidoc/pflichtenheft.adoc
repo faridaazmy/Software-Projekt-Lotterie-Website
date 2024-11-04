@@ -332,7 +332,8 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |Klasse/Enumeration |Beschreibung |
 |Wettrepository                  |Klasse, um Wetten in der Datenbank anlegen/löschen und weitere Operationen auf dieser auszuführen            |
 |Catalog                  |Klasse, die alle Wettangebote richtig formatiert widergibt und anzeigt            |
-|UserInterface                  |Beschreibt einen registrierten User, mit Attributen, die diesen eindeutig beschreiben            |
+|User | Beschreibt jegliche Art von Nutzer, inklusive nicht angemeldeten |
+|RegisteredUser                  |Beschreibt einen registrierten und angemeldeten User, mit Attributen, die diesen eindeutig beschreiben            |
 |Consumer                  |Eine Art von User, mit der Fähigkeit Wetten zu kaufen und abzuschließen            |
 |Customer                  |Eine Art von Consumer, die Gemeinschaftsgruppen beitreten kann            |
 |Mitarbeiter                  |Eine Art von User, die mehr Rechte und Zugriff auf Management hat.            |
