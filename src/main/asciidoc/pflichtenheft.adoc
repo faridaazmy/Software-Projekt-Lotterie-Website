@@ -44,6 +44,13 @@ Alle benötigten Daten für Administratoren und Mitarbeiter werden über die Web
 |Beschreibung
 |Ziele
 
+|Wirtschaftsminister
+|5
+|Der Hauptauftraggeber dieses Projekts
+a|
+- Bereitstellung einer Online-Lotterie-Website für Kunden in der ganzen Welt
+- Testen neuer Dienstleistungen nach der Umstellung der Lotterie auf Computer
+
 |Gemeinschaftsgruppen
 |4
 |Eine Art von Consumer, der mehrere Customer beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.
@@ -55,6 +62,7 @@ a|
 |Kunden/ausländische Kunden
 |4
 |Hauptnutzer der Website
+a|
 - Gemeinschaften beitreten 
 - Wetten
 
@@ -65,13 +73,6 @@ a|
 - Nutzer- und Mitarbeiterkonten sperren 
 - Einen Überblick über die abgegebenen Wetten haben 
 - Einen Überblick über die finanyielle Situation nach Abschluss der Wetten haben 
-
-|Wirtschaftsminister
-|5
-|Der Hauptauftraggeber dieses Projekts
-a|
-- Bereitstellung einer Online-Lotterie-Website für Kunden in der ganzen Welt
-- Testen neuer Dienstleistungen nach der Umstellung der Lotterie auf Computer
 
 |===
 
