@@ -451,9 +451,9 @@ image::./models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX
 |===
 |ID            |AT0900
 |Use Case      |UC0900
-|{Preconditions}        a| Es sind weniger als 24std bis zum Spieltag
-|{Event}      a|Der Kunde will einen Tippschein erwerben
-|{Result}     a|Dem Account des Kunden wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zietpunkt nicht mehr möglich ist
+|Bedingungen        a| Es sind weniger als 24std bis zum Spieltag
+|Ereignis    a|Der Kunde will einen Tippschein erwerben
+|Erwartetes Ergebnis     a|Dem Account des Kunden wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zietpunkt nicht mehr möglich ist
 |===
 
 image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/asciidoc/models/design/AT0800_AT0900.png?raw=true[]
