@@ -1,7 +1,7 @@
-:project_name: Mach dein Glück
+:project_name: Mach Dein Glück
 :toc: left
 :numbered:
-:toc-title: Inhalstverzeichnis
+:toc-title: Inhaltsverzeichnis
 = Pflichtenheft __{project_name}__
 
 [options="header"]
@@ -12,7 +12,7 @@
 |===
 
 == Zusammenfassung
-- Lotterie "Mach dein Glück" plant Einstieg in die "virtuelle Lotterie" +
+- Lotterie "{project_name}" plant Einstieg in die "virtuelle Lotterie" +
 - Wöchentliche Ziehungen (6 aus 49 mit Zusatzzahl) -> Tippscheine können bis Samstag eingereicht werden. Am Sonntag werden die Zahlen gezogen +
 - Fußballtoto, dass sich auf die oberen beiden Klassen der deutschen Bundesliga bezieht. +
 - Gewinngemeinschaften werden unterstützt +
@@ -59,8 +59,8 @@ image::./models/design/components.png[top-level architecture, 100%, 100%, pdfwid
 |User          |Alle Nutzer des Systems
 |unregistered User      | Nutzer der noch keinen account erstellt hat bzw nicht eingeloggt ist
 |registered User        a|Nutzer der in einem account angemeldet ist
-|Mitarbeiter      a|Mitarbeiter von Mach dein Glück welcher funktionen übernehmen kann wie mit Bargeld eingezahlte s Geld auf die Lotteriebank hinzuzufügen 
-|Admin     a|Mitarbeiter von "Mach dein Glück" mit besonderer Stellung. Kann Nutzer und Mitarbeiter accounts sperren. Hat eine Übersicht über abgegebne Wetten der Kunden und die finanzielle Situation der Lotterie zu erhalten.
+|Mitarbeiter      a|Mitarbeiter von "{project_name}" welcher funktionen übernehmen kann wie mit Bargeld eingezahlte s Geld auf die Lotteriebank hinzuzufügen
+|Admin     a|Mitarbeiter von "{project_name}" mit besonderer Stellung. Kann Nutzer und Mitarbeiter accounts sperren. Hat eine Übersicht über abgegebne Wetten der Kunden und die finanzielle Situation der Lotterie zu erhalten.
 |===
 
 === Überblick Anwendungsfalldiagramm
@@ -248,17 +248,17 @@ Fall für Mitarbeiter:
 |Functional suitability   |   |   |   |   | x
 |Performance              |   | x |   |   | 
 |Compatibility            | x |   |   |   | 
-|Felxibility              |   |   |   | x | 
-|Reliabilty               |   |   |   | x | 
+|Flexibility              |   |   |   | x |
+|Reliability               |   |   |   | x |
 |===
 
-Maintainability ist mittel wichtig, da die Sowftware bei Fehlern im Code relativ einfach gewartet werden muss. +
+Maintainability ist mittel wichtig, da die Software bei Fehlern im Code relativ einfach gewartet werden muss. +
 Usability ist eher wichtig, da es gut benutzbar sein muss, um Nutzer auf der Platform zuhalten. +
 Security ist sehr wichtig, da es sich bei der Lotterie um wichtige personenbezogene Daten wie die IBAN handelt. +
-Die Performance ist ehr nicht so wichtig, da es keine Echtzeitberechnugen gibt und dadurch die Server nicht sehr beansprucht werden. +
+Die Performance ist ehr nicht so wichtig, da es keine Echtzeitberechnungen gibt und dadurch die Server nicht sehr beansprucht werden. +
 Die Compatibility ist unwichtig, da es nicht wirklich einen Austausch mit anderen programmen geben wird. +
-Flexibility ist mittel wichtig, da die Software nicht ein ganz anderen Nutzen haben soll sondern nur kleine Anpassungen vorgenommen werden sollen. + 
-Reliability ist eher wichtig, da es ein finanizieller Verlust wäre, wenn die Seite down ist. +
+Flexibility ist mittel wichtig, da die Software nicht ein ganz anderen Nutzen haben soll, sondern nur kleine Anpassungen vorgenommen werden sollen. +
+Reliability ist eher wichtig, da es ein finanzieller Verlust wäre, wenn die Seite down ist. +
 
 === Konkrete Nicht-Funktionale Anforderungen
 
@@ -465,8 +465,8 @@ image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/as
 |Registered user                  |Nutzer der in einem account angemeldet ist          |
 |Login         | Erfolgreiche Authentifizierung nach Eingabe der korrekten (d.h. vorhandenen) Anmeldedaten eines Benutzers |
 |Management                  | Mitarbeiter und Administratoren, die die Website für die Verbraucher verwalten. |
-|Mitarbeiter                  | Mitarbeiter von Mach Dein Gluck, die Funktionen auf der Website steuern, wie z.B. Einsicht in Kundenlisten und deren Konten, sowie das Hinzufügen von Einzahlungen auf deren Konten und das Hinzufügen von Wettangeboten zum Shop            |
-|Admin                  | Chefs von Mach Dein Gluck mit einer Sonderstellung gegenüber den Mitarbeitern mit mehr Zugang zum Management. Sie kontrollieren die Benutzerkonten und verschaffen sich einen Überblick über die von den Kunden abgegebenen Wetten und die finanzielle Situation der Lotterie.            |
+|Mitarbeiter                  | Mitarbeiter von {project_name}, die Funktionen auf der Website steuern, wie z.B. Einsicht in Kundenlisten und deren Konten, sowie das Hinzufügen von Einzahlungen auf deren Konten und das Hinzufügen von Wettangeboten zum Shop            |
+|Admin                  | Chefs von {project_name} mit einer Sonderstellung gegenüber den Mitarbeitern mit mehr Zugang zum Management. Sie kontrollieren die Benutzerkonten und verschaffen sich einen Überblick über die von den Kunden abgegebenen Wetten und die finanzielle Situation der Lotterie.            |
 |Fußballwetten                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
 |Lotto                  |Eine Wette, die genauer auf Lotto zugeschnitten ist            |
 |Tipp                  |Ein Kunde kann einen Tipp mit einem bestimmten Betrag für eine Wette abgeben           |
