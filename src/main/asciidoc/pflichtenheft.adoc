@@ -76,8 +76,6 @@ a|
 
 |===
 
- Kunden aus dem Ausland, Wirtschaftsminister, Staat Gamblien, Notar, deutscher Bundesliga 
-
 == Systemgrenze und Top-Level-Architektur
 
 === Kontextdiagramm
