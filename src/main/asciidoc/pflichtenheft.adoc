@@ -229,9 +229,9 @@ Fall für Mitarbeiter:
 - Fußballtoto-Daten können in Echtzeit aus dem Internet bezogen werden
 
 === Kann-Kriterien
--Passwort vergessen funktion +
--Profilbilder funktion +
--Dark mode +
+- Passwort vergessen funktion +
+- Profilbilder funktion +
+- Dark mode +
 
 == Nicht-Funktionale Anforderungen
 
