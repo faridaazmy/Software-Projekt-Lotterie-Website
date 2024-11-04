@@ -22,7 +22,7 @@
 == Produktnutzung
 
 Das System wird eine virtuelle Glücksspielplattform sein, die eine Lotterie und ein Fußballtoto anbietet.
-Es wird sich and Jugendlich und Kinder richten, um sie schon von einem frühen alter an uns zu binden.
+Es wird sich sekundär an Jugendlich und Kinder richten, um sie schon von einem frühen alter an uns zu binden.
 Die Software soll am Ende auf einem Server laufen und per Browser 24/7 auf rufbar sein
 
 Das System soll für die folgen Browser erreichbar und visuell angepasst sein:
