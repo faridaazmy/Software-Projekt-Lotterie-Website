@@ -330,17 +330,17 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 [options="header"]
 |===
 |Klasse/Enumeration |Beschreibung |
-|Wettrepository                  |Klasse, um Wetten in der Datenbank anlegen/löschen und weitere Operationen auf dieser auszuführen            |
+|BetRepository                  |Klasse, um Wetten in der Datenbank anlegen/löschen und weitere Operationen auf dieser auszuführen            |
 |Catalog                  |Klasse, die alle Wettangebote richtig formatiert widergibt und anzeigt            |
 |User | Beschreibt jegliche Art von Nutzer, inklusive nicht angemeldeten |
 |RegisteredUser                  |Beschreibt einen registrierten und angemeldeten User, mit Attributen, die diesen eindeutig beschreiben            |
 |Consumer                  |Eine Art von User, mit der Fähigkeit Wetten zu kaufen und abzuschließen            |
 |Customer                  |Eine Art von Consumer, die Gemeinschaftsgruppen beitreten kann            |
-|Mitarbeiter                  |Eine Art von User, die mehr Rechte und Zugriff auf Management hat.            |
+|Employee                  |Eine Art von User, die mehr Rechte und Zugriff auf Management hat.            |
 |Admin                  |Eine Art von User, die mehr Rechte und Zugriff auf Management hat. Standardmäßig über dem Mitarbeiter.            |
-|Gewinngemeinschaft                  |Eine Art von Consumer, der mehrere Customer beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.            |
-|Wetten                  |Klasse, die alle Arten von Wetten beschreibt            |
-|Fußballwetten                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
+|BettingGroup                  |Eine Art von Consumer, der mehrere Customer beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.            |
+|Bet                  |Klasse, die alle Arten von Wetten beschreibt            |
+|SoccerBet                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
 |Lotto                  |Eine Wette, die genauer auf Lotto zugeschnitten ist            |
 |Tipp                  |Eine Assoziationsklasse, die die Beziehung zwischen Consumer und Wetten genauer beschreibt. Hierbei kann ein Customer zu einer Wette einen Tipp mit bestimmten Betrag abgeben.            |
 |Management                  |Eine Klasse, die von Mitarbeitern und Admin genutzt werden kann, um je nach Rechten, auf das Unternehmenskonto zuzugreifen, Consumer aufzulösen/löschen, oder Wetten hinzuzufügen/verändern.
