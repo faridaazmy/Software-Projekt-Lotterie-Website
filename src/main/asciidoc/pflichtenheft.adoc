@@ -518,9 +518,9 @@ Shop - eine Klasse, um Consumer die Abgabe von Tipps zu ermöglichen.           
 |===
 |ID            |AT0100
 |Use Case      |UC0100
-|Bedingungen        a|Ein Nutzer ist noch nicht registriert
-|Ereignis       a|Der Nutzer klickt auf "registrieren" und gibt seine Daten ein
-|Erwartetes Ergebnis     a|Ein account mit den Daten des Nutzers wird erstellt
+|Bedingungen        a|EinUser ist noch nicht registriert
+|Ereignis       a|Der unregisteredUser klickt auf "registrieren" und gibt seine Daten ein
+|Erwartetes Ergebnis     a|Ein account mit den Daten des Users wird erstellt
 |===
 image::./models/design/AT0100.png[]
 
@@ -530,9 +530,9 @@ image::./models/design/AT0100.png[]
 |===
 |ID            |AT0200
 |Use Case      |UC0200
-|Bedingungen         a|Ein Nutzer ist registriert aber gerade nicht angemeldet
-|Ereignis       a|Der Nutzer klickt auf "anmelden" und gibt seine Daten ein
-|Erwartetes Ergebnis    a|Der Nutzer wird in seinem account angemeldet
+|Bedingungen         a|Ein User ist registriert aber gerade nicht angemeldet
+|Ereignis       a|Der Userr klickt auf "anmelden" und gibt seine Daten ein
+|Erwartetes Ergebnis    a|Der User wird in seinem account angemeldet
 |===
 image::./models/design/AT0200.png[]
 
@@ -541,9 +541,9 @@ image::./models/design/AT0200.png[]
 |===
 |ID            |AT0300
 |Use Case      |UC0300
-|Bedingungen        a|Lotteriebank des Kunden hat den Betrag A
-|Ereignis       a|Der Nutzer zahlt auf seine Lotteriebank den Betrag B ein.
-|Erwartetes Ergebnis    a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
+|Bedingungen        a|Lotteriebank des customer hat den Betrag A
+|Ereignis       a|Der customer zahlt auf seine Lotteriebank den Betrag B ein.
+|Erwartetes Ergebnis    a|Der Betrag auf der Lotteriebank des customer beträgt A+B
 |===
 
 image::./models/design/AT0300_Sequenz.png[]
@@ -553,9 +553,9 @@ image::./models/design/AT0300_Sequenz.png[]
 |===
 |ID            |AT0400
 |Use Case      |UC0400
-|Bedingungen         a|Lotteriebank des Kunden hat den Betrag A
-|Ereignis      a|Der Mitarbeiter fügt der Lotteriebank des Kunden den Betrag B hinzu (da er mit Barzahlung gezahlt hat)
-|Erwartetes Ergebnis    a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
+|Bedingungen         a|Lotteriebank des customer hat den Betrag A
+|Ereignis      a|Der employee fügt der Lotteriebank des customer den Betrag B hinzu (da er mit Barzahlung gezahlt hat)
+|Erwartetes Ergebnis    a|Der Betrag auf der Lotteriebank des customer beträgt A+B
 |===
 
 image::./models/design/AT0400_Sequenz.png[]
@@ -565,9 +565,9 @@ image::./models/design/AT0400_Sequenz.png[]
 |===
 |ID            |AT0500
 |Use Case      |UC0500
-|Bedingungen        a|Lotteriebank des Kunden hat den Betrag A
-|Ereignis     a|Der Kunde bucht den Betrag B von seiner Lotteriebank ab.
-|Erwartetes Ergebnis     a|Der Betrag auf der Lotteriebank des Kunden beträgt A-B
+|Bedingungen        a|Lotteriebank des customer hat den Betrag A
+|Ereignis     a|Der customer bucht den Betrag B von seiner Lotteriebank ab.
+|Erwartetes Ergebnis     a|Der Betrag auf der Lotteriebank des customer beträgt A-B
 |===
 
 image::./models/design/AT0500_Sequenz.png[]
@@ -578,9 +578,9 @@ image::./models/design/AT0500_Sequenz.png[]
 |===
 |ID            |AT0600
 |Use Case      |UC0600
-|Bedingungen         a|Lotteriebank des Kunden hat den Betrag A. Der Kunde hat vorher bei einer Wette den Betrag B gesetzt.
+|Bedingungen         a|Lotteriebank des customer hat den Betrag A. Der customer hat vorher bei einer Wette den Betrag B gesetzt.
 |Ereignis     a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
-|Erwartetes Ergebnis    a|Der Kunde erhält eine Mittelung und nimmt nicht an der Wette teil. Es wird eine Gebühr von 2€ erhoben. Die Anzahl an der Mitteilungen für den Kunden werden im System gespeichert
+|Erwartetes Ergebnis    a|Der customer erhält eine Mittelung und nimmt nicht an der Wette teil. Es wird eine Gebühr von 2€ erhoben. Die Anzahl an der Mitteilungen für den Kunden werden im System gespeichert
 |===
 
 
@@ -589,9 +589,9 @@ image::./models/design/AT0500_Sequenz.png[]
 |===
 |ID            |AT0700
 |Use Case      |UC0700
-|Bedingungen         a|Lotteriebank des Kunden hat den Betrag A. Der Kunde hat bereits 9x die Mitteilung erhalten, dass sein Konto nicht ausreichend gedeckt ist. 
+|Bedingungen         a|Lotteriebank des Kcustomer hat den Betrag A. Der customer hat bereits 9x die Mitteilung erhalten, dass sein Konto nicht ausreichend gedeckt ist. 
 |Ereignis     a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
-|Erwartetes Ergebnis   a|Der Kunde erhält eine Mitteilung und nimmt nicht an der Wette teil. Er wird aus seinen Gemeinschaften entfernt.
+|Erwartetes Ergebnis   a|Der customer erhält eine Mitteilung und nimmt nicht an der Wette teil. Er wird aus seinen Gemeinschaften entfernt.
 |===
 
  
@@ -603,8 +603,8 @@ image::./models/analysis/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJ
 |ID            |AT0800
 |Use Case      |UC0800
 |Bedingungen        a| Es sind noch mehr als 24std bis zum Spieltag
-|Ereignis      a|Der Kunde erwirbt einen Tippschein
-|Erwartetes Ergebnis    a|Dem Account des Kunden wird der Tippschein hinzugefügt
+|Ereignis      a|Der customer erwirbt einen Tippschein
+|Erwartetes Ergebnis    a|Dem Account des customer wird der Tippschein hinzugefügt
 |===
 
 
@@ -615,8 +615,8 @@ image::./models/analysis/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJ
 |ID            |AT0900
 |Use Case      |UC0900
 |Bedingungen        a| Es sind weniger als 24std bis zum Spieltag
-|Ereignis    a|Der Kunde will einen Tippschein erwerben
-|Erwartetes Ergebnis     a|Dem Account des Kunden wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zielpunkt nicht mehr möglich ist
+|Ereignis    a|Der customer will einen Tippschein erwerben
+|Erwartetes Ergebnis     a|Dem Account des customer wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zielpunkt nicht mehr möglich ist
 |===
 
 image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/asciidoc/models/analysis/AT0800_AT0900.png?raw=true[]
