@@ -207,7 +207,7 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 |Precondition(s)           a|customer ist eingeloggt
 |Essential Steps           a|
 
-1. customor geht auf die Liste seiner Wette
+1. customer geht auf die Liste seiner Wette
 2. Customer drückt auf Ergebnisse ansehen bei einer Wette
 
 
