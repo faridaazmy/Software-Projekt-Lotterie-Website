@@ -141,7 +141,7 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 [cols="1h,3"]
 
 |===
-|Name                       |Pay in money
+|Name                       |pay in money
 |Description                |Der Lotteriebank eines Nutzers soll Geld hinzugefügt werden
 |Actors                     |Customer
 |Trigger                    |Es wird auf Geld einzahlen geklickt
@@ -175,7 +175,7 @@ Fall für Nutzer:
 |===
 |Name                       |view customer
 |Description                |Der Mitarbeiter erhält Informationen über den Account eines Kunden
-|Actors                     |Mitarbeiter
+|Actors                     |employee 
 |Trigger                    |Der Mitarbeiter klickt auf den Account eines Nutzers
 |Precondition(s)           a|Mitarbeiter ist auf einer Liste der Kunden
 |Essential Steps           a|
@@ -206,7 +206,7 @@ Fall für Nutzer:
 |===
 |Name                       |add money to account
 |Description                |Der Mitarbeiter fügt der Lotteribank des Kunden Geld hinzu(da dieses vorher per Bargeld eingezahlt wurde)
-|Actors                     |Mitarbeiter
+|Actors                     |employee
 |Trigger                    |Mitarbeiter klickt auf "Geld hinzufügen"
 |Precondition(s)           a|Mitarbeiter ist eingeloggt
 |Essential Steps           a|
@@ -226,7 +226,7 @@ Fall für Mitarbeiter:
 |===
 |Name                       |add betting offers
 |Description                |Der Mitarbeiter fügt dem Shop neue Wettangebote hinzu
-|Actors                     |Mitarbeiter
+|Actors                     |employee
 |Trigger                    |Mitarbeiter klickt auf "Wettangebote hinzufügen"
 |Precondition(s)           a|Mitarbeiter ist eingeloggt
 |Essential Steps           a|
