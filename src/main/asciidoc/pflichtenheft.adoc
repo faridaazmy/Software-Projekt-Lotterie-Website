@@ -187,15 +187,11 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 |Name                       |view catalog
 |Description                |user können sich den Katalog für Wettangebote und Lottozahlen anschauen
 |Actors                     |user
-|Trigger                    |
-|Precondition(s)           a|Mitarbeiter ist eingeloggt
+|Trigger                    |user klickt auf Angebote ansehen 
+|Precondition(s)           a|user 
 |Essential Steps           a|
 
-1. Mitarbeiter klickt auf "Angebot hinzufügen"
-2. Mitarbeiter wählt aus ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
-3. Mitarbeiter gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
-4. Mitarbeiter klickt auf bestätigen
-
+1. user geht auf die Webseite 
 
 
 
