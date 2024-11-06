@@ -591,7 +591,7 @@ image::./models/design/AT0500_Sequenz.png[]
 |Use Case      |UC0700
 |Bedingungen         a|Lotteriebank des Kcustomer hat den Betrag A. Der customer hat bereits 9x die Mitteilung erhalten, dass sein Konto nicht ausreichend gedeckt ist. 
 |Ereignis     a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
-|Erwartetes Ergebnis   a|Der customer erhält eine Mitteilung und nimmt nicht an der Wette teil. Er wird aus seinen Gemeinschaften entfernt.
+|Erwartetes Ergebnis   a|Der customer erhält eine Mitteilung und nimmt nicht an der Wette teil. Er wird aus seinen betting groups entfernt.
 |===
 
  
