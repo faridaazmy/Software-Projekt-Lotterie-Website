@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_vVrZsJbLEe-RoucjIeKJmQ" name="usecasl" URI="">
+  <packageImport xmi:type="uml:PackageImport" xmi:id="_vYdA4JbLEe-RoucjIeKJmQ">
+    <importedPackage xmi:type="uml:Model" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#_0"/>
+  </packageImport>
+  <packagedElement xmi:type="uml:Package" xmi:id="_fl7t4JbMEe-RoucjIeKJmQ" name="MachDeinGlück">
+    <packagedElement xmi:type="uml:UseCase" xmi:id="_lTXx0JbMEe-RoucjIeKJmQ" name="UseCase2"/>
+    <packagedElement xmi:type="uml:Package" xmi:id="_O47LwJbREe-RoucjIeKJmQ" name="betting offers">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_fpCdgJbSEe-RoucjIeKJmQ" name="get betting offers/results/bet details"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_lhKHcJbSEe-RoucjIeKJmQ" name="soccer"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_npTfsJbSEe-RoucjIeKJmQ" name="lotto"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_PfpNgJbREe-RoucjIeKJmQ" name="bank account">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_0y3W8JbSEe-RoucjIeKJmQ" name="retrieve transfer"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_P7650JbREe-RoucjIeKJmQ" name="shop">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_ShMDYJcHEe-uvfxtkuwuLw" name="bet"/>
+      <packagedElement xmi:type="uml:AssociationClass" xmi:id="_KO2kUJcIEe-uvfxtkuwuLw"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_QVLHUJbREe-RoucjIeKJmQ" name="customer">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_EVfXUJbTEe-RoucjIeKJmQ" name="login"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_HUrFQJbTEe-RoucjIeKJmQ" name="register"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_LjdZ4JbTEe-RoucjIeKJmQ" name="view customer"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_Icg5cJcHEe-uvfxtkuwuLw" name="pay in money"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_PW1nQJcHEe-uvfxtkuwuLw" name="pay out money"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_azaLUJbSEe-RoucjIeKJmQ" name="catalog">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_967usJbSEe-RoucjIeKJmQ" name="view results">
+        <include xmi:type="uml:Include" xmi:id="_WdDREJktEe-95qaRZSg-NQ" addition="_lhKHcJbSEe-RoucjIeKJmQ"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_AOZmIJbTEe-RoucjIeKJmQ" name="view bet details">
+        <include xmi:type="uml:Include" xmi:id="_UQUTwJktEe-95qaRZSg-NQ" addition="_npTfsJbSEe-RoucjIeKJmQ"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_cRjxQJcHEe-uvfxtkuwuLw" name="view catalog"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_qMAS4JcHEe-uvfxtkuwuLw" name="management">
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_uwYdAJcHEe-uvfxtkuwuLw" name="add betting offers"/>
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_v6s7EJcHEe-uvfxtkuwuLw" name="add money to account"/>
+    </packagedElement>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_mOxqIJbMEe-RoucjIeKJmQ" name="unregistered user">
+    <generalization xmi:type="uml:Generalization" xmi:id="_7q3-8JtkEe-tnOdYWfM8bg" general="_1Ze5wJbMEe-RoucjIeKJmQ"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_0KZQcJbMEe-RoucjIeKJmQ" name="registered user">
+    <generalization xmi:type="uml:Generalization" xmi:id="_6w3NwJtkEe-tnOdYWfM8bg" general="_mOxqIJbMEe-RoucjIeKJmQ"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_1Ze5wJbMEe-RoucjIeKJmQ" name="user"/>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_9pxU8JbMEe-RoucjIeKJmQ" name="customer">
+    <generalization xmi:type="uml:Generalization" xmi:id="_4SBz0JtkEe-tnOdYWfM8bg" general="_0KZQcJbMEe-RoucjIeKJmQ"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_-dEIMJbOEe-RoucjIeKJmQ" name="betting community groups">
+    <generalization xmi:type="uml:Generalization" xmi:id="_1hXDAJtkEe-tnOdYWfM8bg" general="_0KZQcJbMEe-RoucjIeKJmQ"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_-bZLsJkoEe-95qaRZSg-NQ" name="employees">
+    <generalization xmi:type="uml:Generalization" xmi:id="_Y6_qEJtlEe-tnOdYWfM8bg" general="_0KZQcJbMEe-RoucjIeKJmQ"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_BLSgcJkpEe-95qaRZSg-NQ" name="admin">
+    <generalization xmi:type="uml:Generalization" xmi:id="_q3wnEJtkEe-tnOdYWfM8bg" general="_-bZLsJkoEe-95qaRZSg-NQ"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_w4ApwJkpEe-95qaRZSg-NQ" client="_1Ze5wJbMEe-RoucjIeKJmQ" supplier="_EVfXUJbTEe-RoucjIeKJmQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_qEhHQJkqEe-95qaRZSg-NQ" client="_mOxqIJbMEe-RoucjIeKJmQ" supplier="_HUrFQJbTEe-RoucjIeKJmQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_yfCcgJkqEe-95qaRZSg-NQ" client="_9pxU8JbMEe-RoucjIeKJmQ" supplier="_azaLUJbSEe-RoucjIeKJmQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_7laLIJkqEe-95qaRZSg-NQ" client="_vVrZsJbLEe-RoucjIeKJmQ" supplier="_qMAS4JcHEe-uvfxtkuwuLw"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_IBsFoJkrEe-95qaRZSg-NQ" client="_vVrZsJbLEe-RoucjIeKJmQ" supplier="_ShMDYJcHEe-uvfxtkuwuLw"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_L_4ZgJkrEe-95qaRZSg-NQ" client="_-bZLsJkoEe-95qaRZSg-NQ" supplier="_PfpNgJbREe-RoucjIeKJmQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_yspIwJksEe-95qaRZSg-NQ" client="_2NpxYJksEe-95qaRZSg-NQ" supplier="_Icg5cJcHEe-uvfxtkuwuLw"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_2NpxYJksEe-95qaRZSg-NQ" client="_9pxU8JbMEe-RoucjIeKJmQ" supplier="_PW1nQJcHEe-uvfxtkuwuLw"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_NX8twJktEe-95qaRZSg-NQ" client="_-bZLsJkoEe-95qaRZSg-NQ" supplier="_Icg5cJcHEe-uvfxtkuwuLw"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_nFBv8JktEe-95qaRZSg-NQ" client="_mOxqIJbMEe-RoucjIeKJmQ" supplier="_cRjxQJcHEe-uvfxtkuwuLw"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_0YyKAJtnEe-tnOdYWfM8bg" client="_NX8twJktEe-95qaRZSg-NQ" supplier="_LjdZ4JbTEe-RoucjIeKJmQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_i-8T4JtoEe-tnOdYWfM8bg" client="_BLSgcJkpEe-95qaRZSg-NQ" supplier="_fpCdgJbSEe-RoucjIeKJmQ"/>
+</uml:Model>

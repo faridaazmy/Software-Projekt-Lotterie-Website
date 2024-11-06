@@ -1,0 +1,19 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+User -> System: click register
+System --> User: display register screen
+User -> System: enter information
+System -> System: check for valid information
+alt information invalid
+System --> User: display error
+else information valid
+System ->Database: send information
+System --> User: display successful message
+end
+
+
+
+@enduml

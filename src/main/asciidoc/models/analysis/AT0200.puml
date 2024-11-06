@@ -1,0 +1,21 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+User -> System: click login
+System --> User: display login screen
+User -> System: enter information
+System -> Database: send information
+Database -> Database: check information with Database
+alt login successful
+Database --> System: send error
+System --> User: display error
+else login failed
+Database --> System: send message
+System --> User: display successful message
+end
+
+
+
+@enduml

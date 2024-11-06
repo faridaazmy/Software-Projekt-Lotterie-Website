@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Model xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML" xmi:id="_LBM0sJEdEe-Lkp69UK4UnQ" name="model" visibility="package">
+  <packageImport xmi:type="uml:PackageImport" xmi:id="_LB5YQJEdEe-Lkp69UK4UnQ">
+    <importedPackage xmi:type="uml:Model" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#_0"/>
+  </packageImport>
+  <packagedElement xmi:type="uml:Component" xmi:id="_S0l4gJEdEe-Lkp69UK4UnQ" name="MachDeinGlück">
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_gOFCIJEdEe-Lkp69UK4UnQ" name="Admin" visibility="private" type="_xz07UJk1Ee-OJu81Vr-pPA" aggregation="composite">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_KN1hQJEhEe-Lkp69UK4UnQ"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_KLZRQJEhEe-Lkp69UK4UnQ" value="*"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_msMYQJEhEe-Lkp69UK4UnQ" name="User" visibility="private" type="_xz07UJk1Ee-OJu81Vr-pPA" aggregation="composite">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_Ro4d0Jk1Ee-OJu81Vr-pPA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_Rp3VQJk1Ee-OJu81Vr-pPA" value="*"/>
+      <defaultValue xmi:type="uml:Expression" xmi:id="_PpdjwJk1Ee-OJu81Vr-pPA" name="d"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_nKNJ8JEhEe-Lkp69UK4UnQ" name="User unregistered" type="_xz07UJk1Ee-OJu81Vr-pPA" aggregation="composite">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_UCRXEJk1Ee-OJu81Vr-pPA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_UDOZUJk1Ee-OJu81Vr-pPA" value="*"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_oFOAsJEhEe-Lkp69UK4UnQ" name="User registered" type="_xz07UJk1Ee-OJu81Vr-pPA" aggregation="composite">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_VQ5GUJk1Ee-OJu81Vr-pPA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_VR2voJk1Ee-OJu81Vr-pPA" value="*"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_Fgw_EJEqEe-Lkp69UK4UnQ" name="Costumer" type="_xz07UJk1Ee-OJu81Vr-pPA" aggregation="composite">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_WfeZUJk1Ee-OJu81Vr-pPA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_WgZmYJk1Ee-OJu81Vr-pPA" value="*"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:type="uml:Port" xmi:id="_ux6awJk7Ee-OJu81Vr-pPA" name="Mitarbeiter" visibility="package" type="_xz07UJk1Ee-OJu81Vr-pPA" aggregation="composite">
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_84bpgJk7Ee-OJu81Vr-pPA"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_85fZcJk7Ee-OJu81Vr-pPA" value="*"/>
+    </ownedAttribute>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="_YOhKkJEdEe-Lkp69UK4UnQ" name="PrimitiveType1"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_Z9dYoJEdEe-Lkp69UK4UnQ" name="Actor2"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aCqBsJEdEe-Lkp69UK4UnQ" name="Actor3"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aHZXwJEdEe-Lkp69UK4UnQ" name="Actor4"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aJebYJEdEe-Lkp69UK4UnQ" name="Actor5"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aPLawJEdEe-Lkp69UK4UnQ" name="Actor6"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aQhekJEdEe-Lkp69UK4UnQ" name="Actor7"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aSE9wJEdEe-Lkp69UK4UnQ" name="Actor8"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aTxm4JEdEe-Lkp69UK4UnQ" name="Actor9"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aVQNkJEdEe-Lkp69UK4UnQ" name="Actor10"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="_aWrJ4JEdEe-Lkp69UK4UnQ" name="Actor11"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="_UFRZEJEkEe-Lkp69UK4UnQ" name="Wettangebot">
+      <packagedElement xmi:type="uml:Dependency" xmi:id="_fOcJEJEoEe-Lkp69UK4UnQ" client="_UFRZEJEkEe-Lkp69UK4UnQ" supplier="_7p7uwJEnEe-Lkp69UK4UnQ"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_2mxzYJEmEe-Lkp69UK4UnQ" name="Managment">
+      <packagedElement xmi:type="uml:Dependency" xmi:id="_YC2hkJEnEe-Lkp69UK4UnQ" client="_2mxzYJEmEe-Lkp69UK4UnQ" supplier="_-t2oMJEmEe-Lkp69UK4UnQ"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="_aoa1oJEnEe-Lkp69UK4UnQ" client="_2mxzYJEmEe-Lkp69UK4UnQ" supplier="_4VgmEJEmEe-Lkp69UK4UnQ"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="_9NrkAJEoEe-Lkp69UK4UnQ" client="_2mxzYJEmEe-Lkp69UK4UnQ" supplier="_UFRZEJEkEe-Lkp69UK4UnQ"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_4VgmEJEmEe-Lkp69UK4UnQ" name="Bankkonto"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="_-t2oMJEmEe-Lkp69UK4UnQ" name="Costumer"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="_ppfBEJEnEe-Lkp69UK4UnQ" name="Shop">
+      <packagedElement xmi:type="uml:Dependency" xmi:id="_I_D1cJErEe-Lkp69UK4UnQ" client="_ppfBEJEnEe-Lkp69UK4UnQ" supplier="_UFRZEJEkEe-Lkp69UK4UnQ"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Component" xmi:id="_7p7uwJEnEe-Lkp69UK4UnQ" name="Katalog"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_Ws0iwJEnEe-Lkp69UK4UnQ" client="_gOFCIJEdEe-Lkp69UK4UnQ" supplier="_2mxzYJEmEe-Lkp69UK4UnQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="__hsDcJEnEe-Lkp69UK4UnQ" client="_msMYQJEhEe-Lkp69UK4UnQ" supplier="_7p7uwJEnEe-Lkp69UK4UnQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_KptEQJEpEe-Lkp69UK4UnQ" supplier="_ppfBEJEnEe-Lkp69UK4UnQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_aW2dIJEqEe-Lkp69UK4UnQ" client="_nKNJ8JEhEe-Lkp69UK4UnQ" supplier="_7p7uwJEnEe-Lkp69UK4UnQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_cq48UJEqEe-Lkp69UK4UnQ" client="_oFOAsJEhEe-Lkp69UK4UnQ" supplier="_ppfBEJEnEe-Lkp69UK4UnQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_fRkqsJEqEe-Lkp69UK4UnQ" client="_Fgw_EJEqEe-Lkp69UK4UnQ" supplier="_ppfBEJEnEe-Lkp69UK4UnQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_L9c5MJErEe-Lkp69UK4UnQ" client="_oFOAsJEhEe-Lkp69UK4UnQ" supplier="_7p7uwJEnEe-Lkp69UK4UnQ"/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_MsuaAJErEe-Lkp69UK4UnQ" client="_Fgw_EJEqEe-Lkp69UK4UnQ" supplier="_7p7uwJEnEe-Lkp69UK4UnQ"/>
+  <packagedElement xmi:type="uml:Actor" xmi:id="_xz07UJk1Ee-OJu81Vr-pPA" name=" "/>
+  <packagedElement xmi:type="uml:Dependency" xmi:id="_2NZU4Jk7Ee-OJu81Vr-pPA" client="_ux6awJk7Ee-OJu81Vr-pPA" supplier="_2mxzYJEmEe-Lkp69UK4UnQ"/>
+  <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_6TO-YJEjEe-Lkp69UK4UnQ">
+    <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_6TTP0JEjEe-Lkp69UK4UnQ" source="http://www.eclipse.org/uml2/2.0.0/UML">
+      <references xmi:type="ecore:EPackage" href="pathmap://PAPYRUS_ACTIONLANGUAGE_PROFILE/ActionLanguage-Profile.profile.uml#_Kv8EIKFXEeS_KNX0nfvIVQ"/>
+    </eAnnotations>
+    <appliedProfile xmi:type="uml:Profile" href="pathmap://PAPYRUS_ACTIONLANGUAGE_PROFILE/ActionLanguage-Profile.profile.uml#ActionLanguage"/>
+  </profileApplication>
+</uml:Model>

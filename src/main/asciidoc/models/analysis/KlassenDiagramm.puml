@@ -1,0 +1,102 @@
+@startuml
+skinparam classAttributeIconSize 0
+'https://plantuml.com/class-diagram
+package MachdeinGlück{
+class User
+class RegisteredUser
+class Admin
+class Employee
+class Consumer
+class Customer
+class BettingGroup
+class Management
+class Bet
+class SoccerBet
+class Lotto
+class Catalog
+class Tipp
+
+
+MachdeinGlück "0..1" <-- "0..*" User
+MachdeinGlück "0..1" <-- "1" Catalog
+MachdeinGlück "1" <-- "1..*" Consumer
+MachdeinGlück "1" <-- "1" Management
+MachdeinGlück "1" <-- "1..*" Bet
+MachdeinGlück "1" <-- "1" BetRepository
+User <|-- RegisteredUser
+Employee <|-- Admin
+RegisteredUser <|- Employee
+RegisteredUser <|-- Consumer
+RegisteredUser "1..." --o "1" Management
+Consumer <|-- BettingGroup
+Consumer <|-- Customer
+Consumer "1" o-- "n" Tipp
+Tipp "1" -o "1" Bet
+Customer "0.."--o "0.."  BettingGroup
+Bet <|-- SoccerBet
+Bet <|-- Lotto
+Catalog --> BetRepository : gets Data from
+User "n" --> "1" Catalog : looks at
+BetRepository "1" o-left- "0..." Bet
+BetRepository "1" <-- "1" Management : creates bets
+Management "1" --> "1" Konto
+Admin "n" --> "n" Management : manages
+Employee "n" --> "1" Management : manages
+skinparam linetype ortho
+
+
+class MachdeinGlück{
+
+}
+
+class User{
+
+}
+
+class RegisteredUser{
+username
+password
+email
+}
+
+class Consumer{
+balance
+
+}
+
+class Customer{
+payoutAmount
+
+}
+
+class BettingGroup{
+
+}
+
+class Management{
+unternehmenskonto
+}
+
+class Konto{
+balance
+}
+
+class BetRepository{
+}
+
+class Bet{
+name
+startDate
+endDate
+}
+
+class SoccerBet{
+quotas
+}
+
+class Lotto{
+cost
+jackpot
+}
+
+@enduml
