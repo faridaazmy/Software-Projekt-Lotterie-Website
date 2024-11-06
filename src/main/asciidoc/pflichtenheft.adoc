@@ -187,14 +187,14 @@ image::./models/analysis/use case.png[top-level architecture, 100%, 100%, pdfwid
 
 |===
 |Name                       |register
-|Description                |Ein unregistered Nutzer gibt seine Daten (Name und Passwort ein) und ein Account wird erstellt
-|Actors                     |unregistered Nutzer
+|Description                |Ein unregistrierter Nutzer gibt seine Daten (Name und Passwort ein) und ein Account wird erstellt
+|Actors                     |unregistrierter Nutzer
 |Trigger                    |unregistrierter Nutzer klickt auf den registrieren button
-|Precondition(s)           a|Nutzer ist auf der Startseite
+|Precondition(s)           a|unregistrierter Nutzer ist auf der Startseite
 |Essential Steps           a|
-1.  Nutzer klickt auf "registrieren"
-2.  Nutzer gibt seinen Namen ein
-3.  Nutzer gibt sein Passwort ein
+1.  unregistrierter Nutzer klickt auf "registrieren"
+2.  unregistrierter Nutzer gibt seinen Namen ein
+3.  unregistrierter Nutzer gibt sein Passwort ein
 4.  Name existiert noch nicht
 5. Passwort erfüllt Anforderungen (mindestlänge etc)
 
