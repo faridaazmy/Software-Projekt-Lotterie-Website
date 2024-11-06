@@ -251,7 +251,7 @@ Fall für Nutzer:
 |Akteure                    |Mitarbeiter
 |Auslöser                   |Mitarbeiter klickt auf "Geld hinzufügen"
 |Vorbedingung(en)          a|Mitarbeiter ist eingeloggt
-|Essential Steps           a|
+|Wesentliche Schritte      a|
 Fall für Mitarbeiter:
 1. Wählt aus einer Liste den Account des Kunden aus
 2. Klickt auf Geld hinzufügen
@@ -271,7 +271,7 @@ Fall für Mitarbeiter:
 |Akteure                    |Mitarbeiter
 |Auslöser                   |Mitarbeiter klickt auf "Wettangebote hinzufügen"
 |Vorbedingung(en)          a|Mitarbeiter ist eingeloggt
-|Essential Steps           a|
+|Wesentliche Schritte      a|
 
 1. Mitarbeiter klickt auf "Angebot hinzufügen"
 2. Mitarbeiter wählt aus, ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
@@ -401,22 +401,22 @@ image::./models/design/Dialoglandkarte.png[Dialoglandkarte, 100%, 100%, pdfwidth
 === Dialogbeschreibung
 
 [[register_image]]
-image::./images/registrierung.PNG[register page, 100%, 100%, pdfwidth=100%, title= "Register Seite von {project_name}", align=center]
+image::./images/Registrierung.png[register page, 100%, 100%, pdfwidth=100%, title= "Register Seite von {project_name}", align=center]
 
 [[login_image]]
-image::./images/login.PNG[Login page, 100%, 100%, pdfwidth=100%, title= "Login Seite von {project_name}", align=center]
+image::./images/Login.png[Login page, 100%, 100%, pdfwidth=100%, title= "Login Seite von {project_name}", align=center]
 
 [[konto_image]]
 image::./images/konto.PNG[konto page, 100%, 100%, pdfwidth=100%, title= "Konto Seite des Nutzers", align=center]
 
 [[gewinngemeinschaft_image]]
-image::./images/gewinngemeinschaft.PNG[Gewinngeinschaft page, 100%, 100%, pdfwidth=100%, title= "Gewinngemeinschaft Seite von {project_name}", align=center]
+image::./images/Gewinngemeinschaft.png[Gewinngeinschaft page, 100%, 100%, pdfwidth=100%, title= "Gewinngemeinschaft Seite von {project_name}", align=center]
 
 [[fussballtoto_image]]
-image::./images/fußballtoto.PNG[Fußballtoto page, 100%, 100%, pdfwidth=100%, title= "Fußballtoto Seite von {project_name}", align=center]
+image::./images/Fußballtoto.png[Fußballtoto page, 100%, 100%, pdfwidth=100%, title= "Fußballtoto Seite von {project_name}", align=center]
 
 [[spiel_details_image]]
-image::./images/spiel_details.PNG[Spiel_details page, 100%, 100%, pdfwidth=100%, title= "Details Seite von every game", align=center]
+image::./images/Spiel_details.png[Spiel_details page, 100%, 100%, pdfwidth=100%, title= "Details Seite von every game", align=center]
 
 [[lotterie_image]]
 image::./images/Lotto.png[lotto page, 100%, 100%, pdfwidth=100%, title= "Lotto Seite von {project_name}", align=center]
