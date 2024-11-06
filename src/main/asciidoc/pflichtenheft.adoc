@@ -183,11 +183,27 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 
+[cols="1h,3"]
 |===
 |Name                       |view catalog
 |Description                |user können sich den Katalog für Wettangebote und Lottozahlen anschauen
 |Actors                     |user
-|Trigger                    |user klickt auf Angebote ansehen 
+|Trigger                    |user klickt auf "Angebote ansehen"
+|Precondition(s)           a|user muss im Browser sein  
+|Essential Steps           a|
+
+1. user geht auf die Webseite 
+
+
+
+|===
+
+[cols="1h,3"]
+|===
+|Name                       |view results
+|Description                |customer können sich die Ergebnisse von Wetten bzw. der Lotterie anschauen 
+|Actors                     |customer
+|Trigger                    |customer klickt auf "Ergebnisse ansehen"
 |Precondition(s)           a|user 
 |Essential Steps           a|
 
