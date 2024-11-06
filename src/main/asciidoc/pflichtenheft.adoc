@@ -604,7 +604,7 @@ image::./models/design/AT0500_Sequenz.png[]
 |===
 
  
-image::./models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX7IZZHUQZA[]
+image::src/main/asciidoc/models/analysis/AT0600_AT0700.png[]
 
 [[AT0800]]
 [cols="1h, 4"]
