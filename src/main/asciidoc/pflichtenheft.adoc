@@ -287,27 +287,63 @@ Fall für Mitarbeiter:
 == Funktionale Anforderungen
 
 === Muss-Kriterien
-- Man muss sich einen Account erstellen können +
-- Man muss sich anmelden können +
-- Man muss sich Wettangebote ansehen können. +
-- Man muss Wetten setzen können +
-- Man muss sich Ergebnisse anschauen können +
-- Bis Samstag können Wetten eingereicht werden +
-- Unter 24std vor Beginn des Spieltages können keine Wetten mehr eingereicht werden +
-- Für Zahlenlotterie können Einzel- und Dauertippscheine (monatlich-, halb- und ganzjährig) erworben werden +
-- Tippscheine (Fußballtoto) können ab Veröffentlichung der Spielkalender ausgefüllt und abgeben werden +
-- Gewinngemeinschaften können erstellt werden ->(Lotterie vergibt dann Gemeinschafts-Passwort) +
-- Mitglieder mit Gemeinschaftspasswort können Tipp für die Gemeinschaft abgeben +
-- Mitglieder mit Gemeinschaftspasswort können anderen Mitgliedern Mitglieder-Passwörter vergeben +
-- Mitglieder mit Mitglieder-Passwort können Anteile um ein Vielfaches erhöhen oder senken (bis zu 5min vor Auslosung bzw. Spieltag möglich) +
-- Man muss seinem Account ein Bankkonto hinzufügen können +
-- Man muss der Lotteriebank Geld hinzufügen können (Bar, Lastschrift) +
-- Man muss von der Lotteriebank Geld ausgezahlt bekommen können +
-- Geld wird von der Lotteriebank in der Reihenfolge der Auslosungen abgebucht +
-- Ist die Lotteriebank nicht ausreichend gedeckt erhält der Kunde eine Benachrichtigung und nimmt nicht mehr an der Auslosung teil (Kunde muss eine Gebühr von 2€ zahlen) +
-- Nach 10 Mitteilungen wird das Mitglied vorläufig aus seinen Gewinngemeinschaften entfernt +
-- Admins der Lotterie haben eine übersicht Wetten der Kunden und die finanzielle Situation (Gewinne/Verluste) der Lotterie +
-- Fußballtoto-Daten können in Echtzeit aus dem Internet bezogen werden
+|===
+|ID
+|Name
+|Description
+
+|[[F0010]]<<F0010>>
+|Konto erstellen (Registrierung)
+a|
+Das System muss einem Unregistered User die Möglichkeit bieten, sich zu registrieren 
+Die folgenden Informationen müssen bereitgestellt werden:
+
+* Benutzername (eindeutig)
+* Kennwort
+
+
+|[[F0020]]<<F0020>>
+|Wettrepository
+a|
+Das System muss die Daten der Wettangebote in einem Wettrepository speichern.
+
+|[[F0021]]<<F0021>>
+|Catalog
+a|
+Das System sollte einen Nur-Lese-Zugriff auf bestehende Wettangebote (<<F0100>>) über einen Katalog ermöglichen.
+
+|[[F0100]]<<F0100>>
+|Wetten setzten
+a|
+Das System sollte die Abgabe von Wetten bis zum Samstag zulassen und nicht weniger zulassen weniger als 24 Stunden vor Beginn des Spieltags.
+
+|[[F0101]]<<F0101>>
+|Ergebnisse anschauen
+a|
+Das System sollte Benutzern, die gewettet haben, die Ergebnisse dieser Wetten (<<F0100>>) anzeigen 
+
+
+|[[F0110]]<<F0110>>
+|Einzel- und Dauertippscheine
+a|
+Für Zahlenlotterie können Einzel- und Dauertippscheine (monatlich-, halb-, und Ganzjährig) erworben werden
+
+|[[F0111]]<<F0111>>
+|Fußballtoto Tippscheine 
+a|
+Tippscheine (Fußballtoto) können ab Veröffentlichung der Spielkalender ausgefüllt und abgegben werden
+
+|[[F0112]]<<F0112>>
+|Gewinngemeinschaften erstellen
+a|
+Das System sollte die Erstellung von Gewinngemeinschaften ermöglichen 
+
+|[[F0120]]<<F0120>>
+|Gemeinschafts Passwort vergeben
+a|
+Wenn eine Gewinngemeinschaft gegründet wird und das Management im Gegenzug das Passwort zurückgibt und den Teammitgliedern 
+erlaubt, der Gemeinschaft etwas zu geben.
+|===
 
 === Kann-Kriterien
 - Passwort vergessen funktion +
