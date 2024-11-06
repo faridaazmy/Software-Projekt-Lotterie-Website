@@ -342,8 +342,7 @@ Das System sollte die Erstellung von Gewinngemeinschaften ermöglichen
 |[[F0120]]<<F0120>>
 |Gemeinschafts Passwort vergeben
 a|
-Wenn eine Gewinngemeinschaft gegründet wird und das Management im Gegenzug das Passwort zurückgibt und den Teammitgliedern 
-erlaubt, der Gemeinschaft etwas zu geben.
+Wird eine Gewinngemeinschaft erstellt (<<F0112>>), gibt die Management im Gegenzug das Passwort zurück und erlaubt den Mitgliedern, Tipps an die Gemeinschaft zu geben.
 |===
 
 === Kann-Kriterien
