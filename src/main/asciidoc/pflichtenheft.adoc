@@ -287,6 +287,7 @@ Fall für Mitarbeiter:
 == Funktionale Anforderungen
 
 === Muss-Kriterien
+[options="header", cols="2h, 3, 12"]
 |===
 |ID
 |Name
