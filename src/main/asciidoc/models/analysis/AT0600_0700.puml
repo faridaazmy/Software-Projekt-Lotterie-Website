@@ -1,0 +1,22 @@
+@startuml
+actor Kunde
+participant System
+database Lotteriebank
+
+Kunde -> System: Klickt "Wette abgeben"
+System -> Kunde: Fragt Einsatz ab
+Kunde -> System: Gibt Einsatz ein
+System -> Lotteriebank: Fragt Kontostand ab
+Lotteriebank -> System: Gibt Kontostand zurück
+System -> System: Vergleicht Kontostand und Einsatz
+System -> Kunde: Meldung "Ihr Konto ist nicht ausreichend gedeckt. Sie nehmen nicht an der Wette teil"
+System -> Lotteriebank: Zieht 2€ als Gebühr ein
+Lotteriebank ->Lotteriebank: Aktualisiert Kontostand
+System ->System: Anzahl Mitteilungen +1
+alt Anzahl Miteilungen =10
+    System -> System: Entfernt Kunde aus seinen Gewinngemeinschaften
+    System -> Kunde: Meldung "Ihr Kontostand war bereits bei 10 Wetten nicht ausreichend gedeckt. Siw wurden aus ihren Gewinngemeinschaften entfernt"
+
+
+end
+@enduml

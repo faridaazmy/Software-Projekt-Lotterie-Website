@@ -1,0 +1,19 @@
+@startuml
+actor Kunde
+participant System
+database Bundesliga
+database Lotteriebank
+Kunde -> System: Klickt "Wette abgeben"
+System -> Bundesliga: Fragt Spieltag ab
+Bundesliga -> System: Gibt Spieltag zurück
+System -> System: Prüft, ob Spieltag mehr als 24 Stunden entfernt ist
+alt Spieltag mehr als 24std entfernt
+System -> System: Speichert den Tippschein
+System -> Kunde: Meldung "Tippschein wurde erworben"
+System -> Lotteriebank: Bucht Betrag ab
+end
+alt Spieltag weniger als 24std entfernt
+System -> Kunde: Meldung "Tippschein konnte nicht erworben werden. Es sind noch weniger als 24std bis zum Spieltag"
+
+end
+@enduml
