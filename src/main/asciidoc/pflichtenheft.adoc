@@ -109,14 +109,14 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 |Name                       |login
-|Description                |Ein Nuter gibt seine Daten (Name und Passwort ein) und wird in sienem Account eingeloggt
+|Description                |Ein user gibt seine Daten (Name und Passwort ein) und wird in sienem Account eingeloggt
 |Actors                     |User
-|Trigger                    |Nutzer klickt auf den login button
-|Precondition(s)           a|Nutzer ist auf der STartseite
+|Trigger                    |user klickt auf den login button
+|Precondition(s)           a|user ist auf der STartseite
 |Essential Steps           a|
-1.  Nutzer klickt auf "login"
-2.  Nutzer gibt seinen Namen ein
-3.  Nutzer gibt sein Passwort ein
+1.  user klickt auf "login"
+2.  user gibt seinen Namen ein
+3.  user gibt sein Passwort ein
 4.  Name existiert und Passwort gehört zu diesem Namen
 
 |===
@@ -125,14 +125,14 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 |Name                       |register
-|Description                |Ein unregistriter Nuter gibt seine Daten (Name und Passwort ein) und ein mAccount wird erstellt
+|Description                |Ein unregistered User gibt seine Daten (Name und Passwort ein) und ein Account wird erstellt
 |Actors                     |unregistered User
 |Trigger                    |unregistrierter Nutzer klickt auf den registrieren button
 |Precondition(s)           a|Nutzer ist auf der STartseite
 |Essential Steps           a|
-1.  Nutzer klickt auf "registrieren"
-2.  Nutzer gibt seinen Namen ein
-3.  Nutzer gibt sein Passwort ein
+1.  user klickt auf "registrieren"
+2.  user gibt seinen Namen ein
+3.  user gibt sein Passwort ein
 4.  Name existiert noch nicht
 5. Passwort erfüllt anfdorderungen (mindestlänge etc)
 
@@ -142,12 +142,11 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 |Name                       |pay in money
-|Description                |Der Lotteriebank eines Nutzers soll Geld hinzugefügt werden
+|Description                |Der Lotteriebank eines customers soll Geld hinzugefügt werden
 |Actors                     |Customer
 |Trigger                    |Es wird auf Geld einzahlen geklickt
 |Precondition(s)           a|Nutzer ist auf der Startseite
 |Essential Steps           a|
-Fall für Nutzer:
 1. Klickt auf Geld einzahlen
 2. Gibt den Betrag ein
 3. Klickt auf Bestätigen
@@ -159,13 +158,13 @@ Fall für Nutzer:
 
 |===
 |Name                       |pay money out
-|Description                |Dem Kunden soll Geld überwiesen werden
+|Description                |Dem customer soll Geld überwiesen werden
 |Actors                     |Customer
 |Trigger                    |Es wird auf Geld auszahlen geklickt
 |Precondition(s)           a|Nutzer ist eingeloggt
 |Essential Steps           a|
-1. Nutzer klickt auf "Geld auszahlen"
-2. Nutzer gibt den Betrag zum auszahlen ein
+1. customer klickt auf "Geld auszahlen"
+2. customer gibt den Betrag zum auszahlen ein
 3. Es wird geprüft ob der Betrag auf seiner Lotteriebank ausreichend ist
 
 |===
@@ -174,12 +173,30 @@ Fall für Nutzer:
 
 |===
 |Name                       |view customer
-|Description                |Der Mitarbeiter erhält Informationen über den Account eines Kunden
+|Description                |Der employee erhält Informationen über den Account eines customers
 |Actors                     |employee 
-|Trigger                    |Der Mitarbeiter klickt auf den Account eines Nutzers
-|Precondition(s)           a|Mitarbeiter ist auf einer Liste der Kunden
+|Trigger                    |Der employee klickt auf den Account eines Nutzers
+|Precondition(s)           a|employee ist auf einer Liste der customer
 |Essential Steps           a|
-1. Mitarbeiter klickt auf "Nutzer ansehen"
+1. employee klickt auf "Nutzer ansehen"
+
+
+|===
+
+|===
+|Name                       |view catalog
+|Description                |user können sich den Katalog für Wettangebote und Lottozahlen anschauen
+|Actors                     |user
+|Trigger                    |
+|Precondition(s)           a|Mitarbeiter ist eingeloggt
+|Essential Steps           a|
+
+1. Mitarbeiter klickt auf "Angebot hinzufügen"
+2. Mitarbeiter wählt aus ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
+3. Mitarbeiter gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
+4. Mitarbeiter klickt auf bestätigen
+
+
 
 
 |===
@@ -225,21 +242,23 @@ Fall für Mitarbeiter:
 
 |===
 |Name                       |add betting offers
-|Description                |Der Mitarbeiter fügt dem Shop neue Wettangebote hinzu
+|Description                |Der employee fügt dem Shop neue Wettangebote hinzu
 |Actors                     |employee
-|Trigger                    |Mitarbeiter klickt auf "Wettangebote hinzufügen"
-|Precondition(s)           a|Mitarbeiter ist eingeloggt
+|Trigger                    |employee klickt auf "Wettangebote hinzufügen"
+|Precondition(s)           a|employee ist eingeloggt
 |Essential Steps           a|
 
-1. Mitarbeiter klickt auf "Angebot hinzufügen"
-2. Mitarbeiter wählt aus ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
-3. Mitarbeiter gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
-4. Mitarbeiter klickt auf bestätigen
+1. employee klickt auf "Angebot hinzufügen"
+2. employee wählt aus ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
+3. employee gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
+4. employee klickt auf bestätigen
 
 
 
 
 |===
+
+
 == Funktionale Anforderungen
 
 === Muss-Kriterien
