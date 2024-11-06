@@ -141,7 +141,7 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 [cols="1h,3"]
 
 |===
-|Name                       |Geld einzahlen
+|Name                       |Pay in money
 |Description                |Der Lotteriebank eines Nutzers soll Geld hinzugefügt werden
 |Actors                     |Customer
 |Trigger                    |Es wird auf Geld einzahlen geklickt
@@ -158,7 +158,7 @@ Fall für Nutzer:
 [cols="1h,3"]
 
 |===
-|Name                       |Geld auszahlen
+|Name                       |pay money out
 |Description                |Dem Kunden soll Geld überwiesen werden
 |Actors                     |Customer
 |Trigger                    |Es wird auf Geld auszahlen geklickt
@@ -173,7 +173,7 @@ Fall für Nutzer:
 [cols="1h,3"]
 
 |===
-|Name                       |View Customor
+|Name                       |view customer
 |Description                |Der Mitarbeiter erhält Informationen über den Account eines Kunden
 |Actors                     |Mitarbeiter
 |Trigger                    |Der Mitarbeiter klickt auf den Account eines Nutzers
@@ -187,7 +187,7 @@ Fall für Nutzer:
 [cols="1h,3"]
 
 |===
-|Name                       |Wetten
+|Name                       |bet
 |Description                |Der Nutzer kann eine Wette für ein Spiel oder das Lotto abgeben
 |Actors                     |Customer
 |Trigger                    |Nutzer klickt auf "Wette abgeben"
@@ -204,7 +204,7 @@ Fall für Nutzer:
 [cols="1h,3"]
 
 |===
-|Name                       |add Geld zu Konto
+|Name                       |add money to account
 |Description                |Der Mitarbeiter fügt der Lotteribank des Kunden Geld hinzu(da dieses vorher per Bargeld eingezahlt wurde)
 |Actors                     |Mitarbeiter
 |Trigger                    |Mitarbeiter klickt auf "Geld hinzufügen"
@@ -224,7 +224,7 @@ Fall für Mitarbeiter:
 [cols="1h,3"]
 
 |===
-|Name                       |add Wettangebote
+|Name                       |add betting offers
 |Description                |Der Mitarbeiter fügt dem Shop neue Wettangebote hinzu
 |Actors                     |Mitarbeiter
 |Trigger                    |Mitarbeiter klickt auf "Wettangebote hinzufügen"
