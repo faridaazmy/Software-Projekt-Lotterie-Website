@@ -204,10 +204,11 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 |Description                |customer können sich die Ergebnisse von Wetten bzw. der Lotterie anschauen 
 |Actors                     |customer
 |Trigger                    |customer klickt auf "Ergebnisse ansehen"
-|Precondition(s)           a|user 
+|Precondition(s)           a|customer ist eingeloggt
 |Essential Steps           a|
 
-1. user geht auf die Webseite 
+1. customor geht auf die Liste seiner Wette
+2. Customer drückt auf Ergebnisse ansehen bei einer Wette
 
 
 
