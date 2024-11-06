@@ -215,6 +215,22 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 |===
 
 [cols="1h,3"]
+|===
+|Name                       |view bet details
+|Description                |customer können sich die Details(Name, Startdatum, Enddatum...) von Wetten ansehen 
+|Actors                     |customer
+|Trigger                    |customer klickt auf "Detailsansehen"
+|Precondition(s)           a|customer ist eingeloggt
+|Essential Steps           a|
+
+1. customor geht auf die Liste seiner Wette
+2. Customer drückt auf Details ansehen bei einer Wette
+
+
+
+|===
+
+[cols="1h,3"]
 
 |===
 |Name                       |bet
