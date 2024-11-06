@@ -19,6 +19,9 @@
 - Lastschriftzahlung soll als Option hinzugefügt werden +
 - Fußballtoto Daten sollen aus dem Internet bezogen werden
 
+== Aufgabenstellung und Zielsetzung 
+
+
 == Produktnutzung
 
 Das System wird eine virtuelle Glücksspielplattform sein, die eine Lotterie und ein Fußballtoto anbietet.
