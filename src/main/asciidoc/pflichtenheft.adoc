@@ -221,8 +221,8 @@ image::./models/analysis/use case.png[top-level architecture, 100%, 100%, pdfwid
 |Auslöser                   |Es wird auf Geld auszahlen geklickt
 |Vorbedingung(en)          a|Customer ist eingeloggt
 |Wesentliche Schritte      a|
-1. Kunde klickt auf "Geld auszahlen"
-2. Kunde gibt den Betrag zum Auszahlen ein
+1. Customer klickt auf "Geld auszahlen"
+2. Customer gibt den Betrag zum Auszahlen ein
 3. Es wird geprüft, ob der Betrag auf seiner Lotteriebank ausreichend ist
 |===
 
@@ -233,7 +233,7 @@ image::./models/analysis/use case.png[top-level architecture, 100%, 100%, pdfwid
 |Beschreibung               |Der Employee erhält Informationen über den Account eines Kunden
 |Akteure                    |Employee
 |Auslöser                   |Der Employee klickt auf den Account eines Nutzers
-|Vorbedingung(en)          a|employee ist auf einer Liste der Kunden
+|Vorbedingung(en)          a|Employee ist auf einer Liste der Customer
 |Wesentliche Schritte      a|
 1. employee klickt auf "Nutzer ansehen"
 |===
@@ -241,49 +241,49 @@ image::./models/analysis/use case.png[top-level architecture, 100%, 100%, pdfwid
 [cols="1h,3"]
 |===
 |Name                       |view catalog
-|Beschreibung               |customer können sich den Katalog für Wettangebote und Lottozahlen anschauen
-|Akteure                    |customer
-|Auslöser                   |customer klickt auf "Angebote ansehen"
-|Vorbedingung(en)          a|customer muss im Browser sein
+|Beschreibung               |Customer können sich den Katalog für Wettangebote und Lottozahlen anschauen
+|Akteure                    |Customer
+|Auslöser                   |Customer klickt auf "Angebote ansehen"
+|Vorbedingung(en)          a|Customer muss im Browser sein
 |Wesentliche Schritte      a|
 
-1. customer geht auf die Webseite
+1. Customer geht auf die Webseite
 |===
 
 [cols="1h,3"]
 |===
 |Name                       |view results
-|Beschreibung               |customer können sich die Ergebnisse von Wetten bzw. der Lotterie anschauen
-|Akteure                    |customer
-|Auslöser                   |customer klickt auf "Ergebnisse ansehen"
-|Vorbedingung(en)          a|customer
+|Beschreibung               |Customer können sich die Ergebnisse von Wetten bzw. der Lotterie anschauen
+|Akteure                    |Customer
+|Auslöser                   |Customer klickt auf "Ergebnisse ansehen"
+|Vorbedingung(en)          a|Customer
 |Wesentliche Schritte      a|
 
-1. customer geht auf die Webseite
+1. Customer geht auf die Webseite
 |===
 
 [cols="1h,3"]
 |===
 |Name                       |view bet details
-|Beschreibung               |customer können Details der Wetten anschauen und Wetten abgeben
-|Akteure                    |customer
-|Auslöser                   |customer klickt auf "Tipp abgeben"
-|Vorbedingung(en)          a|customer ist auf view catalog
+|Beschreibung               |Customer können Details der Wetten anschauen und Wetten abgeben
+|Akteure                    |Customer
+|Auslöser                   |Customer klickt auf "Tipp abgeben"
+|Vorbedingung(en)          a|Customer ist auf view catalog
 |Wesentliche Schritte      a|
 
-1. customer klickt auf "Tipp abgeben"
+1. Customer klickt auf "Tipp abgeben"
 |===
 
 [cols="1h,3"]
 
 |===
 |Name                       |bet
-|Beschreibung               |Der customer kann eine Wette für ein Spiel oder das Lotto abgeben
-|Akteure                    |customer
-|Auslöser                   |customer klickt auf "Wette abgeben"
-|Vorbedingung(en)          a|customer ist auf der Lotto- oder Spieldetails Seite
+|Beschreibung               |Customer kann eine Wette für ein Spiel oder das Lotto abgeben
+|Akteure                    |Customer
+|Auslöser                   |Customer klickt auf "Wette abgeben"
+|Vorbedingung(en)          a|Customer ist auf der Lotto- oder Spieldetails Seite
 |Wesentliche Schritte      a|
-Fall für customer:
+Fall für Customer:
 1. Wählt ein Spiel bzw die Lotterie aus
 2. Gibt ein, worauf er setzen möchte
 3. Gibt den Betrag zum Wetten ein
@@ -326,10 +326,10 @@ Fall für Employee:
 
 |===
 |Name                       |retrieve transfer
-|Beschreibung               |Der employee kann auf die Abbuchungen zugreifen
-|Akteure                    |employee
-|Auslöser                   |employee klickt auf "Überweisungen anschauen"
-|Vorbedingung(en)          a|employee ist eingeloggt
+|Beschreibung               |Der Employee kann auf die Abbuchungen zugreifen
+|Akteure                    |Employee
+|Auslöser                   |Employee klickt auf "Überweisungen anschauen"
+|Vorbedingung(en)          a|Employee ist eingeloggt
 |Wesentliche Schritte      a|
 
 1. Employee klickt auf "Überweisungen anschauen"
