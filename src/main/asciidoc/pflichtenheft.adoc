@@ -96,11 +96,11 @@ a|
 
 === Kontextdiagramm
 [TLA_c4]]
-image::./models/design/components2.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
+image::./models/analysis/components2.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
 
 === Top-Level-Architektur
 [TLA_c4]]
-image::./models/design/components.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
+image::./models/analysis/components.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Komponenten-Diagramm", align=center]
 == Anwendungsfälle
 
 === Akteure
@@ -118,7 +118,7 @@ image::./models/design/components.png[top-level architecture, 100%, 100%, pdfwid
 
 === Überblick Anwendungsfalldiagramm
 [TLA_c4]]
-image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Use-Case-Diagramm", align=center]
+image::./models/analysis/use case.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Use-Case-Diagramm", align=center]
 
 === Anwendungsfallbeschreibungen
 [cols="1h,3"]
@@ -438,7 +438,7 @@ Für jeden Dialog:
 === Überblick: Klassendiagramm
 UML-Analyseklassendiagramm
 [TLA_c4]]
-image::./models/design/KlassenDiagramm.png[]
+image::./models/analysis/KlassenDiagramm.png[]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
