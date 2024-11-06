@@ -595,7 +595,7 @@ image::./models/design/AT0500_Sequenz.png[]
 |===
 
  
-image::./models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX7IZZHUQZA[]
+image::./models/analysis/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX7IZZHUQZA[]
 
 [[AT0800]]
 [cols="1h, 4"]
@@ -619,7 +619,7 @@ image::./models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX
 |Erwartetes Ergebnis     a|Dem Account des Kunden wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zielpunkt nicht mehr möglich ist
 |===
 
-image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/asciidoc/models/design/AT0800_AT0900.png?raw=true[]
+image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/asciidoc/models/analysis/AT0800_AT0900.png?raw=true[]
 
 
 == Glossar
