@@ -266,7 +266,52 @@ Fall für Mitarbeiter:
 4. employee klickt auf bestätigen
 
 
+|===
 
+[cols="1h,3"]
+
+|===
+|Name                       |add betting offers
+|Description                |Der employee fügt dem Shop neue Wettangebote hinzu
+|Actors                     |employee
+|Trigger                    |employee klickt auf "Wettangebote hinzufügen"
+|Precondition(s)           a|employee ist eingeloggt
+|Essential Steps           a|
+
+1. employee klickt auf "Angebot hinzufügen"
+2. employee wählt aus ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
+3. employee gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
+4. employee klickt auf bestätigen
+
+|===
+
+[cols="1h,3"]
+
+|===
+|Name                       |retrieve Transfer
+|Description                |Der employee kann auf die Überweisungshistorie im Unternehmenskonto zugreifen
+|Actors                     |employee
+|Trigger                    |employee klickt auf "retrieve Transfer"
+|Precondition(s)           a|employee ist eingeloggt
+|Essential Steps           a|
+
+1. employee klickt auf retrieve Transfer
+
+|===
+
+|===
+
+[cols="1h,3"]
+
+|===
+|Name                       |get betting offers/results/bet details
+|Description                |Der employee fügt dem jeweiligen Account nach Erhalt des Geldes, dieses hinzu
+|Actors                     |employee
+|Trigger                    |employee klickt auf "get betting offers"
+|Precondition(s)           a|employee ist eingeloggt
+|Essential Steps           a|
+
+1. employee kilckt auf get betting offers
 
 |===
 
