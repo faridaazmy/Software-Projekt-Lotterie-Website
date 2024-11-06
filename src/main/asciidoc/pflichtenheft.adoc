@@ -518,7 +518,7 @@ Shop - eine Klasse, um Consumer die Abgabe von Tipps zu ermöglichen.           
 |===
 |ID            |AT0100
 |Use Case      |UC0100
-|Bedingungen        a|EinUser ist noch nicht registriert
+|Bedingungen        a|Ein User ist noch nicht registriert
 |Ereignis       a|Der unregisteredUser klickt auf "registrieren" und gibt seine Daten ein
 |Erwartetes Ergebnis     a|Ein account mit den Daten des Users wird erstellt
 |===
