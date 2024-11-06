@@ -158,8 +158,8 @@ image::./models/analysis/components.png[top-level architecture, 100%, 100%, pdfw
 |User          |Alle Nutzer des Systems
 |unregistered User      | Nutzer der noch keinen account erstellt hat, bzw. nicht eingeloggt ist
 |registered User        a|Nutzer der in einem account angemeldet ist
-|Mitarbeiter      a|Mitarbeiter von "{project_name}" welcher funktionen übernehmen kann wie mit Bargeld eingezahlte s Geld auf die Lotteriebank hinzuzufügen
-|Admin     a|Mitarbeiter von "{project_name}" mit besonderer Stellung. Kann Nutzer und Mitarbeiter accounts sperren. Hat eine Übersicht über abgegebene Wetten der Kunden und die finanzielle Situation der Lotterie zu erhalten.
+|Employee      a|Employee von "{project_name}" welcher funktionen übernehmen kann wie mit Bargeld eingezahlte s Geld auf die Lotteriebank hinzuzufügen
+|Admin     a|Employee von "{project_name}" mit besonderer Stellung. Kann Nutzer und Employee accounts sperren. Hat eine Übersicht über abgegebene Wetten der Kunden und die finanzielle Situation der Lotterie zu erhalten.
 |===
 
 === Überblick Anwendungsfalldiagramm
@@ -171,33 +171,31 @@ image::./models/analysis/use case.png[top-level architecture, 100%, 100%, pdfwid
 
 |===
 |Name                       |login
-|Description                |Ein Nutzer gibt seine Daten (Name und Passwort ein) und wird in System Account eingeloggt
-|Actors                     |Nutzer
-|Trigger                    |Nutzer klickt auf den login button
-|Precondition(s)           a|Nutzer ist auf der Startseite
-|Essential Steps           a|
-1. Nutzer klickt auf "login"
+|Beschreibung               |Ein User gibt seine Daten (Name und Passwort ein) und wird in System Account eingeloggt
+|Akteure                    |User
+|Auslöser                   |User klickt auf den login button
+|Vorbedingung(en)          a|User ist auf der Startseite
+|Wesentliche Schritte      a|
+1. User klickt auf "login"
 2.   gibt seinen Namen ein
-3. Nutzer gibt sein Passwort ein
+3. User gibt sein Passwort ein
 4.  Name existiert und Passwort gehört zu diesem Namen
-
 |===
 
 [cols="1h,3"]
 
 |===
 |Name                       |register
-|Description                |Ein unregistrierter Nutzer gibt seine Daten (Name und Passwort ein) und ein Account wird erstellt
-|Actors                     |unregistrierter Nutzer
-|Trigger                    |unregistrierter Nutzer klickt auf den registrieren button
-|Precondition(s)           a|unregistrierter Nutzer ist auf der Startseite
-|Essential Steps           a|
-1.  unregistrierter Nutzer klickt auf "registrieren"
-2.  unregistrierter Nutzer gibt seinen Namen ein
-3.  unregistrierter Nutzer gibt sein Passwort ein
+|Beschreibung               |Ein unregistrierter User gibt seine Daten (Name und Passwort ein) und ein Account wird erstellt
+|Akteure                    |unregistrierter User
+|Auslöser                   |unregistrierter User klickt auf den registrieren button
+|Vorbedingung(en)          a|unregistrierter User ist auf der Startseite
+|Wesentliche Schritte      a|
+1.  unregistrierter User klickt auf "registrieren"
+2.  unregistrierter User gibt seinen Namen ein
+3.  unregistrierter User gibt sein Passwort ein
 4.  Name existiert noch nicht
 5. Passwort erfüllt Anforderungen (mindestlänge etc)
-
 |===
 
 [cols="1h,3"]
@@ -205,130 +203,139 @@ image::./models/analysis/use case.png[top-level architecture, 100%, 100%, pdfwid
 |===
 |Name                       |pay in money
 |Beschreibung               |Der Lotteriebank eines customers soll Geld hinzugefügt werden
-|Actors                     |Nutzer
-|Trigger                    |Es wird auf Geld einzahlen geklickt
-|Precondition(s)           a|Nutzer ist auf der Startseite
-|Essential Steps           a|
+|Akteure                    |Customer
+|Auslöser                   |Es wird auf Geld einzahlen geklickt
+|Vorbedingung(en)          a|Customer ist auf der Startseite
+|Wesentliche Schritte      a|
 1. Klickt auf Geld einzahlen
 2. Gibt den Betrag ein
 3. Klickt auf Bestätigen
-
-
 |===
 
 [cols="1h,3"]
 
 |===
 |Name                       |pay money out
-|Beschreibung               |Dem Nutzer soll Geld überwiesen werden
-|Actors                     |Nutzer
-|Trigger                    |Es wird auf Geld auszahlen geklickt
-|Precondition(s)           a|Nutzer ist eingeloggt
-|Essential Steps           a|
+|Beschreibung               |Dem Customer soll Geld überwiesen werden
+|Akteure                    |Customer
+|Auslöser                   |Es wird auf Geld auszahlen geklickt
+|Vorbedingung(en)          a|Customer ist eingeloggt
+|Wesentliche Schritte      a|
 1. Kunde klickt auf "Geld auszahlen"
 2. Kunde gibt den Betrag zum Auszahlen ein
 3. Es wird geprüft, ob der Betrag auf seiner Lotteriebank ausreichend ist
-
 |===
 
 [cols="1h,3"]
 
 |===
-|Name                       |view customer
-|Beschreibung               |Der Mitarbeiter erhält Informationen über den Account eines Kunden
-|Akteure                    |Mitarbeiter
-|Trigger                    |Der Mitarbeiter klickt auf den Account eines Nutzers
+|Name                       |view Customer
+|Beschreibung               |Der Employee erhält Informationen über den Account eines Kunden
+|Akteure                    |Employee
+|Auslöser                   |Der Employee klickt auf den Account eines Nutzers
 |Vorbedingung(en)          a|employee ist auf einer Liste der Kunden
 |Wesentliche Schritte      a|
 1. employee klickt auf "Nutzer ansehen"
-
-
 |===
 
 [cols="1h,3"]
 |===
 |Name                       |view catalog
-|Beschreibung               |Nutzer können sich den Katalog für Wettangebote und Lottozahlen anschauen
-|Akteure                    |Nutzer
-|Trigger                    |Nutzer klickt auf "Angebote ansehen"
-|Vorbedingung(en)          a|Nutzer muss im Browser sein
+|Beschreibung               |customer können sich den Katalog für Wettangebote und Lottozahlen anschauen
+|Akteure                    |customer
+|Auslöser                   |customer klickt auf "Angebote ansehen"
+|Vorbedingung(en)          a|customer muss im Browser sein
 |Wesentliche Schritte      a|
 
-1. Nutzer geht auf die Webseite
-
-
-
+1. customer geht auf die Webseite
 |===
 
 [cols="1h,3"]
 |===
 |Name                       |view results
-|Beschreibung               |Nutzer können sich die Ergebnisse von Wetten bzw. der Lotterie anschauen
-|Akteure                    |Nutzer
-|Auslöser                   |Nutzer klickt auf "Ergebnisse ansehen"
-|Vorbedingung(en)          a|Nutzer
+|Beschreibung               |customer können sich die Ergebnisse von Wetten bzw. der Lotterie anschauen
+|Akteure                    |customer
+|Auslöser                   |customer klickt auf "Ergebnisse ansehen"
+|Vorbedingung(en)          a|customer
 |Wesentliche Schritte      a|
 
-1. Nutzer geht auf die Webseite
+1. customer geht auf die Webseite
+|===
+
+[cols="1h,3"]
+|===
+|Name                       |view bet details
+|Beschreibung               |customer können Details der Wetten anschauen und Wetten abgeben
+|Akteure                    |customer
+|Auslöser                   |customer klickt auf "Tipp abgeben"
+|Vorbedingung(en)          a|customer ist auf view catalog
+|Wesentliche Schritte      a|
+
+1. customer klickt auf "Tipp abgeben"
 |===
 
 [cols="1h,3"]
 
 |===
 |Name                       |bet
-|Beschreibung               |Der Nutzer kann eine Wette für ein Spiel oder das Lotto abgeben
-|Akteure                    |Nutzer
-|Auslöser                   |Nutzer klickt auf "Wette abgeben"
-|Vorbedingung(en)          a|Nutzer ist auf der Lotto- oder Spieldetails Seite
+|Beschreibung               |Der customer kann eine Wette für ein Spiel oder das Lotto abgeben
+|Akteure                    |customer
+|Auslöser                   |customer klickt auf "Wette abgeben"
+|Vorbedingung(en)          a|customer ist auf der Lotto- oder Spieldetails Seite
 |Wesentliche Schritte      a|
-Fall für Nutzer:
+Fall für customer:
 1. Wählt ein Spiel bzw die Lotterie aus
 2. Gibt ein, worauf er setzen möchte
 3. Gibt den Betrag zum Wetten ein
 4. Klickt auf bestätigen
-
 |===
 
 [cols="1h,3"]
 
 |===
 |Name                       |add money to account
-|Beschreibung               |Der Mitarbeiter fügt der Lotteriebank des Kunden Geld hinzu (da dieses vorher per Bargeld eingezahlt wurde)
-|Akteure                    |Mitarbeiter
-|Auslöser                   |Mitarbeiter klickt auf "Geld hinzufügen"
-|Vorbedingung(en)          a|Mitarbeiter ist eingeloggt
+|Beschreibung               |Der Employee fügt der Lotteriebank des Kunden Geld hinzu (da dieses vorher per Bargeld eingezahlt wurde)
+|Akteure                    |Employee
+|Auslöser                   |Employee klickt auf "Geld hinzufügen"
+|Vorbedingung(en)          a|Employee ist eingeloggt
 |Wesentliche Schritte      a|
-Fall für Mitarbeiter:
+Fall für Employee:
 1. Wählt aus einer Liste den Account des Kunden aus
 2. Klickt auf Geld hinzufügen
 3.  Gibt den Betrag ein 
-4. Klickt auf bestätigen 
-
-
-
-
+4. Klickt auf bestätigen
 |===
 
 [cols="1h,3"]
 
 |===
 |Name                       |add betting offers
-|Beschreibung               |Der Mitarbeiter fügt dem Shop neue Wettangebote hinzu
-|Akteure                    |Mitarbeiter
-|Auslöser                   |Mitarbeiter klickt auf "Wettangebote hinzufügen"
-|Vorbedingung(en)          a|Mitarbeiter ist eingeloggt
+|Beschreibung               |Der Employee fügt dem Shop neue Wettangebote hinzu
+|Akteure                    |Employee
+|Auslöser                   |Employee klickt auf "Wettangebote hinzufügen"
+|Vorbedingung(en)          a|Employee ist eingeloggt
 |Wesentliche Schritte      a|
 
-1. Mitarbeiter klickt auf "Angebot hinzufügen"
-2. Mitarbeiter wählt aus, ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
-3. Mitarbeiter gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
-4. Mitarbeiter klickt auf bestätigen
-
-
-
-
+1. Employee klickt auf "Angebot hinzufügen"
+2. Employee wählt aus, ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
+3. Employee gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
+4. Employee klickt auf bestätigen
 |===
 
+[cols="1h,3"]
+
+|===
+|Name                       |retrieve transfer
+|Beschreibung               |Der employee kann auf die Abbuchungen zugreifen
+|Akteure                    |employee
+|Auslöser                   |employee klickt auf "Überweisungen anschauen"
+|Vorbedingung(en)          a|employee ist eingeloggt
+|Wesentliche Schritte      a|
+
+1. Employee klickt auf "Überweisungen anschauen"
+2. Employee gibt Daten des Customers ein
+3. Employee klickt auf bestätigen
+|===
 
 == Funktionale Anforderungen
 
@@ -337,12 +344,12 @@ Fall für Mitarbeiter:
 |===
 |ID
 |Name
-|Description
+|Beschreibung
 
 |[[F0010]]<<F0010>>
 |Konto erstellen (Registrierung)
 a|
-Das System muss einem Unregistered User die Möglichkeit bieten, sich zu registrieren 
+Das System muss einem Unregistered User die Möglichkeit bieten, sich zu registrieren. +
 Die folgenden Informationen müssen bereitgestellt werden:
 
 * Benutzername (eindeutig)
@@ -350,9 +357,9 @@ Die folgenden Informationen müssen bereitgestellt werden:
 
 
 |[[F0020]]<<F0020>>
-|Wettrepository
+|Wett repository
 a|
-Das System muss die Daten der Wettangebote in einem Wettrepository speichern.
+Das System muss die Daten der Wettangebote in einem Wett repository speichern.
 
 |[[F0021]]<<F0021>>
 |Catalog
@@ -373,12 +380,12 @@ Das System sollte Benutzern, die gewettet haben, die Ergebnisse dieser Wetten (<
 |[[F0110]]<<F0110>>
 |Einzel- und Dauertippscheine
 a|
-Für Zahlenlotterie können Einzel- und Dauertippscheine (monatlich-, halb-, und Ganzjährig) erworben werden
+Für Zahlenlotterie können Einzel- und Dauertippscheine (monatlich-, halb- und ganzjährig) erworben werden
 
 |[[F0111]]<<F0111>>
 |Fußballtoto Tippscheine 
 a|
-Tippscheine (Fußballtoto) können ab Veröffentlichung der Spielkalender ausgefüllt und abgegben werden
+Tippscheine (Fußballtoto) können ab Veröffentlichung der Spielkalender ausgefüllt und abgeben werden
 
 |[[F0112]]<<F0112>>
 |Gewinngemeinschaften erstellen
@@ -531,7 +538,7 @@ image::./models/design/AT0100.png[]
 |ID            |AT0200
 |Use Case      |UC0200
 |Bedingungen         a|Ein User ist registriert aber gerade nicht angemeldet
-|Ereignis       a|Der Userr klickt auf "anmelden" und gibt seine Daten ein
+|Ereignis       a|Der User klickt auf "anmelden" und gibt seine Daten ein
 |Erwartetes Ergebnis    a|Der User wird in seinem account angemeldet
 |===
 image::./models/design/AT0200.png[]
@@ -589,7 +596,7 @@ image::./models/design/AT0500_Sequenz.png[]
 |===
 |ID            |AT0700
 |Use Case      |UC0700
-|Bedingungen         a|Lotteriebank des Kcustomer hat den Betrag A. Der customer hat bereits 9x die Mitteilung erhalten, dass sein Konto nicht ausreichend gedeckt ist. 
+|Bedingungen         a|Lotteriebank des customer hat den Betrag A. Der customer hat bereits 9x die Mitteilung erhalten, dass sein Konto nicht ausreichend gedeckt ist.
 |Ereignis     a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
 |Erwartetes Ergebnis   a|Der customer erhält eine Mitteilung und nimmt nicht an der Wette teil. Er wird aus seinen betting groups entfernt.
 |===
