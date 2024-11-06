@@ -13,7 +13,7 @@
 
 == Zusammenfassung
 - Lotterie "{project_name}" plant Einstieg in die "virtuelle Lotterie" +
-- Wöchentliche Ziehungen (6 aus 49 mit Zusatzzahl) -> Tippscheine können bis Samstag eingereicht werden. Am Sonntag werden die Zahlen gezogen +
+- Wöchentliche Ziehungen (6 aus 49 mit Zusatzzahl)-> Tippscheine können bis Samstag eingereicht werden. Am Sonntag werden die Zahlen gezogen +
 - Fußballtoto, dass sich auf die oberen beiden Klassen der deutschen Bundesliga bezieht. +
 - Gewinngemeinschaften werden unterstützt +
 - Lastschriftzahlung soll als Option hinzugefügt werden +
@@ -70,10 +70,26 @@ a|
 |2
 |Nutzer, die die Website verwalten
 a|
-- Nutzer- und Mitarbeiterkonten sperren 
+- Nutzer- und Mitarbeiterkonten sperren
 - Einen Überblick über die abgegebenen Wetten haben 
-- Einen Überblick über die finanyielle Situation nach Abschluss der Wetten haben 
+- Einen Überblick über die finanzielle Situation nach Abschluss der Wetten haben
 
+|Mitarbeiter
+|2
+|Nutzer, die die administrative funktionen übernehmen
+a|
+- Nutzer- und Mitarbeiterkonten sperren
+- Einen Überblick über die abgegebenen Wetten haben
+- Einen Überblick über die finanzielle Situation nach Abschluss der Wetten haben
+- Änderung des Kontostands eines Nutzers
+
+|Entwickler
+|3
+|Personen, die entweder die Anwendung implementieren oder später für die Wartung verantwortlich sind.
+a|
+- Leicht erweiterbare Anwendung
+- Geringer Wartungsaufwand
+- Gute Debugging-Mechanismen
 |===
 
 == Systemgrenze und Top-Level-Architektur
@@ -94,10 +110,10 @@ image::./models/design/components.png[top-level architecture, 100%, 100%, pdfwid
 [cols="1h, 4"]
 |===
 |User          |Alle Nutzer des Systems
-|unregistered User      | Nutzer der noch keinen account erstellt hat bzw nicht eingeloggt ist
+|unregistered User      | Nutzer der noch keinen account erstellt hat, bzw. nicht eingeloggt ist
 |registered User        a|Nutzer der in einem account angemeldet ist
 |Mitarbeiter      a|Mitarbeiter von "{project_name}" welcher funktionen übernehmen kann wie mit Bargeld eingezahlte s Geld auf die Lotteriebank hinzuzufügen
-|Admin     a|Mitarbeiter von "{project_name}" mit besonderer Stellung. Kann Nutzer und Mitarbeiter accounts sperren. Hat eine Übersicht über abgegebne Wetten der Kunden und die finanzielle Situation der Lotterie zu erhalten.
+|Admin     a|Mitarbeiter von "{project_name}" mit besonderer Stellung. Kann Nutzer und Mitarbeiter accounts sperren. Hat eine Übersicht über abgegebene Wetten der Kunden und die finanzielle Situation der Lotterie zu erhalten.
 |===
 
 === Überblick Anwendungsfalldiagramm
@@ -109,14 +125,14 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 |Name                       |login
-|Description                |Ein user gibt seine Daten (Name und Passwort ein) und wird in sienem Account eingeloggt
-|Actors                     |User
-|Trigger                    |user klickt auf den login button
-|Precondition(s)           a|user ist auf der STartseite
+|Description                |Ein Nutzer gibt seine Daten (Name und Passwort ein) und wird in System Account eingeloggt
+|Actors                     |Nutzer
+|Trigger                    |Nutzer klickt auf den login button
+|Precondition(s)           a|Nutzer ist auf der Startseite
 |Essential Steps           a|
-1.  user klickt auf "login"
-2.  user gibt seinen Namen ein
-3.  user gibt sein Passwort ein
+1. Nutzer klickt auf "login"
+2.   gibt seinen Namen ein
+3. Nutzer gibt sein Passwort ein
 4.  Name existiert und Passwort gehört zu diesem Namen
 
 |===
@@ -125,16 +141,16 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 |Name                       |register
-|Description                |Ein unregistered User gibt seine Daten (Name und Passwort ein) und ein Account wird erstellt
-|Actors                     |unregistered User
+|Description                |Ein unregistered Nutzer gibt seine Daten (Name und Passwort ein) und ein Account wird erstellt
+|Actors                     |unregistered Nutzer
 |Trigger                    |unregistrierter Nutzer klickt auf den registrieren button
-|Precondition(s)           a|Nutzer ist auf der STartseite
+|Precondition(s)           a|Nutzer ist auf der Startseite
 |Essential Steps           a|
-1.  user klickt auf "registrieren"
-2.  user gibt seinen Namen ein
-3.  user gibt sein Passwort ein
+1.  Nutzer klickt auf "registrieren"
+2.  Nutzer gibt seinen Namen ein
+3.  Nutzer gibt sein Passwort ein
 4.  Name existiert noch nicht
-5. Passwort erfüllt anfdorderungen (mindestlänge etc)
+5. Passwort erfüllt Anforderungen (mindestlänge etc)
 
 |===
 
@@ -142,8 +158,8 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 |Name                       |pay in money
-|Description                |Der Lotteriebank eines customers soll Geld hinzugefügt werden
-|Actors                     |Customer
+|Beschreibung               |Der Lotteriebank eines customers soll Geld hinzugefügt werden
+|Actors                     |Nutzer
 |Trigger                    |Es wird auf Geld einzahlen geklickt
 |Precondition(s)           a|Nutzer ist auf der Startseite
 |Essential Steps           a|
@@ -158,14 +174,14 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 |Name                       |pay money out
-|Description                |Dem customer soll Geld überwiesen werden
-|Actors                     |Customer
+|Beschreibung               |Dem Nutzer soll Geld überwiesen werden
+|Actors                     |Nutzer
 |Trigger                    |Es wird auf Geld auszahlen geklickt
 |Precondition(s)           a|Nutzer ist eingeloggt
 |Essential Steps           a|
-1. customer klickt auf "Geld auszahlen"
-2. customer gibt den Betrag zum auszahlen ein
-3. Es wird geprüft ob der Betrag auf seiner Lotteriebank ausreichend ist
+1. Kunde klickt auf "Geld auszahlen"
+2. Kunde gibt den Betrag zum Auszahlen ein
+3. Es wird geprüft, ob der Betrag auf seiner Lotteriebank ausreichend ist
 
 |===
 
@@ -173,11 +189,11 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 
 |===
 |Name                       |view customer
-|Description                |Der employee erhält Informationen über den Account eines customers
-|Actors                     |employee 
-|Trigger                    |Der employee klickt auf den Account eines Nutzers
-|Precondition(s)           a|employee ist auf einer Liste der customer
-|Essential Steps           a|
+|Beschreibung               |Der Mitarbeiter erhält Informationen über den Account eines Kunden
+|Akteure                    |Mitarbeiter
+|Trigger                    |Der Mitarbeiter klickt auf den Account eines Nutzers
+|Vorbedingung(en)          a|employee ist auf einer Liste der Kunden
+|Wesentliche Schritte      a|
 1. employee klickt auf "Nutzer ansehen"
 
 
@@ -186,13 +202,13 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 [cols="1h,3"]
 |===
 |Name                       |view catalog
-|Description                |user können sich den Katalog für Wettangebote und Lottozahlen anschauen
-|Actors                     |user
-|Trigger                    |user klickt auf "Angebote ansehen"
-|Precondition(s)           a|user muss im Browser sein  
-|Essential Steps           a|
+|Beschreibung               |Nutzer können sich den Katalog für Wettangebote und Lottozahlen anschauen
+|Akteure                    |Nutzer
+|Trigger                    |Nutzer klickt auf "Angebote ansehen"
+|Vorbedingung(en)          a|Nutzer muss im Browser sein
+|Wesentliche Schritte      a|
 
-1. user geht auf die Webseite 
+1. Nutzer geht auf die Webseite
 
 
 
@@ -201,27 +217,24 @@ image::./models/design/use case.png[top-level architecture, 100%, 100%, pdfwidth
 [cols="1h,3"]
 |===
 |Name                       |view results
-|Description                |customer können sich die Ergebnisse von Wetten bzw. der Lotterie anschauen 
-|Actors                     |customer
-|Trigger                    |customer klickt auf "Ergebnisse ansehen"
-|Precondition(s)           a|user 
-|Essential Steps           a|
+|Beschreibung               |Nutzer können sich die Ergebnisse von Wetten bzw. der Lotterie anschauen
+|Akteure                    |Nutzer
+|Auslöser                   |Nutzer klickt auf "Ergebnisse ansehen"
+|Vorbedingung(en)          a|Nutzer
+|Wesentliche Schritte      a|
 
-1. user geht auf die Webseite 
-
-
-
+1. Nutzer geht auf die Webseite
 |===
 
 [cols="1h,3"]
 
 |===
 |Name                       |bet
-|Description                |Der Nutzer kann eine Wette für ein Spiel oder das Lotto abgeben
-|Actors                     |Customer
-|Trigger                    |Nutzer klickt auf "Wette abgeben"
-|Precondition(s)           a|Nutzer ist auf der Shopseite
-|Essential Steps           a|
+|Beschreibung               |Der Nutzer kann eine Wette für ein Spiel oder das Lotto abgeben
+|Akteure                    |Nutzer
+|Auslöser                   |Nutzer klickt auf "Wette abgeben"
+|Vorbedingung(en)          a|Nutzer ist auf der Lotto- oder Spieldetails Seite
+|Wesentliche Schritte      a|
 Fall für Nutzer:
 1. Wählt ein Spiel bzw die Lotterie aus
 2. Gibt ein, worauf er setzen möchte
@@ -234,10 +247,10 @@ Fall für Nutzer:
 
 |===
 |Name                       |add money to account
-|Description                |Der Mitarbeiter fügt der Lotteribank des Kunden Geld hinzu(da dieses vorher per Bargeld eingezahlt wurde)
-|Actors                     |employee
-|Trigger                    |Mitarbeiter klickt auf "Geld hinzufügen"
-|Precondition(s)           a|Mitarbeiter ist eingeloggt
+|Beschreibung               |Der Mitarbeiter fügt der Lotteriebank des Kunden Geld hinzu (da dieses vorher per Bargeld eingezahlt wurde)
+|Akteure                    |Mitarbeiter
+|Auslöser                   |Mitarbeiter klickt auf "Geld hinzufügen"
+|Vorbedingung(en)          a|Mitarbeiter ist eingeloggt
 |Essential Steps           a|
 Fall für Mitarbeiter:
 1. Wählt aus einer Liste den Account des Kunden aus
@@ -254,16 +267,16 @@ Fall für Mitarbeiter:
 
 |===
 |Name                       |add betting offers
-|Description                |Der employee fügt dem Shop neue Wettangebote hinzu
-|Actors                     |employee
-|Trigger                    |employee klickt auf "Wettangebote hinzufügen"
-|Precondition(s)           a|employee ist eingeloggt
+|Beschreibung               |Der Mitarbeiter fügt dem Shop neue Wettangebote hinzu
+|Akteure                    |Mitarbeiter
+|Auslöser                   |Mitarbeiter klickt auf "Wettangebote hinzufügen"
+|Vorbedingung(en)          a|Mitarbeiter ist eingeloggt
 |Essential Steps           a|
 
-1. employee klickt auf "Angebot hinzufügen"
-2. employee wählt aus ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
-3. employee gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
-4. employee klickt auf bestätigen
+1. Mitarbeiter klickt auf "Angebot hinzufügen"
+2. Mitarbeiter wählt aus, ob eine Lotterie oder eine Fußballwette hinzugefügt werden soll
+3. Mitarbeiter gibt Daten zur Wette ein (bis wann gewettet werden kann etc)
+4. Mitarbeiter klickt auf bestätigen
 
 
 
@@ -277,16 +290,16 @@ Fall für Mitarbeiter:
 - Man muss sich einen Account erstellen können +
 - Man muss sich anmelden können +
 - Man muss sich Wettangebote ansehen können. +
-- Man muss Wetten setzten können +
+- Man muss Wetten setzen können +
 - Man muss sich Ergebnisse anschauen können +
 - Bis Samstag können Wetten eingereicht werden +
 - Unter 24std vor Beginn des Spieltages können keine Wetten mehr eingereicht werden +
-- Für Zahlenlotterie können Einzel- und Dauertippscheine (monatlich-, halb-, und Ganzjährig) erworben werden +
-- Tippscheine (Fußballtoto) können ab Veröffentlichung der Spielkalender ausgefüllt und abgegben werden +
-- Gewinngemeinschaften können erstellt werden -->(Lotterie vergibt dann Gemeinschafts-Passwort) +
+- Für Zahlenlotterie können Einzel- und Dauertippscheine (monatlich-, halb- und ganzjährig) erworben werden +
+- Tippscheine (Fußballtoto) können ab Veröffentlichung der Spielkalender ausgefüllt und abgeben werden +
+- Gewinngemeinschaften können erstellt werden ->(Lotterie vergibt dann Gemeinschafts-Passwort) +
 - Mitglieder mit Gemeinschaftspasswort können Tipp für die Gemeinschaft abgeben +
 - Mitglieder mit Gemeinschaftspasswort können anderen Mitgliedern Mitglieder-Passwörter vergeben +
-- Mitglieder mit Mitglieder-Passwort können Anteile um ein Vielfaches erhöhen oder senken (bis zu 5min vor Ausloßung bzw. Spieltag möglich) +
+- Mitglieder mit Mitglieder-Passwort können Anteile um ein Vielfaches erhöhen oder senken (bis zu 5min vor Auslosung bzw. Spieltag möglich) +
 - Man muss seinem Account ein Bankkonto hinzufügen können +
 - Man muss der Lotteriebank Geld hinzufügen können (Bar, Lastschrift) +
 - Man muss von der Lotteriebank Geld ausgezahlt bekommen können +
@@ -305,7 +318,7 @@ Fall für Mitarbeiter:
 
 === Qualitätsziele
 
-1 = Not Important ..
+1 = Not Important +
 5 = Very Important
 [options="header", cols="3h, ^1, ^1, ^1, ^1, ^1"]
 |===
@@ -334,9 +347,9 @@ Reliability ist eher wichtig, da es ein finanzieller Verlust wäre, wenn die Sei
 [[UC0120]]
 |===
 |Passwort Sicherheit                        |Passwörter sollten verschlüsselt als Hashwerte gespeichert werden
-|Uptime                   |Die Seite sollte eine hohe Uptime haben und stehts erreichbar sein
+|Uptime                   |Die Seite sollte eine hohe Uptime haben und stets erreichbar sein
 |Daten Sicherheit                   |IBAN sollten nicht zugänglich sein
-|Codestyle                   |Code sollte leich erweiterbar sein
+|Code style                   |Code sollte leicht erweiterbar sein
 |===
 
 == GUI Prototyp
@@ -351,37 +364,37 @@ image::./models/design/Dialoglandkarte.png[Dialoglandkarte, 100%, 100%, pdfwidth
 === Dialogbeschreibung
 
 [[register_image]]
-image::./images/registrierung.png[register page, 100%, 100%, pdfwidth=100%, title= "Register page of {project_name}", align=center]
+image::./images/registrierung.PNG[register page, 100%, 100%, pdfwidth=100%, title= "Register Seite von {project_name}", align=center]
 
 [[login_image]]
-image::./images/Login.png[Login page, 100%, 100%, pdfwidth=100%, title= "Login page of {project_name}", align=center]
+image::./images/login.PNG[Login page, 100%, 100%, pdfwidth=100%, title= "Login Seite von {project_name}", align=center]
 
 [[konto_image]]
-image::./images/konto.PNG[konto page, 100%, 100%, pdfwidth=100%, title= "konto page of the customer", align=center]
+image::./images/konto.PNG[konto page, 100%, 100%, pdfwidth=100%, title= "Konto Seite des Nutzers", align=center]
 
 [[gewinngemeinschaft_image]]
-image::./images/Gewinngemeinschaft.png[Gewinngeinschaft page, 100%, 100%, pdfwidth=100%, title= "Gewinngemeinschaft page of {project_name}", align=center]
+image::./images/gewinngemeinschaft.PNG[Gewinngeinschaft page, 100%, 100%, pdfwidth=100%, title= "Gewinngemeinschaft Seite von {project_name}", align=center]
 
 [[fussballtoto_image]]
-image::./images/Fußballtoto.png[Fußballtoto page, 100%, 100%, pdfwidth=100%, title= "Fußballtoto page of {project_name}", align=center]
+image::./images/fußballtoto.PNG[Fußballtoto page, 100%, 100%, pdfwidth=100%, title= "Fußballtoto Seite von {project_name}", align=center]
 
 [[spiel_details_image]]
-image::./images/Spiel_details.png[Spiel_details page, 100%, 100%, pdfwidth=100%, title= "Details page of every game", align=center]
+image::./images/spiel_details.PNG[Spiel_details page, 100%, 100%, pdfwidth=100%, title= "Details Seite von every game", align=center]
 
 [[lotterie_image]]
-image::./images/Lotto.png[lotto page, 100%, 100%, pdfwidth=100%, title= "Lotto page of {project_name}", align=center]
+image::./images/Lotto.png[lotto page, 100%, 100%, pdfwidth=100%, title= "Lotto Seite von {project_name}", align=center]
 
 [[admin_image]]
-image::./images/Admin.png[Admin page, 100%, 100%, pdfwidth=100%, title= "Administrator page of {project_name}", align=center]
+image::./images/Admin.png[Admin page, 100%, 100%, pdfwidth=100%, title= "Administrator Seite von {project_name}", align=center]
 
 [[mitarbeiter_image]]
-image::./images/Mitarbeiter.png[Mitarbeiter page, 100%, 100%, pdfwidth=100%, title= "Mitarbeiter page of {project_name}", align=center]
+image::./images/Mitarbeiter.png[Mitarbeiter page, 100%, 100%, pdfwidth=100%, title= "Mitarbeiter Seite von {project_name}", align=center]
 
 Für jeden Dialog:
 
 1. Kurze textuelle Dialogbeschreibung eingefügt: Was soll der jeweilige Dialog? Was kann man damit tun? Überblick?
 2. Maskenentwürfe (Screenshot, Mockup)
-3. Maskenelemente (Ein/Ausgabefelder, Aktionen wie Buttons, Listen, …)
+3. Maskenelemente (Ein-/Ausgabefelder, Aktionen wie Buttons, Listen, …)
 4. Evtl. Maskendetails, spezielle Widgets
 
 == Datenmodell
@@ -399,20 +412,20 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |===
 |Klasse/Enumeration |Beschreibung |
 |BetRepository                  |Klasse, um Wetten in der Datenbank anlegen/löschen und weitere Operationen auf dieser auszuführen            |
-|Catalog                  |Klasse, die alle Wettangebote richtig formatiert widergibt und anzeigt            |
-|User | Beschreibt jegliche Art von Nutzer, inklusive nicht angemeldeten |
-|RegisteredUser                  |Beschreibt einen registrierten und angemeldeten User, mit Attributen, die diesen eindeutig beschreiben            |
-|Consumer                  |Eine Art von User, mit der Fähigkeit Wetten zu kaufen und abzuschließen            |
+|Catalog                  |Klasse, die alle Wettangebote richtig formatiert wider gibt und anzeigt            |
+|user | Beschreibt jegliche Art von Nutzer, inklusive nicht angemeldeten |
+|RegisteredUser                  |Beschreibt einen registrierten und angemeldeten Nutzer, mit Attributen, die diesen eindeutig beschreiben            |
+|Consumer                  |Eine Art von Nutzer, mit der Fähigkeit Wetten zu kaufen und abzuschließen            |
 |Customer                  |Eine Art von Consumer, die Gemeinschaftsgruppen beitreten kann            |
-|Employee                  |Eine Art von User, die mehr Rechte und Zugriff auf Management hat.            |
-|Admin                  |Eine Art von User, die mehr Rechte und Zugriff auf Management hat. Standardmäßig über dem Mitarbeiter.            |
+|Employee                  |Eine Art von Nutzer, die mehr Rechte und Zugriff auf Management hat.            |
+|Admin                  |Eine Art von Nutzer, die mehr Rechte und Zugriff auf Management hat. Standardmäßig über dem Mitarbeiter.            |
 |BettingGroup                  |Eine Art von Consumer, der mehrere Customer beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.            |
 |Bet                  |Klasse, die alle Arten von Wetten beschreibt            |
 |SoccerBet                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
 |Lotto                  |Eine Wette, die genauer auf Lotto zugeschnitten ist            |
 |Tipp                  |Eine Assoziationsklasse, die die Beziehung zwischen Consumer und Wetten genauer beschreibt. Hierbei kann ein Customer zu einer Wette einen Tipp mit bestimmten Betrag abgeben.            |
 |Management                  |Eine Klasse, die von Mitarbeitern und Admin genutzt werden kann, um je nach Rechten, auf das Unternehmenskonto zuzugreifen, Consumer aufzulösen/löschen, oder Wetten hinzuzufügen/verändern.
-Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.            |
+Shop - eine Klasse, um Consumer die Abgabe von Tipps zu ermöglichen.            |
 |Konto                  |Eine Klasse, die Zugriff auf das Unternehmenskonto hat, Überweisungen abrufen kann, und darüber Auskunft über den Stand von Bilanzen einzelner Consumer etc liefern kann.             |
 
 |===
@@ -423,9 +436,9 @@ Shop - Eine Klasse, um Consumern die Abgabe von Tipps zu ermöglichen.          
 |===
 |ID            |AT0100
 |Use Case      |UC0100
-|Bedingungen        a|Ein user ist noch nicht registriert 
-|Ereignis       a|Der User klickt auf "registrieren" und gibt seine Daten ein
-|Erwartetes Ergebnis     a|Ein account mit den Daten des users wird erstellt
+|Bedingungen        a|Ein Nutzer ist noch nicht registriert
+|Ereignis       a|Der Nutzer klickt auf "registrieren" und gibt seine Daten ein
+|Erwartetes Ergebnis     a|Ein account mit den Daten des Nutzers wird erstellt
 |===
 image::./models/design/AT0100.png[]
 
@@ -435,9 +448,9 @@ image::./models/design/AT0100.png[]
 |===
 |ID            |AT0200
 |Use Case      |UC0200
-|Bedingungen         a|Ein user ist registriert aber gerade nicht angemeldet
-|Ereignis       a|Der User klickt auf "anmelden" und gibt seine Daten ein
-|Erwartetes Ergebnis    a|Der user wird in seinem account angemeldet 
+|Bedingungen         a|Ein Nutzer ist registriert aber gerade nicht angemeldet
+|Ereignis       a|Der Nutzer klickt auf "anmelden" und gibt seine Daten ein
+|Erwartetes Ergebnis    a|Der Nutzer wird in seinem account angemeldet
 |===
 image::./models/design/AT0200.png[]
 
@@ -447,7 +460,7 @@ image::./models/design/AT0200.png[]
 |ID            |AT0300
 |Use Case      |UC0300
 |Bedingungen        a|Lotteriebank des Kunden hat den Betrag A
-|Ereignis       a|Der User zahlt auf seine Lotteriebank den Betrag B ein. 
+|Ereignis       a|Der Nutzer zahlt auf seine Lotteriebank den Betrag B ein.
 |Erwartetes Ergebnis    a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
 |===
 
@@ -459,7 +472,7 @@ image::./models/design/AT0300_Sequenz.png[]
 |ID            |AT0400
 |Use Case      |UC0400
 |Bedingungen         a|Lotteriebank des Kunden hat den Betrag A
-|Ereignis      a|Der Mitarbeiter fügt der Lotteirbank des Kunden den Betrag B hinzu (da er mit Barzahlung gezahlt hat)
+|Ereignis      a|Der Mitarbeiter fügt der Lotteriebank des Kunden den Betrag B hinzu (da er mit Barzahlung gezahlt hat)
 |Erwartetes Ergebnis    a|Der Betrag auf der Lotteriebank des Kunden beträgt A+B
 |===
 
@@ -485,7 +498,7 @@ image::./models/design/AT0500_Sequenz.png[]
 |Use Case      |UC0600
 |Bedingungen         a|Lotteriebank des Kunden hat den Betrag A. Der Kunde hat vorher bei einer Wette den Betrag B gesetzt.
 |Ereignis     a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
-|Erwartetes Ergebnis    a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Es wird eine Gebühr von 2€ erhoben. Die Anzhal an der Mittelingen für den Kunden werden im System gespeichert 
+|Erwartetes Ergebnis    a|Der Kunde erhält eine Mittelung und nimmt nicht an der Wette teil. Es wird eine Gebühr von 2€ erhoben. Die Anzahl an der Mitteilungen für den Kunden werden im System gespeichert
 |===
 
 
@@ -496,7 +509,7 @@ image::./models/design/AT0500_Sequenz.png[]
 |Use Case      |UC0700
 |Bedingungen         a|Lotteriebank des Kunden hat den Betrag A. Der Kunde hat bereits 9x die Mitteilung erhalten, dass sein Konto nicht ausreichend gedeckt ist. 
 |Ereignis     a|Der Betrag B soll von der Lotteriebank abgebucht werden. Allerdings ist B>A
-|Erwartetes Ergebnis   a|Der Kunde erhält eine Mitteliung und nimmt nicht an der Wette teil. Er wird aus seinen Gemeinschaften entfernt.
+|Erwartetes Ergebnis   a|Der Kunde erhält eine Mitteilung und nimmt nicht an der Wette teil. Er wird aus seinen Gemeinschaften entfernt.
 |===
 
  
@@ -521,7 +534,7 @@ image::./models/design/AT0600_AT0700.png?token=GHSAT0AAAAAACZZPGKBH2VODVOSHRGJTX
 |Use Case      |UC0900
 |Bedingungen        a| Es sind weniger als 24std bis zum Spieltag
 |Ereignis    a|Der Kunde will einen Tippschein erwerben
-|Erwartetes Ergebnis     a|Dem Account des Kunden wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zietpunkt nicht mehr möglich ist
+|Erwartetes Ergebnis     a|Dem Account des Kunden wird der Tippschein nicht hinzugefügt. Er erhält die Mitteilung, dass es zu diesem Zielpunkt nicht mehr möglich ist
 |===
 
 image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/asciidoc/models/design/AT0800_AT0900.png?raw=true[]
@@ -532,10 +545,10 @@ image::https://github.com/st-tu-dresden-praktikum/swt24w24/blob/main/src/main/as
 |Customer                  |Ein Nutzer des Lotteriesystems, der Gemeinschaftsgruppen beitreten und Wetten abschließen kann            |
 |Unregistered user                 |Nutzer der noch keinen account erstellt hat           |
 |Registered user                  |Nutzer der in einem account angemeldet ist          |
-|Login         | Erfolgreiche Authentifizierung nach Eingabe der korrekten (d.h. vorhandenen) Anmeldedaten eines Benutzers |
+|Login         | Erfolgreiche Authentifizierung nach Eingabe der korrekten (d.h. vorhandenen) Anmeldedaten eines Nutzers |
 |Management                  | Mitarbeiter und Administratoren, die die Website für die Verbraucher verwalten. |
 |Mitarbeiter                  | Mitarbeiter von {project_name}, die Funktionen auf der Website steuern, wie z.B. Einsicht in Kundenlisten und deren Konten, sowie das Hinzufügen von Einzahlungen auf deren Konten und das Hinzufügen von Wettangeboten zum Shop            |
-|Admin                  | Chefs von {project_name} mit einer Sonderstellung gegenüber den Mitarbeitern mit mehr Zugang zum Management. Sie kontrollieren die Benutzerkonten und verschaffen sich einen Überblick über die von den Kunden abgegebenen Wetten und die finanzielle Situation der Lotterie.            |
+|Admin                  | Chefs von {project_name} mit einer Sonderstellung gegenüber den Mitarbeitern mit mehr Zugang zum Management. Sie kontrollieren die Nutzerkonten und verschaffen sich einen Überblick über die von den Kunden abgegebenen Wetten und die finanzielle Situation der Lotterie.            |
 |Fußballwetten                  |Eine Wette, die genauer auf Fußball zugeschnitten ist            |
 |Lotto                  |Eine Wette, die genauer auf Lotto zugeschnitten ist            |
 |Tipp                  |Ein Kunde kann einen Tipp mit einem bestimmten Betrag für eine Wette abgeben           |
