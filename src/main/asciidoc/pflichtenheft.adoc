@@ -60,7 +60,7 @@ a|
 
 |Gemeinschaftsgruppen
 |4
-|Eine Art von Consumer, der mehrere Customer beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.
+|Eine Art von Kunde, der mehrere Kunden beitreten können und für diese mit den nötigen Rechten auch Tipps abgeben können.
 a|
 - Mitglieder passwort verteilen
 - Mitglieder ermahnen
