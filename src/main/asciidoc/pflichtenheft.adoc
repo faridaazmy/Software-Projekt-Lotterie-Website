@@ -410,7 +410,7 @@ Mitglieder mit Gemeinschaftspasswort (<<F0120>>) können anderen Mitgliedern Mit
 a|
 Mitglieder mit einem Mitgliedspasswort (<<F0121>>) sollten in der Lage sein, Anteile um ein Vielfaches zu erhöhen oder zu verringern 
 Bedingung: 
-- Nur bis zu 5 min vor Ausloßung bzw. Spieltag möglich
+* Nur bis zu 5 min vor Ausloßung bzw. Spieltag möglich
 
 |[[F0201]]<<F0201>>
 |Bankkonto einrichten 
@@ -423,8 +423,8 @@ a|
 Das System sollte es den Kunden ermöglichen, auf ihre Bankkonten einzuzahlen und von ihnen abzuheben (<<F0201>>) 
 
 Einzahlungsmöglichkeiten:
-- Bargeld
-- Überweisung 
+* Bargeld
+* Überweisung 
 
 |[[F0220]]<<F0220>>
 |Einsätze zurückziehen
