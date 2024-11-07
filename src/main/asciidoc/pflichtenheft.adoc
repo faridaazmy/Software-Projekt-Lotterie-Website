@@ -371,14 +371,13 @@ Das System sollte einen Nur-Lese-Zugriff auf bestehende Wettangebote (<<F0100>>)
 a|
 Das System sollte die Abgabe von Wetten ermöglichen 
 Unter diesen Bedingungen:
-- Wetten sind bis Samstag erlaubt
-- keine Wetten weniger als 24 Stunden vor der Auslosung oder dem Beginn des Spieltags.
+* Wetten sind bis Samstag erlaubt
+* Keine Wetten weniger als 24 Stunden vor der Auslosung oder dem Beginn des Spieltags.
 
 |[[F0101]]<<F0101>>
 |Ergebnisse anschauen
 a|
 Das System sollte Benutzern, die gewettet haben, die Ergebnisse dieser Wetten (<<F0100>>) anzeigen 
-
 
 |[[F0110]]<<F0110>>
 |Einzel- und Dauertippscheine
@@ -409,7 +408,7 @@ Mitglieder mit Gemeinschaftspasswort (<<F0120>>) können anderen Mitgliedern Mit
 |Kontrolle der Anteile
 a|
 Mitglieder mit einem Mitgliedspasswort (<<F0121>>) sollten in der Lage sein, Anteile um ein Vielfaches zu erhöhen oder zu verringern 
-Bedingung: 
+Bedingung:
 * Nur bis zu 5 min vor Ausloßung bzw. Spieltag möglich
 
 |[[F0201]]<<F0201>>
