@@ -369,7 +369,10 @@ Das System sollte einen Nur-Lese-Zugriff auf bestehende Wettangebote (<<F0100>>)
 |[[F0100]]<<F0100>>
 |Wetten setzten
 a|
-Das System sollte die Abgabe von Wetten bis zum Samstag zulassen und nicht weniger zulassen weniger als 24 Stunden vor Beginn des Spieltags.
+Das System sollte die Abgabe von Wetten ermöglichen 
+Unter diesen Bedingungen:
+- Wetten sind bis Samstag erlaubt
+- keine Wetten weniger als 24 Stunden vor der Auslosung oder dem Beginn des Spieltags.
 
 |[[F0101]]<<F0101>>
 |Ergebnisse anschauen
@@ -396,6 +399,45 @@ Das System sollte die Erstellung von Gewinngemeinschaften ermöglichen
 |Gemeinschafts Passwort vergeben
 a|
 Wird eine Gewinngemeinschaft erstellt (<<F0112>>), gibt die Management im Gegenzug das Passwort zurück und erlaubt den Mitgliedern, Tipps an die Gemeinschaft zu geben.
+
+|[[F0121]]<<F0121>>
+|Mitgliedspasswort vergeben
+a|
+Mitglieder mit Gemeinschaftspasswort (<<F0120>>) können anderen Mitgliedern Mitglieder-Passwörter vergeben
+
+|[[F0200]]<<F0200>>
+|Kontrolle der Anteile
+a|
+Mitglieder mit einem Mitgliedspasswort (<<F0121>>) sollten in der Lage sein, Anteile um ein Vielfaches zu erhöhen oder zu verringern 
+Bedingung: 
+- Nur bis zu 5 min vor Ausloßung bzw. Spieltag möglich
+
+|[[F0201]]<<F0201>>
+|Bankkonto einrichten 
+a|
+Das System sollte es ermöglichen, die Bankkonten der Wettkunden bei der Lotteriebank einzurichten
+
+|[[F0210]]<<F0210>>
+|Geld einzahlen und abheben
+a|
+Das System sollte es den Kunden ermöglichen, auf ihre Bankkonten einzuzahlen und von ihnen abzuheben (<<F0201>>) 
+
+Einzahlungsmöglichkeiten:
+- Bargeld
+- Überweisung 
+
+|[[F0220]]<<F0220>>
+|Einsätze zurückziehen
+a|
+Das Geld wird von der Lotteriebank in der Reihenfolge der Ziehungen von den Konten der Kunden abgehoben (<<F0210>>)
+
+|[[F0230]]<<F0230>>
+|Unzureichende Finanzmittel
+a|
+Ist die Lotteriebank nicht ausreichend gedeckt (<<F0220>>), erhält der Kunde eine Benachrichtigung und nimmt nicht mehr an der Auslosung teil 
+Konsequenz: 
+- Kunde muss eine Gebühr von 2€ zahlen 
+- Nach 10 Mitteilungen wird das Mitglied vorläufig aus seinen Gewinngemeinschaften entfernt
 |===
 
 === Kann-Kriterien
