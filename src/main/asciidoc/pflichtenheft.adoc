@@ -370,9 +370,9 @@ Das System sollte einen Nur-Lese-Zugriff auf bestehende Wettangebote (<<F0100>>)
 |Wetten setzten
 a|
 Das System sollte die Abgabe von Wetten ermöglichen +
-Unter diesen Bedingungen:
-* Wetten sind bis Samstag erlaubt +
-* Keine Wetten weniger als 24 Stunden vor der Auslosung oder dem Beginn des Spieltags.
+Unter diesen Bedingungen: +
+- Wetten sind bis Samstag erlaubt +
+- Keine Wetten weniger als 24 Stunden vor der Auslosung oder dem Beginn des Spieltags
 
 |[[F0101]]<<F0101>>
 |Ergebnisse anschauen
@@ -409,7 +409,7 @@ Mitglieder mit Gemeinschaftspasswort (<<F0120>>) können anderen Mitgliedern Mit
 a|
 Mitglieder mit einem Mitgliedspasswort (<<F0121>>) sollten in der Lage sein, Anteile um ein Vielfaches zu erhöhen oder zu verringern +
 Bedingung: +
-* Nur bis zu 5 min vor Ausloßung bzw. Spieltag möglich
+- Nur bis zu 5 min vor Ausloßung bzw. Spieltag möglich
 
 |[[F0201]]<<F0201>>
 |Bankkonto einrichten 
@@ -421,8 +421,8 @@ Das System sollte es ermöglichen, die Bankkonten der Wettkunden bei der Lotteri
 a|
 Das System sollte es den Kunden ermöglichen, auf ihre Bankkonten einzuzahlen und von ihnen abzuheben (<<F0201>>) +
 Einzahlungsmöglichkeiten: +
-* Bargeld +
-* Überweisung 
+- Bargeld +
+- Überweisung 
 
 |[[F0220]]<<F0220>>
 |Einsätze zurückziehen
@@ -434,8 +434,8 @@ Das Geld wird von der Lotteriebank in der Reihenfolge der Ziehungen von den Kont
 a|
 Ist die Lotteriebank nicht ausreichend gedeckt (<<F0220>>), erhält der Kunde eine Benachrichtigung und nimmt nicht mehr an der Auslosung teil +
 Konsequenz: +
-* Kunde muss eine Gebühr von 2€ zahlen +
-* Nach 10 Mitteilungen wird das Mitglied vorläufig aus seinen Gewinngemeinschaften entfernt
+- Kunde muss eine Gebühr von 2€ zahlen +
+- Nach 10 Mitteilungen wird das Mitglied vorläufig aus seinen Gewinngemeinschaften entfernt
 |===
 
 === Kann-Kriterien
