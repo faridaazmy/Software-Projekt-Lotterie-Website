@@ -126,8 +126,14 @@ image::./models/analysis/Grobentwurf.png[]
 |Management |Klasse die von CompnayProfiles genutzt wird um die Seite zu verwalten (zB Wetten erstellen, Geld auszahlen, Nutzer entfernen)
 |Transfer |Klasse zur Speicherung von Daten eines Geld Transfers.
 |CompanyAccount |Speichert alle Informationen zum Bank Konto des Unternehmens. Insbesondere einen Transfer Verlauf, welcher von Admins betrachten werden kann
-|Bet |...
-|... |...
+|Bet |Klasse die alle Varianten einer Wette umfasst(Lotto bzw SoccerBet)
+|Lotto |Klasse welche alle Lottoziehungen umfasst
+|ULotto |Stellt eine spezifische Lotterieziehung da
+|SoccerBet|Klasse welche alle SoccerBets umfasst
+|SoccerBetU |Stellt einen spezifischen SoccerBet da
+|BetRepository |Datenbank welche alle Bets speichert
+|Tip |Tip den ein Consumer auf einen Bet abgibt
+|MachDeinGlück |Main Klasse welche alle Klassen vereinigt
 |===
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
