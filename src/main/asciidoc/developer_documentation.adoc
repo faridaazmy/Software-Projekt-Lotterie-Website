@@ -113,7 +113,7 @@ image::./models/analysis/Grobentwurf.png[]
 [options="header"]
 |=== 
 |Klasse/Enumeration |Description
-|User Intefrace für alle Benutzer (Kunden/Mitarbeiter/unregistrierte/registrierte Nutzer)
+|User | Intefrace für alle Benutzer (Kunden/Mitarbeiter/unregistrierte/registrierte Nutzer)
 |Registered User |Alle registrierten User (Consumer/Employee)
 |Consumer | Alle User die wetten können etc. (Betting Groups und Customer)
 |Customer | Ein bestimmter Nutzer der selbst wetten  als auch bestandteil einer Betting Group sein kann
