@@ -142,7 +142,23 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 [options="header"]
 |===
 |Klasse/Enumeration (Analysemodell) |Klasse/Enumeration (Entwurfsmodell)
-|... |...
+|User | User
+|Registered User |Registered User
+|Consumer | Consumer
+|Customer | Customer
+|BettingGroup | BettingGroup 
+|Employee | CompanyProfile + Role
+|Admin |CompanyProfile + Role
+|Management |Management + Transfer
+|Konto |CompanyAccount
+|Bet |Bet
+|Lotto |Lotto
+|ULotto |ULotto
+|SoccerBet|SoccerBet
+|USoccerBet |USoccerBet
+|BetRepository |BetRepository
+|Tipp | Tipp
+|MachDeinGlück |MachDeinGlück
 |===
 
 == Laufzeitsicht
