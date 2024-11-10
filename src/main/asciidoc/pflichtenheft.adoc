@@ -497,7 +497,7 @@ image::./models/design/Dialoglandkarte.png[Dialoglandkarte, 100%, 100%, pdfwidth
 === Dialogbeschreibung
 
 [[register_image]]
-image::./images/Registrierung.png[register page, 100%, 100%, pdfwidth=100%, title= "Register Seite von {project_name}", align=center]
+image::./images/registrierung.png[register page, 100%, 100%, pdfwidth=100%, title= "Register Seite von {project_name}", align=center]
 
 [[login_image]]
 image::./images/Login.png[Login page, 100%, 100%, pdfwidth=100%, title= "Login Seite von {project_name}", align=center]
