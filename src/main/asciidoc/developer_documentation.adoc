@@ -35,7 +35,7 @@ Computer with internet connection (End-User)
 
 Keyboard (End-User)
 
-Mouse (End-User)
+Mouse (End-User) +
 * Software-Vorgaben
 
 The following (or newer) Java version is necessary to run the application:
