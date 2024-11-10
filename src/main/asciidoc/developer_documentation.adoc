@@ -28,7 +28,34 @@ Die Lotteriebetreiber wären daran interessiert, ihre Fußballtoto-Daten direkt 
 
 == Randbedingungen
 * Hardware-Vorgaben
+
+Server with Linux (Company)
+
+Computer with internet connection (End-User)
+
+Keyboard (End-User)
+
+Mouse (End-User)
 * Software-Vorgaben
+
+The following (or newer) Java version is necessary to run the application:
+
+Java 21
+
+The following (or newer) browser versions are necessary to use the application:
+
+Firefox 130.0.0
+
+Google Chrome 131.0.0
+
+Chromium based browsers 130.0.0
+
+Opera 114.0.0
+
+Safari 18.0
+
+
+
 * Vorgaben zum Betrieb der Software
 
 == Kontextabgrenzung
