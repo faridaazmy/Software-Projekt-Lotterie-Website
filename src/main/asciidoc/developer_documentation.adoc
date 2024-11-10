@@ -159,6 +159,12 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 |BetRepository |BetRepository
 |Tipp | Tipp
 |MachDeinGlück |MachDeinGlück
+|payment |payment
+|Order|Order
+|orderLine |orderLine
+|time|time
+|userAccount| userAccount
+|Product |Product
 |===
 
 == Laufzeitsicht
