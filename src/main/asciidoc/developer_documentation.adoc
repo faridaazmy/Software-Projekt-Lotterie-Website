@@ -76,7 +76,7 @@ image::./models/analysis/components2.png[top-level architecture, 100%, 100%, pdf
 === Softwarearchitektur
 * Top-Level-Architektur
 
-src/main/asciidoc/models/analysis/components.png
+image::./models/analysis/components.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur", align=center]
 
 
 === Entwurfsentscheidungen
