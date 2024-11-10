@@ -347,7 +347,7 @@ Fall für Employee:
 |Beschreibung
 
 |[[F0010]]<<F0010>>
-|Konto erstellen (Registrierung)
+|Konto erstellen (Registrierung)*
 a|
 Das System muss einem Unregistered User die Möglichkeit bieten, sich zu registrieren. +
 Die folgenden Informationen müssen bereitgestellt werden:
