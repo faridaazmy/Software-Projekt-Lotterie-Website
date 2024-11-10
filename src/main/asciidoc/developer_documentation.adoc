@@ -90,6 +90,8 @@ image::./models/analysis/components2.png[top-level architecture, 100%, 100%, pdf
 
 == Bausteinsicht
 * Package-Diagramm
+image::src/main/asciidoc/models/analysis/AnalyseDiagramm.png[]
+image::src/main/asciidoc/models/analysis/Grobentwurf.png[]
 * Entwurfsklassendiagramme der einzelnen Packages
 
 [options="header"]
