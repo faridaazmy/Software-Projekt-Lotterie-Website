@@ -74,6 +74,27 @@ image::./models/analysis/components2.png[top-level architecture, 100%, 100%, pdf
 * *Code-Struktur und Organisation* Schreiben Sie sauberen Code mit verständlichen Variablen- und Funktionsnamen, sodass die Funktionalität leicht nachvollziehbar ist und Änderungen einfach vorgenommen werden können.
 * *Dokumentation* Fügen Sie einfache Kommentare zum Code und/oder eine kurze Dokumentation hinzu, um das Verständnis des geschriebenen Codes zu erleichtern.
 * *Wiederverwendbarkeit* Stellen Sie sicher, dass die Komponenten des Systems von anderen Komponenten oder Systemen wiederverwendet werden können.
+|Usability a|
+* *Benutzerfreundliche Oberfläche* Gestalten Sie eine einfache und verständliche Benutzeroberfläche, auf der Nutzer gerne Zeit verbringen können, ohne Unbehagen zu empfinden.
+* *Intuitivität* Stellen Sie sicher, dass das System einfach verständlich und intuitiv ist. Dies kann durch klare Eingabebeschreibungen mit Labels oder Tooltips erreicht werden.
+* *Fehlervermeidung / Fehlerbehandlung* Schützen Sie den Benutzer vor Fehlern. Ungültige Eingaben sollten nicht zu fehlerhaften Systemzuständen führen.
+* *Barrierefreiheit* Stellen Sie sicher, dass Menschen mit unterschiedlichen Bedürfnissen das System vollständig nutzen können. Dies kann durch geeignete Schriftgrößen und Farbkontraste erreicht werden.
+|Security a|
+* *Vertraulichkeit* Stellen Sie sicher, dass nur autorisierte Benutzer Zugang zu den Daten haben. Dies kann durch die Verwendung von Spring Security und Thymeleaf erreicht werden, wobei der sec:authorize Tag verwendet wird, um den Zugriff auf Interface-Elemente basierend auf Benutzerrollen zu beschränken.
+* *Datenintegrität* Verhindern Sie unbefugte Änderungen an den Daten. Dies kann durch die Verwendung der @PreAuthorize-Annotation in Spring Security erreicht werden, um den Zugriff auf Methoden nur für Benutzer mit bestimmten Berechtigungen zu erlauben.
+* *Datenverschlüsselung* Um die Daten der Benutzer (einschließlich Bankdaten) vor unbefugtem Zugriff zu schützen, sollten Verschlüsselungstechnologien eingesetzt werden.
+|Functional Suitability a|
+* *Implementierung der Hauptfunktionen* Stellen Sie sicher, dass die Schlüssel-Funktionen wie der Kauf von Wetten, die Berechnung der Ergebnisse und die Speicherung der Benutzerdaten zuverlässig funktionieren.
+|Performance a|
+* *Vermeidung unnötiger Operationen* Schreiben Sie Code, der keine überflüssigen Operationen ausführt, um die Serverlast zu verringern und die Nutzung von Speicher und Prozessorzeit zu optimieren.
+|Compatibility a|
+* **
+|Flexibility a|
+* *Unterstützung einer modularen Architektur* Nutzen Sie einen modularen Ansatz, der es ermöglicht, neue Funktionen hinzuzufügen, ohne den Hauptcode neu zu schreiben.
+* *Konfiguration über Eigenschaften* Verwenden Sie application.properties oder application.yml zur Konfiguration von Parametern, sodass Einstellungen geändert werden können, ohne den Code zu verändern.
+|Reliability a|
+* *Regelmäßige Datensicherung* Richten Sie ein einfaches System zur Datensicherung ein, um eine Wiederherstellung im Falle von Ausfällen zu ermöglichen.
+* *Testen der Hauptfunktionen* Erstellen Sie einfache Tests (z.B. mit JUnit), um sicherzustellen, dass die Hauptfunktionen wie das Verarbeiten von Wetten und die Berechnung der Ergebnisse stabil arbeiten.
 |===
 
 === Softwarearchitektur
