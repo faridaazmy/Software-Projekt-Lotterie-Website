@@ -88,7 +88,7 @@ image::./models/analysis/components2.png[top-level architecture, 100%, 100%, pdf
 |Performance a|
 * *Vermeidung unnötiger Operationen* Schreiben Sie Code, der keine überflüssigen Operationen ausführt, um die Serverlast zu verringern und die Nutzung von Speicher und Prozessorzeit zu optimieren.
 |Compatibility a|
-* **
+* *Kompatibilität mit gängigen Browsern* Überprüfen Sie die Website auf korrekte Darstellung und Funktionalität in den folgenden gängigen Browsern: Firefox, Google Chrome, Chromium-basierte Browser, Opera, Safari
 |Flexibility a|
 * *Unterstützung einer modularen Architektur* Nutzen Sie einen modularen Ansatz, der es ermöglicht, neue Funktionen hinzuzufügen, ohne den Hauptcode neu zu schreiben.
 * *Konfiguration über Eigenschaften* Verwenden Sie application.properties oder application.yml zur Konfiguration von Parametern, sodass Einstellungen geändert werden können, ohne den Code zu verändern.
