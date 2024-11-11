@@ -1,45 +1,47 @@
 package kickstart.user;
 
-public class Consumer {
+import lombok.Getter;
+
+public abstract class Consumer extends RegisteredUser{
+	@Getter
 	private double balance;
+	@Getter
 	private double payoutAmount;
 
-	public Consumer(RegisteredUser ruser) {
-		// Konstruktor ist noch leer
-	}
+	public Consumer(String username, String password, String email) {
+		super(username, password, email);
+		this.balance = 0.0;
+		this.payoutAmount = 0.0;
 
-	public double getBalance() {
-		// Methode ist noch leer
-		return 0.0;
 	}
 
 	public void submitTip() {
-		// Methode ist noch leer
+
 	}
 
 	public void editTip() {
-		// Methode ist noch leer
+
 	}
 
 	public double getDeposit() {
-		// Methode ist noch leer
+
 		return 0.0;
 	}
 
 	public void addAccount() {
-		// Methode ist noch leer
+
 	}
 
 	public void removeAccount() {
-		// Methode ist noch leer
+
 	}
 
 	public void deposit() {
-		// Methode ist noch leer
+
 	}
 
 	public void withdraw() {
-		// Methode ist noch leer
+
 	}
 }
 

@@ -1,16 +1,24 @@
 package kickstart.user;
 
-public class BettingGroup {
+import java.util.ArrayList;
+import java.util.List;
+
+public class BettingGroup extends Consumer{
+	private List<Customer> members = new ArrayList<>();
+	public BettingGroup(String username, String password, String email){
+		super(username, password, email);
+	}
+
 	public void distributeMemberPassword() {
-		// Methode ist noch leer
+
 	}
 
-	public void warnMember() {
-		// Methode ist noch leer
+	public void warnMember(Customer customer_to_warn) {
+
 	}
 
-	public void removeMember() {
-		// Methode ist noch leer
+	public void removeMember(Customer customer_to_remove) {
+		members.remove(customer_to_remove);
 	}
 }
 
