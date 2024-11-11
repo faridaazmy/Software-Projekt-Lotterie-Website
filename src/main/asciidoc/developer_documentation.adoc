@@ -70,7 +70,10 @@ image::./models/analysis/components2.png[top-level architecture, 100%, 100%, pdf
 [options="header"]
 |=== 
 |Qualitätsziel |Lösungsansatz
-|... |...
+|Maintainability a|
+* *Code-Struktur und Organisation* Schreiben Sie sauberen Code mit verständlichen Variablen- und Funktionsnamen, sodass die Funktionalität leicht nachvollziehbar ist und Änderungen einfach vorgenommen werden können.
+* *Dokumentation* Fügen Sie einfache Kommentare zum Code und/oder eine kurze Dokumentation hinzu, um das Verständnis des geschriebenen Codes zu erleichtern.
+* *Wiederverwendbarkeit* Stellen Sie sicher, dass die Komponenten des Systems von anderen Komponenten oder Systemen wiederverwendet werden können.
 |===
 
 === Softwarearchitektur
