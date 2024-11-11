@@ -497,10 +497,10 @@ image::./models/design/Dialoglandkarte.png[Dialoglandkarte, 100%, 100%, pdfwidth
 === Dialogbeschreibung
 
 [[register_image]]
-image::./images/registrierung.png[register page, 100%, 100%, pdfwidth=100%, title= "Register Seite von {project_name}", align=center]
+image::./images/Gui Mock up/registrierung.PNG[register page, 100%, 100%, pdfwidth=100%, title= "Register Seite von {project_name}", align=center]
 
 [[login_image]]
-image::./images/Login.png[Login page, 100%, 100%, pdfwidth=100%, title= "Login Seite von {project_name}", align=center]
+image::./images/Gui Mock up/login.PNG[Login page, 100%, 100%, pdfwidth=100%, title= "Login Seite von {project_name}", align=center]
 
 [[konto_image]]
 image::./images/Gui Mock up/konto.PNG[konto page, 100%, 100%, pdfwidth=100%, title= "Konto Seite des Nutzers", align=center]
