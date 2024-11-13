@@ -17,6 +17,10 @@ public class ULotto {
 	}
 
 	public int[] getDetails(){
-		return this.details;
+		return details;
+	}
+
+	public int getWinningAmount{
+		if(lotto.getEndDate())
 	}
 }

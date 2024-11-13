@@ -20,10 +20,8 @@ public class USoccerBet {
 			int[] quotas = soccerbet.getQuotas();
 
 			win=quotas[bet]*moneyBet;
-
-			return win;
 		}
 
-		return 0;
+		return win;
 	}
 }
