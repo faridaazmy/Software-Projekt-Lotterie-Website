@@ -1,11 +1,20 @@
 package bet;
 
+import org.salespointframework.catalog.Catalog;
 
-public class BetRepository {
+
+interface BetRepository extends Catalog<Bet> {
+
+	public BetRepository() {
+		super();
+	}
+
 	Bet[] bets = null;
 
 
 	public void addBet(){
+		String url = 
+
 
 	}
 

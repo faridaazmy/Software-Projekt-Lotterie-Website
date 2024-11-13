@@ -1,21 +1,20 @@
 package bet;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public abstract class Bet {
-	private String name = null;
+import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
+
+public abstract class Bet extends Product {
 	private LocalDateTime startDate = null;
 	private LocalDateTime endDate = null;
 
 
-	public Bet(String name, LocalDateTime startDate, LocalDateTime endDate){
-		this.name = name;
+	public Bet(String name, Money price, LocalDateTime startDate, LocalDateTime endDate){
+		super(name, price);
 		this.startDate = startDate;
 		this.endDate = endDate;
-	}
-
-	public String getName(){
-		return name;
 	}
 
 	public LocalDateTime getStartDate(){
