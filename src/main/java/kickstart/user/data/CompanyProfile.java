@@ -1,6 +1,6 @@
-package kickstart.user;
+package kickstart.user.data;
 
-public class CompanyProfile extends RegisteredUser{
+public class CompanyProfile extends UserForm {
 
 	private Role role;
 

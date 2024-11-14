@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html(title=#{register.title})}">
+<head>
+</head>
+<body>
+<section layout:fragment="content">
+    <form method="post" role="form" class="ui form" id="form" th:action="@{/register}" th:object="${userForm}">
+
+        <h3 class="ui dividing header" th:text="#{register.userdata}">Nutzerdaten</h3>
+
+        <div class="ui negative message" th:if="${#fields.hasErrors('*')}">
+            <p>Einige Angaben sind nicht korrekt.</p>
+        </div>
+
+        <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required"/><br/>
+            <div class="ui negative message" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">
+                <p>Der Name darf nicht leer sein.</p>
+            </div>
+        </div>
+
+        <div class="field">
+            <label th:text="#{register.password}" for="password">Passwort</label>
+            <input id="password" name="password" th:field="*{password}" th:errorclass="fieldError" type="password"
+                   required="required"/><br/>
+            <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Das Passwort darf
+                nicht leer sein.</p>
+        </div>
+
+        <p>Passwort muss mindestens 8 Zeichen lang sein. Außerdem muss es eine Ziffer und ein Sonderzeichen (! ? . + $ , : ;)  enthalten.</p>
+
+        <div class="field">
+            <label th:text="#{register.email}" for="email">Email</label>
+            <input id="email" name="email" th:field="*{email}" th:errorclass="fieldError" type="text"
+                   required="required"/><br/>
+            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Die email darf
+                nicht leer sein.</p>
+        </div>
+
+
+        <select th:field="*{role}">
+            <option th:value="'CUSTOMER'" th:text="Kunde"></option>
+            <option th:value="'BETTING_GROUP'" th:text="Wettgemeinschaft"></option>
+        </select>
+
+        <!--<select>
+            <option value="CUSTOMER">Kunde</option>
+            <option value="banana">BettingGroup</option>
+            <option value="orange">Admin</option>
+            <option value="pear">Mitarbeiter</option>
+        </select>-->
+
+
+
+
+        <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>
+
+    </form>
+</section>
+
+</body>
+</html>

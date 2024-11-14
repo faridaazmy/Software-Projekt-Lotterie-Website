@@ -1,10 +1,19 @@
-package kickstart.user;
+package kickstart.user.data;
+
+import jakarta.persistence.ManyToMany;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class BettingGroup extends Consumer{
+//@Entity
+public class BettingGroup extends Consumer {
+
+	@ManyToMany
 	private List<Customer> members = new ArrayList<>();
+
+	public BettingGroup(){
+		super();
+	}
 	public BettingGroup(String username, String password, String email){
 		super(username, password, email);
 	}
