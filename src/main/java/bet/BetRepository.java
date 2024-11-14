@@ -3,7 +3,7 @@ package bet;
 import org.salespointframework.catalog.Catalog;
 
 
-interface BetRepository extends Catalog<Bet> {
+abstract class BetRepository implements Catalog<Bet> {
 
 	public BetRepository() {
 		super();

@@ -14,6 +14,8 @@ public class Lotto extends Bet {
 		this.jackpot = jackpot;
 	}
 
+
+
 	public Money getJackpot(){
 		return jackpot;
 	}
