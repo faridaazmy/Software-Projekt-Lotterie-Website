@@ -1,13 +1,17 @@
 package bet;
 
+import org.javamoney.moneta.Money;
+
 public class ULotto {
 
 	private int[] details = null;
 	private Lotto lotto = null;
+	private String UserID = null;
 
 
-	public ULotto(Lotto lotto, int[] details) {
+	public ULotto(Lotto lotto, int[] details, String UserID) {
 		this.lotto = lotto;
+		this.UserID = UserID;
 		if (details == null) {
 			this.details = new int[]{(int) (Math.random() * 50), (int) (Math.random() * 50), (int) (Math.random() * 50), (int) (Math.random() * 50), (int) (Math.random() * 50), (int) (Math.random() * 50), (int) (Math.random() * 10)};
 		}
@@ -20,7 +24,7 @@ public class ULotto {
 		return details;
 	}
 
-	public int getWinningAmount(){
-		return 1;
+	public void win(Money winAmount){
+		//apply money to user
 	}
 }

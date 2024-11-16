@@ -4,6 +4,8 @@ import org.javamoney.moneta.Money;
 
 import javax.swing.*;
 import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.HashMap;
 
 public class SoccerBet extends Bet {
 	private String id;
@@ -15,6 +17,8 @@ public class SoccerBet extends Bet {
 	private String commenceTime =null; //ISO8601 Form | für Datum anzeigen -> Date.from(Instant.parse(commence_time))
 	private String sportKey =null;
 	int result;
+	HashMap<String,USoccerBet> USoccerMap = new HashMap<>();
+	double[] quotas;
 
 	public SoccerBet(String id, String homeTeam, String awayTeam, double homeTeamPrice, double awayTeamPrice, double drawPrice, String commenceTime, String sportKey){
 		this.id = id;
@@ -25,6 +29,21 @@ public class SoccerBet extends Bet {
 		this.drawPrice = drawPrice;
 		this.commenceTime = commenceTime;
 		this.sportKey = sportKey;
+		this.quotas = new double[]{homeTeamPrice, drawPrice, awayTeamPrice};
+	}
+
+	public void ended(int[] lotteryDrawing){
+		setActive(false);
+		for (String UserID:USoccerMap.keySet()){
+			USoccerBet soccerbet = USoccerMap.get(UserID);
+			if (soccerbet.bet==result){
+				soccerbet.win(quotas[soccerbet.bet]*soccerbet.moneyBet.getNumberStripped());
+			}
+		}
+	}
+
+	public double[] getQuotas(){
+		return quotas;
 	}
 
 	public int getResult(){return result;}

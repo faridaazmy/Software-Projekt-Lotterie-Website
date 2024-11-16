@@ -1,21 +1,22 @@
 package bet;
 
+import org.javamoney.moneta.Money;
+
 import java.time.LocalDateTime;
 
 public class USoccerBet {
-	int moneyBet = 0;
+	Money moneyBet = null;
 	SoccerBet soccerbet = null;
 	int bet;
 	int win=0;
 
-	public USoccerBet(int moneyBet, SoccerBet soccerbet, int bet) {
+	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet) {
 		this.soccerbet = soccerbet;
 		this.moneyBet = moneyBet;
 		this.bet = bet;
 	}
 
-	public int getWinningAmount() {
-
-		return win;
+	public void win(Money winAmount) {
+		//apply user winAmount
 	}
 }
