@@ -3,7 +3,10 @@ package bet;
 import org.javamoney.moneta.Money;
 
 import javax.swing.*;
+import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.HashMap;
 
@@ -15,12 +18,14 @@ public class SoccerBet extends Bet {
 	private double awayTeamPrice;
 	private double drawPrice;
 	private String commenceTime =null; //ISO8601 Form | für Datum anzeigen -> Date.from(Instant.parse(commence_time))
+	private LocalDateTime localCommenceTime;
 	private String sportKey =null;
 	int result;
 	HashMap<String,USoccerBet> USoccerMap = new HashMap<>();
 	double[] quotas;
 
 	public SoccerBet(String id, String homeTeam, String awayTeam, double homeTeamPrice, double awayTeamPrice, double drawPrice, String commenceTime, String sportKey){
+		super(homeTeam+" vs "+ awayTeam, null, LocalDateTime.parse(commenceTime));
 		this.id = id;
 		this.homeTeam = homeTeam;
 		this.awayTeam = awayTeam;
@@ -37,7 +42,7 @@ public class SoccerBet extends Bet {
 		for (String UserID:USoccerMap.keySet()){
 			USoccerBet soccerbet = USoccerMap.get(UserID);
 			if (soccerbet.bet==result){
-				soccerbet.win(quotas[soccerbet.bet]*soccerbet.moneyBet.getNumberStripped());
+				soccerbet.win(soccerbet.moneyBet.multiply(quotas[soccerbet.bet]));
 			}
 		}
 	}

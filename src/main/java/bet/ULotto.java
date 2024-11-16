@@ -2,6 +2,8 @@ package bet;
 
 import org.javamoney.moneta.Money;
 
+import javax.money.MonetaryAmount;
+
 public class ULotto {
 
 	private int[] details = null;
@@ -24,7 +26,7 @@ public class ULotto {
 		return details;
 	}
 
-	public void win(Money winAmount){
+	public void win(MonetaryAmount winAmount){
 		//apply money to user
 	}
 }

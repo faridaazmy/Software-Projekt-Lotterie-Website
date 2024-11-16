@@ -37,6 +37,7 @@ abstract class BetRepository implements Catalog<Bet> {
 	public void updateBet() throws IOException {
 		getSoccerBets();
 
+
 	}
 
 	public static JSONArray stream(URL url) throws IOException {
