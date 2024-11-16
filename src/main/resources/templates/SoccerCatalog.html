@@ -1,10 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/resources/css/style.css">
+    <title>Sports Betting</title>
 </head>
 <body>
+<div class="header">
+    HEADER
+    <h3 th:text="${zeitstempel}"></h3>
+</div>
 
+<div class="content">
+    <div class="date-selection">
+        <div class="date-box selected">HEUTE</div>
+        <div class="date-box">13.Nov</div>
+        <div class="date-box">14.Nov</div>
+        <div class="date-box"></div>
+        <div class="date-box"></div>
+    </div>
+
+    <div class="league-title">Welche Liga/Sportart</div>
+
+    <div class="table">
+        <div class="table-row">
+            <div class="column">TEAM 1 vs TEAM 2<br><span>Spielzeit</span></div>
+            <div class="column">
+                <label>
+                    <input class="column amount" type="text" placeholder="amount">
+                </label>
+            </div>
+            <div class="column" style="font-weight: bold">mögl. Gewinn</div>
+            <div class="column button bet">
+                <button class="button bet">1.12</button>
+                <button class="button bet">1.12</button>
+                <button class="button bet">1.12</button>
+            </div>
+        </div>
+        <div class="table-row">
+            <div class="column" th:text="${repo.getID()}">TEAM 1 vs TEAM 2<br><span>Spielzeit</span></div>
+            <div class="column">
+                <label>
+                    <input class="column amount" type="text" placeholder="amount">
+                </label>
+            </div>
+            <div class="column" style="font-weight: bold">mögl. Gewinn</div>
+            <div class="column button bet">
+                <button class="button bet">1.12</button>
+                <button class="button bet">1.12</button>
+                <button class="button bet">1.12</button>
+            </div>
+        </div>
+        <div class="table-row">
+            <div class="column" th:text="${repo.getID()}">TEAM 1 vs TEAM 2<br><span>Spielzeit</span></div>
+            <div class="column">
+                <label>
+                    <input class="column amount" type="text" placeholder="amount">
+                </label>
+            </div>
+            <div class="column" style="font-weight: bold">mögl. Gewinn</div>
+            <div class="column button bet">
+                <button class="button bet">1.12</button>
+                <button class="button bet">1.12</button>
+                <button class="button bet">1.12</button>
+            </div>
+        </div>
+        <div class="table-row">
+            <div class="column" th:text="${repo.getID()}">TEAM 1 vs TEAM 2<br><span>Spielzeit</span></div>
+            <div class="column">
+                <label>
+                    <input class="column amount" type="text" placeholder="amount">
+                </label>
+            </div>
+            <div class="column" style="font-weight: bold">mögl. Gewinn</div>
+            <div class="column button bet">
+                <button class="button bet">1.12</button>
+                <button class="button bet">1.12</button>
+                <button class="button bet">1.12</button>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>

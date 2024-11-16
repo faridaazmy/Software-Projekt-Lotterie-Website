@@ -16,12 +16,6 @@ public class USoccerBet {
 
 	public int getWinningAmount() {
 
-		if(bet==soccerbet.getResult()){
-			int[] quotas = soccerbet.getQuotas();
-
-			win=quotas[bet]*moneyBet;
-		}
-
 		return win;
 	}
 }

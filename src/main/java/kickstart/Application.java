@@ -15,6 +15,7 @@
  */
 package kickstart;
 
+import kickstart.bet.SoccerCatalogController;
 import org.salespointframework.EnableSalespoint;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
@@ -35,7 +36,6 @@ public class Application {
 	 * @param args application arguments
 	 */
 	public static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
 	}
 
 	@Configuration

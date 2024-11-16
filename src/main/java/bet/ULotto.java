@@ -20,7 +20,7 @@ public class ULotto {
 		return details;
 	}
 
-	public int getWinningAmount{
-		if(lotto.getEndDate())
+	public int getWinningAmount(){
+		return 1;
 	}
 }

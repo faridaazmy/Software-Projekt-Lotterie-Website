@@ -17,11 +17,17 @@ public abstract class Bet extends Product {
 		this.endDate = endDate;
 	}
 
+	public Bet() {
+
+	}
+
 	public LocalDateTime getStartDate(){
 		return startDate;
 	}
+
 	public LocalDateTime getEndDate(){
 		return endDate;
 	}
+
 }
 
