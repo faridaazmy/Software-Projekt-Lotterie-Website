@@ -141,3 +141,21 @@
         font-weight: bold;
         color: white;
     }
+
+    button.checkout{
+        background-image: url("cart.svg");
+        background-color: transparent;
+        fill: #7c2af9;
+        width: 45px;
+        position: relative;
+        height: 45px;
+        align-content: center;
+    }
+
+    button.checkout:hover{
+        background-image: url("cart.svg");
+        background-color: transparent;
+        fill: #a163ff;
+        font-weight: bold;
+        color: white;
+    }
