@@ -15,26 +15,30 @@
  */
 package kickstart;
 
+import bet.BetRepository;
+import bet.SoccerBet;
 import org.salespointframework.EnableSalespoint;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.diagnostics.analyzer.BeanNotOfRequiredTypeFailureAnalyzer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
 import org.springframework.security.web.SecurityFilterChain;
 
+import java.io.IOException;
+
 /**
  * The main application class.
  */
 @EnableSalespoint
 public class Application {
-
 	/**
 	 * The main application method
 	 *
 	 * @param args application arguments
 	 */
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		SpringApplication.run(Application.class, args);
 	}
 

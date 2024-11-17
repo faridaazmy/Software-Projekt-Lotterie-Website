@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 
-public abstract class BetRepository implements Catalog<Bet> {
+public class BetRepository {
 	List<Bet> bets = new ArrayList<>();
 
 	public BetRepository() {
@@ -56,7 +56,7 @@ public abstract class BetRepository implements Catalog<Bet> {
 
 	}
 
-	public static JSONArray stream(URL url) throws IOException {
+	public JSONArray stream(URL url) throws IOException {
 		try (InputStream input = url.openStream()) {
 			InputStreamReader isr = new InputStreamReader(input);
 			BufferedReader reader = new BufferedReader(isr);

@@ -25,7 +25,7 @@ public class SoccerBet extends Bet {
 	double[] quotas;
 
 	public SoccerBet(String id, String homeTeam, String awayTeam, double homeTeamPrice, double awayTeamPrice, double drawPrice, String commenceTime, String sportKey){
-		super(homeTeam+" vs "+ awayTeam, null, LocalDateTime.parse(commenceTime));
+		super(id, Money.of(1.5, "EUR"), null);
 		this.id = id;
 		this.homeTeam = homeTeam;
 		this.awayTeam = awayTeam;
