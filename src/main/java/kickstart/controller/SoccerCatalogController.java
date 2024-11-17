@@ -20,8 +20,11 @@ public class SoccerCatalogController{
 	private static final String ATTRIBUTE_TITLE = "title";
 
 	@GetMapping("/")
-	public String soccerCatalog(Model model) {
-		//model.addAttribute("bets", bets);
+	public String soccerCatalog(Model model) throws IOException {
+		BetRepository betrepo = new BetRepository();
+		betrepo.updateBet();
+		List<Bet> bets = betrepo.getBets();
+		model.addAttribute("bets", bets);
 		model.addAttribute("title", "Fußball");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;
