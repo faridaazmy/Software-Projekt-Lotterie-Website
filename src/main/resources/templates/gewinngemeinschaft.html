@@ -36,10 +36,24 @@
             padding: 20px;
             margin-right: 20px;
             width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
         }
         .bet-info p {
             margin: 5px 0;
+            font-size: 18px;
+        }
+        .bet-info .amount-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .bet-info .amount-row p {
+            margin: 0;
             font-size: 18px;
         }
         .bet-info p.amount {
@@ -68,7 +82,7 @@
 <h1>Gewinngemeinschaft</h1>
 
 <div class="container">
-    <!-- Bet Tip Section -->
+
     <div class="tip-section">
         <p>Abgegebener Tipp:</p>
         <p>Borussia Dortmund : RB Leipzig</p>
@@ -76,18 +90,20 @@
         <p>Heim Gewinnt</p>
     </div>
 
-    <!-- Bet Information -->
+
     <div class="bet-section">
         <div class="bet-info">
             <p>Wetteinsatz × 1,70</p>
             <p>Gesetzte Wette:</p>
             <p class="amount">5€</p>
-            <p>8,50€</p>
-            <p>Möglicher Gewinn</p>
+            <div class="amount-row">
+                <p>Möglicher Gewinn:</p>
+                <p class="amount">8,50€</p>
+            </div>
         </div>
     </div>
 
-    <!-- New Bet Section -->
+
     <div class="new-bet-section">
         <p>Neue Wette:</p>
         <input type="text" placeholder="€">
