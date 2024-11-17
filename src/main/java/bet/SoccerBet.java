@@ -79,4 +79,8 @@ public class SoccerBet extends Bet {
 	public String getCommenceTime() {
 		return commenceTime;
 	}
+
+	public String getSportKey() {
+		return sportKey;
+	}
 }

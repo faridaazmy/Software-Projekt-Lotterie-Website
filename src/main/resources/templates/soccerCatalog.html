@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
-    <title th:text="#{soccerCatalog.title}">Sport Betting</title>
+    <title th:text="@{title}">Sport Betting</title>
 </head>
 <body>
 <div class="header">
@@ -13,17 +13,17 @@
 <div class="content">
     <div class="date-selection">
         <div class="date-box selected" th:text="#{soccerCatalog.today}">HEUTE</div>
-        <div class="date-box" th:text="${#temporals.format(time, 'dd.MM')}"></div>
         <div class="date-box" th:text="${#temporals.format(time.plusDays(1), 'dd.MM')}"></div>
         <div class="date-box" th:text="${#temporals.format(time.plusDays(2), 'dd.MM')}"></div>
         <div class="date-box" th:text="${#temporals.format(time.plusDays(3), 'dd.MM')}"></div>
+        <div class="date-box" th:text="${#temporals.format(time.plusDays(4), 'dd.MM')}"></div>
     </div>
 
-    <h1 class="league-title">Welche Liga/Sportart</h1>
+    <h1 class="league-title" th:text="${title}">Welche Liga/Sportart</h1>
 
     <div class="table">
-        <div class="table-row">
-            <div class="column">TEAM 1 vs TEAM 2<br><span>Spielzeit</span></div>
+        <div class="table-row" th:each="bet : ${bets}">
+            <div class="column" th:text="${bet.getHomeTeam} + ' vs. ' + ${bet.getAwayTeam}">Team vs TEAM 2<br><span>Spielzeit</span></div>
             <div class="column">
                 <label>
                     <input class="column amount" type="text" placeholder="amount">
@@ -34,9 +34,6 @@
                 <button class="button bet">1.12</button>
                 <button class="button bet">1.12</button>
                 <button class="button bet">1.12</button>
-            </div>
-            <div>
-                <button class="button checkout"></button>
             </div>
         </div>
     </div>

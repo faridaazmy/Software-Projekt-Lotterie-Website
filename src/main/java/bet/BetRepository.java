@@ -9,21 +9,37 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
-abstract class BetRepository implements Catalog<Bet> {
+public abstract class BetRepository implements Catalog<Bet> {
+	List<Bet> bets = new ArrayList<>();
 
 	public BetRepository() {
 		super();
 	}
 
-	List<Bet> bets;
 
 
 	public void addBet(Bet bet){
 		bets.add(bet);
+	}
+
+	public List<Bet> filterBetsByString (String searchString) {
+		if (bets == null || searchString == null || searchString.isEmpty()) {
+			return List.of(); // Return empty list if input is null or search string is empty
+		}
+		List<SoccerBet> sport = new ArrayList<>();
+		for (Bet bet : bets) {
+			if(bet instanceof SoccerBet){
+				sport.add((SoccerBet) bet);
+			}
+		}
+		return sport.stream()
+			.filter(bet -> bet.getSportKey().contains(searchString)).collect(Collectors.toList());
 	}
 
 	public void removeBet(Bet bet){
