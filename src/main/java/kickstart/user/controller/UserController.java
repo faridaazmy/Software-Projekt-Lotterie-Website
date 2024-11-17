@@ -1,40 +1,45 @@
 package kickstart.user.controller;
 
 import jakarta.validation.Valid;
-import kickstart.user.data.Customer;
+import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
+import kickstart.user.service.BettingGroupService;
+import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.validation.Errors;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @AllArgsConstructor
 @Controller
 public class UserController {
 
 	private final UserService userService;
+	private final BettingGroupService bettingGroupService;
+	private final CustomerService customerService;
 
-	/*@GetMapping(path="/")
+	@GetMapping(path="/test")
 	public String getIndex() {
-		System.out.println(SecurityContextHolder.getContext().getAuthentication().getName());
+
+		System.out.println(SecurityContextHolder.getContext().getAuthentication().getPrincipal());
 		return "welcome";
 	}
 
-	 */
 
 	@GetMapping(path = "/login")
-	public String login() {
+	public String loginPage() {
 		return "login";
 	}
 
 	@GetMapping(path="/register")
-	public String register(Model model) {
+	public String registerPage(Model model) {
 
 		UserForm user = new UserForm();
 		model.addAttribute("userForm", user);
@@ -43,24 +48,45 @@ public class UserController {
 	}
 
 	@PostMapping("/register")
-	public String registerNew(@Valid @ModelAttribute("userForm") UserForm userForm, Errors result) {
+	public String register(@Valid @ModelAttribute("userForm") UserForm userForm, Errors result) {
 
-		System.out.println(userForm);
+		UserAccount userAccount = userService.createUser(userForm);
 
-		System.out.println(userService.createUser(userForm));
+
+		switch (userForm.getRole()){
+			case Role.CUSTOMER:
+				customerService.createCustomer(userAccount);
+				break;
+			case Role.BETTING_GROUP:
+				bettingGroupService.createBettingGroup(userAccount);
+				break;
+			default:
+				return "register";
+		}
 
 		if (result.hasErrors()) {
 			return "register";
 		}
 
-		return "redirect:/";
+		return "redirect:/konto";
 	}
 
+	@GetMapping("/konto")
+	public String kontoPage(){
+		return "kontoPage";
+	}
+
+	@GetMapping("/gewinngemeinschaft")
+	public String gewinngemeinschaft(){
+		return "gewinngemeinschaft";
+	}
 
 	@PutMapping("/user")
 	public String updateUser(@Valid UserForm form, Errors result) {
 		return "/";
 	}
+
+
 
 //	public static Optional<Customer> findCustomerBySession(UserAccount userAccount, CustomerRepository customerRepository) {
 //		return customerRepository.findByUserAccount(userAccount);

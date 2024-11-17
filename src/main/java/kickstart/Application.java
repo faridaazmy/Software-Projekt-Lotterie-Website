@@ -34,7 +34,8 @@ import org.springframework.security.web.SecurityFilterChain;
  * The main application class.
  */
 @EnableSalespoint
-@EnableJpaRepositories
+@EnableJpaRepositories(basePackages = {"org.salespointframework", "kickstart"})
+//@EnableJpaRepositories
 public class Application {
 
 	/**

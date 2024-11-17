@@ -2,6 +2,7 @@ package kickstart.user.data;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import lombok.NoArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
 
@@ -11,14 +12,15 @@ import java.util.Set;
 @NoArgsConstructor
 @Entity
 public class BettingGroup extends Consumer {
-	@ManyToMany
-	private Set<Customer> members = new HashSet<>();
+
+	@OneToMany
+	private Set<CustomerToBettingGroup> members = new HashSet<>();
 
 	public BettingGroup(UserAccount userAccount) {
 		super(userAccount);
 	}
 
-	public Set<Customer> getMembers(){
+	public Set<CustomerToBettingGroup> getMembers(){
 		return members == null ? new HashSet<>() : members;
 	}
 
@@ -26,12 +28,22 @@ public class BettingGroup extends Consumer {
 
 	}
 
-	public void warnMember(Customer customer_to_warn) {
-
+	public void warnMember(Customer customerToWarn) {
+		for (CustomerToBettingGroup customerToBettingGroup : members) {
+			if (customerToBettingGroup.getCustomer().getID().equals(customerToWarn.getID())) {
+				customerToBettingGroup.warnMember();
+				break;
+			}
+		}
 	}
 
-	public void removeMember(Customer customer_to_remove) {
-		members.remove(customer_to_remove);
+	public void removeMember(Customer customerToRemove) {
+		for (CustomerToBettingGroup customerToBettingGroup : members) {
+			if (customerToBettingGroup.getCustomer().getID().equals(customerToRemove.getID())) {
+//				customerToBettingGroup.removeMember();
+				break;
+			}
+		}
 	}
 }
 

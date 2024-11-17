@@ -8,7 +8,6 @@ import lombok.Setter;
 
 @Entity
 @NoArgsConstructor
-@AllArgsConstructor
 @Getter
 @Setter
 @IdClass(CustomerBettingGroupID.class)
@@ -22,9 +21,27 @@ public class CustomerToBettingGroup {
 	@ManyToOne
 	@JoinColumn(name="bettingGroup_id", referencedColumnName = "id")
 	private BettingGroup bettingGroup;
-	private int warnings;
+	private int warnings = 0;
 	private String memberPassword;
 
+	public CustomerToBettingGroup(Customer customer, BettingGroup bettingGroup) {
+		this.memberPassword = ""+((int)(Math.random() * 8032 + 1000));
+		this.customer = customer;
+		this.bettingGroup = bettingGroup;
+	}
+
+	public void warnMember(){
+		this.warnings++;
+		/*if (this.warnings>=10){
+		this.bettingGroup.removeMember(customer);
+		}*/
+	}
+
+	/*public void removeMember(){
+	this.customer ==null;
+	}
+
+	 */
 
 }
 

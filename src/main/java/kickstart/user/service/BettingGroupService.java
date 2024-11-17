@@ -6,6 +6,8 @@ import kickstart.user.repository.BettingGroupRepository;
 import kickstart.user.repository.CustomerRepository;
 import lombok.AllArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,11 +16,16 @@ public class BettingGroupService {
 
 	private final BettingGroupRepository bettingGroupRepository;
 	private final CustomerRepository customerRepository;
+	private final UserAccountManagement userAccountManagement;
 
 	public void removeMembers(String bettingGroupEmail, UserAccount userAccount) {
-		BettingGroup bettingGroup = bettingGroupRepository.findByEmail(bettingGroupEmail);
+		BettingGroup bettingGroup = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(bettingGroupEmail).get());
 		Customer customer = customerRepository.findByUserAccount(userAccount);
 		bettingGroup.removeMember(customer);
 		bettingGroupRepository.save(bettingGroup);
+	}
+
+	public void createBettingGroup(UserAccount userAccount) {
+
 	}
 }
