@@ -15,6 +15,7 @@
  */
 package kickstart;
 
+import kickstart.user.data.UserForm;
 import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
 import org.salespointframework.EnableSalespoint;
@@ -22,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
@@ -32,16 +34,28 @@ import org.springframework.security.web.SecurityFilterChain;
  * The main application class.
  */
 @EnableSalespoint
+@EnableJpaRepositories
 public class Application {
 
 	/**
 	 * The main application method
-	 * 
+	 *
 	 * @param args application arguments
 	 */
+
+//	@Autowired
+//	private UserService userService;
+
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
+//		new Application().init();
 	}
+
+//	public void init(){
+//		userService.createUser(new UserForm("Hans", "123", "hans@gmail.com"));
+//		userService.createUser(new UserForm("Franz", "123", "franz@gmail.com"));
+//		userService.createUser(new UserForm("Kranz", "123", "kranz@gmail.com"));
+//	}
 
 	@Configuration
 	@AllArgsConstructor
@@ -61,5 +75,7 @@ public class Application {
 					.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
 					.build();
 		}
+
+
 	}
 }

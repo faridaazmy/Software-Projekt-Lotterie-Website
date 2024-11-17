@@ -1,21 +1,25 @@
 package kickstart.user.data;
 
+import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
+import lombok.NoArgsConstructor;
+import org.salespointframework.useraccount.UserAccount;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
-//@Entity
+@NoArgsConstructor
+@Entity
 public class BettingGroup extends Consumer {
-
 	@ManyToMany
-	private List<Customer> members = new ArrayList<>();
+	private Set<Customer> members = new HashSet<>();
 
-	public BettingGroup(){
-		super();
+	public BettingGroup(UserAccount userAccount) {
+		super(userAccount);
 	}
-	public BettingGroup(String username, String password, String email){
-		super(username, password, email);
+
+	public Set<Customer> getMembers(){
+		return members == null ? new HashSet<>() : members;
 	}
 
 	public void distributeMemberPassword() {

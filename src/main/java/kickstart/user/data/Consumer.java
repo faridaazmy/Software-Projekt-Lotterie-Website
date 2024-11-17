@@ -1,25 +1,35 @@
 package kickstart.user.data;
 
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.OneToOne;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.salespointframework.useraccount.UserAccount;
 
 
+@NoArgsConstructor
+@AllArgsConstructor
 @Getter
-public abstract class Consumer extends RegisteredUser {
-	private double balance;
-	private double payoutAmount;
+@MappedSuperclass
+public abstract class Consumer {
+	private double balance = 0.0;
+	private double payoutAmount = 0.0;
 
-	public Consumer(){
-		super();
+	@Id
+	@GeneratedValue
+	private Long ID;
+
+	@Setter
+	@OneToOne
+	private UserAccount userAccount;
+
+	public Consumer(UserAccount userAccount) {
+		this.userAccount = userAccount;
 	}
-
-	public Consumer(String username, String password, String email) {
-		super(username, password, email);
-		this.balance = 0.0;
-		this.payoutAmount = 0.0;
-
-	}
-
-
 
 	public void deposit(double balance) {
 		this.balance += balance;

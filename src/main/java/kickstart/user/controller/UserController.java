@@ -1,9 +1,13 @@
 package kickstart.user.controller;
 
 import jakarta.validation.Valid;
+import kickstart.user.data.Customer;
 import kickstart.user.data.UserForm;
 import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
+import org.salespointframework.useraccount.UserAccount;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -15,6 +19,14 @@ import org.springframework.web.bind.annotation.*;
 public class UserController {
 
 	private final UserService userService;
+
+	/*@GetMapping(path="/")
+	public String getIndex() {
+		System.out.println(SecurityContextHolder.getContext().getAuthentication().getName());
+		return "welcome";
+	}
+
+	 */
 
 	@GetMapping(path = "/login")
 	public String login() {
@@ -50,4 +62,8 @@ public class UserController {
 		return "/";
 	}
 
+//	public static Optional<Customer> findCustomerBySession(UserAccount userAccount, CustomerRepository customerRepository) {
+//		return customerRepository.findByUserAccount(userAccount);
+//	}
 }
+

@@ -2,30 +2,28 @@ package kickstart.user.data;
 
 import jakarta.persistence.*;
 import lombok.NoArgsConstructor;
+import org.salespointframework.useraccount.UserAccount;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
-//@Entity
+@NoArgsConstructor
+@Entity
 public class Customer extends Consumer {
 
-	@ManyToMany
-	@JoinTable(
-		name="group_members",
-		joinColumns = @JoinColumn(name="customer_id"),
-		inverseJoinColumns = @JoinColumn(name="betting_group_id")
-	)
-	private List<BettingGroup> community;
+	 @OneToMany
+	private Set<CustomerToBettingGroup> groups = new HashSet<>();
 
-	public Customer(){
-		super();
-	}
-	public Customer(String username, String password, String email){
-		super(username, password, email);
+
+	public Customer(UserAccount userAccount) {
+		super(userAccount);
 	}
 
-	public void addBettingGroup(BettingGroup group) {
-		community.add(group);
+	public void addBettingGroup(BettingGroup groups) {
+		if(groups == null) {
+			groups = new HashSet<>();
+		}
+		groups.add();
 	}
 
 	public void changeGroupPortion(BettingGroup group, double newPortion) {
