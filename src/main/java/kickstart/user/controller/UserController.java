@@ -72,7 +72,8 @@ public class UserController {
 	}
 
 	@GetMapping("/konto")
-	public String kontoPage(){
+	public String kontoPage(Model model){
+		model.addAttribute("userName", "Kevin");
 		return "kontoPage";
 	}
 

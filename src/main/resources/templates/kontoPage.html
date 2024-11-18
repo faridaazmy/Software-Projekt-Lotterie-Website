@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
 <html lang="de">
 <head>
     <meta charset="UTF-8">
@@ -76,7 +77,8 @@
         <button><strong>Gewinngemeinschaft</strong></button>
         </a>
         <p>Benutzer Name:</p>
-        <input type="text" value="Kevin" readonly>
+        <h1 th:text="${userName}"
+        <!--<input type="text" value="Kevin" readonly>-->
         <p>E-Mail-Adresse:</p>
         <input type="email" value="Kevin@gmail.com" readonly>
     </div>

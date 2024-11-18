@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,41 +19,17 @@
             border-top: 1px solid #000;
             padding-top: 20px;
         }
-        .tip-section, .bet-section {
-            display: flex;
+        .bet-section {
             margin-bottom: 20px;
-            align-items: center;
-        }
-        .tip-section p, .bet-section p {
-            margin: 0;
-            padding: 10px;
-            border: 1px solid #000;
-            flex: 1;
-            text-align: center;
         }
         .bet-info {
             border: 1px solid #000;
             padding: 20px;
-            margin-right: 20px;
-            width: 200px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            margin-bottom: 20px;
             text-align: center;
         }
         .bet-info p {
             margin: 5px 0;
-            font-size: 18px;
-        }
-        .bet-info .amount-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            margin-top: 10px;
-        }
-        .bet-info .amount-row p {
-            margin: 0;
             font-size: 18px;
         }
         .bet-info p.amount {
@@ -75,6 +51,27 @@
             border: 1px solid #000;
             cursor: pointer;
         }
+
+
+        .tip-section {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 10px 0;
+            border-bottom: 2px solid #000;
+        }
+        .tip-section p {
+            margin: 0;
+            font-size: 18px;
+        }
+        .tip-section .team-name {
+            flex: 1;
+            text-align: center;
+        }
+        .tip-section .match-info {
+            flex: 1;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -90,27 +87,28 @@
         <p>Heim Gewinnt</p>
     </div>
 
+<div class="container">
 
     <div class="bet-section">
         <div class="bet-info">
             <p>Wetteinsatz × 1,70</p>
             <p>Gesetzte Wette:</p>
-            <p class="amount">5€</p>
-            <div class="amount-row">
-                <p>Möglicher Gewinn:</p>
-                <p class="amount">8,50€</p>
-            </div>
+            <p class="amount" th:text="${betAmount != null ? betAmount : 0} + '€'">0€</p>
+            <p>Möglicher Gewinn:</p>
+            <p class="amount" th:text="${possibleWin != null ? possibleWin : 0} + '€'">0€</p>
         </div>
     </div>
 
-
     <div class="new-bet-section">
-        <p>Neue Wette:</p>
-        <input type="text" placeholder="€">
-        <br>
-        <button>Bestätigen</button>
+        <form action="/gewinngemeinschaft" method="post">
+            <p>Neue Wette:</p>
+            <input type="text" name="betAmount" placeholder="Wetteinsatz (€)">
+            <br>
+            <button type="submit">Bestätigen</button>
+        </form>
     </div>
 </div>
 
 </body>
 </html>
+
