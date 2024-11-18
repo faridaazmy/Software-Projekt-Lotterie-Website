@@ -1,9 +1,7 @@
 package Bank;
 
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -30,10 +28,11 @@ public class TransferController {
 
 	}
 
-	@PostMapping
-	public Transfer[] transferHistoryList() {
+	@GetMapping("/transfer-history")
+	public String showTransferHistory(Model model) {
 		Transfer[] transfers = CompanyAccount.getTransferHistoryByConsumer();
 		Arrays.sort(transfers, (t1, t2) -> t2.getDate().compareTo(t1.getDate()));
-		return transfers;
+		model.addAttribute("transferArray", transfers);
+		return "transfer-history"; // Name of the Thymeleaf template (transfer-history.html)
 	}
 }

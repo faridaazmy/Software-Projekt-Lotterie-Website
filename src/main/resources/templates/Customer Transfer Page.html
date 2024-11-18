@@ -20,63 +20,66 @@
         }
     </style>
 </head>
-<body>
-<h1> Customer Transfer</h1>
-<table class="ui celled table">
-    <thead>
-    <tr>
-        <th>Customer info</th>
-        <th>Balance Manager</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td>Username: Michael48
-            E-mail:Michael@mail.com
-            Balance: € 49,31
-        </td>
+    <body>
+    <h1> Customer Transfer</h1>
 
+    <table class="ui celled table">
+        <thead>
         <tr>
-            <table class="ui celled table">
-                <thead>
-                    <tr>
-                        <td>Add to Balance</td>
-                    </tr>
-                </thead>
-
-            <tbody>
+            <th>Customer info</th>
+            <th>Balance Manager</th>
+        </tr>
+        </thead>
+        <tbody>
             <tr>
-                <td>Amount</td>
-                <td>----</td>
-                <td>Enter</td>
+                <td>Username: Michael48<br>
+                    E-mail:Michael@mail.com<br>
+                    Balance: € 49,31
+                </td>
+                <td>
+                    <table class="ui celled table"  style="width: 100%;">
+                        <thead>
+                        <tr>
+                            <td colspan="3">Deduct from Balance</td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Amount</td>
+                            <td>----</td>
+                            <td>Enter</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2> Transfer History </h2>
+
+
+        <table class="ui celled table">
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Amount</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="transfer : ${transferArray}">
+                <td th:text="${transfer.date}"></td>
+                <td th:text="${transfer.details}"></td>
+                <td th:text="${transfer.amount}"></td>
+            </tr>
+            <tr>
+                <td>05.11</td>
+                <td>Withdrawal</td>
+                <td>€ -20,00</td>
             </tr>
             </tbody>
-            </table>
-        </tr>
-    </tr>
+        </table>
 
-<h2> Transfer History </h2>
-<table class="ui celled table">
-    <thead>
-    <tr>
-        <th>Date</th>
-        <th>Description</th>
-        <th>Amount</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="transfer : ${transferArray}">
-        <td th:text="${transfer.date}"></td>
-        <td th:text="${transfer.details}"></td>
-        <td th:text="${transfer.amount}"></td>
-    </tr>
-    <tr>
-        <td>05.11</td>
-        <td>Withdrawal</td>
-        <td>€ -20,00</td>
-    </tr>
-    </tbody>
-</table>
-
-</body>
+    </body>
 </html>
