@@ -1,0 +1,133 @@
+package bet;
+
+import org.json.*;
+import org.salespointframework.catalog.Catalog;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URL;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.io.FileReader;
+
+
+
+public class BetRepository {
+	List<Bet> bets = new ArrayList<>();
+
+	public BetRepository() {
+		super();
+	}
+
+
+
+	public void addBet(Bet bet){
+		bets.add(bet);
+	}
+
+	public List<Bet> filterBetsByString (String searchString) {
+		if (bets == null || searchString == null || searchString.isEmpty()) {
+			return List.of(); // Return empty list if input is null or search string is empty
+		}
+		List<SoccerBet> sport = new ArrayList<>();
+		for (Bet bet : bets) {
+			if(bet instanceof SoccerBet){
+				sport.add((SoccerBet) bet);
+			}
+		}
+		return sport.stream()
+			.filter(bet -> bet.getSportKey().contains(searchString)).collect(Collectors.toList());
+	}
+
+	public void removeBet(Bet bet){
+		bets.remove(bet);
+	}
+
+	public List<Bet> getBets(){
+		return bets;
+	}
+
+	public void updateBet() throws IOException {
+		getSoccerBets();
+
+
+	}
+
+	public JSONArray stream(URL url) throws IOException {
+		try (InputStream input = url.openStream()) {
+			InputStreamReader isr = new InputStreamReader(input);
+			BufferedReader reader = new BufferedReader(isr);
+			StringBuilder json = new StringBuilder();
+			String line;
+			while ((line = reader.readLine()) != null) {
+				json.append(line);
+			}
+
+			// Convert the JSON string to a JSONArray and return it
+			return new JSONArray(json.toString());
+		}
+	}
+
+	private void getSoccerBets() throws IOException {
+		//URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
+		//URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
+		//JSONArray bl1Data = stream(bundesliga_1);
+		//JSONArray bl2Data = stream(bundesliga_2);
+
+		String bl1DataPath = "src/main/java/bet/bundesliga.txt";
+		String bl1DataString = readFile(bl1DataPath);
+		JSONArray bl1Data = new JSONArray(bl1DataString);
+		createSoccerBets(bl1Data);
+		//createSoccerBets(bl2Data);
+	}
+
+	private void createSoccerBets(JSONArray data){
+		for (int element = 0; element < data.length(); element++) {
+			JSONObject match = data.getJSONObject(element);
+			String id = match.getString("id");
+			String sportKey = match.getString("sport_key");
+			String sportTitle = match.getString("sport_title");
+			String homeTeam = match.getString("home_team");
+			String awayTeam = match.getString("away_team");
+			String commence_time = match.getString("commence_time");
+			Date date = Date.from(Instant.parse(commence_time));
+
+			JSONArray bookmakers = match.getJSONArray("bookmakers");
+
+			for (int i = 0; i < bookmakers.length(); i++) {
+				JSONObject bookmaker = bookmakers.getJSONObject(i);
+				String bookmakerKey = bookmaker.getString("key");
+				String title = bookmaker.getString("title");
+				String lastUpdate = bookmaker.getString("last_update");
+
+				JSONArray markets = bookmaker.getJSONArray("markets");
+				for (int j = 0; j < markets.length(); j++) {
+					JSONObject market = markets.getJSONObject(j);
+					String marketKey = market.getString("key");
+
+					JSONArray outcomes = market.getJSONArray("outcomes");
+					double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+					double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
+					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
+					SoccerBet new_element= new SoccerBet(id,homeTeam,awayTeam,homeTeamPrice,awayTeamPrice,drawPrice,commence_time,sportKey);
+					this.addBet(new_element);
+				}
+			}
+		}
+	}
+	private static String readFile(String filePath) throws IOException {
+		StringBuilder content = new StringBuilder();
+		try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+			String line;
+			while ((line = reader.readLine()) != null) {
+				content.append(line).append("\n");
+			}
+		}
+		return content.toString();
+	}
+}

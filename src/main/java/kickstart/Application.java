@@ -18,9 +18,12 @@ package kickstart;
 import kickstart.user.data.UserForm;
 import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
+import bet.BetRepository;
+import bet.SoccerBet;
 import org.salespointframework.EnableSalespoint;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.diagnostics.analyzer.BeanNotOfRequiredTypeFailureAnalyzer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
@@ -30,6 +33,8 @@ import org.springframework.security.config.annotation.web.configurers.HeadersCon
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.SecurityFilterChain;
 
+import java.io.IOException;
+
 /**
  * The main application class.
  */
@@ -37,7 +42,6 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableJpaRepositories(basePackages = {"org.salespointframework", "kickstart"})
 //@EnableJpaRepositories
 public class Application {
-
 	/**
 	 * The main application method
 	 *
@@ -47,7 +51,7 @@ public class Application {
 //	@Autowired
 //	private UserService userService;
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		SpringApplication.run(Application.class, args);
 //		new Application().init();
 	}

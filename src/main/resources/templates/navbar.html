@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>NavigationBar</title>
+    <!-- Link to Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-md bg-dark navbar-dark">
+        <div class="navigator">
+            <a class="nav selected" th:href="@{/}">Welcome</a>
+            <a class="nav" th:href="@{/soccer/}">Soccer</a>
+            <a class="nav" th:href="@{/konto/}">Konto</a>
+            <a class="nav" th:href="@{/lotto}">Lotto</a>
+            <a class="nav" th:href="@{/gewinngemeinschaft}">gewinngemeinschaft</a>
+            <a class="nav" th:href="@{/TransferRepository/}">TranferRepo</a>
+        </div>
+</nav><!-- Link to Bootstrap JS -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
