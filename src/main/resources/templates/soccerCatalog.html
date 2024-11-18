@@ -37,18 +37,22 @@
     <div class="table">
         <div class="table-row" th:each="bet : ${bets}">
             <div class="column" th:text="${bet.getHomeTeam} + ' vs. ' + ${bet.getAwayTeam}">Team vs TEAM 2<br><span>Spielzeit</span></div>
-            <div class="column">
+            <form th:action="@{/submit}" method="post">
+                <input type="hidden" name="homeTeamPrice" th:value="${bet.getHomeTeamPrice}">
+                <input type="hidden" name="drawPrice" th:value="${bet.getDrawPrice}">
+                <input type="hidden" name="awayTeamPrice" th:value="${bet.getAwayTeamPrice}">
                 <label>
-                    <input class="column amount" id="inputAmount" type="text" th:value="${inputAmount}" />
+                    <input class="column amount" name="inputAmount" type="number" required />
                 </label>
+            <div class="column button bet" style="padding-left:100px; display: inline;">
+                <button class="button bet" type ="submit" name="aktion" value="1" th:text="${bet.getHomeTeamPrice}" ></button>
+                <button class="button bet" type ="submit" name="aktion" value="2" th:text="${bet.getDrawPrice}"></button>
+                <button class="button bet" type ="submit" name="aktion" value="3" th:text="${bet.getAwayTeamPrice}"></button>
             </div>
-            <div class="column" style="font-weight: bold" >mögl. Gewinn</div>
-            <div class="column button bet">
-                <button class="button bet" type ="submit" th:text="${bet.getHomeTeamPrice}"></button>
-                <button class="button bet" type ="submit" th:text="${bet.getDrawPrice}"></button>
-                <button class="button bet" type ="submit" th:text="${bet.getAwayTeamPrice}"></button>
-            </div>
+            </form>
+            <div class="column" style="font-weight: bold" th:text="${possibleWinning}" >mögl. Gewinn</div>
         </div>
+
     </div>
 </div>
 </body>

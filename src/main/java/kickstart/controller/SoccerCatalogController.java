@@ -47,6 +47,32 @@ public class SoccerCatalogController{
 		return SOCCER_CATALOG_VIEW;
 	}
 
+	@PostMapping("/submit")
+	public String handleInput(@RequestParam("inputAmount") int inputAmount,
+							  @RequestParam("homeTeamPrice") int homeTeamPrice,
+							  @RequestParam("drawPrice") int drawPrice,
+							  @RequestParam("awayTeamPrice") int awayTeamPrice,
+							  @RequestParam("aktion") int aktion,
+							  Model model) {
+
+		double possibleWinning = 0;
+
+		switch (aktion) {
+			case 1:
+				possibleWinning = inputAmount * homeTeamPrice;
+				break;
+			case 2:
+				possibleWinning = inputAmount * drawPrice;
+				break;
+			case 3:
+				possibleWinning = inputAmount * awayTeamPrice;
+				break;
+		}
+
+		model.addAttribute("possibleWinning", possibleWinning);
+		return "soccerCatalog";
+	}
+
 	@GetMapping("/bundesliga_2")
 	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate, Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
@@ -76,11 +102,6 @@ public class SoccerCatalogController{
 		return "errorPage"; // Assuming you have an error view template
 	}
 
-	@PostMapping("/submit")
-	public String handleInput(@RequestParam("inputField") String inputAmount, Model model) {
-		model.addAttribute("inputAmount", inputAmount);
-		return "index";
-	}
 
 	public String calculate(
 		@RequestParam("inputAmount") String amount,
