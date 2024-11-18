@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.io.FileReader;
+
 
 
 public class BetRepository {
@@ -72,12 +74,16 @@ public class BetRepository {
 	}
 
 	private void getSoccerBets() throws IOException {
-		URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
-		URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
-		JSONArray bl1Data = stream(bundesliga_1);
-		JSONArray bl2Data = stream(bundesliga_2);
+		//URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
+		//URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
+		//JSONArray bl1Data = stream(bundesliga_1);
+		//JSONArray bl2Data = stream(bundesliga_2);
+
+		String bl1DataPath = "src/main/java/bet/bundesliga.txt";
+		String bl1DataString = readFile(bl1DataPath);
+		JSONArray bl1Data = new JSONArray(bl1DataString);
 		createSoccerBets(bl1Data);
-		createSoccerBets(bl2Data);
+		//createSoccerBets(bl2Data);
 	}
 
 	private void createSoccerBets(JSONArray data){
@@ -105,13 +111,23 @@ public class BetRepository {
 					String marketKey = market.getString("key");
 
 					JSONArray outcomes = market.getJSONArray("outcomes");
-					double homeTeamPrice = outcomes.getJSONObject(0).getDouble("price");
-					double awayTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+					double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+					double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
 					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
 					SoccerBet new_element= new SoccerBet(id,homeTeam,awayTeam,homeTeamPrice,awayTeamPrice,drawPrice,commence_time,sportKey);
 					this.addBet(new_element);
 				}
 			}
 		}
+	}
+	private static String readFile(String filePath) throws IOException {
+		StringBuilder content = new StringBuilder();
+		try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+			String line;
+			while ((line = reader.readLine()) != null) {
+				content.append(line).append("\n");
+			}
+		}
+		return content.toString();
 	}
 }

@@ -5,26 +5,32 @@
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title th:text="@{title}">Sport Betting</title>
 </head>
-<script>
-    // JavaScript function to handle click and toggle "selected" class
-    function selectDivDate(element) {
-        // Remove "selected" class from all date-box elements
-        document.querySelectorAll('.date-box').forEach(div => div.classList.remove('selected'));
-
-        // Add "selected" class to the clicked element
-        element.classList.add('selected');
-    }
-</script>
 <body>
 <div th:insert="navbar :: navbar">  </div>
 <div class="content">
     <div class="date-selection">
-        <div class="date-box selected" th:text="#{soccerCatalog.today} " onclick="selectDiv(this)">HEUTE</div>
-        <div class="date-box" th:text="${#temporals.format(time.plusDays(1), 'dd.MM')}" onclick="selectDiv(this)"></div>
-        <div class="date-box" th:text="${#temporals.format(time.plusDays(2), 'dd.MM')}" onclick="selectDiv(this)"></div>
-        <div class="date-box" th:text="${#temporals.format(time.plusDays(3), 'dd.MM')}" onclick="selectDiv(this)"></div>
-        <div class="date-box" th:text="${#temporals.format(time.plusDays(4), 'dd.MM')}"onclick="selectDiv(this)"></div>
+        <a class="date-box"
+           th:href="@{/soccer(selectedDate='today')}"
+           th:class="${selectedDate == 'today' ? 'date-box selected' : 'date-box'}"
+           th:text="#{soccerCatalog.today}">HEUTE</a>
+        <a class="date-box"
+           th:href="@{/soccer(selectedDate=${#temporals.format(time.plusDays(1), 'dd.MM')})}"
+           th:class="${selectedDate == #temporals.format(time.plusDays(1), 'dd.MM') ? 'date-box selected' : 'date-box'}"
+           th:text="${#temporals.format(time.plusDays(1), 'dd.MM')}"></a>
+        <a class="date-box"
+           th:href="@{/soccer(selectedDate=${#temporals.format(time.plusDays(2), 'dd.MM')})}"
+           th:class="${selectedDate == #temporals.format(time.plusDays(2), 'dd.MM') ? 'date-box selected' : 'date-box'}"
+           th:text="${#temporals.format(time.plusDays(2), 'dd.MM')}"></a>
+        <a class="date-box"
+           th:href="@{/soccer(selectedDate=${#temporals.format(time.plusDays(3), 'dd.MM')})}"
+           th:class="${selectedDate == #temporals.format(time.plusDays(3), 'dd.MM') ? 'date-box selected' : 'date-box'}"
+           th:text="${#temporals.format(time.plusDays(3), 'dd.MM')}"></a>
+        <a class="date-box"
+           th:href="@{/soccer(selectedDate=${#temporals.format(time.plusDays(4), 'dd.MM')})}"
+           th:class="${selectedDate == #temporals.format(time.plusDays(4), 'dd.MM') ? 'date-box selected' : 'date-box'}"
+           th:text="${#temporals.format(time.plusDays(4), 'dd.MM')}"></a>
     </div>
+
 
     <h1 class="league-title" th:text="${title}">Welche Liga/Sportart</h1>
 
@@ -32,7 +38,6 @@
         <div class="table-row" th:each="bet : ${bets}">
             <div class="column" th:text="${bet.getHomeTeam} + ' vs. ' + ${bet.getAwayTeam}">Team vs TEAM 2<br><span>Spielzeit</span></div>
             <div class="column">
-                <form action="/calculate" method="post">
                 <label>
                     <input class="column amount" id="inputAmount" type="text" th:value="${inputAmount}" />
                 </label>
@@ -44,7 +49,6 @@
                 <button class="button bet" type ="submit" th:text="${bet.getAwayTeamPrice}"></button>
             </div>
         </div>
-        </form>
     </div>
 </div>
 </body>

@@ -22,36 +22,40 @@ public class SoccerCatalogController{
 	private static final String ATTRIBUTE_TITLE = "title";
 
 	@GetMapping("/")
-	public String soccerCatalog(Model model) throws IOException {
+	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate, Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
 		List<Bet> bets = betrepo.getBets();
 		model.addAttribute("bets", bets);
 		model.addAttribute("title", "Fußball");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		model.addAttribute("selectedDate", selectedDate);
 		return SOCCER_CATALOG_VIEW;
 	}
 
 
 	@GetMapping("/bundesliga")
-	public String bundesligaCatalog(Model model) throws IOException {
+	public String bundesligaCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate, Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
 		List<Bet> bets = betrepo.filterBetsByString("soccer_germany_bundesliga");
 		model.addAttribute("bets", bets);
 		model.addAttribute("title", "Bundesliga");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		model.addAttribute("selectedDate", selectedDate);
+
 		return SOCCER_CATALOG_VIEW;
 	}
 
 	@GetMapping("/bundesliga_2")
-	public String bundesliga2Catalog(Model model) throws IOException {
+	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate, Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
 		List<Bet> bets = betrepo.filterBetsByString("soccer_germany_bundesliga2");
 		model.addAttribute("title", "2. Bundesliga");
 		model.addAttribute("bets", bets);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		model.addAttribute("selectedDate", selectedDate);
 		return SOCCER_CATALOG_VIEW;
 	}
 
@@ -91,4 +95,5 @@ public class SoccerCatalogController{
 
 		return "calculator";
 	}
+
 }
