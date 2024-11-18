@@ -5,15 +5,25 @@
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title th:text="@{title}">Sport Betting</title>
 </head>
+<script>
+    // JavaScript function to handle click and toggle "selected" class
+    function selectDivDate(element) {
+        // Remove "selected" class from all date-box elements
+        document.querySelectorAll('.date-box').forEach(div => div.classList.remove('selected'));
+
+        // Add "selected" class to the clicked element
+        element.classList.add('selected');
+    }
+</script>
 <body>
 <div th:insert="navbar :: navbar">  </div>
 <div class="content">
     <div class="date-selection">
-        <div class="date-box selected" th:text="#{soccerCatalog.today}">HEUTE</div>
-        <div class="date-box" th:text="${#temporals.format(time.plusDays(1), 'dd.MM')}"></div>
-        <div class="date-box" th:text="${#temporals.format(time.plusDays(2), 'dd.MM')}"></div>
-        <div class="date-box" th:text="${#temporals.format(time.plusDays(3), 'dd.MM')}"></div>
-        <div class="date-box" th:text="${#temporals.format(time.plusDays(4), 'dd.MM')}"></div>
+        <div class="date-box selected" th:text="#{soccerCatalog.today} " onclick="selectDiv(this)">HEUTE</div>
+        <div class="date-box" th:text="${#temporals.format(time.plusDays(1), 'dd.MM')}" onclick="selectDiv(this)"></div>
+        <div class="date-box" th:text="${#temporals.format(time.plusDays(2), 'dd.MM')}" onclick="selectDiv(this)"></div>
+        <div class="date-box" th:text="${#temporals.format(time.plusDays(3), 'dd.MM')}" onclick="selectDiv(this)"></div>
+        <div class="date-box" th:text="${#temporals.format(time.plusDays(4), 'dd.MM')}"onclick="selectDiv(this)"></div>
     </div>
 
     <h1 class="league-title" th:text="${title}">Welche Liga/Sportart</h1>
