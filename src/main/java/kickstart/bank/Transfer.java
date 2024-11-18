@@ -1,16 +1,35 @@
 package kickstart.bank;
 
+import jakarta.persistence.*;
 import kickstart.user.data.Consumer;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.salespointframework.useraccount.UserAccount;
 
 import java.time.LocalDateTime;
 @Getter
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
 public class Transfer {
-	private Consumer sender;
+
+	@Id
+	@GeneratedValue
+	private Long ID;
+
+	@ManyToOne
+	@JoinColumn
+	private UserAccount sender;
 	private String details;
 	private LocalDateTime date;
 	private double amount;
-	public Transfer(Consumer sender, String details, LocalDateTime date, double amount) {
+
+	public void setSender(UserAccount sender) {
+		this.sender = sender;
+	}
+
+	public Transfer(UserAccount sender, String details, LocalDateTime date, double amount) {
 		this.sender = sender;
 		this.details = details;
 		this.date = date;
@@ -18,7 +37,7 @@ public class Transfer {
 
 	}
 
-	public Consumer getSender() {
+	public UserAccount getSender() {
 		return sender;
 	}
 

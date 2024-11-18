@@ -1,9 +1,11 @@
 package kickstart.bank;
 
+import kickstart.user.data.Customer;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import kickstart.user.data.Consumer;
 
 @RestController
 public class TransferController {
@@ -11,7 +13,8 @@ public class TransferController {
 	public void makeWithdrawal(@PathVariable Long id, @RequestParam double amount, @RequestParam String details){
 		//get consumer id Consumer.getId();
 		// @Autowired Consumer consumer;
-		if (Consumer == null){
+		Consumer consumer = new Customer(null);
+		if (consumer == null){
 			throw new NullPointerException("Consumer can't be null");
 		}
 
@@ -19,15 +22,15 @@ public class TransferController {
 			throw new IllegalArgumentException("Amount can't be negative");
 		}
 
-		if (amount> Consumer.getBalance()){
+		if (amount> consumer.getBalance()){
 			throw new IllegalArgumentException("Amount can't be greater than balance");
 		}
-		Consumer.withdraw(amount);
+		consumer.withdraw(amount);
 
 		//Transfer transfer = new Transfer(Consumer, "withdrawal made", LocalDateTime.now(), amount);
 
 	}
-
+/*
 	@GetMapping("/transfer-history")
 	public String showTransferHistory(Model model) {
 		Transfer[] transfers = CompanyAccount.getTransferHistoryByConsumer();
@@ -35,4 +38,6 @@ public class TransferController {
 		model.addAttribute("transferArray", transfers);
 		return "transfer-history";
 	}
+
+ */
 }

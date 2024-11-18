@@ -1,14 +1,13 @@
 package kickstart.user.data;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.MappedSuperclass;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
+import kickstart.bank.Transfer;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.salespointframework.useraccount.UserAccount;
+import java.util.List;
 
 
 @NoArgsConstructor

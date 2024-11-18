@@ -8,8 +8,7 @@ import java.util.List;
 
 // Annotation
 @Repository
-
 // Interface extending CrudRepository
 public interface TransferRepository extends JpaRepository<Transfer, Integer> {
-	List<Transfer> findAllByLocation(String location);
+
 }
