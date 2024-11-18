@@ -140,7 +140,9 @@ image::./images/User Gui Diagramm.png[context diagram c4, 100%, 100%, pdfwidth=1
 
 == Bausteinsicht
 * Package-Diagramm
-image::./models/design/PackageDiagramm.png[]
+
+image::./models/analysis/PackageDiagramm.png[]
+
 * Entwurfsklassendiagramme der einzelnen Packages
 
 image::./models/analysis/AnalyseDiagramm.png[]
