@@ -48,10 +48,10 @@ public class SoccerCatalogController{
 	}
 
 	@PostMapping("/submit")
-	public String handleInput(@RequestParam("inputAmount") int inputAmount,
-							  @RequestParam("homeTeamPrice") int homeTeamPrice,
-							  @RequestParam("drawPrice") int drawPrice,
-							  @RequestParam("awayTeamPrice") int awayTeamPrice,
+	public String handleInput(@RequestParam("inputAmount") double inputAmount,
+							  @RequestParam("homeTeamPrice") double homeTeamPrice,
+							  @RequestParam("drawPrice") double drawPrice,
+							  @RequestParam("awayTeamPrice") double awayTeamPrice,
 							  @RequestParam("aktion") int aktion,
 							  Model model) {
 
@@ -100,21 +100,6 @@ public class SoccerCatalogController{
 	public String handleUnknownPath(Model model) {
 		populateModel(model, "soccerBet.error.title");
 		return "errorPage"; // Assuming you have an error view template
-	}
-
-
-	public String calculate(
-		@RequestParam("inputAmount") String amount,
-		Model model) {
-		try {
-			double num1 = Double.parseDouble(amount);
-
-			model.addAttribute("result", amount);
-		} catch (NumberFormatException e) {
-			model.addAttribute("result", "Ungültige Eingabe. Bitte Zahlen eingeben.");
-		}
-
-		return "calculator";
 	}
 
 }
