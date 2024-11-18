@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 
+import java.security.Principal;
+
 @AllArgsConstructor
 @Controller
 public class UserController {
@@ -27,8 +29,8 @@ public class UserController {
 
 	@GetMapping(path="/test")
 	public String getIndex() {
+		System.out.println(((Principal) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getName());
 
-		System.out.println(SecurityContextHolder.getContext().getAuthentication().getPrincipal());
 		return "welcome";
 	}
 
