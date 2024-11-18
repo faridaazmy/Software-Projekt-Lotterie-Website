@@ -9,15 +9,28 @@
 </head>
 <body>
 
-<nav th:fragment="navbar" class="navbar navbar-expand-md bg-dark navbar-dark">
-        <div class="navigator">
-            <a class="nav selected" th:href="@{/}">Welcome</a>
-            <a class="nav" th:href="@{/soccer/}">Soccer</a>
-            <a class="nav" th:href="@{/konto/}">Konto</a>
-            <a class="nav" th:href="@{/lotto}">Lotto</a>
-            <a class="nav" th:href="@{/gewinngemeinschaft}">gewinngemeinschaft</a>
-            <a class="nav" th:href="@{/TransferRepository/}">TranferRepo</a>
-        </div>
+<nav th:fragment="navbar">
+    <ul style="float: left">
+        <li><a th:href="@{/}">MachDeinGlück</a></li>
+    </ul>
+    <ul>
+        <li class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">Konto</a>
+            <div class="dropdown-content">
+                <a th:href="@{/konto}">konto</a>
+                <a th:href="@{/gewinngemeinschaft/}">Link 2</a>
+                <a th:href="@{/soccer/}">Link 3</a>
+            </div>
+        </li>
+        <li class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">Sportwetten</a>
+            <div class="dropdown-content">
+                <a th:href="@{/soccer/}">Fußball</a>
+                <a th:href="@{/soccer/bundesliga}">Bundesliga</a>
+                <a th:href="@{/soccer/bundesliga_2}">2. Bundesliga</a>
+            </div>
+        </li>
+    </ul>
 </nav><!-- Link to Bootstrap JS -->
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
 </body>

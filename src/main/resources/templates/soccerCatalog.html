@@ -42,7 +42,7 @@
                 <input type="hidden" name="drawPrice" th:value="${bet.getDrawPrice}">
                 <input type="hidden" name="awayTeamPrice" th:value="${bet.getAwayTeamPrice}">
                 <label>
-                    <input class="column amount" name="inputAmount" type="number" required />
+                    <input class="button pretty" name="inputAmount" type="number" required />
                 </label>
             <div class="column button bet" style="padding-left:100px; display: inline;">
                 <button class="button bet" type ="submit" name="aktion" value="1" th:text="${bet.getHomeTeamPrice}" ></button>

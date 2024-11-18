@@ -45,6 +45,18 @@ public class SoccerCatalogController{
 		return SOCCER_CATALOG_VIEW;
 	}
 
+	@GetMapping("/bundesliga_2")
+	public String bundesliga2Catalog(Model model) throws IOException {
+		BetRepository betrepo = new BetRepository();
+		betrepo.updateBet();
+		List<Bet> bets = betrepo.filterBetsByString("soccer_germany_bundesliga2");
+		model.addAttribute("title", "2. Bundesliga");
+		model.addAttribute("bets", bets);
+		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		return SOCCER_CATALOG_VIEW;
+	}
+
+
 	@PostMapping("/submit")
 	public String handleInput(@RequestParam("inputAmount") double inputAmount,
 							  @RequestParam("homeTeamPrice") double homeTeamPrice,
@@ -69,17 +81,6 @@ public class SoccerCatalogController{
 
 		model.addAttribute("possibleWinning", possibleWinning);
 		return "soccerCatalog";
-	}
-
-	@GetMapping("/bundesliga_2")
-	public String bundesliga2Catalog(Model model) throws IOException {
-		BetRepository betrepo = new BetRepository();
-		betrepo.updateBet();
-		List<Bet> bets = betrepo.filterBetsByString("soccer_germany_bundesliga2");
-		model.addAttribute("title", "2. Bundesliga");
-		model.addAttribute("bets", bets);
-		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
-		return SOCCER_CATALOG_VIEW;
 	}
 
 	/**

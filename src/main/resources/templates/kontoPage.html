@@ -1,20 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<html lang="de">
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Konto</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        h1 {
-            margin-top: 20px;
-        }
         .container {
             display: flex;
             justify-content: space-between;
@@ -68,19 +59,21 @@
         <p>Guthaben</p>
         <p class="balance-amount">0,00€</p>
         <p>verfügbar</p>
-        <button>Geld überweisen</button>
+        <button class="button pretty">Geld überweisen</button>
     </div>
 
 
     <div class="community">
-        <a href="gewinngemeinschaft">
-        <button><strong>Gewinngemeinschaft</strong></button>
-        </a>
         <p>Benutzer Name:</p>
-        <h1 th:text="${userName}"
+        <h1 th:text="${userName}"></h1>
         <!--<input type="text" value="Kevin" readonly>-->
         <p>E-Mail-Adresse:</p>
-        <input type="email" value="Kevin@gmail.com" readonly>
+        <label>
+            <input class="button" type="email" value="Kevin@gmail.com" readonly>
+        </label>
+        <a href="gewinngemeinschaft">
+            <button class="button pretty"><strong>Gewinngemeinschaft</strong></button>
+        </a>
     </div>
 </div>
 
