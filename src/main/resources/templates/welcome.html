@@ -1,12 +1,72 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8">
-		<link rel="stylesheet" th:href="@{/resources/css/style.css}">
-		<title th:text="#{welcome.title}">Welcome!</title>
-	</head>
-	<body>
-		<h1 th:text="#{welcome.title}">Welcome!</h1>
-		<p th:text="#{welcome.text}"></p>
-	</body>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title th:text="#{welcome.title}">Welcome!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #4CAF50;
+        }
+        p {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .button-container {
+            display: flex;
+            gap: 20px;
+        }
+        button {
+            font-size: 16px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        button:hover {
+            background-color: #4CAF50;
+            color: #fff;
+        }
+        .register-btn {
+            background-color: #blue;
+            color: white;
+        }
+        .login-btn {
+            background-color: #007BFF;
+            color: white;
+        }
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<h1 th:text="#{welcome.title}">Willkommen!</h1>
+<p th:text="#{welcome.text}">Herzlich willkommen bei Mach dein Glück. Bitte registrieren oder melden Sie sich an, um fortzufahren.</p>
+<div class="button-container">
+    <a href="register">
+        <button class="register-btn">Registrieren</button>
+    </a>
+    <a href="login">
+        <button class="login-btn">Anmelden</button>
+    </a>
+</div>
+</body>
 </html>
