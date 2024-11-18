@@ -70,12 +70,12 @@ public class UserController {
 			return "register";
 		}
 
-		return "redirect:/konto";
+		return "redirect:/login";
 	}
 
 	@GetMapping("/konto")
 	public String kontoPage(Model model){
-		model.addAttribute("userName", "Kevin");
+		model.addAttribute("userName", SecurityContextHolder.getContext().getAuthentication().getName());
 		return "kontoPage";
 	}
 

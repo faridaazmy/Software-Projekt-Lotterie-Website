@@ -71,7 +71,7 @@ public class Application {
 			return http
 					.headers(headers -> headers.frameOptions(FrameOptionsConfig::sameOrigin))
 					.csrf(AbstractHttpConfigurer::disable)
-					.formLogin(login -> login.loginProcessingUrl("/login"))
+					.formLogin(login -> login.loginProcessingUrl("/login").defaultSuccessUrl("/konto"))
 					.userDetailsService(userDetailsService)
 					.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
 					.build();
