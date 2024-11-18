@@ -1,6 +1,6 @@
 = Entwicklerdokumentation
-:project_name: name-des-projekts
-:toc: left
+:project_name: Mach dein Glück
+//:toc: left
 :numbered:
 
 [options="header"]
@@ -27,7 +27,7 @@ Die Lotteriebetreiber wären daran interessiert, ihre Fußballtoto-Daten direkt 
 
 
 == Randbedingungen
-* Hardware-Vorgaben
+=== Hardware-Vorgaben
 
 Server mit Linux (Company)
 
@@ -37,7 +37,7 @@ Tastatur (End-User)
 
 Maus (End-User) 
 
-* Software-Vorgaben
+=== Software-Vorgaben
 
 Die folgende (oder neueren) Java Version wird benötigt um die Applikation zu verwenden:
 
@@ -109,12 +109,13 @@ image::./models/analysis/components.png[top-level architecture, 100%, 100%, pdfw
 
 Spring MVC
 
-==== Persistenz
-The Applikation benutzen Hibernate basierte Annotationen, um Java Klassen zu Datenbanktabellen zu konvertieren. Als Datenbank wird H2 verwended.
-
+==== Persistence
+Die Anwendung verwendet ein auf Hibernate-Annotationen basierendes Mapping, um Java-Klassen auf Datenbanktabellen abzubilden.
+Als Datenbank wird H2 verwendet. Persistence ist standardmäßig deaktiviert.
+Um Persistence speicherung zu aktivieren, müssen die folgenden zwei Zeilen in der Datei _application.properties_ auskommentiert werden:
 ....
-spring.datasource.url=jdbc:h2:./db/videoshop
-spring.jpa.hibernate.ddl-auto=update
+# spring.datasource.url=jdbc:h2:./db/videoshop
+# spring.jpa.hibernate.ddl-auto=update
 ....
 
 ==== User Interface
@@ -139,14 +140,16 @@ image::./images/User Gui Diagramm.png[context diagram c4, 100%, 100%, pdfwidth=1
 
 
 == Bausteinsicht
-* Package-Diagramm
+=== Package-Diagramm
 
 image::./models/analysis/PackageDiagramm.png[]
 
-* Entwurfsklassendiagramme der einzelnen Packages
+=== {project_name}
+
 
 image::./models/analysis/AnalyseDiagramm.png[]
 image::./models/analysis/Grobentwurf.png[]
+
 [options="header"]
 |=== 
 |Klasse/Enumeration |Description
@@ -169,6 +172,14 @@ image::./models/analysis/Grobentwurf.png[]
 |Tip |Tip den ein Consumer auf einen Bet abgibt
 |MachDeinGlück |Main Klasse welche alle Klassen vereinigt
 |===
+
+=== Management
+
+=== User
+
+=== Bet
+
+=== Bank
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
 _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
