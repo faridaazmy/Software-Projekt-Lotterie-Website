@@ -1,5 +1,6 @@
 package Bank;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,6 +12,7 @@ public class TransferController {
 	@PostMapping
 	public void makeWithdrawal(@PathVariable Long id, @RequestParam double amount, @RequestParam String details){
 		//get consumer id Consumer.getId();
+		// @Autowired Consumer consumer;
 		if (Consumer == null){
 			throw new NullPointerException("Consumer can't be null");
 		}
