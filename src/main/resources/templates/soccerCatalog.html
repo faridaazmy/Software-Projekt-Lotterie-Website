@@ -6,10 +6,7 @@
     <title th:text="@{title}">Sport Betting</title>
 </head>
 <body>
-<div class="header">
-    HEADER
-</div>
-
+<div th:insert="navbar :: navbar">  </div>
 <div class="content">
     <div class="date-selection">
         <div class="date-box selected" th:text="#{soccerCatalog.today}">HEUTE</div>
