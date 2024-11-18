@@ -33,6 +33,6 @@ public class TransferController {
 		Transfer[] transfers = CompanyAccount.getTransferHistoryByConsumer();
 		Arrays.sort(transfers, (t1, t2) -> t2.getDate().compareTo(t1.getDate()));
 		model.addAttribute("transferArray", transfers);
-		return "transfer-history"; // Name of the Thymeleaf template (transfer-history.html)
+		return "transfer-history";
 	}
 }
