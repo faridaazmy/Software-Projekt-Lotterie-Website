@@ -1,0 +1,60 @@
+= Protokoll Gruppe 24
+
+Treffen am 18.11.2024
+
+Ort:      APB +
+Beginn:   9:50 Uhr +
+Ende:     10:50 Uhr
+
+__Schriftführer: Elias__
+
+*Nächstes Treffen:* +
+25.11.2024, 9:50 Uhr, APB
+
+__Teilnehmer:__
+
+- Arthur Nitsche (Kunde)
+- Darius Adrian Modol(Scrum Master)
+- Denis Jakolev
+- Farida Azmy
+- Elias Glausch
+- Kidus Wubet
+- Matthias Mardak
+
+== Bemerkungen
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+- protokollnamen einheitlich
+- Prototyp fertigstellen in 2 Tagen
+- Prototyp muss nicht zusammenfunktionieren
+- navbar bei bet komplett
+- Zwischenpräsi am 26.11 13 Uhr 20 minuten
+- DevDoku weiter machen (Packagediagramm hochladen)
+- GitHub Isseus nutzen um Features zu planen
+- nichts rotes gepusht lassen bei branches
+- SonarCube!
+- Tests direkt mitschreiben
+- JavoDok -  Hauptmethoden dokumentiert
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===
