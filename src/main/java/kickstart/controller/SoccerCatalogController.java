@@ -5,7 +5,9 @@ import bet.BetRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -68,5 +70,25 @@ public class SoccerCatalogController{
 	public String handleUnknownPath(Model model) {
 		populateModel(model, "soccerBet.error.title");
 		return "errorPage"; // Assuming you have an error view template
+	}
+
+	@PostMapping("/submit")
+	public String handleInput(@RequestParam("inputField") String inputAmount, Model model) {
+		model.addAttribute("inputAmount", inputAmount);
+		return "index";
+	}
+
+	public String calculate(
+		@RequestParam("inputAmount") String amount,
+		Model model) {
+		try {
+			double num1 = Double.parseDouble(amount);
+
+			model.addAttribute("result", amount);
+		} catch (NumberFormatException e) {
+			model.addAttribute("result", "Ungültige Eingabe. Bitte Zahlen eingeben.");
+		}
+
+		return "calculator";
 	}
 }
