@@ -1,10 +1,8 @@
-package Bank;
+package kickstart.bank;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.Arrays;
 
 @RestController

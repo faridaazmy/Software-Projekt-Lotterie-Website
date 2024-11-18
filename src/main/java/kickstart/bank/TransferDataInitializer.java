@@ -1,4 +1,4 @@
-package Bank;
+package kickstart.bank;
 
 import org.salespointframework.core.DataInitializer;
 
