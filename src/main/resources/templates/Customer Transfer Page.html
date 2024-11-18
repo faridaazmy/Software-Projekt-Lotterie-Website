@@ -46,7 +46,10 @@
                         <tbody>
                         <tr>
                             <td>Amount</td>
-                            <td>----</td>
+                            <td><div class="field">
+                                <label th:text="#{transfer.amount}" for="amount"></label>
+                                <input type="number" id="amount" name="amount"/> <br/>
+                            </div></td>
                             <td><button type="submit" class="ui labeled icon button">
                                 <i class="enter amount icon"></i><span > Enter</span>
                             </button></td>
