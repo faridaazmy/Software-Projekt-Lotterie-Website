@@ -32,17 +32,19 @@
         <div class="table-row" th:each="bet : ${bets}">
             <div class="column" th:text="${bet.getHomeTeam} + ' vs. ' + ${bet.getAwayTeam}">Team vs TEAM 2<br><span>Spielzeit</span></div>
             <div class="column">
+                <form action="/calculate" method="post">
                 <label>
-                    <input class="column amount" type="text" placeholder="amount">
+                    <input class="column amount" id="inputAmount" type="text" th:value="${inputAmount}" />
                 </label>
             </div>
-            <div class="column" style="font-weight: bold">mögl. Gewinn</div>
+            <div class="column" style="font-weight: bold" >mögl. Gewinn</div>
             <div class="column button bet">
-                <button class="button bet">1.12</button>
-                <button class="button bet" >1.12</button>
-                <button class="button bet">1.12</button>
+                <button class="button bet" type ="submit" th:text="${bet.getHomeTeamPrice}"></button>
+                <button class="button bet" type ="submit" th:text="${bet.getDrawPrice}"></button>
+                <button class="button bet" type ="submit" th:text="${bet.getAwayTeamPrice}"></button>
             </div>
         </div>
+        </form>
     </div>
 </div>
 </body>
