@@ -15,15 +15,10 @@
  */
 package kickstart;
 
-import kickstart.user.data.UserForm;
-import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
-import bet.BetRepository;
-import bet.SoccerBet;
 import org.salespointframework.EnableSalespoint;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.diagnostics.analyzer.BeanNotOfRequiredTypeFailureAnalyzer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;

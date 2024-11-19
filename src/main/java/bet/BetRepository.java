@@ -2,7 +2,6 @@ package bet;
 
 import org.javamoney.moneta.Money;
 import org.json.*;
-import org.salespointframework.catalog.Catalog;
 
 import java.io.BufferedReader;
 import java.io.IOException;
