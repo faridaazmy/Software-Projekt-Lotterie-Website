@@ -1,0 +1,197 @@
+@startuml
+skinparam linetype ortho
+
+package "user" {
+
+     package "controller" {
+           class BettingGroupController {
+               + String getMembers()
+               + String warnMember()
+               + String kickMember()
+               + String calculateBet(String betAmountStr, Model model)
+           }
+
+           class CustomerController {
+               + String joinBettingGroup(String bettingGroupEmail)
+           }
+
+           class UserController {
+               + String getIndex()
+               + String loginPage()
+               + String registerPage(Model model)
+               + String register(UserForm userForm, Errors result)
+               + String kontoPage(Model model)
+               + String gewinngemeinschaft()
+               + String updateUser(UserForm form, Errors result)
+           }
+       }
+
+    package "data" {
+      class BettingGroup {
+                  + getMembers() : Set<CustomerToBettingGroup>
+                  + distributeMemberPassword()
+                  + warnMember(Customer customerToWarn)
+                  + removeMember(Customer customerToRemove)
+              }
+
+         class Customer {
+                    + addBettingGroup(BettingGroup groups)
+                    + changeGroupPortion(BettingGroup group, double newPortion)
+                }
+        enum Role {
+                   + EMPLOYEE
+                   + ADMIN
+                   + CUSTOMER
+                   + BETTING_GROUP
+                   - String role
+                   + Role(String role)
+               }
+
+         abstract class RegisteredUser {
+                    + RegisteredUser(String username, String password, String email)
+
+                }
+
+         class CustomerToBettingGroup {
+                   - int warnings
+                   + String memberPassword
+                   + warnMember()
+               }
+
+          class CustomerBettingGroupID {
+                    - Long customer
+                    - Long bettingGroup
+                }
+
+          class CompanyProfile {
+                    - Role role
+                    + CompanyProfile(String username, String password, String email, Role role)
+                }
+
+         abstract class Consumer {
+                   - double balance
+                   - double payoutAmount
+                   - Long ID
+                   + deposit(double balance)
+                   + withdraw(double balance)
+               }
+        class UserForm {
+                   - String name
+                   - String password
+                   - String email
+                   - Role role
+                   --
+                   + UserForm(String name, String password, String email)
+               }
+    }
+
+    package "repository" {
+        interface BettingGroupRepository {
+            + BettingGroup findByUserAccount(UserAccount userAccount)
+        }
+
+        interface CustomerRepository {
+            + Customer findByUserAccount(UserAccount userAccount)
+        }
+
+        interface CustomerToBettingGroupRepository {
+        }
+    }
+
+    package "service" {
+         class CustomerService {
+                   + addBettingGroup(UserAccount userAccount, String bettingGroupEmail)
+                   + createCustomer(UserAccount userAccount)
+               }
+        class BettingGroupService {
+                    + removeMembers(String bettingGroupEmail, UserAccount userAccount)
+                    + createBettingGroup(UserAccount userAccount)
+                }
+          class UserService {
+                   + createUser(UserForm user)
+    }
+}
+}
+
+package "salespoint" {
+    class UserAccount {
+    }
+    class UserAccountManagement{
+    }
+}
+
+package "spring" {
+    interface JpaRepository {
+    }
+    interface Model {
+    }
+    interface Controller {
+    }
+    interface Errors {
+    }
+    interface SecurityContextHolder{
+    }
+    interface JakartaPersistence{
+        }
+
+
+
+}
+
+package "java_io" {
+    interface Serializable{
+    }
+
+' Verbindungen der Repositories mit den Frameworks
+user.repository.BettingGroupRepository  --|> spring.JpaRepository
+user.repository.BettingGroupRepository ..> salespoint.UserAccount
+user.repository.CustomerRepository  --|> spring.JpaRepository
+user.repository.CustomerRepository ..> salespoint.UserAccount
+user.repository.CustomerToBettingGroupRepository  --|> spring.JpaRepository
+
+
+    user.controller.BettingGroupController ..> spring.Model
+    user.controller.BettingGroupController ..> spring.Controller
+
+
+
+    user.controller.CustomerController --> salespoint.UserAccountManagement : "-userService 1"
+    user.controller.CustomerController --> user.service.CustomerService : "-customerService 1"
+    user.controller.CustomerController ..> spring.Controller
+
+    user.controller.UserController ..> user.service.UserService : "-userService 1"
+    user.controller.UserController --> user.service.BettingGroupService : -bettingGroupService 1
+    user.controller.UserController --> user.service.CustomerService : "-customerService 1"
+    user.controller.UserController ..> spring.Model
+    user.controller.UserController ..> spring.Errors
+    user.controller.UserController ..> spring.Controller
+    user.controller.UserController ..> user.data.UserForm  
+    user.controller.UserController ..> salespoint.UserAccount
+    user.controller.UserController ..> spring.SecurityContextHolder
+    user.controller.UserController ..> spring.Principal
+
+    user.service.UserService --> salespoint.UserAccountManagement : "-userAccountManagement 1"
+    user.service.UserService ..> salespoint.UserAccount
+    user.service.BettingGroupService --> user.repository.BettingGroupRepository : "-bettingGroupRepository 1"
+    user.service.BettingGroupService --> user.repository.CustomerRepository : "-customerRepository 1"
+    user.service.BettingGroupService --> salespoint.UserAccountManagement: "-userAccountManagement 1"
+    user.service.CustomerService --> salespoint.UserAccountManagement: "-userAccountManagement 1"
+    user.service.CustomerService --> user.repository.CustomerRepository: "-customerRepository 1"
+    user.service.CustomerService --> user.repository.BettingGroupRepository: "-bettingGroupRepository 1"
+
+    user.data.Consumer --> salespoint.UserAccount: "-userAccount 1"
+    user.data.Consumer ..> spring.JakartaPersistence
+
+    user.data.BettingGroup ..> spring.JakartaPersistence
+    user.data.BettingGroup --> user.data.CustomerToBettingGroup: "-members..."
+    user.data.Customer --> user.data.CustomerToBettingGroup: "-groups..."
+    user.data.Customer --|> user.data.Consumer
+    user.data.Customer ..> spring.JakartaPersistence
+    user.data.CompanyProfile --|> user.data.UserForm
+    user.data.CompanyProfile --> user.data.Role: "-role 1"
+    user.data.CustomerBettingGroupID ..|> java_io.Serializable
+    user.data.CustomerToBettingGroup --> user.data.Customer: "-customer 1"
+    user.data.CustomerToBettingGroup --> user.data.BettingGroup: "-bettingGroup 1"
+    user.data.CustomerToBettingGroup ..> spring.JakartaPersistence
+}
+@enduml
