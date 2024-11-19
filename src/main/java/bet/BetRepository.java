@@ -41,7 +41,10 @@ public class BetRepository {
 			}
 		}
 		return sport.stream()
-			.filter(bet -> bet.getSportKey().contains(searchString)).collect(Collectors.toList());
+			.filter(bet -> bet.getSportKey().contains(searchString) ||
+				bet.getDate().contains(searchString) ||
+					bet.getID().contains(searchString)
+			).collect(Collectors.toList());
 	}
 
 	public void removeBet(Bet bet){

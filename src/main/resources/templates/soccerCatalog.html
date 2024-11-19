@@ -12,7 +12,7 @@
         // Function to calculate max winning price
         function calculateMaxWinning(input, homePrice, drawPrice, awayPrice, outputElement) {
             const inputAmount = parseFloat(input.value) || 0; // Parse input amount or default to 0
-            let maxWinning = 0;
+            let maxWinning;
 
             // Determine the winnings based on the clicked button
             switch (clickedButtonValue) {
@@ -61,31 +61,30 @@
 
 </script>
 <body>
-<div th:insert="navbar :: navbar">  </div>
+<div th:insert="navbar :: navbar"></div>
 <div class="content">
     <div class="date-selection">
         <a class="date-box"
-           th:href="@{/soccer(selectedDate='today')}"
-           th:class="${selectedDate == 'today' ? 'date-box selected' : 'date-box'}"
+        th:href="@{.(selectedDate=today)}"
+        th:classappend="${selectedDate == 'today' ? 'selected' : ''}"
            th:text="#{soccerCatalog.today}">HEUTE</a>
         <a class="date-box"
-           th:href="@{/soccer(selectedDate=${#temporals.format(time.plusDays(1), 'dd.MM')})}"
-           th:class="${selectedDate == #temporals.format(time.plusDays(1), 'dd.MM') ? 'date-box selected' : 'date-box'}"
+           th:href="@{.(selectedDate=${#temporals.format(time.plusDays(1), 'dd.MM')})}"
+           th:classappend="${selectedDate == #temporals.format(time.plusDays(1), 'dd.MM') ? 'selected' : ''}"
            th:text="${#temporals.format(time.plusDays(1), 'dd.MM')}"></a>
         <a class="date-box"
-           th:href="@{/soccer(selectedDate=${#temporals.format(time.plusDays(2), 'dd.MM')})}"
-           th:class="${selectedDate == #temporals.format(time.plusDays(2), 'dd.MM') ? 'date-box selected' : 'date-box'}"
+           th:href="@{.(selectedDate=${#temporals.format(time.plusDays(2), 'dd.MM')})}"
+           th:classappend="${selectedDate == #temporals.format(time.plusDays(2), 'dd.MM') ? 'selected' : ''}"
            th:text="${#temporals.format(time.plusDays(2), 'dd.MM')}"></a>
         <a class="date-box"
-           th:href="@{/soccer(selectedDate=${#temporals.format(time.plusDays(3), 'dd.MM')})}"
-           th:class="${selectedDate == #temporals.format(time.plusDays(3), 'dd.MM') ? 'date-box selected' : 'date-box'}"
+           th:href="@{.(selectedDate=${#temporals.format(time.plusDays(3), 'dd.MM')})}"
+           th:classappend="${selectedDate == #temporals.format(time.plusDays(3), 'dd.MM') ? 'selected' : ''}"
            th:text="${#temporals.format(time.plusDays(3), 'dd.MM')}"></a>
         <a class="date-box"
-           th:href="@{/soccer(selectedDate=${#temporals.format(time.plusDays(4), 'dd.MM')})}"
-           th:class="${selectedDate == #temporals.format(time.plusDays(4), 'dd.MM') ? 'date-box selected' : 'date-box'}"
+           th:href="@{.(selectedDate=${#temporals.format(time.plusDays(4), 'dd.MM')})}"
+           th:classappend="${selectedDate == #temporals.format(time.plusDays(4), 'dd.MM') ? 'selected' : ''}"
            th:text="${#temporals.format(time.plusDays(4), 'dd.MM')}"></a>
     </div>
-
 
     <h1 class="league-title" th:text="${title}">Welche Liga/Sportart</h1>
 
@@ -96,11 +95,14 @@
                     <input class="button pretty" name="inputAmount" type="number" required />
                 </label>
             <div class="column" style="padding-left:100px; display: inline;">
-                <button class="button bet" type ="submit" name="aktion" value="1" id="1" th:text="${bet.getHomeTeamPrice}" ></button>
-                <button class="button bet" type ="submit" name="aktion" value="2" id="2" th:text="${bet.getDrawPrice}"></button>
-                <button class="button bet" type ="submit" name="aktion" value="3" id="3" th:text="${bet.getAwayTeamPrice}"></button>
+                <button class="button bet" type ="submit" name="buttonValue" value="1" id="1" th:text="${bet.getHomeTeamPrice}"  ></button>
+                <button class="button bet" type ="submit" name="buttonValue" value="2" id="2" th:text="${bet.getDrawPrice}"></button>
+                <button class="button bet" type ="submit" name="buttonValue" value="3" id="3" th:text="${bet.getAwayTeamPrice}"></button>
             </div>
             <div class="column" style="font-weight: bold" th:text="${possibleWinning}" >mögl. Gewinn</div>
+            <div class="column">
+                    <button class="button pretty" style="width: 50px; height: 50px; padding-right: 0;" th:text="'Cart'"></button>
+            </div>
         </div>
 
     </div>
