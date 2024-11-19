@@ -47,25 +47,49 @@ public class SoccerCatalogController{
 
 
 	@GetMapping("bundesliga/")
-	public String bundesligaCatalog(Model model) throws IOException {
+	public String bundesligaCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
-		List<Bet> bets = betrepo.filterBetsByString("soccer_germany_bundesliga");
+		List<Bet> bets;
+		if(selectedDate.equals("today")){
+			System.out.println("today");
+			LocalDate date = LocalDate.now();
+			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
+			bets = betrepo.filterBetsByString(formattedDate);
+			//add "soccer_germany_bundesliga" string search
+		}
+		else{
+			System.out.println("not today");
+			bets = betrepo.filterBetsByString(selectedDate);
+		}
 		model.addAttribute("bets", bets);
 		model.addAttribute("title", "Bundesliga");
+		model.addAttribute("selectedDate", selectedDate);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 
 		return SOCCER_CATALOG_VIEW;
 	}
 
 	@GetMapping("bundesliga_2/")
-	public String bundesliga2Catalog(Model model) throws IOException {
+	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
-		List<Bet> bets = betrepo.filterBetsByString("soccer_germany_bundesliga2");
+		List<Bet> bets;
+		if(selectedDate.equals("today")){
+			System.out.println("today");
+			LocalDate date = LocalDate.now();
+			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
+			bets = betrepo.filterBetsByString(formattedDate);
+			//add "soccer_germany_bundesliga2" string search
+		}
+		else{
+			System.out.println("not today");
+			bets = betrepo.filterBetsByString(selectedDate);
+		}
 		model.addAttribute("title", "2. Bundesliga");
 		model.addAttribute("bets", bets);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		model.addAttribute("selectedDate", selectedDate);
 		return SOCCER_CATALOG_VIEW;
 	}
 
