@@ -1,0 +1,79 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+skinparam linetype ortho
+
+package Bank{
+
+    CompanyAccountService --> "1" CompanyAccountRepository : -companyAccountRepository
+    TransferController --> Transfer
+
+
+    class Transfer{
+        -id: Long
+        -details: String
+        -amount: double
+
+        + Transfer(sender: UserAccount, details: String, date: LocalDateTime, amount: double)
+        + setSender(sender: UserAccount): void
+        + getSender(): UserAccount
+        + getAmount(): double
+        + getDate(): LocalDateTime
+        + getDetails(): String
+    }
+
+    class TransferController{
+        + makeWithdrawal(@PathVariable id: Long, @RequestParam amount: double, @RequestParam details: String)
+    }
+
+    interface CompanyAccountRepository
+
+    class CompanyAccountService{
+        - companyAccountRepository: CompanyAccountRepository
+
+        + CompanyAccountService(companyAccountRepository : CompanyAccountRepository)
+        + save(transfer: Transfer): void
+        + findAll(): List<Transfer>
+        + findById(Id int): Transfer
+
+    }
+
+    class CompanyAccountDataInitializer{
+        + initialize()
+    }
+
+}
+
+package Spring{
+
+    CompanyAccountRepository "T-> Transfer, Integer -> int" ..> JpaRepository
+    CompanyAccountRepository --|> JpaRepository
+
+    interface JpaRepository <T, int>
+
+}
+
+package Salespoint{
+
+    Transfer --> "1" UserAccount : -sender
+    CompanyAccountDataInitializer ..|> DataInitializer
+
+    interface DataInitializer
+
+
+}
+
+package time{
+
+    Transfer --> "1" LocalDateTime : -date
+
+}
+
+package user.data{
+
+    TransferController --> "1" Customer : -consumer
+
+}
+
+
+@enduml
