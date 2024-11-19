@@ -1,15 +1,9 @@
 package bet;
 
 import org.javamoney.moneta.Money;
-import org.javamoney.moneta.spi.MoneyProducer;
 
-import javax.money.CurrencyUnit;
-import javax.money.Monetary;
-import javax.money.MonetaryAmount;
 import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Map;
 
 public class Lotto extends Bet {
 	Money jackpot = null;
@@ -20,6 +14,11 @@ public class Lotto extends Bet {
 	public Lotto(Money price, Money jackpot, String name, LocalDateTime endDate) {
 		super(name, price, endDate);
 		this.jackpot = jackpot;
+	}
+
+	public Lotto() {
+		super("Default Name", Money.of(0, "EUR"), LocalDateTime.now().plusDays(7));
+		this.jackpot = Money.of(1000000, "EUR"); // Beispiel: Standardjackpot
 	}
 
 	public void createULotto(int[] details,String UserID){

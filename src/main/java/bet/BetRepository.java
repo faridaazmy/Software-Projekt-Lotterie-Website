@@ -1,5 +1,6 @@
 package bet;
 
+import org.javamoney.moneta.Money;
 import org.json.*;
 import org.salespointframework.catalog.Catalog;
 
@@ -9,6 +10,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -19,12 +21,25 @@ import java.io.FileReader;
 
 public class BetRepository {
 	List<Bet> bets = new ArrayList<>();
+	List<Lotto> lottos = new ArrayList<>();
 
 	public BetRepository() {
-		super();
 	}
 
+	public void addLotto(Lotto lotto) {
+		lottos.add(lotto);
+	}
 
+	public void createLottos(){
+		if (lottos.size()==0) {
+			lottos.add(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
+		}
+	}
+
+	public List<Lotto> getLotto(){
+		createLottos();
+		return lottos;
+	}
 
 	public void addBet(Bet bet){
 		bets.add(bet);
