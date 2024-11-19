@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html}">
+<head>
+</head>
+<body>
+    <section layout:fragment="content">
+        <div class="content">
+            <!-- Find the customer section -->
+            <form class="section" role="form" th:action="@{/findCustomer}" method="post">
+                <label th:text="#{worker.find_user}" for="username" style="margin-right: 10px;">Username</label>
+                <div class="field" style="display: flex; align-items: center;">
+                    <input type="text" th:placeholder="#{worker.username}" id="username" name="username" style="margin-right: 10px;" />
+                    <button type="submit" th:text="#{worker.enter}" class="ui button">Log in</button>
+                </div>
+            </form>
+            
+            
+            
+
+
+            <!-- Customer info and balance manager -->
+
+            <div class="section">
+                <label th:text="#{worker.user_info}" style="margin-right: 10px;">Username</label>
+                <div class="field" style="display: flex; align-items: center;">
+                    <label style="margin-right: 10px;">Username:</label>
+                    <input type="text" th:value="${customer.username != null ? customer.username : '*******'}" disabled>
+                </div>
+                <div class="field" style="display: flex; align-items: center;">
+                    <label style="margin-right: 10px;">E-Mail::</label>
+                    <input type="text" value="*******@mail.com" disabled>
+                </div>
+                <div class="field" style="display: flex; align-items: center;">
+                    <label style="margin-right: 10px;">Balance:</label>
+                    <input type="text" value="**,**€" disabled>
+                    <form method="post" th:action="@{/reloadBalance}">
+                        <button class="ui button" type="submit">Reload</button>
+                    </form>
+                </div>
+            </div>
+            <div class="section">
+            <label th:text="#{worker.balance}">Balance Manager</label>
+            <form role="form" th:action="@{/uploadMoney}" method="post">
+                <label th:text="#{worker.balance.add}" style="margin-right: 10px;">Add to balance</label>
+                <div class="field" style="display: flex; align-items: center;">
+                    <input type="number" th:placeholder="#{worker.balance.amount}" id="uploadValue" name="value" style="margin-right: 10px;"/> 
+                    <button type="submit" th:text="#{worker.enter}" class="ui button">Upload money</button>
+                </div>
+            </form>
+            
+            <form role="form" th:action="@{/removeMoney}" method="post">
+                <label th:text="#{worker.balance.deduct}" style="margin-right: 10px;">Deduct from balance</label>
+                <div class="field" style="display: flex; align-items: center;">
+                    <input type="number" th:placeholder="#{worker.balance.amount}" id="removeValue" name="value" style="margin-right: 10px;"/> 
+                    <button type="submit" th:text="#{worker.enter}" class="ui button">Deduct money</button>
+                </div>
+            </form>
+            
+            </div>
+        </div>
+    </section>
+</body>
+</html>

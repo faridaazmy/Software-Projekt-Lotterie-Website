@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>NavigationBar</title>
+    <!-- Link to Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar">
+    <ul style="float: left">
+        <li><a th:href="@{/}">MachDeinGlück</a></li>
+    </ul>
+    <ul>
+        <li class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">Konto</a>
+            <div class="dropdown-content">
+                <a th:href="@{/konto}">konto</a>
+                <a th:href="@{/gewinngemeinschaft/}">Link 2</a>
+                <a th:href="@{/soccer/}">Link 3</a>
+            </div>
+        </li>
+        <li class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">Sportwetten</a>
+            <div class="dropdown-content">
+                <a th:href="@{/soccer/}">Fußball</a>
+                <a th:href="@{/soccer/bundesliga}">Bundesliga</a>
+                <a th:href="@{/soccer/bundesliga_2}">2. Bundesliga</a>
+            </div>
+        </li>
+    </ul>
+</nav><!-- Link to Bootstrap JS -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

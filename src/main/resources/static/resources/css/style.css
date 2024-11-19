@@ -1,19 +1,230 @@
-/* CSS RESET */
-
+/* General Reset */
 * {
-	margin: 0;
-	padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-	margin: 0 auto;
-	width: 940px;
-	font: 13px/22px Helvetica, Arial, sans-serif;
-	background: #f0f0f0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #d2c8fc;
 }
 
-h1 {
-	font-size: 3em;
-	line-height: 3.2em;
-	text-align:center;
+/* Header */
+.header {
+    background-color: #7c2af9;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Content Layout */
+.content {
+    padding: 20px;
+}
+
+/* Date Selection */
+.date-selection {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.date-box {
+    background-color: #7c2af9;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    border-radius: 5px;
+    flex: 1;
+    transition-duration: 0.6s;
+
+}
+
+.date-box:hover {
+    background-color: #a163ff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.selected {
+    background-color: #a163ff;
+    cursor: default;
+
+}
+
+
+/* League Title */
+.league-title {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Table */
+.table {
+    background-color: #2e2a3b;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-row {
+    display: flex;
+    align-items: center;
+    background: repeating-conic-gradient(rgba(60,53,77,100% ) 30%, rgba(79,72,102, 10%) 40%);
+    margin-bottom: 2px;
+}
+
+.table-row .column {
+    padding: 15px;
+    flex: 1;
+    text-align: center;
+}
+
+/* Column Styles */
+.column span {
+    font-size: 12px;
+    color: #a8a2c6;
+}
+
+.button.pretty {
+    color: ghostwhite;
+    border-width: 2px;
+    border-color: #7c2af9;
+    height: 60px;
+    width: 200px;
+    border-radius: 20px;
+    background-color: #2e2a3b;
+    transition-duration: 0.5s;
+
+}
+.button.pretty:hover {
+    color: white;
+    font-weight: bold;
+    border-width: 2px;
+    border-color: #a163ff;
+    height: 60px;
+    width: 200px;
+    border-radius: 20px;
+    background-color: #2e2a3b;
+
+}
+
+.button{
+    color: ghostwhite;
+    background: #2e2a3b;
+    text-align: center;
+    border-color: transparent;
+    border-bottom: #1e1e1e;
+    border-radius: 8px;
+    flex: 1;
+    font-size: 16px;
+    cursor: pointer;
+    transition-duration: 0.6s;
+
+}
+button.bet{
+    background: #7c2af9;
+    width: 60px;
+    height: 60px;
+    position: relative;
+    align-content: center;
+}
+
+button.bet:hover{
+    background: #a163ff;
+    font-weight: bold;
+    color: white;
+}
+
+
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #7c2af9;
+    color: white;
+    transition-duration: 4s;
+}
+
+ul:hover {
+    box-shadow: 0px 8px 10px 0px rgba(161,99,255,0.2);
+}
+
+
+li {
+    float: right;
+}
+
+li a, .dropbtn {
+    display: inline-block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li a:hover, .dropdown:hover .dropbtn {
+    background-color: #a163ff;
+}
+
+li.dropdown {
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #2e2a3b;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    transition-duration: 0.6s;
+}
+
+.dropdown-content a:hover {
+    background-color: #a163ff;
+    font-weight: bold;
+    color: ghostwhite;
+
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+
+
+
+/* Styles for Managment (Worker menu and Admin Panel) */
+
+.container {
+	max-width: 800px;
+	margin: auto;
+	border: 1px solid black;
+	padding: 20px;
+	border-radius: 8px;
+}
+
+.section {
+	margin-bottom: 20px;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 8px;
 }
