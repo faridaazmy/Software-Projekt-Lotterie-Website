@@ -181,6 +181,8 @@ image::./models/analysis/Grobentwurf.png[]
 
 === Bank
 
+image::./models/analysis/BankPackageDiagramm.png[]
+
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
 _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analysemodell._
 
