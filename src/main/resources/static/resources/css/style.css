@@ -216,3 +216,20 @@ li.dropdown {
 .dropdown:hover .dropdown-content {
     display: block;
 }
+
+/* Styles for Managment (Worker menu and Admin Panel) */
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    border: 1px solid black;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.section {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}

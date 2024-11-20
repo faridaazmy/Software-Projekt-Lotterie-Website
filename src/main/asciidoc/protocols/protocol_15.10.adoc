@@ -1,0 +1,53 @@
+= Protokoll Gruppe 24
+
+Treffen am 15.10.2024
+
+Ort:      Ort des Treffens HSZ
+Beginn:   17:30 Uhr 
+Ende:     18:00 Uhr
+
+__Schriftführer: Darius Adrian Modol
+
+*Nächstes Treffen:* +
+21.10.2024, 16:40 Uhr, APB/E008/
+
+__Teilnehmer:__
+
+
+- Arthur Nitsche (Kunde)
+- Darius Adrian Modol(Scrum Master)
+- Denis Jakolev
+- Farida Azmy
+- Elias Glausch
+- Kidus Wubet
+- Matthias Mardak
+
+
+== Bemerkungen
+Marlon ist in der ersten Woche nicht in Dresden -->nur online erreichnbar, Darius (vorläufig) zum Scrum Master ernannt, Elias vorläufig zum Schriftführer ernannt, Mittwochs von 16:30-20:30Uhr Raum in der SLUB zum wöchentlichen gemeinsamen Arbeiten gemietet, IntelliJ IDEA als IDE ausgewählt, Guestbook Aufgabe bearbeitet, Whatsapp Gruppe gegründet
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+Anmerkungen und Kritik zum aktuellen Stand der Software, den Diagrammen und den
+Dokumenten.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===

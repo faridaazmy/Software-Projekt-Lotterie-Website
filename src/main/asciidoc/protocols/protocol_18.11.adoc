@@ -1,18 +1,17 @@
 = Protokoll Gruppe 24
 
-Treffen am 15.01.2024
+Treffen am 18.11.2024
 
-Ort:      Ort des Treffens HSZ
-Beginn:   17:30 Uhr 
-Ende:     18:00 Uhr
+Ort:      APB +
+Beginn:   9:50 Uhr +
+Ende:     10:50 Uhr
 
-__Schriftführer: Darius Adrian Modol
+__Schriftführer: Elias__
 
 *Nächstes Treffen:* +
-21.10.2024, 16:40 Uhr, APB/E008/
+25.11.2024, 9:50 Uhr, APB
 
 __Teilnehmer:__
-
 
 - Arthur Nitsche (Kunde)
 - Darius Adrian Modol(Scrum Master)
@@ -22,9 +21,8 @@ __Teilnehmer:__
 - Kidus Wubet
 - Matthias Mardak
 
-
 == Bemerkungen
-Marlon ist in der ersten Woche nicht in Dresden -->nur online erreichnbar, Darius (vorläufig) zum Scrum Master ernannt, Elias vorläufig zum Schriftführer ernannt, Mittwochs von 16:30-20:30Uhr Raum in der SLUB zum wöchentlichen gemeinsamen Arbeiten gemietet, IntelliJ IDEA als IDE ausgewählt, Guestbook Aufgabe bearbeitet, Whatsapp Gruppe gegründet
+Verwarnungen, besondere Vorfälle, Organisatorisches, wichtige getroffene Entscheidungen
 
 == Retrospektive des letzten Sprints
 *Issue referenziert die Issue ID von GitHub*
@@ -39,8 +37,17 @@ Marlon ist in der ersten Woche nicht in Dresden -->nur online erreichnbar, Dariu
 
 
 == Aktueller Stand
-Anmerkungen und Kritik zum aktuellen Stand der Software, den Diagrammen und den
-Dokumenten.
+- protokollnamen einheitlich
+- Prototyp fertigstellen in 2 Tagen
+- Prototyp muss nicht zusammenfunktionieren
+- navbar bei bet komplett
+- Zwischenpräsi am 26.11 13 Uhr 20 minuten
+- DevDoku weiter machen (Packagediagramm hochladen)
+- GitHub Isseus nutzen um Features zu planen
+- nichts rotes gepusht lassen bei branches
+- SonarCube!
+- Tests direkt mitschreiben
+- JavoDok -  Hauptmethoden dokumentiert
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
