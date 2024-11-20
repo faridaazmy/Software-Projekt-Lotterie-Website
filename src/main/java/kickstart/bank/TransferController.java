@@ -1,34 +1,65 @@
 package kickstart.bank;
 
 import kickstart.user.data.Customer;
+import kickstart.user.repository.CustomerRepository;
+import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import java.util.Optional;
 
-import java.util.Arrays;
 import kickstart.user.data.Consumer;
 
-@RestController
+@Controller
 public class TransferController {
-	@PostMapping
-	public void makeWithdrawal(@PathVariable Long id, @RequestParam double amount, @RequestParam String details){
-		//get consumer id Consumer.getId();
-		// @Autowired Consumer consumer;
+
+	private final UserAccountManagement userAccountManagement;
+	private final CustomerRepository customerRepository;
+
+    public TransferController(UserAccountManagement userAccountManagement, CustomerRepository customerRepository) {
+        this.userAccountManagement = userAccountManagement;
+        this.customerRepository = customerRepository;
+    }
+
+	@PostMapping(path ="/customerTransfer")
+	public String makeWithdrawal(@RequestParam double amount, @RequestParam String details, Model model){
+		//String customer_username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
+		//model.addAttribute("userName", SecurityContextHolder.getContext().getAuthentication().getName());
+
 		Consumer consumer = new Customer(null);
 		if (consumer == null){
 			throw new NullPointerException("Consumer can't be null");
 		}
 
 		if(amount <= 0){
-			throw new IllegalArgumentException("Amount can't be negative");
+			model.addAttribute("error", "Amount can't be negative");
+			return "customerTransfer";
 		}
 
 		if (amount> consumer.getBalance()){
-			throw new IllegalArgumentException("Amount can't be greater than balance");
+			model.addAttribute("error", "Amount can't be greater than balance");
+			return "customerTransfer";
 		}
 		consumer.withdraw(amount);
 
 		//Transfer transfer = new Transfer(Consumer, "withdrawal made", LocalDateTime.now(), amount);
+		return "customerTransfer";
+	}
 
+	@GetMapping(path ="/customerTransfer")
+	public String showTransferPage(Model model) {
+		//String username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
+		model.addAttribute("userName", SecurityContextHolder.getContext().getAuthentication().getName());
+
+		/*Optional<Customer> customerOpt = Optional.ofNullable(customerRepository.findByUserAccount(userAccountManagement.findByUsername(username).get()));
+		if (customerOpt.isPresent()) {
+			Customer customer = customerOpt.get();
+			model.addAttribute("user", customer);
+			model.addAttribute("balance", customer.getBalance());
+		}*/
+		return "customerTransfer"; // This refers to the customerTransfer.html file in templates folder
 	}
 /*
 	@GetMapping("/transfer-history")
