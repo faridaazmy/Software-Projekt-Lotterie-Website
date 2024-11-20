@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Customer Transfer</title>
     <style>
         table {
@@ -22,7 +23,7 @@
 </head>
     <body>
     <h1> Customer Transfer</h1>
-
+    <span style = "text-align: center;" th:text="${error}"></span>
     <table class="ui celled table">
         <thead>
         <tr>
@@ -34,8 +35,9 @@
             <tr>
                 <td>
                     <span th:text="${userName}"></span><br>
-                E-mail: Michael@mail.com<br>
-                Balance: € 49,31
+                    <span th:text="${userEmail}"></span><br>
+                    <span th:text="${balance}"></span>
+
                 </td>
                 <td>
                     <table class="ui celled table"  style="width: 100%;">
@@ -47,11 +49,9 @@
                         <tbody>
                         <tr>
                             <td>Amount</td>
-                            <td><form action="/customerTransfer/{id}/withdrawal" method="post">
+                            <td><form action="/customerTransferWithdrawal" method="post">
                                 <label for="amount"></label>
                                 <input type="number" id="amount" name="amount" step="0.01" required><br><br>
-
-
                                 <button type="submit">Make Withdrawal</button>
                             </form></td>
                         </tr>
@@ -74,16 +74,10 @@
             </tr>
             </thead>
             <tbody>
-            <tr>
-                <td>21.11</td>
-                <td>Deposit</td>
-                <td>€ 1.150,00</td>
-            </tr>
-
-            <tr>
-                <td>05.11</td>
-                <td>Withdrawal</td>
-                <td>€ -20,00</td>
+            <tr th:each="transferItem, iterStat : ${transferArray}">
+                <td th:text="${transferItem.formattedDate}"></td>
+                <td th:text="${transferItem.details}"></td>
+                <td th:text="${transferItem.formattedAmount}"></td>
             </tr>
             </tbody>
         </table>
