@@ -10,54 +10,104 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Controller
-@RequestMapping("/soccer") // Base URL for all mappings in this controller
+@RequestMapping("/soccer/") // Base URL for all mappings in this controller
 public class SoccerCatalogController{
 	private static final String SOCCER_CATALOG_VIEW = "soccerCatalog";
 	private static final String ATTRIBUTE_TIME = "time";
 	private static final String ATTRIBUTE_TITLE = "title";
 
-	@GetMapping("/")
-	public String soccerCatalog(Model model) throws IOException {
+	@GetMapping("")
+	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
-		List<Bet> bets = betrepo.getBets();
+		System.out.println(selectedDate);
+		List<Bet> bets;
+		if(selectedDate.equals("today")){
+			System.out.println("today");
+			LocalDate date = LocalDate.now();
+			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
+			bets = betrepo.filterBetsByString(formattedDate);
+		}
+		else{
+			System.out.println("not today");
+			bets = betrepo.filterBetsByString(selectedDate);
+		}
 		model.addAttribute("bets", bets);
 		model.addAttribute("title", "Fußball");
+		model.addAttribute("selectedDate", selectedDate);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;
 	}
 
 
-	@GetMapping("/bundesliga")
-	public String bundesligaCatalog(Model model) throws IOException {
+	@GetMapping("bundesliga/")
+	public String bundesligaCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
-		List<Bet> bets = betrepo.filterBetsByString("soccer_germany_bundesliga");
+		List<Bet> bets;
+		if(selectedDate.equals("today")){
+			System.out.println("today");
+			LocalDate date = LocalDate.now();
+			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
+			bets = betrepo.filterBetsByString(formattedDate);
+			//add "soccer_germany_bundesliga" string search
+		}
+		else{
+			System.out.println("not today");
+			bets = betrepo.filterBetsByString(selectedDate);
+		}
 		model.addAttribute("bets", bets);
 		model.addAttribute("title", "Bundesliga");
+		model.addAttribute("selectedDate", selectedDate);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 
 		return SOCCER_CATALOG_VIEW;
 	}
 
-	@GetMapping("/bundesliga_2")
-	public String bundesliga2Catalog(Model model) throws IOException {
+	@GetMapping("bundesliga_2/")
+	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
-		List<Bet> bets = betrepo.filterBetsByString("soccer_germany_bundesliga2");
+		List<Bet> bets;
+		if(selectedDate.equals("today")){
+			System.out.println("today");
+			LocalDate date = LocalDate.now();
+			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
+			bets = betrepo.filterBetsByString(formattedDate);
+			//add "soccer_germany_bundesliga2" string search
+		}
+		else{
+			System.out.println("not today");
+			bets = betrepo.filterBetsByString(selectedDate);
+		}
 		model.addAttribute("title", "2. Bundesliga");
 		model.addAttribute("bets", bets);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		model.addAttribute("selectedDate", selectedDate);
 		return SOCCER_CATALOG_VIEW;
 	}
 
+	@PostMapping("?addCart")
+	public void addToCart(@RequestParam("inputAmount") float amount,
+						  @RequestParam("homeTeamPrice") double homePrice,
+						  @RequestParam("awayTeamPrice") double awayPrice,
+						  @RequestParam("drawPrice") double drawPrice,
+						  @RequestParam("buttonValue") int button,
+						  Model model) throws IOException {
 
-	@PostMapping("/submit")
+		System.out.println("amount " + amount);
+		System.out.println("homePrice " + homePrice);
+		System.out.println("awayPrice " + awayPrice);
+		System.out.println("drawPrice " + drawPrice);
+		System.out.println("buttonValue " + button);
+	}
+
 	public String handleInput(@RequestParam("inputAmount") double inputAmount,
 							  @RequestParam("homeTeamPrice") double homeTeamPrice,
 							  @RequestParam("drawPrice") double drawPrice,

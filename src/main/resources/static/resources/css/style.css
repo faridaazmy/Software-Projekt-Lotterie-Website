@@ -43,6 +43,7 @@ body {
     border-radius: 5px;
     flex: 1;
     transition-duration: 0.6s;
+    text-decoration: none;
 
 }
 
@@ -57,6 +58,14 @@ body {
     cursor: default;
 
 }
+
+.date-box.selected {
+    background-color: #a163ff;
+    cursor: default;
+    color: ghostwhite;
+    font-weight: bold;
+}
+
 
 
 /* League Title */

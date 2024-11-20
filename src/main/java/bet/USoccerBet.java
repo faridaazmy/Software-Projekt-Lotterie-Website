@@ -2,8 +2,6 @@ package bet;
 
 import org.javamoney.moneta.Money;
 
-import java.time.LocalDateTime;
-
 public class USoccerBet {
 	Money moneyBet = null;
 	SoccerBet soccerbet = null;

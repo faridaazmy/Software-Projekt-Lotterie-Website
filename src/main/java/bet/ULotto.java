@@ -1,7 +1,5 @@
 package bet;
 
-import org.javamoney.moneta.Money;
-
 import javax.money.MonetaryAmount;
 
 public class ULotto {
