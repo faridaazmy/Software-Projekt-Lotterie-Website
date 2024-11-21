@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Konto</title>
+    <style>
+        .container {
+            display: flex;
+            justify-content: space-between;
+            width: 60%;
+            padding: 20px;
+            border-top: 1px solid #000;
+        }
+        .balance, .community {
+            border: 1px solid #000;
+            padding: 20px;
+            width: 45%;
+        }
+        .balance p, .community p {
+            margin: 5px 0;
+        }
+        .balance p.balance-amount {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .balance button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            background-color: #f0f0f0;
+            border: 1px solid #000;
+            cursor: pointer;
+        }
+        table {
+            margin-top: 20px;
+            width: 60%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+        }
+        th, td {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div th:insert="navbar :: navbar">  </div>
+<h1>Konto</h1>
+
+<div class="container">
+
+    <div class="balance">
+        <p>Guthaben</p>
+        <p class="balance-amount">0,00€</p>
+        <p>verfügbar</p>
+        <a href="customerTransfer">
+        <button class="button pretty">Geld überweisen</button>
+        </a>
+    </div>
+
+
+    <div class="community">
+        <p>Benutzer Name:</p>
+        <h1 th:text="${userName}"></h1>
+        <!--<input type="text" value="Kevin" readonly>-->
+        <p>E-Mail-Adresse:</p>
+        <label>
+            <input class="button" type="email" value="Kevin@gmail.com" readonly>
+        </label>
+        <a href="gewinngemeinschaft">
+            <button class="button pretty"><strong>Gewinngemeinschaft</strong></button>
+        </a>
+    </div>
+</div>
+
+
+<table>
+    <tr>
+        <th>Gewinne</th>
+        <th>Datum</th>
+        <th>Typ</th>
+    </tr>
+    <tr>
+        <td>+45.00€</td>
+        <td>26.11</td>
+        <td>Lotterie</td>
+    </tr>
+    <tr>
+        <td>+22.06€</td>
+        <td>22.11</td>
+        <td>Fußballtoto</td>
+    </tr>
+    <tr>
+        <td>-08.31€</td>
+        <td>22.11</td>
+        <td>Fußballtoto</td>
+    </tr>
+</table>
+
+</body>
+</html>

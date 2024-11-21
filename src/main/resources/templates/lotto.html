@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title th:text="@{title}">Sport Betting</title>
+</head>
+<body>
+<div th:insert="navbar :: navbar">  </div>
+<div class="content">
+    <h1 style="text-align: center">LOTTO</h1>
+    <div style="padding-inline: 25%;background: #7c2af9"></div>
+</div>
+<div class="content">
+    <h1>Lotterie</h1>
+    <h2>Deine Glückszahlen:</h2>
+    <form th:action="@{/lotto/submit}" th:object="${bets}" method="post">
+    <div class="numbers">
+        <label >6 aus 49:</label><br>
+        <input type="number" min="1" max="49" th:name="number1" required>
+        <input type="number" min="1" max="49" th:name="number2" required>
+        <input type="number" min="1" max="49" th:name="number3" required>
+        <input type="number" min="1" max="49" th:name="number4" required>
+        <input type="number" min="1" max="49" th:name="number5" required>
+        <input type="number" min="1" max="49" th:name="number6" required>
+    </div>
+    <div class="numbers">
+
+        <label >Zusatzzahl 1 aus 9:</label><br>
+        <input type="number" min="1" max="9" th:name="superNumber" required>
+    </div>
+    <input type="hidden" th:name="lottos" th:value="${bets}">
+    <div class="weeks">
+        <label>Anzahl Wochen:</label><br>
+        <input type="radio" th:name="weeks" th:value="1" id="week1" required><label for="week1">1</label>
+        <input type="radio" th:name="weeks" th:value="2" id="week2"><label for="week2">2</label>
+        <input type="radio" th:name="weeks" th:value="3" id="week3"><label for="week3">3</label>
+        <input type="radio" th:name="weeks" th:value="4" id="week4"><label for="week4">4</label>
+        <input type="radio" th:name="weeks" th:value="5" id="week5"><label for="week5">5</label>
+        <input type="radio" th:name="weeks" th:value="6" id="abo"><label for="abo">Abo</label>
+    </div>
+    <div class="actions">
+        <button type="submit">Tipp abgeben</button>
+    </div>
+    <p class="error" th:text="${error}"></p>
+    <p class="success" th:text="${message}"></p>
+    </form>
+</div>
+</body>
+</html>

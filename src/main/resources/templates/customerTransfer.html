@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title>Customer Transfer</title>
+    <style>
+        table {
+            margin-top: 20px;
+            width: 60%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+        }
+        th, td {
+            text-align: center;
+        }
+    </style>
+</head>
+    <body>
+    <h1> Customer Transfer</h1>
+    <div style="text-align: center;">
+        <span style="color: red; font-weight: bold;" th:text="${error}"></span>
+    </div>
+    <table class="ui celled table">
+        <thead>
+        <tr>
+            <th>Customer info</th>
+            <th>Balance Manager</th>
+        </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <span th:text="${userName}"></span><br>
+                    <span th:text="${userEmail}"></span><br>
+                    <span th:text="${balance}"></span>
+
+                </td>
+                <td>
+                    <table class="ui celled table"  style="width: 100%;">
+                        <thead>
+                        <tr>
+                            <td colspan="3">Deduct from Balance</td>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Amount</td>
+                            <td><form action="/customerTransferWithdrawal" method="post">
+                                <label for="amount"></label>
+                                <input type="number" id="amount" name="amount" step="0.01" required><br><br>
+                                <button type="submit">Make Withdrawal</button>
+                            </form></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2> Transfer History </h2>
+
+
+        <table class="ui celled table">
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Amount</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="transferItem, iterStat : ${transferArray}">
+                <td th:text="${transferItem.formattedDate}"></td>
+                <td th:text="${transferItem.details}"></td>
+                <td th:text="${transferItem.formattedAmount}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+    </body>
+</html>
