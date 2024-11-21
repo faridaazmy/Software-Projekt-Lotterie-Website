@@ -4,11 +4,11 @@ public class CustomerInfo {
 
     String username; 
     String email; 
-    float balance;
+    double balance;
 
     public CustomerInfo() {}
 
-    public CustomerInfo(String username, String email, float balance) {
+    public CustomerInfo(String username, String email, double balance) {
         this.username = username;
         this.email = email;
         this.balance = balance;
@@ -30,11 +30,12 @@ public class CustomerInfo {
         this.email = email;
     }
 
-    public float getBalance() {
+    public double getBalance() {
         return balance;
     }
 
-    public void setBalance(float balance) {
+    public void setBalance(double balance) {
         this.balance = balance;
     }
+    
 }
