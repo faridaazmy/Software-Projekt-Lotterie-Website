@@ -1,4 +1,4 @@
-package bet;
+package kickstart.bet;
 
 import org.javamoney.moneta.Money;
 

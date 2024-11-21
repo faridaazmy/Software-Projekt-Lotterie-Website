@@ -1,25 +1,35 @@
-package bet;
+package kickstart.bet;
 
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.javamoney.moneta.Money;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 
+@OneToMany(mappedBy="Lotto")
+private List<Bet>  = new ArrayList<>();
+@NoArgsConstructor
+@Setter
+@Getter
+@Entity
 public class Lotto extends Bet {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	Money jackpot = null;
 	HashMap<String,ULotto> ULottoMap = new HashMap<>();
 
 
 
 	public Lotto(Money price, Money jackpot, String name, LocalDateTime endDate) {
-		super(name, price, endDate);
+
+		super(name,price,endDate);
 		this.jackpot = jackpot;
 	}
 
-	public Lotto() {
-		super("Default Name", Money.of(0, "EUR"), LocalDateTime.now().plusDays(7));
-		this.jackpot = Money.of(1000000, "EUR"); // Beispiel: Standardjackpot
-	}
 
 	public void createULotto(int[] details,String UserID){
 		ULottoMap.put(UserID, new ULotto(this,details, UserID));

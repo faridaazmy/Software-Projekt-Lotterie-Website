@@ -1,7 +1,9 @@
-package bet;
+package kickstart.bet;
+
+import jakarta.persistence.ManyToOne;
 
 import javax.money.MonetaryAmount;
-
+@ManyToOne
 public class ULotto {
 
 	private int[] details = null;

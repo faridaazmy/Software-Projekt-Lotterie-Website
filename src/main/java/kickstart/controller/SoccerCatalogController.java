@@ -1,7 +1,7 @@
 package kickstart.controller;
 
-import bet.Bet;
-import bet.BetRepository;
+import kickstart.bet.Bet;
+import kickstart.bet.BetRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
