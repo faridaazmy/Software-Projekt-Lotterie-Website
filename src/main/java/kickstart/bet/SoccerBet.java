@@ -3,18 +3,15 @@ package kickstart.bet;
 import jakarta.persistence.*;
 import lombok.*;
 import org.javamoney.moneta.Money;
+import org.springframework.data.annotation.Id;
 
 import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @Setter
 @Getter
-
 @Entity
 public final class SoccerBet extends Bet {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long id;
 	private String jsonId;
 	private String homeTeam = null;
 	private String awayTeam = null;

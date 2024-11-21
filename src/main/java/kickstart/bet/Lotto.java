@@ -17,12 +17,12 @@ private List<Bet>  = new ArrayList<>();
 @Getter
 @Entity
 public class Lotto extends Bet {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	Money jackpot = null;
-	HashMap<String,ULotto> ULottoMap = new HashMap<>();
+//	HashMap<String,ULotto> ULottoMap = new HashMap<>();
 
+	@OneToMany(mappedBy="lotto")
+	private List<ULotto> uLottos = new ArrayList<>();
 
+	/*
 
 	public Lotto(Money price, Money jackpot, String name, LocalDateTime endDate) {
 
@@ -76,5 +76,7 @@ public class Lotto extends Bet {
 			}
 
 		}
-	}
+	}*/
+
+
 }

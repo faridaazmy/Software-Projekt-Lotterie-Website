@@ -2,6 +2,7 @@ package kickstart.controller;
 
 import kickstart.bet.Bet;
 import kickstart.bet.BetRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,7 +15,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-
+@AllArgsConstructor
 @Controller
 @RequestMapping("/soccer/") // Base URL for all mappings in this controller
 public class SoccerCatalogController{
@@ -24,7 +25,7 @@ public class SoccerCatalogController{
 
 	@GetMapping("")
 	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
-		BetRepository betrepo = new BetRepository();
+		/*BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
 		System.out.println(selectedDate);
 		List<Bet> bets;
@@ -42,12 +43,15 @@ public class SoccerCatalogController{
 		model.addAttribute("title", "Fußball");
 		model.addAttribute("selectedDate", selectedDate);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+
+		 */
 		return SOCCER_CATALOG_VIEW;
 	}
 
 
 	@GetMapping("bundesliga/")
 	public String bundesligaCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
+		/*
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
 		List<Bet> bets;
@@ -67,11 +71,13 @@ public class SoccerCatalogController{
 		model.addAttribute("selectedDate", selectedDate);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 
+		 */
 		return SOCCER_CATALOG_VIEW;
 	}
 
 	@GetMapping("bundesliga_2/")
 	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
+		/*
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
 		List<Bet> bets;
@@ -90,6 +96,7 @@ public class SoccerCatalogController{
 		model.addAttribute("bets", bets);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		model.addAttribute("selectedDate", selectedDate);
+		 */
 		return SOCCER_CATALOG_VIEW;
 	}
 

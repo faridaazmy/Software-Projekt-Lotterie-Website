@@ -3,8 +3,16 @@ package kickstart.bet;
 import jakarta.persistence.ManyToOne;
 
 import javax.money.MonetaryAmount;
-@ManyToOne
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
 public class ULotto {
+
+	@ManyToOne
+	@JoinColumn(name = "lotto_id")
+	private Lotto lotto;
 
 	private int[] details = null;
 	private Lotto lotto = null;

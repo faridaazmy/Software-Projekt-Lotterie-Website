@@ -21,12 +21,15 @@ public class LottoController {
 
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
+		/*
 		BetRepository betrepo = new BetRepository();
 		betrepo.updateBet();
 		List<Lotto> lottos  = betrepo.getLotto();
 		model.addAttribute("bets", lottos.getLast());
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+
+		 */
 		return LOTTO_VIEW;
 	}
 
@@ -68,7 +71,7 @@ public class LottoController {
 		numbersArray[5]=number6;
 		numbersArray[6]=superNumber;
 
-		bets.createULotto(numbersArray,"123");
+		//bets.createULotto(numbersArray,"123");
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		return LOTTO_VIEW;
 	}
