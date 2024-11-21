@@ -1,6 +1,9 @@
 package kickstart.bet;
 
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import javax.money.MonetaryAmount;
 
@@ -15,7 +18,7 @@ public class ULotto {
 	private Lotto lotto;
 
 	private int[] details = null;
-	private Lotto lotto = null;
+	//private Lotto lotto = null;
 	private String UserID = null;
 
 

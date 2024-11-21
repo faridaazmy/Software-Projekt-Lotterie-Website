@@ -12,6 +12,11 @@ import org.salespointframework.catalog.Product;
 @Setter
 @Entity
 public abstract class Bet extends Product {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long ID;
+
 	private LocalDateTime endDate = null;
 	private boolean active = false;
 

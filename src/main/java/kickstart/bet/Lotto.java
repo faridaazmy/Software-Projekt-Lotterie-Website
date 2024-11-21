@@ -7,11 +7,10 @@ import lombok.Setter;
 import org.javamoney.moneta.Money;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-@OneToMany(mappedBy="Lotto")
-private List<Bet>  = new ArrayList<>();
 @NoArgsConstructor
 @Setter
 @Getter
