@@ -23,10 +23,6 @@ public abstract class Bet extends Product {
 		active = true;
 	}
 
-	public LocalDateTime getEndDate(){
-		return endDate;
-	}
-	public Boolean isActive(){return active;}
-	public void setActive(boolean active){this.active = active;}
+	//public void setActive(boolean active){this.active = active;}
 }
 

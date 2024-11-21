@@ -1,9 +1,23 @@
 package kickstart.bet;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.javamoney.moneta.Money;
 
+@NoArgsConstructor
+@Getter
+@Setter
+@Entity
+
 public class USoccerBet {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private long id;
 	Money moneyBet = null;
+	@Transient
 	SoccerBet soccerbet = null;
 	int bet;
 	int win=0;

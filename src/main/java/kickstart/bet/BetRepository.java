@@ -72,24 +72,8 @@ public interface BetRepository extends Catalog<Bet> {
 	}
 
 	public void updateBet() throws IOException {
-		getSoccerBets();
-
 
 	}
-
-	public JSONArray stream(URL url) throws IOException {
-		try (InputStream input = url.openStream()) {
-			InputStreamReader isr = new InputStreamReader(input);
-			BufferedReader reader = new BufferedReader(isr);
-			StringBuilder json = new StringBuilder();
-			String line;
-			while ((line = reader.readLine()) != null) {
-				json.append(line);
-			}
-
-			// Convert the JSON string to a JSONArray and return it
-			return new JSONArray(json.toString());
-		}
-	}
+	 */
 
 }

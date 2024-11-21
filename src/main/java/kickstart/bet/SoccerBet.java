@@ -1,32 +1,36 @@
 package kickstart.bet;
 
+import jakarta.persistence.*;
+import lombok.*;
 import org.javamoney.moneta.Money;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.util.Date;
-import java.util.HashMap;
 
-public class SoccerBet extends Bet {
-	private String id;
-	private String homeTeam =null;
-	private String awayTeam =null;
+@NoArgsConstructor
+@Setter
+@Getter
+
+@Entity
+public final class SoccerBet extends Bet {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private long id;
+	private String jsonId;
+	private String homeTeam = null;
+	private String awayTeam = null;
 	private double homeTeamPrice;
 	private double awayTeamPrice;
 	private double drawPrice;
-	private String commenceTime =null; //ISO8601 Form | für Datum anzeigen -> Date.from(Instant.parse(commence_time))
-	private String datum =null;
+	private String commenceTime = null; //ISO8601 Form | für Datum anzeigen -> Date.from(Instant.parse(commence_time))
 	private LocalDateTime localCommenceTime;
-	private String sportKey =null;
+	private String sportKey = null;
 	int result;
-	HashMap<String,USoccerBet> USoccerMap = new HashMap<>();
-	double[] quotas;
+	//HashMap<String, USoccerBet> USoccerMap = new HashMap<>();
+	//double[] quotas;
 
-	public SoccerBet(String id, String homeTeam, String awayTeam, double homeTeamPrice, double awayTeamPrice, double drawPrice, String commenceTime, String sportKey){
+	public SoccerBet(String id, String homeTeam, String awayTeam, double homeTeamPrice, double awayTeamPrice, double drawPrice, String commenceTime, String sportKey) {
 		super(id, Money.of(1.5, "EUR"), null);
-		this.id = id;
+		this.jsonId = id;
 		this.homeTeam = homeTeam;
 		this.awayTeam = awayTeam;
 		this.homeTeamPrice = homeTeamPrice;
@@ -34,58 +38,16 @@ public class SoccerBet extends Bet {
 		this.drawPrice = drawPrice;
 		this.commenceTime = commenceTime;
 		this.sportKey = sportKey;
-		this.quotas = new double[]{homeTeamPrice, drawPrice, awayTeamPrice};
-		this.datum = Date.from(Instant.parse(commenceTime)).toInstant().atZone(ZoneId.systemDefault()).toLocalDate().format(DateTimeFormatter.ofPattern("dd.MM"));
+		//this.quotas = new double[]{homeTeamPrice, drawPrice, awayTeamPrice};
 	}
-
-	public void ended(int[] lotteryDrawing){
+	/*
+	public void ended(int[] lotteryDrawing) {
 		setActive(false);
-		for (String UserID:USoccerMap.keySet()){
+		for (String UserID : USoccerMap.keySet()) {
 			USoccerBet soccerbet = USoccerMap.get(UserID);
-			if (soccerbet.bet==result){
+			if (soccerbet.bet == result) {
 				soccerbet.win(soccerbet.moneyBet.multiply(quotas[soccerbet.bet]));
 			}
 		}
-	}
-
-	public double[] getQuotas(){
-		return quotas;
-	}
-
-	public int getResult(){return result;}
-
-	public String getID() {
-		return id;
-	}
-	public String getHomeTeam() {
-		return homeTeam;
-	}
-
-	public String getAwayTeam() {
-		return awayTeam;
-	}
-
-	public double getAwayTeamPrice() {
-		return awayTeamPrice;
-	}
-
-	public double getDrawPrice() {
-		return drawPrice;
-	}
-
-	public double getHomeTeamPrice() {
-		return homeTeamPrice;
-	}
-
-	public String getCommenceTime() {
-		return commenceTime;
-	}
-
-	public String getSportKey() {
-		return sportKey;
-	}
-
-	public String getDate(){
-		return datum;
-	}
+	}*/
 }
