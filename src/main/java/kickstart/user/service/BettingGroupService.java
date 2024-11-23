@@ -10,6 +10,8 @@ import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @AllArgsConstructor
 public class BettingGroupService {
@@ -25,7 +27,13 @@ public class BettingGroupService {
 		bettingGroupRepository.save(bettingGroup);
 	}
 
-	public void createBettingGroup(UserAccount userAccount) {
+	public BettingGroup createBettingGroup(UserAccount userAccount) {
+		BettingGroup bettingGroup = new BettingGroup(userAccount);
+		return bettingGroupRepository.save(bettingGroup);
+	}
 
+	public List<BettingGroup> findAll() {
+		return bettingGroupRepository.findAll();
 	}
 }
+

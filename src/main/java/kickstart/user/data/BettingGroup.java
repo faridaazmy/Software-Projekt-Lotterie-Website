@@ -3,6 +3,7 @@ package kickstart.user.data;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
 
@@ -10,10 +11,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 @NoArgsConstructor
+@EqualsAndHashCode(callSuper = true)
 @Entity
 public class BettingGroup extends Consumer {
 
 	@OneToMany
+	@EqualsAndHashCode.Exclude
 	private Set<CustomerToBettingGroup> members = new HashSet<>();
 
 	public BettingGroup(UserAccount userAccount) {

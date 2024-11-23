@@ -1,6 +1,7 @@
 package kickstart.user.data;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
 
@@ -13,6 +14,7 @@ import java.util.Map;
 @Entity
 public class Customer extends Consumer {
 
+	@Getter
 	@OneToMany
 	private Set<CustomerToBettingGroup> groups = new HashSet<>();
 
@@ -21,12 +23,13 @@ public class Customer extends Consumer {
 
 	}
 
-	public void addBettingGroup(BettingGroup groups) {
+	public void addBettingGroup(CustomerToBettingGroup cbg) {
 		if(this.groups == null) {
 			this.groups = new HashSet<>();
 		}
-//		groups.add();
+		groups.add(cbg);
 	}
+
 
 	public void changeGroupPortion(BettingGroup group, double newPortion) {
 

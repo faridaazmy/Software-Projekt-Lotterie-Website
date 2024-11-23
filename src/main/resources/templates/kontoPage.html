@@ -52,12 +52,11 @@
 <body>
 <div th:insert="navbar :: navbar">  </div>
 <h1>Konto</h1>
-
-<div class="container">
+<div class="container" th:object="${user}">
 
     <div class="balance">
         <p>Guthaben</p>
-        <p class="balance-amount">0,00€</p>
+        <h1 th:text="${user.balance}"></h1>
         <p>verfügbar</p>
         <a href="customerTransfer">
         <button class="button pretty">Geld überweisen</button>
@@ -67,11 +66,11 @@
 
     <div class="community">
         <p>Benutzer Name:</p>
-        <h1 th:text="${userName}"></h1>
+        <h1 th:text="${user.userAccount.username}"></h1>
         <!--<input type="text" value="Kevin" readonly>-->
         <p>E-Mail-Adresse:</p>
         <label>
-            <input class="button" type="email" value="Kevin@gmail.com" readonly>
+            <h1 th:text="${user.userAccount.email}"></h1>
         </label>
         <a href="gewinngemeinschaft">
             <button class="button pretty"><strong>Gewinngemeinschaft</strong></button>

@@ -1,13 +1,16 @@
 package kickstart.user.controller;
 
 import jakarta.validation.Valid;
+import kickstart.user.data.Customer;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
 import kickstart.user.service.BettingGroupService;
+import kickstart.user.service.ConsumerService;
 import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,6 +29,8 @@ public class UserController {
 	private final UserService userService;
 	private final BettingGroupService bettingGroupService;
 	private final CustomerService customerService;
+	private final UserAccountManagement userAccountManagement;
+	private final ConsumerService consumerService;
 
 	@GetMapping(path="/test")
 	public String getIndex() {
@@ -57,7 +62,8 @@ public class UserController {
 
 		switch (userForm.getRole()){
 			case Role.CUSTOMER:
-				customerService.createCustomer(userAccount);
+				Customer customer = customerService.createCustomer(userAccount);
+
 				break;
 			case Role.BETTING_GROUP:
 				bettingGroupService.createBettingGroup(userAccount);
@@ -75,7 +81,8 @@ public class UserController {
 
 	@GetMapping("/konto")
 	public String kontoPage(Model model){
-		model.addAttribute("userName", SecurityContextHolder.getContext().getAuthentication().getName());
+//		userService.getUser(username);
+		model.addAttribute("user",consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName()));
 		return "kontoPage";
 	}
 

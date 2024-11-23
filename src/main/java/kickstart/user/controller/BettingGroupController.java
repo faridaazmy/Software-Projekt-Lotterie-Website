@@ -1,17 +1,27 @@
 package kickstart.user.controller;
 
+import kickstart.user.data.BettingGroup;
+import kickstart.user.service.BettingGroupService;
+import kickstart.user.service.ConsumerService;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class BettingGroupController {
 
+	private BettingGroupService bettingGroupService;
+	private ConsumerService consumerService;
 
-	public String getMembers(){
+	@GetMapping("/group/members")
+	public String getMembers(Model model){
 		//if Role == BettingGroup
+		//TODO check for ROLE
 
+		model.addAttribute("members", ((BettingGroup) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getMembers());
 		return "welcome";
 	}
 
@@ -24,7 +34,7 @@ public class BettingGroupController {
 
 		return "welcome";
 	}
-	//HALLO DARIUS HIER LOL KA OB DAS DUMM IST @KIDUS. METHODE BERECHNET DEN MöGLICHEN GEWINN IM BEISPIEL FüR DIE GEWINNGEMEINSCHAFt
+
 	@PostMapping("/gewinngemeinschaft")
 	public String calculateBet(@RequestParam("betAmount") String betAmountStr, Model model) {
 

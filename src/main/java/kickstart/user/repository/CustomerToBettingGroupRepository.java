@@ -1,4 +1,4 @@
-/*package kickstart.user.repository;
+package kickstart.user.repository;
 
 import kickstart.user.data.CustomerBettingGroupID;
 import kickstart.user.data.CustomerToBettingGroup;
@@ -10,4 +10,3 @@ import org.springframework.stereotype.Repository;
 public interface CustomerToBettingGroupRepository extends JpaRepository<CustomerToBettingGroup, CustomerBettingGroupID> {
 
 }
-*/
