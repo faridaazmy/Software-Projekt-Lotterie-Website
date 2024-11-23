@@ -5,6 +5,7 @@ import org.javamoney.moneta.Money;
 import org.jmolecules.ddd.annotation.Service;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.*;
 import java.net.URL;
@@ -18,8 +19,6 @@ import java.util.stream.Collectors;
 @Service
 @AllArgsConstructor
 public class BetService {
-
-	private final BetRepository betRepository;
 
 
 	public JSONArray stream(URL url) throws IOException {
@@ -95,17 +94,19 @@ public class BetService {
 		return content.toString();
 	}
 
+	public void createLottos(){
+		//if (lottos.size()==0) {
+		//	lottos.add(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
+		//}
+	}
+
 	/*
 
 	public void addLotto(Lotto lotto) {
 		lottos.add(lotto);
 	}
 
-	public void createLottos(){
-		if (lottos.size()==0) {
-			lottos.add(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
-		}
-	}
+
 
 	public List<Lotto> getLotto(){
 		createLottos();

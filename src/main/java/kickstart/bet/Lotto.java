@@ -21,14 +21,14 @@ public class Lotto extends Bet {
 	@OneToMany(mappedBy="lotto")
 	private List<ULotto> uLottos = new ArrayList<>();
 
-	/*
+	Money jackpot = Money.of(0, "EUR");
 
 	public Lotto(Money price, Money jackpot, String name, LocalDateTime endDate) {
 
 		super(name,price,endDate);
 		this.jackpot = jackpot;
 	}
-
+/*
 
 	public void createULotto(int[] details,String UserID){
 		ULottoMap.put(UserID, new ULotto(this,details, UserID));

@@ -13,6 +13,11 @@ import javax.money.MonetaryAmount;
 @Entity
 public class ULotto {
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long ID;
+
+
 	@ManyToOne
 	@JoinColumn(name = "lotto_id")
 	private Lotto lotto;

@@ -13,9 +13,10 @@ import org.javamoney.moneta.Money;
 @Entity
 
 public class USoccerBet {
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+	private Long ID;
 
 	Money moneyBet = null;
 	@Transient
