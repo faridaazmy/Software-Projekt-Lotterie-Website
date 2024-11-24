@@ -27,6 +27,6 @@ public interface BetRepository extends Catalog<Bet> {
 
 	static final Sort DEFAULT_SORT = Sort.sort(Bet.class).by(Bet::getId).descending();
 
-	List<Bet> findByObject(Bet bet);
+	//List<Bet> findByObject(Bet bet);
 
 }
