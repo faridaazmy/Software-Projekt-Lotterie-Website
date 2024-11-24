@@ -1,20 +1,26 @@
 package kickstart.user.controller;
 
 import kickstart.user.data.BettingGroup;
+import kickstart.user.data.Customer;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.security.Principal;
+
+@RequiredArgsConstructor
 @Controller
 public class BettingGroupController {
 
-	private BettingGroupService bettingGroupService;
-	private ConsumerService consumerService;
+	private final BettingGroupService bettingGroupService;
+	private final ConsumerService consumerService;
 
 	@GetMapping("/group/members")
 	public String getMembers(Model model){
@@ -22,17 +28,21 @@ public class BettingGroupController {
 		//TODO check for ROLE
 
 		model.addAttribute("members", ((BettingGroup) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getMembers());
-		return "welcome";
+		model.addAttribute("member", new Customer());
+
+		return "groupOverview";
 	}
 
-	public String warnMember(){
-
-		return "welcome";
+	@PostMapping("/group/members/warn")
+	public String warnMember(Principal principal, @RequestParam("ID") String ID, @ModelAttribute("member") Customer member){
+		bettingGroupService.warnMember(principal.getName(), Long.parseLong(ID));
+		return "groupOverview";
 	}
 
-	public String kickMember(){
-
-		return "welcome";
+	@PostMapping("/group/members/kick")
+	public String kickMember(Principal principal, @RequestParam("ID") String ID, @ModelAttribute("member") Customer member){
+		bettingGroupService.kickMember(principal.getName(), Long.parseLong(ID));
+		return "groupOverview";
 	}
 
 	@PostMapping("/gewinngemeinschaft")

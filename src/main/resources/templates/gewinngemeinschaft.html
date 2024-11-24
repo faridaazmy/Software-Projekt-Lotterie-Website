@@ -1,114 +1,26 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html(title=#{register.title})}">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gewinngemeinschaft</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        h1 {
-            margin-top: 20px;
-        }
-        .container {
-            width: 60%;
-            border-top: 1px solid #000;
-            padding-top: 20px;
-        }
-        .bet-section {
-            margin-bottom: 20px;
-        }
-        .bet-info {
-            border: 1px solid #000;
-            padding: 20px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        .bet-info p {
-            margin: 5px 0;
-            font-size: 18px;
-        }
-        .bet-info p.amount {
-            font-size: 24px;
-            font-weight: bold;
-        }
-        .new-bet-section {
-            margin-top: 20px;
-        }
-        .new-bet-section input[type="text"] {
-            padding: 8px;
-            width: 150px;
-            margin-bottom: 10px;
-        }
-        .new-bet-section button {
-            padding: 10px;
-            width: 160px;
-            background-color: #f0f0f0;
-            border: 1px solid #000;
-            cursor: pointer;
-        }
-
-
-        .tip-section {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            padding: 10px 0;
-            border-bottom: 2px solid #000;
-        }
-        .tip-section p {
-            margin: 0;
-            font-size: 18px;
-        }
-        .tip-section .team-name {
-            flex: 1;
-            text-align: center;
-        }
-        .tip-section .match-info {
-            flex: 1;
-            text-align: center;
-        }
-    </style>
 </head>
 <body>
 <div th:insert="navbar :: navbar">  </div>
-<h1>Gewinngemeinschaft</h1>
+<section layout:fragment="content">
+    <form method="post" role="form" class="ui form" id="form" th:action="@{/joinGroup}" th:object="${bettingGroup}">
+        <select name="group" th:field="*{ID}">
+            <option th:each="group : ${bettingGroups}"
+                    th:value="${group.ID}"
+                    th:text="${group.userAccount.username}">
+            </option>
+        </select>
 
-<div class="container">
+        <button type="submit" class="ui button" >Join Group</button>
 
-    <div class="tip-section">
-        <p>Abgegebener Tipp:</p>
-        <p>Borussia Dortmund : RB Leipzig</p>
-        <p>Heim : Gast</p>
-        <p>Heim Gewinnt</p>
-    </div>
-
-<div class="container">
-
-    <div class="bet-section">
-        <div class="bet-info">
-            <p>Wetteinsatz × 1,70</p>
-            <p>Gesetzte Wette:</p>
-            <p class="amount" th:text="${betAmount != null ? betAmount : 0} + '€'">0€</p>
-            <p>Möglicher Gewinn:</p>
-            <p class="amount" th:text="${possibleWin != null ? possibleWin : 0} + '€'">0€</p>
-        </div>
-    </div>
-
-    <div class="new-bet-section">
-        <form action="/gewinngemeinschaft" method="post">
-            <p>Neue Wette:</p>
-            <input type="text" name="betAmount" placeholder="Wetteinsatz (€)">
-            <br>
-            <button type="submit">Bestätigen</button>
-        </form>
-    </div>
-</div>
+    </form>
+</section>
 
 </body>
 </html>
-

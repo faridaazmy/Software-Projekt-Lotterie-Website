@@ -30,6 +30,13 @@ public class Customer extends Consumer {
 		groups.add(cbg);
 	}
 
+	public void removeBettingGroup(CustomerToBettingGroup cbg) {
+		if(this.groups == null) {
+			this.groups = new HashSet<>();
+		}
+		groups.remove(cbg);
+	}
+
 
 	public void changeGroupPortion(BettingGroup group, double newPortion) {
 

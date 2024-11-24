@@ -8,7 +8,6 @@ import kickstart.user.service.ConsumerService;
 import kickstart.user.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.salespointframework.useraccount.UserAccountManagement;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -17,7 +16,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
 
 import java.util.List;
 
@@ -52,4 +50,25 @@ public class CustomerController {
 		model.addAttribute("bettingGroup", new BettingGroup());
 		return "joinGroup";
 	}
+
+	@PostMapping("/leaveGroup")
+	public String leaveBettingGroup(@RequestParam("ID") String ID, @ModelAttribute("bettingGroup") BettingGroup b){
+		System.out.println(ID);
+		String customer_username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
+
+		customerService.removeBettingGroup(userAccountManagement.findByUsername(customer_username).get(), Long.parseLong(ID));
+
+		return "redirect:/leaveGroup";
+	}
+
+	@GetMapping("/leaveGroup")
+	public String bettingGroupToRemoveSelection(Model model) {
+		System.out.println("inside");
+		System.out.println(((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups());
+		List<BettingGroup> myBettingGroups = ((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups().stream().map(CustomerToBettingGroup::getBettingGroup).toList();
+		model.addAttribute("bettingGroups", myBettingGroups);
+		model.addAttribute("bettingGroup", new BettingGroup());
+		return "leaveGroup";
+	}
 }
+

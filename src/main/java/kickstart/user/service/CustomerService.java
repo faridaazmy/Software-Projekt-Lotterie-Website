@@ -30,6 +30,15 @@ public class CustomerService {
 		customerRepository.save(customer);
 	}
 
+	public void removeBettingGroup(UserAccount userAccount, Long bettingGroupId) {
+		Customer customer = customerRepository.findByUserAccount(userAccount);
+		BettingGroup bettingGroup= bettingGroupRepository.findById(bettingGroupId).get();
+
+		customer.removeBettingGroup(cbgRepository.save(new CustomerToBettingGroup(customer, bettingGroup)));
+
+		customerRepository.save(customer);
+	}
+
 	public Customer createCustomer(UserAccount userAccount) {
 		Customer customer = new Customer(userAccount);
 		return customerRepository.save(customer);
