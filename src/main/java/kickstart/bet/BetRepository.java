@@ -29,4 +29,6 @@ public interface BetRepository extends Catalog<Bet> {
 
 	//List<Bet> findByObject(Bet bet);
 
+	//Streamable<Bet> findByType(Bet bet, Sort sort);
+
 }

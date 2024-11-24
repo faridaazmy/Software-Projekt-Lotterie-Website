@@ -4,12 +4,14 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.apache.catalina.User;
 import org.javamoney.moneta.Money;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @NoArgsConstructor
 @Setter
@@ -18,8 +20,10 @@ import java.util.List;
 public class Lotto extends Bet {
 //	HashMap<String,ULotto> ULottoMap = new HashMap<>();
 
+
 	@OneToMany(mappedBy="lotto")
-	private List<ULotto> uLottos = new ArrayList<>();
+	@MapKey(name = "UserID")
+	private Map<String,ULotto> uLottos = new HashMap<>();
 
 	Money jackpot = Money.of(0, "EUR");
 
@@ -28,20 +32,16 @@ public class Lotto extends Bet {
 		super(name,price,endDate);
 		this.jackpot = jackpot;
 	}
-/*
+
 
 	public void createULotto(int[] details,String UserID){
-		ULottoMap.put(UserID, new ULotto(this,details, UserID));
-	}
-
-	public Money getJackpot(){
-		return jackpot;
+		uLottos.put(UserID, new  ULotto(this,details, UserID));
 	}
 
 	public void ended(int[] lotteryDrawing){
 		setActive(false);
-		for (String UserID:ULottoMap.keySet()){
-			ULotto bet = ULottoMap.get(UserID);
+		for (String UserID:uLottos.keySet()){
+			ULotto bet = uLottos.get(UserID);
 			int[] details = bet.getDetails();
 			int correct = 0;
 			boolean superCorrect = false;
@@ -75,7 +75,7 @@ public class Lotto extends Bet {
 			}
 
 		}
-	}*/
+	}
 
 
 }

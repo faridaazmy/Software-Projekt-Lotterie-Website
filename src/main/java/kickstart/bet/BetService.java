@@ -20,6 +20,8 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 public class BetService {
 
+	private final BetRepository BetRepository;
+
 
 	public JSONArray stream(URL url) throws IOException {
 		try (InputStream input = url.openStream()) {
@@ -95,9 +97,10 @@ public class BetService {
 	}
 
 	public void createLottos(){
-		//if (lottos.size()==0) {
-		//	lottos.add(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
-		//}
+		List<Bet> lottos = (List<Bet>) BetRepository.findAll().stream().toList().getLast();//weiß nicht was (List<Bet>) macht
+		if (lottos.isEmpty()) {
+			lottos.add(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
+		}
 	}
 
 	/*

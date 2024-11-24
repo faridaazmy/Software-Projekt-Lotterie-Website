@@ -38,7 +38,7 @@ public class LottoController {
 		BetRepository lottos = webApplicationContext.getBean(BetRepository.class);
 		Lotto lotto1 = new Lotto(Money.of(10,"EUR"), Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7));
 		lottos.save(lotto1);
-		//model.addAttribute("bets", lottos.findByObject(lotto1));
+		model.addAttribute("bets", lottos.findAll().stream().toList().getLast());
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 
@@ -84,7 +84,7 @@ public class LottoController {
 		numbersArray[5]=number6;
 		numbersArray[6]=superNumber;
 
-		//bets.createULotto(numbersArray,"123");
+		bets.createULotto(numbersArray,"123");
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		return LOTTO_VIEW;
 	}
