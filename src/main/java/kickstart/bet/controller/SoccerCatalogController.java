@@ -31,7 +31,7 @@ public class SoccerCatalogController{
 
 	@GetMapping("")
 	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
-		betService.updateBets();
+		//betService.updateBets();
 		List<SoccerBet> bets = betRepository.findAll().stream()
 			.filter(bet -> bet instanceof SoccerBet) // Filter SoccerBet instances
 			.map(bet -> (SoccerBet) bet)			 // Cast Bet to SoccerBet
@@ -60,7 +60,7 @@ public class SoccerCatalogController{
 	@GetMapping("bundesliga/")
 	public String bundesligaCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		String sportKey = "soccer_germany_bundesliga";
-		betService.updateBets();
+		//betService.updateBets();
 		List<SoccerBet> bets = betRepository.findAll().stream()
 			.filter(bet -> bet instanceof SoccerBet) // Filter SoccerBet instances
 			.map(bet -> (SoccerBet) bet)			 // Cast Bet to SoccerBet
@@ -89,7 +89,7 @@ public class SoccerCatalogController{
 	@GetMapping("bundesliga_2/")
 	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		String sportKey = "soccer_germany_bundesliga2";
-		betService.updateBets();
+		//betService.updateBets();
 		List<SoccerBet> bets = betRepository.findAll().stream()
 			.filter(bet -> bet instanceof SoccerBet) // Filter SoccerBet instances
 			.map(bet -> (SoccerBet) bet)			 // Cast Bet to SoccerBet

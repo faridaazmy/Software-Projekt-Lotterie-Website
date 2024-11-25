@@ -22,6 +22,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
@@ -35,6 +36,7 @@ import java.io.IOException;
  */
 @EnableSalespoint
 @EnableJpaRepositories(basePackages = {"org.salespointframework", "kickstart"})
+@EnableScheduling
 //@EnableJpaRepositories
 public class Application {
 	/**

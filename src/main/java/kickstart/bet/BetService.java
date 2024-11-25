@@ -99,7 +99,7 @@ public class BetService {
 	}
 
 	public void createLottos(){
-		List<Bet> lottos = betRepository.findAll().toList();//weiß nicht was (List<Bet>) macht
+		List<Bet> lottos = betRepository.findAll().toList();
 		if (lottos.isEmpty()) {
 			betRepository.save(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
 		}

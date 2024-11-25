@@ -18,7 +18,7 @@ public class BetInit {
 
 	private static final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
 
-	@Scheduled(fixedRate = 1000*24*60*60)
+	@Scheduled(fixedRate = 1000*24*60*60, initialDelay = 0)
 	public void updateBets() {
 		betService.getSoccerBets();
 	}

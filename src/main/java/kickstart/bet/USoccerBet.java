@@ -24,6 +24,8 @@ public class USoccerBet {
 	int bet;
 	int win=0;
 
+	String UserID;
+
 	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet) {
 		this.soccerbet = soccerbet;
 		this.moneyBet = moneyBet;
