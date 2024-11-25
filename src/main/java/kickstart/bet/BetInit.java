@@ -14,6 +14,7 @@ public class BetInit {
 
 	private final BetService betService;
 
+	
 
 
 	private static final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
