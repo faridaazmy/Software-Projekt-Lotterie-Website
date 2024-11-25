@@ -27,6 +27,13 @@ public class BettingGroup extends Consumer {
 		return members == null ? new HashSet<>() : members;
 	}
 
+	public void addMember(CustomerToBettingGroup member) {
+		if(members == null) {
+			members = new HashSet<>();
+		}
+		members.add(member);
+	}
+
 	public void distributeMemberPassword() {
 
 	}

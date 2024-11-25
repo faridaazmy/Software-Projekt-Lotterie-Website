@@ -37,14 +37,16 @@ public class BettingGroupService {
 	}
 
     public void warnMember(String name, Long id) {
-		BettingGroup bettingGroup = bettingGroupRepository.findById(id).get();
+		//TODO
+		BettingGroup bettingGroup = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(name).get());
 		bettingGroup.warnMember(customerRepository.findById(id).get());
 
 		bettingGroupRepository.save(bettingGroup).getMembers().stream().forEach(cb -> System.out.println(cb.getWarnings()));
     }
 
 	public void kickMember(String name, Long id) {
-		BettingGroup bettingGroup = bettingGroupRepository.findById(id).get();
+		//TODO
+		BettingGroup bettingGroup = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(name).get());
 		bettingGroup.removeMember(customerRepository.findById(id).get());
 
 		bettingGroupRepository.save(bettingGroup).getMembers().stream().forEach(cb -> System.out.println(cb.isWasKicked()));

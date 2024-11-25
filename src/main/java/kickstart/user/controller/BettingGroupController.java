@@ -2,6 +2,7 @@ package kickstart.user.controller;
 
 import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
+import kickstart.user.data.CustomerToBettingGroup;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
@@ -26,8 +27,8 @@ public class BettingGroupController {
 	public String getMembers(Model model){
 		//if Role == BettingGroup
 		//TODO check for ROLE
-
-		model.addAttribute("members", ((BettingGroup) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getMembers());
+		System.out.println(((BettingGroup) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getMembers());
+		model.addAttribute("members", ((BettingGroup) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getMembers().stream().map(CustomerToBettingGroup::getCustomer));
 		model.addAttribute("member", new Customer());
 
 		return "groupOverview";
@@ -36,13 +37,13 @@ public class BettingGroupController {
 	@PostMapping("/group/members/warn")
 	public String warnMember(Principal principal, @RequestParam("ID") String ID, @ModelAttribute("member") Customer member){
 		bettingGroupService.warnMember(principal.getName(), Long.parseLong(ID));
-		return "groupOverview";
+		return "redirect:/group/members";
 	}
 
 	@PostMapping("/group/members/kick")
 	public String kickMember(Principal principal, @RequestParam("ID") String ID, @ModelAttribute("member") Customer member){
 		bettingGroupService.kickMember(principal.getName(), Long.parseLong(ID));
-		return "groupOverview";
+		return "redirect:/group/members";
 	}
 
 	@PostMapping("/gewinngemeinschaft")

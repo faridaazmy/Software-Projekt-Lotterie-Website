@@ -25,9 +25,13 @@ public class CustomerService {
 		Customer customer = customerRepository.findByUserAccount(userAccount);
 		BettingGroup bettingGroup= bettingGroupRepository.findById(bettingGroupId).get();
 
-		customer.addBettingGroup(cbgRepository.save(new CustomerToBettingGroup(customer, bettingGroup))); //TODO Falls der Customer schonmal gekickt wurde, kann er nicht nochmal hinzugefügt werden
+		CustomerToBettingGroup cbg = cbgRepository.save(new CustomerToBettingGroup(customer, bettingGroup));
+
+		customer.addBettingGroup(cbg); //TODO Falls der Customer schonmal gekickt wurde, kann er nicht nochmal hinzugefügt werden
+		bettingGroup.addMember(cbg);
 
 		customerRepository.save(customer);
+		bettingGroupRepository.save(bettingGroup);
 	}
 
 	public void removeBettingGroup(UserAccount userAccount, Long bettingGroupId) {
