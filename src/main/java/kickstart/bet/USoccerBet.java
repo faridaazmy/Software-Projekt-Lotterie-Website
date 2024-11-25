@@ -19,7 +19,7 @@ public class USoccerBet {
 	private Long ID;
 
 	Money moneyBet = null;
-	@Transient
+	@ManyToOne
 	SoccerBet soccerbet = null;
 	int bet;
 	int win=0;

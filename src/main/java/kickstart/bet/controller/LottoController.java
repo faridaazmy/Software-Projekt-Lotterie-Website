@@ -1,4 +1,4 @@
-package kickstart.controller;
+package kickstart.bet.controller;
 
 import kickstart.bet.BetRepository;
 import kickstart.bet.Lotto;

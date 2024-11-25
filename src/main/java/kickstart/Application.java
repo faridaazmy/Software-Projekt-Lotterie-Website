@@ -46,7 +46,7 @@ public class Application {
 //	@Autowired
 //	private UserService userService;
 
-	public static void main(String[] args) throws IOException {
+	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
 //		new Application().init();
 	}

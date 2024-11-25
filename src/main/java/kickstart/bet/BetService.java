@@ -1,27 +1,25 @@
 package kickstart.bet;
 
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
-import org.jmolecules.ddd.annotation.Service;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.io.*;
 import java.net.URL;
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
-
+@RequiredArgsConstructor
 @Service
-@AllArgsConstructor
 public class BetService {
 
 	private final BetRepository BetRepository;
-
+	private boolean isExec = false;
 
 	public JSONArray stream(URL url) throws IOException {
 		try (InputStream input = url.openStream()) {
@@ -38,7 +36,7 @@ public class BetService {
 		}
 	}
 
-	private void getSoccerBets() throws IOException {
+	public void getSoccerBets() throws IOException {
 		//URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
 		//URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
 		//JSONArray bl1Data = stream(bundesliga_1);
@@ -81,6 +79,7 @@ public class BetService {
 					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
 					SoccerBet new_element= new SoccerBet(id,homeTeam,awayTeam,homeTeamPrice,awayTeamPrice,drawPrice,commence_time,sportKey);
 					//this.addBet(new_element);
+					this.BetRepository.save(new_element);
 				}
 			}
 		}
@@ -100,6 +99,14 @@ public class BetService {
 		List<Bet> lottos = (List<Bet>) BetRepository.findAll().stream().toList().getLast();//weiß nicht was (List<Bet>) macht
 		if (lottos.isEmpty()) {
 			lottos.add(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
+		}
+	}
+
+	public void updateBets() throws IOException {
+		System.out.println(isExec);
+		if (!isExec) {
+			getSoccerBets();
+			isExec = true;
 		}
 	}
 

@@ -3,9 +3,10 @@ package kickstart.bet;
 import jakarta.persistence.*;
 import lombok.*;
 import org.javamoney.moneta.Money;
-import org.springframework.data.annotation.Id;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @NoArgsConstructor
 @Setter
@@ -13,14 +14,14 @@ import java.time.LocalDateTime;
 @Entity
 public final class SoccerBet extends Bet {
 	private String jsonId;
-	private String homeTeam = null;
-	private String awayTeam = null;
+	private String homeTeam;
+	private String awayTeam;
 	private double homeTeamPrice;
 	private double awayTeamPrice;
 	private double drawPrice;
-	private String commenceTime = null; //ISO8601 Form | für Datum anzeigen -> Date.from(Instant.parse(commence_time))
+	private String commenceTime; //ISO8601 Form | für Datum anzeigen -> Date.from(Instant.parse(commence_time))
 	private LocalDateTime localCommenceTime;
-	private String sportKey = null;
+	private String sportKey;
 	int result;
 	//HashMap<String, USoccerBet> USoccerMap = new HashMap<>();
 	//double[] quotas;
@@ -34,6 +35,7 @@ public final class SoccerBet extends Bet {
 		this.awayTeamPrice = awayTeamPrice;
 		this.drawPrice = drawPrice;
 		this.commenceTime = commenceTime;
+		this.localCommenceTime = LocalDateTime.parse(commenceTime, DateTimeFormatter.ISO_DATE_TIME);
 		this.sportKey = sportKey;
 		//this.quotas = new double[]{homeTeamPrice, drawPrice, awayTeamPrice};
 	}

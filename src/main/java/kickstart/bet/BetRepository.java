@@ -18,6 +18,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.io.FileReader;
 
@@ -26,6 +27,8 @@ import java.io.FileReader;
 public interface BetRepository extends Catalog<Bet> {
 
 	static final Sort DEFAULT_SORT = Sort.sort(Bet.class).by(Bet::getId).descending();
+
+	List<Bet> getBetsByCategories(Set<String> categories);
 
 	//List<Bet> findByObject(Bet bet);
 
