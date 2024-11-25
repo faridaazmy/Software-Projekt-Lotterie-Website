@@ -1,0 +1,105 @@
+[  {
+    "id": "1a2b3c4d5e6f7g8h9i0j",
+    "sport_key": "soccer_germany_bundesliga2",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-11-26T18:30:00Z",
+    "home_team": "Hamburger SV",
+    "away_team": "FC St. Pauli",
+    "bookmakers": [
+      {
+        "key": "betway",
+        "title": "Betway",
+        "last_update": "2024-11-25T12:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2024-11-25T12:00:00Z",
+            "outcomes": [
+              {"name": "Hamburger SV", "price": 2.10},
+              {"name": "FC St. Pauli", "price": 3.40},
+              {"name": "Draw", "price": 3.00}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2b3c4d5e6f7g8h9i0j1a",
+    "sport_key": "soccer_germany_bundesliga2",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-11-27T14:00:00Z",
+    "home_team": "FC Nürnberg",
+    "away_team": "Holstein Kiel",
+    "bookmakers": [
+      {
+        "key": "onexbet",
+        "title": "1xBet",
+        "last_update": "2024-11-25T12:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2024-11-25T12:00:00Z",
+            "outcomes": [
+              {"name": "FC Nürnberg", "price": 1.80},
+              {"name": "Holstein Kiel", "price": 4.20},
+              {"name": "Draw", "price": 3.60}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3c4d5e6f7g8h9i0j1a2b",
+    "sport_key": "soccer_germany_bundesliga2",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-11-27T16:30:00Z",
+    "home_team": "Arminia Bielefeld",
+    "away_team": "SC Paderborn",
+    "bookmakers": [
+      {
+        "key": "bet365",
+        "title": "Bet365",
+        "last_update": "2024-11-25T12:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2024-11-25T12:00:00Z",
+            "outcomes": [
+              {"name": "Arminia Bielefeld", "price": 2.90},
+              {"name": "SC Paderborn", "price": 2.40},
+              {"name": "Draw", "price": 3.20}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4d5e6f7g8h9i0j1a2b3c",
+    "sport_key": "soccer_germany_bundesliga2",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-11-28T18:00:00Z",
+    "home_team": "Fortuna Düsseldorf",
+    "away_team": "Karlsruher SC",
+    "bookmakers": [
+      {
+        "key": "williamhill",
+        "title": "William Hill",
+        "last_update": "2024-11-25T12:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2024-11-25T12:00:00Z",
+            "outcomes": [
+              {"name": "Fortuna Düsseldorf", "price": 1.70},
+              {"name": "Karlsruher SC", "price": 4.80},
+              {"name": "Draw", "price": 3.90}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

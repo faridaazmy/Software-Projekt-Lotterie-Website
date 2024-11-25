@@ -115,20 +115,6 @@ public class SoccerCatalogController{
 		return SOCCER_CATALOG_VIEW;
 	}
 
-	@PostMapping("/Cart")
-	public void addToCart(@RequestParam("inputAmount") float amount,
-						  @RequestParam("homeTeamPrice") double homePrice,
-						  @RequestParam("awayTeamPrice") double awayPrice,
-						  @RequestParam("drawPrice") double drawPrice,
-						  @RequestParam("buttonValue") int button,
-						  Model model) throws IOException {
-
-		System.out.println("amount " + amount);
-		System.out.println("homePrice " + homePrice);
-		System.out.println("awayPrice " + awayPrice);
-		System.out.println("drawPrice " + drawPrice);
-		System.out.println("buttonValue " + button);
-	}
 /*
 	public String handleInput(@RequestParam("inputAmount") double inputAmount,
 							  @RequestParam("homeTeamPrice") double homeTeamPrice,

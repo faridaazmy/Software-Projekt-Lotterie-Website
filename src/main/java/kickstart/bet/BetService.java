@@ -18,7 +18,7 @@ import java.util.List;
 @Service
 public class BetService {
 
-	private final BetRepository BetRepository;
+	private final BetRepository betRepository;
 	private boolean isExec = false;
 
 	public JSONArray stream(URL url) throws IOException {
@@ -36,7 +36,7 @@ public class BetService {
 		}
 	}
 
-	public void getSoccerBets() throws IOException {
+	public void initSoccerBets() throws IOException {
 		//URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
 		//URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
 		//JSONArray bl1Data = stream(bundesliga_1);
@@ -45,8 +45,11 @@ public class BetService {
 		String bl1DataPath = "src/main/java/kickstart/bet/bundesliga.txt";
 		String bl1DataString = readFile(bl1DataPath);
 		JSONArray bl1Data = new JSONArray(bl1DataString);
+		String bl2DataPath = "src/main/java/kickstart/bet/bundesliga2.txt";
+		String bl2DataString = readFile(bl2DataPath);
+		JSONArray bl2Data = new JSONArray(bl2DataString);
 		createSoccerBets(bl1Data);
-		//createSoccerBets(bl2Data);
+		createSoccerBets(bl2Data);
 	}
 
 	private void createSoccerBets(JSONArray data){
@@ -79,7 +82,7 @@ public class BetService {
 					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
 					SoccerBet new_element= new SoccerBet(id,homeTeam,awayTeam,homeTeamPrice,awayTeamPrice,drawPrice,commence_time,sportKey);
 					//this.addBet(new_element);
-					this.BetRepository.save(new_element);
+					this.betRepository.save(new_element);
 				}
 			}
 		}
@@ -96,18 +99,14 @@ public class BetService {
 	}
 
 	public void createLottos(){
-		List<Bet> lottos = (List<Bet>) BetRepository.findAll().stream().toList().getLast();//weiß nicht was (List<Bet>) macht
+		List<Bet> lottos = betRepository.findAll().toList();//weiß nicht was (List<Bet>) macht
 		if (lottos.isEmpty()) {
-			lottos.add(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
+			betRepository.save(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
 		}
 	}
 
-	public void updateBets() throws IOException {
-		System.out.println(isExec);
-		if (!isExec) {
-			getSoccerBets();
-			isExec = true;
-		}
+	public List<Bet> getSoccerBets(){
+		return betRepository.findAll().toList();
 	}
 
 	/*
