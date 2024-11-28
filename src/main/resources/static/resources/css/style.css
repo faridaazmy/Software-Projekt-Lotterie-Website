@@ -137,6 +137,27 @@ body {
     transition-duration: 0.6s;
 
 }
+
+.button{
+    color: white;
+    background: #a163ff;
+    text-align: center;
+    border-color: transparent;
+    border-bottom: #1e1e1e;
+    border-radius: 8px;
+    flex: 1;
+    font-size: 16px;
+    cursor: pointer;
+    transition-duration: 0.6s;
+
+}
+
+button:hover{
+    background: #a163ff;
+    font-weight: bold;
+    color: ghostwhite;
+}
+
 button.bet{
     background: #7c2af9;
     width: 60px;
@@ -233,3 +254,5 @@ li.dropdown {
     border: 1px solid #ccc;
     border-radius: 8px;
 }
+
+

@@ -1,11 +1,29 @@
-package bet;
+package kickstart.bet;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import javax.money.MonetaryAmount;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
 public class ULotto {
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long ID;
+
+
+	@ManyToOne
+	@JoinColumn(name = "lotto_id")
+	private Lotto lotto;
+
 	private int[] details = null;
-	private Lotto lotto = null;
+	//private Lotto lotto = null;
 	private String UserID = null;
 
 

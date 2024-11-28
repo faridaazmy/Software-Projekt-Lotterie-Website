@@ -1,79 +1,25 @@
-package bet;
+package kickstart.bet;
 
+import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
-import org.json.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.net.URL;
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.stream.Collectors;
-import java.io.FileReader;
+@RequiredArgsConstructor
+@Service
+public class BetService {
 
-
-
-public class BetRepository {
-	List<Bet> bets = new ArrayList<>();
-	List<Lotto> lottos = new ArrayList<>();
-
-	public BetRepository() {
-	}
-
-	public void addLotto(Lotto lotto) {
-		lottos.add(lotto);
-	}
-
-	public void createLottos(){
-		if (lottos.size()==0) {
-			lottos.add(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
-		}
-	}
-
-	public List<Lotto> getLotto(){
-		createLottos();
-		return lottos;
-	}
-
-	public void addBet(Bet bet){
-		bets.add(bet);
-	}
-
-	public List<Bet> filterBetsByString (String searchString) {
-		if (bets == null || searchString == null || searchString.isEmpty()) {
-			return List.of(); // Return empty list if input is null or search string is empty
-		}
-		List<SoccerBet> sport = new ArrayList<>();
-		for (Bet bet : bets) {
-			if(bet instanceof SoccerBet){
-				sport.add((SoccerBet) bet);
-			}
-		}
-		return sport.stream()
-			.filter(bet -> bet.getSportKey().contains(searchString) ||
-				bet.getDate().contains(searchString) ||
-					bet.getID().contains(searchString)
-			).collect(Collectors.toList());
-	}
-
-	public void removeBet(Bet bet){
-		bets.remove(bet);
-	}
-
-	public List<Bet> getBets(){
-		return bets;
-	}
-
-	public void updateBet() throws IOException {
-		getSoccerBets();
-
-
-	}
+	private final BetRepository betRepository;
+	private boolean isExec = false;
 
 	public JSONArray stream(URL url) throws IOException {
 		try (InputStream input = url.openStream()) {
@@ -90,17 +36,20 @@ public class BetRepository {
 		}
 	}
 
-	private void getSoccerBets() throws IOException {
+	public void initSoccerBets() throws IOException {
 		//URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
 		//URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
 		//JSONArray bl1Data = stream(bundesliga_1);
 		//JSONArray bl2Data = stream(bundesliga_2);
 
-		String bl1DataPath = "src/main/java/bet/bundesliga.txt";
+		String bl1DataPath = "src/main/java/kickstart/bet/bundesliga.txt";
 		String bl1DataString = readFile(bl1DataPath);
 		JSONArray bl1Data = new JSONArray(bl1DataString);
+		String bl2DataPath = "src/main/java/kickstart/bet/bundesliga2.txt";
+		String bl2DataString = readFile(bl2DataPath);
+		JSONArray bl2Data = new JSONArray(bl2DataString);
 		createSoccerBets(bl1Data);
-		//createSoccerBets(bl2Data);
+		createSoccerBets(bl2Data);
 	}
 
 	private void createSoccerBets(JSONArray data){
@@ -132,7 +81,8 @@ public class BetRepository {
 					double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
 					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
 					SoccerBet new_element= new SoccerBet(id,homeTeam,awayTeam,homeTeamPrice,awayTeamPrice,drawPrice,commence_time,sportKey);
-					this.addBet(new_element);
+					//this.addBet(new_element);
+					this.betRepository.save(new_element);
 				}
 			}
 		}
@@ -147,4 +97,63 @@ public class BetRepository {
 		}
 		return content.toString();
 	}
+
+	public void createLottos(){
+		List<Bet> lottos = betRepository.findAll().toList();
+		if (lottos.isEmpty()) {
+			betRepository.save(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
+		}
+	}
+
+	public List<Bet> getSoccerBets(){
+		return betRepository.findAll().toList();
+	}
+
+	/*
+
+	public void addLotto(Lotto lotto) {
+		lottos.add(lotto);
+	}
+
+
+
+	public List<Lotto> getLotto(){
+		createLottos();
+		return lottos;
+	}
+
+	public void addBet(Bet bet){
+		bets.add(bet);
+	}
+
+	public List<Bet> filterBetsByString (String searchString) {
+		if (bets == null || searchString == null || searchString.isEmpty()) {
+			return List.of(); // Return empty list if input is null or search string is empty
+		}
+		List<SoccerBet> sport = new ArrayList<>();
+		for (Bet bet : bets) {
+			if(bet instanceof SoccerBet){
+				sport.add((SoccerBet) bet);
+			}
+		}
+		return sport.stream()
+			.filter(bet -> bet.getSportKey().contains(searchString) ||
+				bet.getDate().contains(searchString) ||
+				bet.getID().contains(searchString)
+			).collect(Collectors.toList());
+	}
+
+	public void removeBet(Bet bet){
+		bets.remove(bet);
+	}
+
+	public List<Bet> getBets(){
+		return bets;
+	}
+
+	public void updateBet() throws IOException {
+
+	}
+	 */
+
 }

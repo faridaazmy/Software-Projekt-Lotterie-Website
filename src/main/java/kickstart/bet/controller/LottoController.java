@@ -1,10 +1,13 @@
-package kickstart.controller;
+package kickstart.bet.controller;
 
-import bet.BetRepository;
-import bet.Lotto;
+import kickstart.bet.BetRepository;
+import kickstart.bet.Lotto;
+import org.javamoney.moneta.Money;
+import org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.WebApplicationContext;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -17,16 +20,29 @@ public class LottoController {
 	private static final String LOTTO_VIEW = "lotto";
 	private static final String ATTRIBUTE_TIME = "time";
 	private static final String ATTRIBUTE_TITLE = "title";
+	private final ApplicationAvailabilityAutoConfiguration applicationAvailabilityAutoConfiguration;
+	private final WebApplicationContext webApplicationContext;
+
+	public LottoController(ApplicationAvailabilityAutoConfiguration applicationAvailabilityAutoConfiguration, WebApplicationContext webApplicationContext) {
+		this.applicationAvailabilityAutoConfiguration = applicationAvailabilityAutoConfiguration;
+		this.webApplicationContext = webApplicationContext;
+	}
 
 
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
-		BetRepository betrepo = new BetRepository();
-		betrepo.updateBet();
-		List<Lotto> lottos  = betrepo.getLotto();
-		model.addAttribute("bets", lottos.getLast());
+
+		//BetRepository betrepo = new BetRepository();
+		//betrepo.updateBet();
+		//List<Lotto> lottos  = betrepo.getLotto();
+		BetRepository lottos = webApplicationContext.getBean(BetRepository.class);
+		Lotto lotto1 = new Lotto(Money.of(10,"EUR"), Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7));
+		lottos.save(lotto1);
+		model.addAttribute("bets", lottos.findAll().stream().toList().getLast());
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+
+
 		return LOTTO_VIEW;
 	}
 
