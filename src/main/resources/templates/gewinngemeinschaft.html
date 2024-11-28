@@ -1,26 +1,101 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html(title=#{register.title})}">
-
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" th:href="@{/resources/css/style.css}">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gewinngemeinschaft</title>
+    <style>
+        .container {
+            width: 60%;
+            background: repeating-conic-gradient(rgba(60,53,77,100% ) 30%, rgba(79,72,102, 10%) 40%);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        .bet-section {
+            margin-bottom: 20px;
+        }
+        .bet-info {
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .bet-info p {
+            margin: 5px 0;
+            font-size: 18px;
+        }
+        .bet-info p.amount {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .tip-section {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 10px 0;
+            border-bottom: 2px solid #000;
+        }
+        .tip-section p {
+            margin: 0;
+            font-size: 18px;
+        }
+        .tip-section .team-name {
+            flex: 1;
+            text-align: center;
+        }
+        .tip-section .match-info {
+            flex: 1;
+            text-align: center;
+        }
+    </style>
 </head>
-<body>
 <div th:insert="navbar :: navbar">  </div>
-<section layout:fragment="content">
-    <form method="post" role="form" class="ui form" id="form" th:action="@{/joinGroup}" th:object="${bettingGroup}">
-        <select name="group" th:field="*{ID}">
-            <option th:each="group : ${bettingGroups}"
-                    th:value="${group.ID}"
-                    th:text="${group.userAccount.username}">
-            </option>
-        </select>
+<body>
+<div class="content">
+    <h1 style="text-align: center">Gewinngemeinschaft</h1>
 
-        <button type="submit" class="ui button" >Join Group</button>
+    <div class="container" style=" box-shadow: 0px 8px 10px 0px black">
 
-    </form>
-</section>
+        <div class="tip-section">
+            <p>Abgegebener Tipp:</p>
+            <p>Borussia Dortmund : RB Leipzig</p>
+            <p>Heim : Gast</p>
+            <p>Heim Gewinnt</p>
+        </div>
+
+        <div class="container" style="background: #2e2a3b; width: 95%">
+
+            <div>
+                <div>
+                    <div class="table-row">
+                        <div class="column">
+                            <p>Gesetzte Wette:</p>
+                            <p class="amount" th:text="${betAmount != null ? betAmount : 0} + '€'">0€</p>
+                        </div>
+                        <div class="column">
+                            <p>Wetteinsatz × 1,70</p>
+                        </div>
+                        <div class="column">
+                            <p>Möglicher Gewinn:</p>
+                            <p class="amount" th:text="${possibleWin != null ? possibleWin : 0} + '€'">0€</p>
+                        </div>
+                    </div>
+                    <div class="table-row" style="background: #2e2a3b">
+                        <div class="column">Neue Wette:</div>
+                        <div class="column"> <form action="/gewinngemeinschaft" method="post">
+                            <input class="button pretty" type="text" name="betAmount" placeholder="Wetteinsatz (€)">
+                            <br>
+                            <button class="button" type="submit">Bestätigen</button>
+                        </form></div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

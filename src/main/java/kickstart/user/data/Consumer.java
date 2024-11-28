@@ -14,26 +14,50 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 @MappedSuperclass
+/**
+ *Abstrakte Klasse für alle Benutzer Accounts. Umfasst Customer und BettingGroups
+ */
 public abstract class Consumer {
+	/**
+	 *Kontostand
+	 */
 	private double balance = 0.0;
+	/**
+	 * * Betrag der ausgezahlt werden soll
+	 */
 	private double payoutAmount = 0.0;
 
 	@Id
 	@GeneratedValue
+	/**
+	 *
+	 */
 	private Long ID;
 
 	@Setter
 	@OneToOne
 	private UserAccount userAccount;
 
+	/**
+	 * Constructor. Erstellt einen konkreten Consumer
+	 * @param userAccount userAccount aus Salespoint
+	 */
 	public Consumer(UserAccount userAccount) {
 		this.userAccount = userAccount;
 	}
 
+	/**
+	 * Zahlt einen Betrag aufs Konto ein. balance wird um den Betrag gesteigert.
+	 * @param balance Betrag der eingezahlt werden soll
+	 */
 	public void deposit(double balance) {
 		this.balance += balance;
 	}
 
+	/**
+	 * Zahlt einen Betrag aus dem Konto aus. balance wird um den Betrag gesenkt
+	 * @param balance Betrag der ausgezahlt werden soll
+	 */
 	public void withdraw(double balance) {
 		//payoutAmount = balance;
 		this.balance -=balance;
