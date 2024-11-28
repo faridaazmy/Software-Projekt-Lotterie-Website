@@ -1,21 +1,29 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<link rel="stylesheet" th:href="@{/resources/css/style.css}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gewinngemeinschaft</title>
-  <style>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            margin-top: 20px;
+        }
         .container {
             width: 60%;
-            background: repeating-conic-gradient(rgba(60,53,77,100% ) 30%, rgba(79,72,102, 10%) 40%);
+            border-top: 1px solid #000;
             padding-top: 20px;
-            margin-top: 20px;
         }
         .bet-section {
             margin-bottom: 20px;
         }
         .bet-info {
+            border: 1px solid #000;
             padding: 20px;
             margin-bottom: 20px;
             text-align: center;
@@ -28,6 +36,22 @@
             font-size: 24px;
             font-weight: bold;
         }
+        .new-bet-section {
+            margin-top: 20px;
+        }
+        .new-bet-section input[type="text"] {
+            padding: 8px;
+            width: 150px;
+            margin-bottom: 10px;
+        }
+        .new-bet-section button {
+            padding: 10px;
+            width: 160px;
+            background-color: #f0f0f0;
+            border: 1px solid #000;
+            cursor: pointer;
+        }
+
 
         .tip-section {
             display: flex;
@@ -50,12 +74,11 @@
         }
     </style>
 </head>
-<div th:insert="navbar :: navbar">  </div>
 <body>
-<div class="content">
-<h1 style="text-align: center">Gewinngemeinschaft</h1>
+<div th:insert="navbar :: navbar">  </div>
+<h1>Gewinngemeinschaft</h1>
 
-<div class="container" style=" box-shadow: 0px 8px 10px 0px black">
+<div class="container">
 
     <div class="tip-section">
         <p>Abgegebener Tipp:</p>
@@ -64,37 +87,26 @@
         <p>Heim Gewinnt</p>
     </div>
 
-<div class="container" style="background: #2e2a3b; width: 95%">
+<div class="container">
 
-    <div>
-        <div>
-            <div class="table-row">
-                <div class="column">
-                    <p>Gesetzte Wette:</p>
-                    <p class="amount" th:text="${betAmount != null ? betAmount : 0} + '€'">0€</p>
-                </div>
-                <div class="column">
-                    <p>Wetteinsatz × 1,70</p>
-                </div>
-                <div class="column">
-                    <p>Möglicher Gewinn:</p>
-                    <p class="amount" th:text="${possibleWin != null ? possibleWin : 0} + '€'">0€</p>
-                </div>
-            </div>
-            <div class="table-row" style="background: #2e2a3b">
-                <div class="column">Neue Wette:</div>
-                <div class="column"> <form action="/gewinngemeinschaft" method="post">
-                    <input class="button pretty" type="text" name="betAmount" placeholder="Wetteinsatz (€)">
-                    <br>
-                    <button class="button" type="submit">Bestätigen</button>
-                </form></div>
-            </div>
+    <div class="bet-section">
+        <div class="bet-info">
+            <p>Wetteinsatz × 1,70</p>
+            <p>Gesetzte Wette:</p>
+            <p class="amount" th:text="${betAmount != null ? betAmount : 0} + '€'">0€</p>
+            <p>Möglicher Gewinn:</p>
+            <p class="amount" th:text="${possibleWin != null ? possibleWin : 0} + '€'">0€</p>
         </div>
     </div>
 
-
-</div>
-</div>
+    <div class="new-bet-section">
+        <form action="/gewinngemeinschaft" method="post">
+            <p>Neue Wette:</p>
+            <input type="text" name="betAmount" placeholder="Wetteinsatz (€)">
+            <br>
+            <button type="submit">Bestätigen</button>
+        </form>
+    </div>
 </div>
 
 </body>

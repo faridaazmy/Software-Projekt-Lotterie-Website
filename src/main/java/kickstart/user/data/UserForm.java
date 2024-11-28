@@ -14,11 +14,11 @@ public class UserForm {
 	private String email;
 	private Role role;
 
-
-	public UserForm(String name, String password, String email) {
+	public UserForm(String name, String password, String email, Role role) {
 		this.name = name;
 		this.password = password;
 		this.email = email;
+		this.role = role;
 	}
 }
 

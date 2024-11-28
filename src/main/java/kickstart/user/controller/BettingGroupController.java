@@ -1,30 +1,51 @@
 package kickstart.user.controller;
 
+import kickstart.user.data.BettingGroup;
+import kickstart.user.data.Customer;
+import kickstart.user.data.CustomerToBettingGroup;
+import kickstart.user.service.BettingGroupService;
+import kickstart.user.service.ConsumerService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.security.Principal;
+
+@RequiredArgsConstructor
 @Controller
 public class BettingGroupController {
 
+	private final BettingGroupService bettingGroupService;
+	private final ConsumerService consumerService;
 
-	public String getMembers(){
+	@GetMapping("/group/members")
+	public String getMembers(Model model){
 		//if Role == BettingGroup
+		//TODO check for ROLE
+		System.out.println(((BettingGroup) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getMembers());
+		model.addAttribute("members", ((BettingGroup) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getMembers().stream().map(CustomerToBettingGroup::getCustomer));
+		model.addAttribute("member", new Customer());
 
-		return "welcome";
+		return "groupOverview";
 	}
 
-	public String warnMember(){
-
-		return "welcome";
+	@PostMapping("/group/members/warn")
+	public String warnMember(Principal principal, @RequestParam("ID") String ID, @ModelAttribute("member") Customer member){
+		bettingGroupService.warnMember(principal.getName(), Long.parseLong(ID));
+		return "redirect:/group/members";
 	}
 
-	public String kickMember(){
-
-		return "welcome";
+	@PostMapping("/group/members/kick")
+	public String kickMember(Principal principal, @RequestParam("ID") String ID, @ModelAttribute("member") Customer member){
+		bettingGroupService.kickMember(principal.getName(), Long.parseLong(ID));
+		return "redirect:/group/members";
 	}
-	//HALLO DARIUS HIER LOL KA OB DAS DUMM IST @KIDUS. METHODE BERECHNET DEN MöGLICHEN GEWINN IM BEISPIEL FüR DIE GEWINNGEMEINSCHAFt
+
 	@PostMapping("/gewinngemeinschaft")
 	public String calculateBet(@RequestParam("betAmount") String betAmountStr, Model model) {
 

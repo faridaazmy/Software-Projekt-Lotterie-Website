@@ -23,25 +23,26 @@ public class CustomerToBettingGroup {
 	private BettingGroup bettingGroup;
 	private int warnings = 0;
 	private String memberPassword;
+	private boolean wasKicked;
+
 
 	public CustomerToBettingGroup(Customer customer, BettingGroup bettingGroup) {
 		this.memberPassword = ""+((int)(Math.random() * 8032 + 1000));
 		this.customer = customer;
 		this.bettingGroup = bettingGroup;
+		wasKicked = false;
 	}
 
 	public void warnMember(){
 		this.warnings++;
-		/*if (this.warnings>=10){
-		this.bettingGroup.removeMember(customer);
-		}*/
+		if (this.warnings>=10){
+			this.removeMember();
+		}
 	}
 
-	/*public void removeMember(){
-	this.customer ==null;
+	public void removeMember(){
+		this.wasKicked = true;
 	}
-
-	 */
 
 }
 

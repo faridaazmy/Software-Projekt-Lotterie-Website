@@ -1,29 +1,74 @@
 package kickstart.user.controller;
 
+import kickstart.user.data.BettingGroup;
+import kickstart.user.data.Customer;
+import kickstart.user.data.CustomerToBettingGroup;
+import kickstart.user.service.BettingGroupService;
+import kickstart.user.service.ConsumerService;
 import kickstart.user.service.CustomerService;
-import kickstart.user.service.UserService;
-import org.salespointframework.useraccount.UserAccount;
+import lombok.RequiredArgsConstructor;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
-import java.security.Principal;
+import java.util.List;
 
 
+@RequiredArgsConstructor
 @Controller
 public class CustomerController {
-	private UserAccountManagement userService;
-	private CustomerService customerService;
 
 
-	@PostMapping("/groups/join")
-	public String joinBettingGroup(String bettingGroupEmail){
+	private final UserAccountManagement userAccountManagement;
+	private final BettingGroupService bettingGroupService;
+	private final CustomerService customerService;
+	private final ConsumerService consumerService;
+
+	@PostMapping("/joinGroup")
+	public String joinBettingGroup(@RequestParam("ID") String ID, @ModelAttribute("bettingGroup") BettingGroup b){
+		System.out.println(ID);
 		String customer_username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
 
-		customerService.addBettingGroup(userService.findByUsername(customer_username).get(), bettingGroupEmail);
+		customerService.addBettingGroup(userAccountManagement.findByUsername(customer_username).get(), Long.parseLong(ID));
 
-		return "welcome";
+		return "redirect:/joinGroup";
+	}
+
+	@GetMapping("/joinGroup")
+	public String bettingGroupSelection(Model model) {
+		System.out.println("inside");
+		List<BettingGroup> bettingGroups = bettingGroupService.findAll();
+		System.out.println(((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups());
+		bettingGroups.removeAll(((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups().stream().map(CustomerToBettingGroup::getBettingGroup).toList());
+		model.addAttribute("bettingGroups", bettingGroups);
+		model.addAttribute("bettingGroup", new BettingGroup());
+		return "joinGroup";
+	}
+
+	@PostMapping("/leaveGroup")
+	public String leaveBettingGroup(@RequestParam("ID") String ID, @ModelAttribute("bettingGroup") BettingGroup b){
+		System.out.println(ID);
+		String customer_username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
+
+		customerService.removeBettingGroup(userAccountManagement.findByUsername(customer_username).get(), Long.parseLong(ID));
+
+		return "redirect:/leaveGroup";
+	}
+
+	@GetMapping("/leaveGroup")
+	public String bettingGroupToRemoveSelection(Model model) {
+		System.out.println("inside");
+		System.out.println(((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups());
+		List<BettingGroup> myBettingGroups = ((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups().stream().map(CustomerToBettingGroup::getBettingGroup).toList();
+		model.addAttribute("bettingGroups", myBettingGroups);
+		model.addAttribute("bettingGroup", new BettingGroup());
+		return "leaveGroup";
 	}
 }
+

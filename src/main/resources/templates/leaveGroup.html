@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout.html(title=#{register.title})}">
+<head>
+</head>
+<body>
+<div th:insert="navbar :: navbar">  </div>
+<section layout:fragment="content">
+    <form method="post" role="form" class="ui form" id="form" th:action="@{/leaveGroup}" th:object="${bettingGroup}">
+        <select name="group" th:field="*{ID}">
+            <option th:each="group : ${bettingGroups}"
+                    th:value="${group.ID}"
+                    th:text="${group.userAccount.username}">
+            </option>
+        </select>
+
+        <button type="submit" class="ui button" >Leave Group</button>
+
+    </form>
+</section>
+
+</body>
+</html>
