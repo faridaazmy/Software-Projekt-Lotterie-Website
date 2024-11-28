@@ -1,11 +1,12 @@
 package kickstart.bank;
 
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-class CompanyAccountService {
+public class CompanyAccountService {
 	private final CompanyAccountRepository companyAccountRepository;
 
 	public CompanyAccountService(CompanyAccountRepository companyAccountRepository) {
@@ -20,9 +21,29 @@ class CompanyAccountService {
 		return companyAccountRepository.findAll();
 	}
 
-	public Transfer findById(int id) {
-		return companyAccountRepository.findById(id)
-			.orElseThrow(() -> new RuntimeException("Transfer not found"));
+	public List<Transfer> findBySender(UserAccount sender) {
+		return companyAccountRepository.findBySender(sender);
 	}
+
+	public double balanceOfSender(UserAccount sender) {
+		List<Transfer> transfers = findBySender(sender);
+		double balance = 0;
+
+		for (Transfer transfer : transfers) {
+			balance += transfer.getAmount();
+		}
+		return balance;
+	}
+
+
+	public double balance(){
+		double balance = 0;
+		for (Transfer transfer : findAll()) {
+			balance += transfer.getAmount();
+		}
+		return balance;
+	}
+
+
 
 }
