@@ -25,6 +25,7 @@ public class CustomerToBettingGroup {
 	private String memberPassword;
 	private boolean wasKicked;
 
+
 	public CustomerToBettingGroup(Customer customer, BettingGroup bettingGroup) {
 		this.memberPassword = ""+((int)(Math.random() * 8032 + 1000));
 		this.customer = customer;
