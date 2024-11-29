@@ -1,8 +1,8 @@
 package kickstart.bank;
 
+import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
-import kickstart.user.service.UserService;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -23,7 +23,7 @@ public class TransferController {
     private final UserAccountManagement userAccountManagement;
     private final CustomerRepository customerRepository;
     private final CompanyAccountService companyAccountService;
-    private UserAccount userAccount;
+    private Consumer consumer;
     //private final UserService userService;
 
     public TransferController(UserAccountManagement userAccountManagement,
@@ -56,7 +56,7 @@ public class TransferController {
         customer.withdraw(amount);
 
         // ii.	Add in accountancy transaction with amount
-        Transfer withdrawal = new Transfer(userAccount, "Withdrawal", LocalDateTime.now(), -amount);
+        Transfer withdrawal = new Transfer(consumer, "Withdrawal", LocalDateTime.now(), -amount);
         //c. Call companyAccount.save(Transfer):
         //i. Pass transfer class with amount, current date and details
         companyAccountService.save(withdrawal);
@@ -72,18 +72,18 @@ public class TransferController {
         Optional<UserAccount> userAccountOpt = userAccountManagement.findByUsername(customer_username);
 
         if (userAccountOpt.isPresent()) {
-            userAccount = userAccountOpt.get();
+            consumer = userAccountOpt.get();
             // Use the useraccount
-            String userEmail = userAccount.getEmail();
+            String userEmail = consumer.getEmail();
             model.addAttribute("userEmail", userEmail);
 
             //Customer customer = customerRepository.findByUserAccount(userAccount);
             // Above is commented unitl it works from other class and below block is for simuation until it work other class
             if (customer == null) {
-                customer = new Customer(userAccount);
+                customer = new Customer(consumer);
                 double amount = 4150.0;
                 customer.deposit(amount);
-                Transfer InitDeposit = new Transfer(userAccount, "Deposit", LocalDateTime.now(), amount);
+                Transfer InitDeposit = new Transfer(consumer, "Deposit", LocalDateTime.now(), amount);
                 companyAccountService.save(InitDeposit);
             }
 
@@ -92,7 +92,7 @@ public class TransferController {
             }
 
             NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
-            String formattedBalance = currencyFormatter.format(customer.getBalance());
+            String formattedBalance = currencyFormatter.format(companyAccountService.balanceOfSender(consumer));
             model.addAttribute("balance", formattedBalance);
 
         } else {
@@ -108,7 +108,7 @@ public class TransferController {
     public String showTransferHistory(Model model) {
         // c. Transfer Table Display:
         //i.	Get List of Transfer from CompanyAccount.GetTransferHistoryByConsumer() which returns a Transfer[] Array
-        List<Transfer> transfers = companyAccountService.findAll();
+        List<Transfer> transfers = companyAccountService.findBySender(consumer);
 
         //ii.	Sort Transfer[] Date Desc
         transfers.sort((t1, t2) -> t2.getDate().compareTo(t1.getDate()));

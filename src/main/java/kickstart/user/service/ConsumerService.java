@@ -1,5 +1,6 @@
 package kickstart.user.service;
 
+import kickstart.bank.CompanyAccountService;
 import kickstart.user.data.Consumer;
 import kickstart.user.data.Role;
 import kickstart.user.repository.BettingGroupRepository;
@@ -16,6 +17,7 @@ public class ConsumerService {
 	private final BettingGroupRepository bettingGroupRepository;
 	private final CustomerRepository customerRepository;
 	private final UserAccountManagement userAccountManagement;
+	private final CompanyAccountService companyAccountService;
 
 	public Consumer getConsumer(String username){
 		Consumer ret;
@@ -28,6 +30,9 @@ public class ConsumerService {
 			ret = customerRepository.findByUserAccount(userAccount);
 
 		}
+
+		ret.setBalance(companyAccountService.balanceOfSender(ret));
+
 		return ret;
 	}
 }

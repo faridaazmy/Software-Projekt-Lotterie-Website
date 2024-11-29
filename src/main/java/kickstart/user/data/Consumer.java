@@ -1,6 +1,7 @@
 package kickstart.user.data;
 
 import jakarta.persistence.*;
+import kickstart.bank.CompanyAccountService;
 import kickstart.bank.Transfer;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,7 +14,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
-@MappedSuperclass
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Entity
 /**
  *Abstrakte Klasse für alle Benutzer Accounts. Umfasst Customer und BettingGroups
  */
@@ -21,7 +23,8 @@ public abstract class Consumer {
 	/**
 	 *Kontostand
 	 */
-	private double balance = 0.0;
+	@Setter
+	private double balance = 0;
 	/**
 	 * * Betrag der ausgezahlt werden soll
 	 */
@@ -46,21 +49,5 @@ public abstract class Consumer {
 		this.userAccount = userAccount;
 	}
 
-	/**
-	 * Zahlt einen Betrag aufs Konto ein. balance wird um den Betrag gesteigert.
-	 * @param balance Betrag der eingezahlt werden soll
-	 */
-	public void deposit(double balance) {
-		this.balance += balance;
-	}
-
-	/**
-	 * Zahlt einen Betrag aus dem Konto aus. balance wird um den Betrag gesenkt
-	 * @param balance Betrag der ausgezahlt werden soll
-	 */
-	public void withdraw(double balance) {
-		//payoutAmount = balance;
-		this.balance -=balance;
-	}
 }
 
