@@ -14,7 +14,7 @@ __Schriftführer:__
 __Teilnehmer:__
 
 - Arthur Nitsche (Kunde)
-- Denis Jakolev
+- Denis Jakovlev
 - Farida Azmy
 - Elias Glausch
 - Kidus Wubet
