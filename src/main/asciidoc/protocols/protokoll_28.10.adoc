@@ -17,7 +17,7 @@ __Teilnehmer:__
 - Elias Flausch
 - Arthur Nitsche (Kunde)
 - Darius Adrian Modol (Scrum Master)
-- Denis JakoVlev
+- Denis Jakovlev
 - Marlon Prochnow
 - Matthias Mardak
 - Farida Azmy
