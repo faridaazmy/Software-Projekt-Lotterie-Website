@@ -16,7 +16,7 @@ __Teilnehmer:__
 
 - Arthur Nitsche (Kunde)
 - Darius Adrian Modol(Scrum Master)
-- Denis Jakolev
+- Denis Jakovlev
 - Farida Azmy
 - Elias Glausch
 - Kidus Wubet
