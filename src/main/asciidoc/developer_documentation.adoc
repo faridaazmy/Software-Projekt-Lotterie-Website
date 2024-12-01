@@ -63,7 +63,7 @@ Safari 18.0
 == Kontextabgrenzung
 * Kontextdiagramm
 
-image::.models/analysis/KomponentenDiagramm.png[]
+image::./models/analysis/KomponentenDiagramm.png[]
 
 == Lösungsstrategie
 === Erfüllung der Qualitätsziele
