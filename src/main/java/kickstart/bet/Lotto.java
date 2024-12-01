@@ -4,13 +4,10 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.apache.catalina.User;
 import org.javamoney.moneta.Money;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @NoArgsConstructor
@@ -34,7 +31,7 @@ public class Lotto extends Bet {
 	}
 
 
-	public void createULotto(int[] details,String UserID){
+	public void createULotto(int[] details, String UserID){
 		uLottos.put(UserID, new  ULotto(this,details, UserID));
 	}
 
