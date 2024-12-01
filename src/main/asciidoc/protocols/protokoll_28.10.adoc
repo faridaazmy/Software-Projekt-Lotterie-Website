@@ -25,7 +25,7 @@ __Teilnehmer:__
 
 == Bemerkungen
 
-JavaScript reduzieren+
+JavaScript reduzieren +
 Interaktionen sollen im Backend ankommen+
 Grüne Haken müssen da sein+
 JavaDoc soll als Dokumentation verwendet werden+
