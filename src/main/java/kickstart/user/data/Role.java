@@ -6,6 +6,10 @@ import lombok.ToString;
 
 @Getter
 @ToString
+/**
+ * Enum für die Rollle eines Beuntzers.
+ * Benutzer können Customer (Kunden), BettinGroups (Wettgemeinscahften), Employees (Mitarbeiter) oder Admoins sein.
+ */
 public enum Role {
 	EMPLOYEE("EMPLOYEE"),
 	ADMIN("ADMIN"),

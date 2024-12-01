@@ -11,6 +11,9 @@ import lombok.Setter;
 @Getter
 @Setter
 @IdClass(CustomerBettingGroupID.class)
+/**
+ * Beziehung zwischen einem Customer und einer BettingGroup
+ */
 public class CustomerToBettingGroup {
 
 	@Id
@@ -21,8 +24,17 @@ public class CustomerToBettingGroup {
 	@ManyToOne
 	@JoinColumn(name="bettingGroup_id", referencedColumnName = "id")
 	private BettingGroup bettingGroup;
+	/**
+	 * Anzahl Warnungen, die der User erhalten hat, wenn sein Konto für eine Zahlung nicht gedeckt war.Bei warnings=10 wird er aus der BettingGroup entfernt
+	 */
 	private int warnings = 0;
+	/**
+	 * Passwort, das ein Customer nutzen kann um mit einem Multiplikator zu spielen.
+	 */
 	private String memberPassword;
+	/**
+	 * Prüft ob der Customer bereits aus der Gruppe entfernt wurde. Falls true, kann er der Gruppe nicht erneut beitreten
+	 */
 	private boolean wasKicked;
 
 
@@ -33,12 +45,20 @@ public class CustomerToBettingGroup {
 		wasKicked = false;
 	}
 
+	/**
+	 * Erhöt die warnings um 1
+	 * Wenn warnings 10 erreicht, wird der Customer aus der Gruppe entfernt
+	 */
 	public void warnMember(){
 		this.warnings++;
 		if (this.warnings>=10){
 			this.removeMember();
 		}
 	}
+
+	/**
+	 * Entfernt den Customer aus der Gruppe
+	 */
 
 	public void removeMember(){
 		this.wasKicked = true;

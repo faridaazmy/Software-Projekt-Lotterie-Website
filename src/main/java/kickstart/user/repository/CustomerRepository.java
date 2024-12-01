@@ -7,6 +7,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.stereotype.Repository;
 
 @Repository
+/**
+ * Repository um Customer zu speichern.
+ */
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
 	Customer findByUserAccount(UserAccount userAccount);
 }

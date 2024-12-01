@@ -11,12 +11,24 @@ import org.springframework.stereotype.Service;
 
 @AllArgsConstructor
 @Service
+/**
+ * zur Verwaltung von Customern.
+ */
 public class ConsumerService {
 
 	private final BettingGroupRepository bettingGroupRepository;
 	private final CustomerRepository customerRepository;
 	private final UserAccountManagement userAccountManagement;
 
+	/**
+	 * Ruft einen Consumer basierend auf dem Benutzernamen ab.
+	 *
+	 * Unterscheidet zwischen einer BettingGroup und einem individuellen Customer (über die Rolle)
+	 *
+	 * @param username der Benutzername des gesuchten Consumers .
+	 * @return der entsprechende Consumer, entweder eine BettingGroup} oder ein Customer
+	 * @throws java.util.NoSuchElementException wenn kein Consumer für den username gefunden wird.
+	 */
 	public Consumer getConsumer(String username){
 		Consumer ret;
 		UserAccount userAccount = userAccountManagement.findByUsername(username).get();

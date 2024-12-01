@@ -8,17 +8,19 @@
 <body>
 <div th:insert="navbar :: navbar">  </div>
 <section layout:fragment="content">
-    <form method="post" role="form" class="ui form" id="form" th:action="@{/leaveGroup}" th:object="${bettingGroup}">
-        <select name="group" th:field="*{ID}">
-            <option th:each="group : ${bettingGroups}"
-                    th:value="${group.ID}"
-                    th:text="${group.userAccount.username}">
-            </option>
-        </select>
+    <div th:each="group, it : ${bettingGroups}">
+        <form method="post" role="form" class="ui form" id="form" th:action="@{/leaveGroup}">
+            <!-- Wettgruppeninformationen -->
+            <input type="hidden" th:value="${group.ID}" th:name="ID"/>
+            <span th:text="${group.userAccount.username}"></span>
 
-        <button type="submit" class="ui button" >Leave Group</button>
+            <!-- Detailinformationen -->
+            <span th:text="${details[it.index].memberPassword}"></span>
 
-    </form>
+            <button type="submit" class="ui button">Leave Group</button>
+
+        </form>
+    </div>
 </section>
 
 </body>

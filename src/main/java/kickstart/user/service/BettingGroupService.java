@@ -14,12 +14,22 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
+/**
+ * Für  Verwaltung von BettingGroups.
+ * Bietet Methoden zur Erstellung von BettingGroups und zur Verwaltung von Customern
+ */
 public class BettingGroupService {
 
 	private final BettingGroupRepository bettingGroupRepository;
 	private final CustomerRepository customerRepository;
 	private final UserAccountManagement userAccountManagement;
 
+	/**
+	 * Entfernt ein Mitglied aus einer Wettgruppe.
+	 *
+	 * @param bettingGroupEmail die E-Mail-Adresse des Accounts der BettingGroup.
+	 * @param userAccount der Account des zu entfernenden Customers.
+	 */
 	public void removeMembers(String bettingGroupEmail, UserAccount userAccount) {
 		BettingGroup bettingGroup = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(bettingGroupEmail).get());
 		Customer customer = customerRepository.findByUserAccount(userAccount);
@@ -27,15 +37,33 @@ public class BettingGroupService {
 		bettingGroupRepository.save(bettingGroup);
 	}
 
+	/**
+	 * Erstellt eine neue BettingGroup.
+	 *
+	 * @param userAccount der Account der BettingGroup, die erstellt werden soll.
+	 * @return die erstellte BettingGroup.
+	 */
+
 	public BettingGroup createBettingGroup(UserAccount userAccount) {
 		BettingGroup bettingGroup = new BettingGroup(userAccount);
 		return bettingGroupRepository.save(bettingGroup);
 	}
 
+	/**
+	 * Ruft alle BettingGroups ab.
+	 *
+	 * @return eine Liste aller BettingGroups.
+	 */
 	public List<BettingGroup> findAll() {
 		return bettingGroupRepository.findAll();
 	}
 
+	/**
+	 * Warnt einen Customer in einer BettingGroup.
+	 *
+	 * @param name der Name der BettingGroup
+	 * @param id die ID des Customers, der gewarnt werden soll.
+	 */
     public void warnMember(String name, Long id) {
 		//TODO
 		BettingGroup bettingGroup = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(name).get());
@@ -44,6 +72,11 @@ public class BettingGroupService {
 		bettingGroupRepository.save(bettingGroup).getMembers().stream().forEach(cb -> System.out.println(cb.getWarnings()));
     }
 
+	/**
+	 * Entfernt einen Customer aus einer BettingGroup.
+	 * @param name der Name der BettingGroup
+	 * @param id die ID des zu entfernenden Customers.
+	 */
 	public void kickMember(String name, Long id) {
 		//TODO
 		BettingGroup bettingGroup = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(name).get());

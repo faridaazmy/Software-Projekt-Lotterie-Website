@@ -34,3 +34,4 @@ public class DataInitializer implements ApplicationRunner {
 		bettingGroupService.createBettingGroup(d);
 	}
 }
+

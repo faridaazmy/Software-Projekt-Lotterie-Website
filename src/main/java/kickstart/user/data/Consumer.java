@@ -30,7 +30,7 @@ public abstract class Consumer {
 	@Id
 	@GeneratedValue
 	/**
-	 *
+	 *Schlüsselattribut
 	 */
 	private Long ID;
 

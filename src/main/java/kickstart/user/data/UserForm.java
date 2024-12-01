@@ -7,6 +7,9 @@ import lombok.*;
 @NoArgsConstructor
 @Getter
 @Setter
+/**
+ * Klasse zur Erstellung eines neuen Users
+ */
 public class UserForm {
 
 	private String name;

@@ -14,12 +14,24 @@ import org.springframework.stereotype.Service;
 @Service
 @AllArgsConstructor
 
-public class CustomerService {
+/**
+ * für die Verwaltung von Customern und deren Beziehung zu BetiingGroups.
 
+ */
+public class CustomerService {
 	private final CustomerRepository customerRepository;
 	private final BettingGroupRepository bettingGroupRepository;
 	private final UserAccountManagement userAccountManagement;
 	private final CustomerToBettingGroupRepository cbgRepository;
+
+	/**
+	 * Fügt eine BettinGroup zu einem Customer hinzu.
+	 *
+	 * @param userAccount UserAccounts des Customers.
+	 * @param bettingGroupId die ID der BettingGroup, die hinzugefügt werden soll.
+	 * @throws java.util.NoSuchElementException wenn der Kunde oder die Wettgruppe nicht gefunden wird.
+	 * @implNote Es wird geprüft, ob der Kunde bereits Mitglied der Wettgruppe war (z. B. nach einem Kick).
+	 */
 
 	public void addBettingGroup(UserAccount userAccount, Long bettingGroupId) {
 		Customer customer = customerRepository.findByUserAccount(userAccount);
