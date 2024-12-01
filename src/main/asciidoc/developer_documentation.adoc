@@ -100,7 +100,7 @@ image::./models/design/KontextDiagramm.png[]
 === Softwarearchitektur
 * Top-Level-Architektur
 
-image::./models/analysis/components.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur", align=center]
+image::./models/analysis/componentsDiagramm4.2.png[top-level architecture, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur", align=center]
 
 
 === Entwurfsentscheidungen
