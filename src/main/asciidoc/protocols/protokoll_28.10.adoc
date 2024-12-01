@@ -25,9 +25,15 @@ __Teilnehmer:__
 
 == Bemerkungen
 
-Es werden über Unklarheiten an der Arbeit am Pflichtenheft der vergangenen Woche geredet.
+JavaScript reduzieren
+Interaktionen sollen im Backend ankommen
+Grüne Haken müssen da sein
+JavaDoc soll als Dokumentation verwendet werden
+JUnit Tests erstelen
+Teammeetings zum AUstausch führen
+DevDoku Diagramme sollen einheitlich sein
 
-Weiterhin werden Unklarheiten zu den Videoshop Aufgaben geklärt.
+
 
 
 == Retrospektive des letzten Sprints
@@ -44,9 +50,8 @@ Weiterhin werden Unklarheiten zu den Videoshop Aufgaben geklärt.
 
 == Aktueller Stand
 
-Die Aufgaben im Pflichtenheft sind bis Aufgabe 8 zufriedenstellend erledigt.
-
-Die Arbeit am Videoshop wurde begonnen und geht teils gut voran.
+ELias hatten Probleme bei der Umstellung auf JPA Datenbanken
+User grundsätzlich fertig
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
