@@ -26,12 +26,12 @@ __Teilnehmer:__
 == Bemerkungen
 
 JavaScript reduzieren +
-Interaktionen sollen im Backend ankommen+
-Grüne Haken müssen da sein+
-JavaDoc soll als Dokumentation verwendet werden+
-JUnit Tests erstelen+
-Teammeetings zum AUstausch führen+
-DevDoku Diagramme sollen einheitlich sein+
+Interaktionen sollen im Backend ankommen +
+Grüne Haken müssen da sein +
+JavaDoc soll als Dokumentation verwendet werden +
+JUnit Tests erstelen +
+Teammeetings zum AUstausch führen +
+DevDoku Diagramme sollen einheitlich sein +
 
 
 
@@ -50,8 +50,8 @@ DevDoku Diagramme sollen einheitlich sein+
 
 == Aktueller Stand
 
-ELias hatten Probleme bei der Umstellung auf JPA Datenbanken
-User grundsätzlich fertig
+ELias hatten Probleme bei der Umstellung auf JPA Datenbanken +
+User grundsätzlich fertig +
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
