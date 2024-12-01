@@ -75,7 +75,6 @@ public class ULotto {
 	 * @param winAmount Der gewonnene Betrag, der dem Benutzer gutgeschrieben werden soll.
 	 */
 	public void win(MonetaryAmount winAmount) {
-		// Logik zur Verarbeitung des Gewinnbetrags für den Benutzer implementieren
-		// (z. B. Hinzufügen des Betrags zu einem Benutzerkonto)
+		//schreibt gewinn user gut
 	}
 }

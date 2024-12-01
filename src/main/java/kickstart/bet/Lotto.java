@@ -64,14 +64,13 @@ public class Lotto extends Bet {
 	public void ended(int[] lotteryDrawing) {
 		setActive(false); // Markiert das Lotto als inaktiv
 
-		// Bewertet jeden Benutzereintrag
+
 		for (String UserID : uLottos.keySet()) {
 			ULotto bet = uLottos.get(UserID);
 			int[] details = bet.getDetails();
 			int correct = 0;
 			boolean superCorrect = false;
 
-			// Überprüft die Übereinstimmung der Zahlen
 			for (int i = 0; i < 6; i++) {
 				if (details[i] == lotteryDrawing[i]) {
 					correct++;
@@ -82,7 +81,6 @@ public class Lotto extends Bet {
 			}
 
 			Money win = null;
-			// Berechnet die Gewinne basierend auf der Anzahl richtiger Zahlen
 			switch (correct) {
 				case 2:
 					win = Money.of(3, "EUR");
@@ -103,7 +101,6 @@ public class Lotto extends Bet {
 					win = Money.of(0, "EUR");
 			}
 
-			// Verdoppelt den Gewinn, falls die Superzahl korrekt ist
 			if (superCorrect) {
 				bet.win(win.multiply(2));
 			} else {
