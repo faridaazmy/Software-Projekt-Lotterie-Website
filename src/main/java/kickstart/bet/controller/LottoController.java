@@ -48,43 +48,30 @@ public class LottoController {
 
 	@PostMapping("/submit")
 	public String submitLotto(
-		@RequestParam("number1") Integer number1,
-		@RequestParam("number2") Integer number2,
-		@RequestParam("number3") Integer number3,
-		@RequestParam("number4") Integer number4,
-		@RequestParam("number5") Integer number5,
-		@RequestParam("number6") Integer number6,
-		@RequestParam("superNumber") Integer superNumber,
+		@RequestParam("superNumber") int superNumber,
 		@RequestParam("weeks") Integer weeks,
 		@ModelAttribute Lotto bets,
-		//@RequestParam("lottos") Lotto lottos,
-		Model model) {
+		@RequestParam(name="selectedNumbers", required = false) List<Integer> selectedNumbers,
+ 		Model model) {
 
-		List<Integer> numbers=new ArrayList<Integer>();
-		numbers.add(number1);
-		numbers.add(number2);
-		numbers.add(number3);
-		numbers.add(number4);
-		numbers.add(number5);
-		numbers.add(number6);
-		numbers.add(superNumber);
-
-
-		if (numbers.stream().anyMatch(n -> n < 1 || n > 49) || superNumber < 1 || superNumber > 9) {
-			model.addAttribute("error", "Ungültige Zahlen eingegeben.");
+		if (selectedNumbers == null || selectedNumbers.isEmpty()) {
+			model.addAttribute("error", "Du musst Zahlen auswählen.");
 			return LOTTO_VIEW;
 		}
 
-		int[] numbersArray = new int[7];
-		numbersArray[0]=number1;
-		numbersArray[1]=number2;
-		numbersArray[2]=number3;
-		numbersArray[3]=number4;
-		numbersArray[4]=number5;
-		numbersArray[5]=number6;
-		numbersArray[6]=superNumber;
+		if (selectedNumbers.size() != 6) {
+			model.addAttribute("error", "Du musst genau 6 Zahlen auswählen.");
+			return LOTTO_VIEW;
+		}
 
-		bets.createULotto(numbersArray,"123");
+		int[] selectedNumbersArray = new int[selectedNumbers.size()+1];
+		for (int i = 0; i < selectedNumbers.size(); i++) {
+			selectedNumbersArray[i] = selectedNumbers.get(i);
+		}
+
+		selectedNumbersArray[selectedNumbers.size()] = superNumber;
+
+		bets.createULotto(selectedNumbersArray,"123");
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		return LOTTO_VIEW;
 	}
