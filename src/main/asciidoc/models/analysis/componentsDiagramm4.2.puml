@@ -1,0 +1,35 @@
+@startuml
+'https://plantuml.com/component-diagram
+
+left to right direction
+
+package "«component» MachDeinGlück" {
+  [Bank] <<component>>
+  [Bet] <<component>>
+  [User] <<component>>
+  [Managment] <<component>>
+}
+
+' Размещаем пользователей слева
+actor "User unregistered" as User_unregistered
+actor "User registered" as User_registered
+
+' Размещаем работника и администратора справа
+actor Mitarbeiter
+actor Admin
+
+' Расставляем позиции через связи
+User_unregistered -down-> [Bet]
+User_registered -down-> [Bet]
+User_registered -down-> [User]
+
+Mitarbeiter -left-> [Managment]
+Admin -left-> [Managment]
+
+' Взаимосвязь между компонентами
+[Managment] -up-> [User]
+[Managment] -up-> [Bet]
+[User] -left-> [Bank]
+[Bet] --> [User]
+
+@enduml
