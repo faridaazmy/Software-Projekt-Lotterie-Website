@@ -5,7 +5,6 @@ import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
@@ -108,52 +107,5 @@ public class BetService {
 	public List<Bet> getSoccerBets(){
 		return betRepository.findAll().toList();
 	}
-
-	/*
-
-	public void addLotto(Lotto lotto) {
-		lottos.add(lotto);
-	}
-
-
-
-	public List<Lotto> getLotto(){
-		createLottos();
-		return lottos;
-	}
-
-	public void addBet(Bet bet){
-		bets.add(bet);
-	}
-
-	public List<Bet> filterBetsByString (String searchString) {
-		if (bets == null || searchString == null || searchString.isEmpty()) {
-			return List.of(); // Return empty list if input is null or search string is empty
-		}
-		List<SoccerBet> sport = new ArrayList<>();
-		for (Bet bet : bets) {
-			if(bet instanceof SoccerBet){
-				sport.add((SoccerBet) bet);
-			}
-		}
-		return sport.stream()
-			.filter(bet -> bet.getSportKey().contains(searchString) ||
-				bet.getDate().contains(searchString) ||
-				bet.getID().contains(searchString)
-			).collect(Collectors.toList());
-	}
-
-	public void removeBet(Bet bet){
-		bets.remove(bet);
-	}
-
-	public List<Bet> getBets(){
-		return bets;
-	}
-
-	public void updateBet() throws IOException {
-
-	}
-	 */
 
 }

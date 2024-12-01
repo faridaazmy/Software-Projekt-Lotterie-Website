@@ -7,52 +7,45 @@
 </head>
 <script>
     document.addEventListener("DOMContentLoaded", () => {
-        let clickedButtonValue = null; // To store the value of the clicked button
-
-        // Function to calculate max winning price
-        function calculateMaxWinning(input, homePrice, drawPrice, awayPrice, outputElement) {
-            const inputAmount = parseFloat(input.value) || 0; // Parse input amount or default to 0
-            let maxWinning;
-
-            // Determine the winnings based on the clicked button
-            switch (clickedButtonValue) {
-                case "1": // Home button clicked
-                    maxWinning = inputAmount * parseFloat(homePrice.textContent);
-                    break;
-                case "2": // Draw button clicked
-                    maxWinning = inputAmount * parseFloat(drawPrice.textContent);
-                    break;
-                case "3": // Away button clicked
-                    maxWinning = inputAmount * parseFloat(awayPrice.textContent);
-                    break;
-                default:
-                    maxWinning = 0; // No button selected
-            }
-
-            // Display the maximum winning amount
-            outputElement.textContent = `Mögl. Gewinn: ${maxWinning.toFixed(2)} €`;
-        }
-
-        // Select all rows with bets
         const betRows = document.querySelectorAll(".table-row");
 
         betRows.forEach(row => {
-            // Get input field, buttons, and output element
             const input = row.querySelector("input[name='inputAmount']");
-            const homePriceButton = row.querySelector("button[value='1']");
-            const drawPriceButton = row.querySelector("button[value='2']");
-            const awayPriceButton = row.querySelector("button[value='3']");
+            const homePriceButton = row.querySelector("label[name='label1']");
+            const drawPriceButton = row.querySelector("label[name='label2']");
+            const awayPriceButton = row.querySelector("label[name='label3']");
             const outputElement = row.querySelector(".column[style*='font-weight: bold']");
 
-            // Add click event listeners to all buttons in the row
-            [homePriceButton, drawPriceButton, awayPriceButton].forEach(button => {
-                button.addEventListener("click", (event) => {
-                    clickedButtonValue = event.target.value; // Store clicked button value
+            const calculateMaxWinning = (input, homePrice, drawPrice, awayPrice, outputElement) => {
+                const inputAmount = parseFloat(input.value) || 0;
+                const clickedButtonValue = row.querySelector("input[type='radio']:checked")?.value || "0";
+                let maxWinning;
+
+                switch (clickedButtonValue) {
+                    case "1":
+                        maxWinning = inputAmount * parseFloat(homePrice.textContent);
+                        break;
+                    case "2":
+                        maxWinning = inputAmount * parseFloat(drawPrice.textContent);
+                        break;
+                    case "3":
+                        maxWinning = inputAmount * parseFloat(awayPrice.textContent);
+                        break;
+                    default:
+                        maxWinning = 0;
+                }
+
+                outputElement.textContent = `Mögl. Gewinn: ${maxWinning.toFixed(2)} €`;
+            };
+
+            // Event listeners
+            const radioButtons = row.querySelectorAll("input[type='radio']");
+            radioButtons.forEach(radio => {
+                radio.addEventListener("change", () => {
                     calculateMaxWinning(input, homePriceButton, drawPriceButton, awayPriceButton, outputElement);
                 });
             });
 
-            // Add input event listener to the input field
             input.addEventListener("input", () => {
                 calculateMaxWinning(input, homePriceButton, drawPriceButton, awayPriceButton, outputElement);
             });
@@ -65,8 +58,8 @@
 <div class="content">
     <div class="date-selection">
         <a class="date-box"
-        th:href="@{.(selectedDate=today)}"
-        th:classappend="${selectedDate == 'today' ? 'selected' : ''}"
+           th:href="@{.(selectedDate=today)}"
+           th:classappend="${selectedDate == 'today' ? 'selected' : ''}"
            th:text="#{soccerCatalog.today}">HEUTE</a>
         <a class="date-box"
            th:href="@{.(selectedDate=${#temporals.format(time.plusDays(1), 'dd.MM')})}"
@@ -89,22 +82,47 @@
     <h1 class="league-title" th:text="${title}">Welche Liga/Sportart</h1>
 
     <div class="table">
-        <div class="table-row" th:each="bet : ${bets}">
-            <div class="column" th:text="${bet.getHomeTeam} + ' vs. ' + ${bet.getAwayTeam}">Team vs TEAM 2<br><span>Spielzeit</span></div>
-                <label>
-                    <input class="button pretty" name="inputAmount" type="number" required />
-                </label>
+        <form th:action="@{./bet/}" th:object="${soccer_bet}" method="post" class="table-row" th:each="bet : ${bets}">
+            <div class="column" th:text="${bet.getHomeTeam} + ' vs. ' + ${bet.getAwayTeam}">
+                Team vs TEAM 2<br><span>Spielzeit</span>
+            </div>
+            <label>
+                <input class="button pretty" name="inputAmount" type="number" step="0.01" required/>
+            </label>
             <div class="column" style="padding-left:100px; display: inline;">
-                <button class="button bet" type ="submit" name="buttonValue" value="1" id="1" th:text="${bet.getHomeTeamPrice}"  ></button>
-                <button class="button bet" type ="submit" name="buttonValue" value="2" id="2" th:text="${bet.getDrawPrice}"></button>
-                <button class="button bet" type ="submit" name="buttonValue" value="3" id="3" th:text="${bet.getAwayTeamPrice}"></button>
+                <input type="radio"
+                       th:name="buttonValue"
+                       th:id="'1_' + ${bet.id}"
+                       th:value="1">
+                <label th:for="'1_' + ${bet.id}" th:text="${bet.getHomeTeamPrice}" th:name="label1"></label>
+
+                <input type="radio"
+                       th:name="buttonValue"
+                       th:id="'2_' + ${bet.id}"
+                       th:value="2">
+                <label th:for="'2_' + ${bet.id}" th:text="${bet.getDrawPrice}" th:name="label2"></label>
+
+                <input type="radio"
+                       th:name="buttonValue"
+                       th:id="'3_' + ${bet.id}"
+                       th:value="3">
+                <label th:for="'3_' + ${bet.id}" th:text="${bet.getAwayTeamPrice}" th:name="label3"></label>
             </div>
-            <div class="column" style="font-weight: bold" th:text="${possibleWinning}" >mögl. Gewinn</div>
+            <div class="column" style="font-weight: bold" th:text="${possibleWinning}">
+                mögl. Gewinn
+            </div>
             <div class="column">
-                    <button class="button pretty" style="width: 50px; height: 50px; padding-right: 0;" th:text="'kaufen'"></button>
+                <button type="submit"
+                        class="button pretty"
+                        style="width: 50px; height: 50px; padding-right: 0;"
+                        name="id"
+                        th:text="'kaufen'"
+                        th:value="${bet.id}">
+                </button>
             </div>
-        </div>
+        </form>
     </div>
+
 </div>
 </body>
 </html>

@@ -3,13 +3,13 @@ package kickstart.bet.controller;
 import kickstart.bet.BetRepository;
 import kickstart.bet.BetService;
 import kickstart.bet.SoccerBet;
+import kickstart.bet.USoccerBet;
 import lombok.RequiredArgsConstructor;
+import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -29,7 +29,7 @@ public class SoccerCatalogController{
 	private final BetRepository betRepository;
 	private final BetService betService;
 
-	@GetMapping("")
+	@GetMapping("all/")
 	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		//betService.updateBets();
 		List<SoccerBet> bets = betRepository.findAll().stream()
@@ -80,11 +80,13 @@ public class SoccerCatalogController{
 
 		}
 		model.addAttribute("bets", bets);
+		model.addAttribute("soccerbet", new SoccerBet());
 		model.addAttribute("title", "Bundesliga");
 		model.addAttribute("selectedDate", selectedDate);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;
 	}
+
 
 	@GetMapping("bundesliga_2/")
 	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
@@ -114,33 +116,21 @@ public class SoccerCatalogController{
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;
 	}
+	@PostMapping("/{league}/bet/")
+	public String buy(
+		@PathVariable("league") String league,
+		@RequestParam("id") Product.ProductIdentifier id,
+		@RequestParam("buttonValue") int button,
+		@RequestParam("inputAmount") double amount,
+		Model model) throws IOException {
+		SoccerBet bet = betRepository.findBetById(id);
+		USoccerBet userBet = new USoccerBet(Money.of(amount, "EUR"), bet, button);
 
-/*
-	public String handleInput(@RequestParam("inputAmount") double inputAmount,
-							  @RequestParam("homeTeamPrice") double homeTeamPrice,
-							  @RequestParam("drawPrice") double drawPrice,
-							  @RequestParam("awayTeamPrice") double awayTeamPrice,
-							  @RequestParam("aktion") int aktion,
-							  Model model) {
-
-		double possibleWinning = 0;
-
-		switch (aktion) {
-			case 1:
-				possibleWinning = inputAmount * homeTeamPrice;
-				break;
-			case 2:
-				possibleWinning = inputAmount * drawPrice;
-				break;
-			case 3:
-				possibleWinning = inputAmount * awayTeamPrice;
-				break;
-		}
-
-		model.addAttribute("possibleWinning", possibleWinning);
-		return "soccerCatalog";
+		return "redirect:/soccer/" + league + "/";
 	}
-*/
+
+
+
 	/**
 	 * Populate the model with common attributes.
 	 *

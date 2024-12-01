@@ -5,6 +5,7 @@ import org.jmolecules.ddd.annotation.Repository;
 import org.json.*;
 
 import org.salespointframework.catalog.Catalog;
+import org.salespointframework.catalog.Product;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.util.Streamable;
 
@@ -29,6 +30,10 @@ public interface BetRepository extends Catalog<Bet> {
 	static final Sort DEFAULT_SORT = Sort.sort(Bet.class).by(Bet::getId).descending();
 
 	List<Bet> getBetsByCategories(Set<String> categories);
+
+	List<Bet> id(Product.ProductIdentifier id);
+
+	SoccerBet findBetById(Product.ProductIdentifier id);
 
 	//List<Bet> findByObject(Bet bet);
 
