@@ -50,7 +50,7 @@ DevDoku Diagramme sollen einheitlich sein +
 
 == Aktueller Stand
 
-ELias hatten Probleme bei der Umstellung auf JPA Datenbanken +
+Elias und Marlon hatten Probleme bei der Umstellung auf JPA Datenbanken +
 User grundsätzlich fertig +
 
 == Planung des nächsten Sprints
