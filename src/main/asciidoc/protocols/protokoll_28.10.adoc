@@ -25,14 +25,7 @@ __Teilnehmer:__
 
 == Bemerkungen
 
-JavaScript reduzieren +
-Interaktionen sollen im Backend ankommen +
-Grüne Haken müssen da sein +
-JavaDoc soll als Dokumentation verwendet werden +
-JUnit Tests erstelen +
-Teammeetings zum AUstausch führen +
-DevDoku Diagramme sollen einheitlich sein +
-
+Videoshop coden und Pflichtenheft fertigstellen
 
 
 
@@ -50,8 +43,8 @@ DevDoku Diagramme sollen einheitlich sein +
 
 == Aktueller Stand
 
-Elias und Marlon hatten Probleme bei der Umstellung auf JPA Datenbanken +
-User grundsätzlich fertig +
+Aufgabe 8 des Pflichtenhefts beendet
+Mit Videoshop angefangen
 
 == Planung des nächsten Sprints
 *Issue referenziert die Issue ID von GitHub*
