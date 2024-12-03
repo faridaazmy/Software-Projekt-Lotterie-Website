@@ -6,6 +6,8 @@ import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.text.NumberFormat;
 import java.time.LocalDateTime;
@@ -25,12 +27,12 @@ public class TransferService {
 
 	// a. Validation: check if required amount is greater than consumer balance (return error)
 	@Transactional
-	public String processWithdrawal(double amount, Customer customer, Model model) {
+	public String processWithdrawal(double amount, Consumer sender, Model model) {
 		if (amount <= 0) {
 			model.addAttribute("error", "Amount can't be negative");
 			return "error";
 		}
-		if (amount > customer.getBalance()) {
+		if (amount > companyAccountService.balanceOfSender(sender)) {
 			model.addAttribute("error", "Amount can't be greater than balance");
 			return "error";
 		}
@@ -39,11 +41,27 @@ public class TransferService {
 		companyAccountService.balanceOfSender(sender);
 
 		// ii. Add in accountancy transaction with amount
-		Transfer withdrawal = new Transfer(customer.getUserAccount(), "Withdrawal", LocalDateTime.now(), -amount);
+		Transfer withdrawal = new Transfer((Customer) sender, "Withdrawal", LocalDateTime.now(), -amount);
 
 		// c. Call companyAccount.save(Transfer): Pass transfer class with amount, current date and details
 		companyAccountService.save(withdrawal);
 		return "success";
+	}
+
+	@Transactional
+	public String processDeposit(double amount, Consumer sender, Model model) {
+		if (amount <= 0) {
+			model.addAttribute("error", "Amount can't be negative");
+			return "error";
+		}
+
+		// ii.	Add in accountancy transaction with amount
+		Transfer deposit = new Transfer((Customer) sender, "Deposit", LocalDateTime.now(), amount);
+		//c. Call companyAccount.save(Transfer):
+		//i. Pass transfer class with amount, current date and details
+		companyAccountService.balanceOfSender(sender);
+		companyAccountService.save(deposit);
+		return "redirect:/customerTransfer";
 	}
 
 

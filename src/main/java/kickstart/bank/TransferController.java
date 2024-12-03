@@ -1,5 +1,6 @@
 package kickstart.bank;
 
+import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 import org.salespointframework.useraccount.UserAccount;
@@ -23,6 +24,7 @@ public class TransferController {
 	private final CompanyAccountService companyAccountService;
 
 	private Customer customer;
+	private Consumer sender;
 	private UserAccount userAccount;
 
 	public TransferController(UserAccountManagement userAccountManagement, TransferService transferService, CustomerRepository customerRepository, CompanyAccountService companyAccountService) {
@@ -42,7 +44,7 @@ public class TransferController {
 		}
 
 		// Delegate withdrawal process to service
-		String result = transferService.processWithdrawal(amount, customer, model);
+		String result = transferService.processWithdrawal(amount, sender, model);
 
 		// Handle error or success
 		if ("error".equals(result)) {
@@ -53,6 +55,28 @@ public class TransferController {
 
 		return "redirect:/customerTransfer";
 	}
+
+	@PostMapping(path = "/customerTransferDeposit")
+	public String makeDeposit(@RequestParam double amount, Model model) {
+		if (customer == null) {
+			model.addAttribute("error", "Customer not initialized");
+			showTransferPage(model);
+			return "customerTransfer";
+		}
+
+		// Delegate deposit process to service
+		String result = transferService.processDeposit(amount, sender, model);
+
+		// Handle error or success
+		if ("error".equals(result)) {
+			transferService.TransferPage(customer, model);
+			showTransferPage(model);
+			return "customerTransfer";
+		}
+
+		return "redirect:/customerTransfer";
+	}
+
 
 	@GetMapping(path = "/customerTransfer")
 	public String showTransferPage(Model model) {
@@ -83,7 +107,7 @@ public class TransferController {
 					customer.deposit(initialDeposit);
 
 					// Add transaction for the initial deposit
-					Transfer initDeposit = new Transfer(userAccount, "Deposit", LocalDateTime.now(), initialDeposit);
+					Transfer initDeposit = new Transfer((Customer) sender, "Deposit", LocalDateTime.now(), initialDeposit);
 					companyAccountService.save(initDeposit);
 				}
 
