@@ -10,7 +10,6 @@ import kickstart.user.service.CustomerService;
 import kickstart.user.service.BettingGroupService;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 @SpringBootTest
 public class CustomerToBettingGroupTest {
 
@@ -30,8 +29,8 @@ public class CustomerToBettingGroupTest {
 	@BeforeEach
 	public void setUp() {
 		String uniqueUsername = "user" + System.currentTimeMillis();
-		String uniqueCustomerEmail = "customer" + System.currentTimeMillis() + "@example.com";
-		String uniqueBettingGroupEmail = "bettingGroup" + System.currentTimeMillis() + "@example.com";
+		String uniqueCustomerEmail = "customer" + System.currentTimeMillis() + "@gmail.com";
+		String uniqueBettingGroupEmail = "bettingGroup" + System.currentTimeMillis() + "@icloud.com";
 
 		UserAccount customerAccount = userService.createUser(new UserForm(uniqueUsername, "password", uniqueCustomerEmail, Role.CUSTOMER));
 		UserAccount bettingGroupAccount = userService.createUser(new UserForm("bettingGroup" + System.currentTimeMillis(), "password", uniqueBettingGroupEmail, Role.BETTING_GROUP));

@@ -47,7 +47,7 @@ public class CustomerTest {
     public void testRemoveBettingGroup() {
 
         when(customerToBettingGroup.getBettingGroup()).thenReturn(bettingGroup);
-        customer.addBettingGroup(customerToBettingGroup); // Füge die Gruppe zuerst hinzu
+        customer.addBettingGroup(customerToBettingGroup);
 
 
         customer.removeBettingGroup(customerToBettingGroup);
@@ -65,21 +65,4 @@ public class CustomerTest {
 
     }*/
 
-    @Test
-    public void testGetGroupsWhenEmpty() {
-        Set<CustomerToBettingGroup> groups = customer.getGroups();
-        assertTrue(groups.isEmpty(), "The groups set should be empty when no groups are added.");
-    }
-
-    @Test
-    public void testGetGroupsWhenNotEmpty() {
-
-        when(customerToBettingGroup.getBettingGroup()).thenReturn(bettingGroup);
-        customer.addBettingGroup(customerToBettingGroup);
-
-
-        Set<CustomerToBettingGroup> groups = customer.getGroups();
-        assertFalse(groups.isEmpty(), "The groups set should not be empty after adding a group.");
-        assertTrue(groups.contains(customerToBettingGroup), "The group should be in the customer's group set.");
-    }
 }

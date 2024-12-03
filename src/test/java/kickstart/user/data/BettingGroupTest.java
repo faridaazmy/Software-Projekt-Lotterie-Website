@@ -73,5 +73,9 @@ public class BettingGroupTest {
         assertFalse(members.isEmpty());
         assertTrue(members.contains(customerToBettingGroup));
     }
+
 }
+
+
+
 

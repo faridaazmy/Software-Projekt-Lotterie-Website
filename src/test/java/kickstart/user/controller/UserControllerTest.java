@@ -10,23 +10,38 @@ import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
+import org.springframework.web.context.WebApplicationContext;
+
 import java.security.Principal;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
 public class UserControllerTest {
+
+	@Autowired
+	private WebApplicationContext webApplicationContext;
+
+	private MockMvc mockMvc;
 
     @Mock
     private UserService userService;
@@ -52,10 +67,17 @@ public class UserControllerTest {
     @InjectMocks
     private UserController userController;
 
-    @BeforeEach
-    public void setUp() {
-        MockitoAnnotations.openMocks(this);
-    }
+	@BeforeEach
+	public void setup() {
+
+		mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+
+		SecurityContext securityContext = mock(SecurityContext.class);
+		Authentication authentication = mock(Authentication.class);
+		when(authentication.getName()).thenReturn("testUser");
+		when(securityContext.getAuthentication()).thenReturn(authentication);
+		SecurityContextHolder.setContext(securityContext);
+	}
 
     // @Test
     // public void testGetIndex() {
@@ -89,6 +111,10 @@ public class UserControllerTest {
 
         when(userService.createUser(any(UserForm.class))).thenReturn(mock(UserAccount.class));
         when(customerService.createCustomer(any(UserAccount.class))).thenReturn(mock(Customer.class));
+
+//		when(userService.createUser(userForm)).thenReturn(mock(Customer.class));
+//		userForm.setRole(Role.BETTING_GROUP);
+//		when(userService.createUser(userForm)).then(mock(BettingGroup.class));
 
         String result = userController.register(userForm, errors);
         assertEquals("redirect:/login", result);

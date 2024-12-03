@@ -9,18 +9,18 @@ public class UserFormTest {
 
     @Test
     public void testUserFormConstructor() {
-        UserForm userForm = new UserForm("John Doe", "password123", "john.doe@example.com", Role.CUSTOMER);
-        assertEquals("John Doe", userForm.getName());
-        assertEquals("password123", userForm.getPassword());
-        assertEquals("john.doe@example.com", userForm.getEmail());
+        UserForm userForm = new UserForm("Max Elias", "Max123", "Max.Elias@gmail.com", Role.CUSTOMER);
+        assertEquals("Max Elias", userForm.getName());
+        assertEquals("Max123", userForm.getPassword());
+        assertEquals("Max.Elias@gmail.com", userForm.getEmail());
         assertEquals(Role.CUSTOMER, userForm.getRole());
     }
 
     @Test
     public void testSetName() {
         UserForm userForm = new UserForm();
-        userForm.setName("Jane Doe");
-        assertEquals("Jane Doe", userForm.getName());
+        userForm.setName("Max Elias");
+        assertEquals("Max Elias", userForm.getName());
     }
 
     @Test
@@ -33,8 +33,8 @@ public class UserFormTest {
     @Test
     public void testSetEmail() {
         UserForm userForm = new UserForm();
-        userForm.setEmail("jane.doe@example.com");
-        assertEquals("jane.doe@example.com", userForm.getEmail());
+        userForm.setEmail("Max.Elias@gmail.com");
+        assertEquals("Max.Elias@gmail.com", userForm.getEmail());
     }
 
     @Test
