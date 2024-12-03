@@ -53,7 +53,7 @@ public class TransferService {
 	public void TransferPage(Customer customer, Model model) {
 		// Format the balance and add to model
 		NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
-		String formattedBalance = currencyFormatter.format(customer.getBalance());
+		String formattedBalance = currencyFormatter.format(companyAccountService.balanceOfSender(sender));
 		model.addAttribute("balance", formattedBalance);
 	}
 
