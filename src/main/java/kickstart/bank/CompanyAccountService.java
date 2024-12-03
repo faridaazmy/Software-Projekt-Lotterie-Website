@@ -1,5 +1,6 @@
 package kickstart.bank;
 
+import kickstart.user.data.Consumer;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Service;
 
@@ -21,11 +22,11 @@ public class CompanyAccountService {
 		return companyAccountRepository.findAll();
 	}
 
-	public List<Transfer> findBySender(UserAccount sender) {
+	public List<Transfer> findBySender(Consumer sender) {
 		return companyAccountRepository.findBySender(sender);
 	}
 
-	public double balanceOfSender(UserAccount sender) {
+	public double balanceOfSender(Consumer sender) {
 		List<Transfer> transfers = findBySender(sender);
 		double balance = 0;
 

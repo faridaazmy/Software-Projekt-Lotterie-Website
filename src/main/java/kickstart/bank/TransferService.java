@@ -1,6 +1,7 @@
 package kickstart.bank;
 
 import jakarta.transaction.Transactional;
+import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import java.util.Locale;
 public class TransferService {
 	private final CustomerRepository customerRepository;
 	private final CompanyAccountService companyAccountService;
+	private Consumer sender;
 
 	public TransferService(CustomerRepository customerRepository, CompanyAccountService companyAccountService) {
 		this.customerRepository = customerRepository;
@@ -34,7 +36,7 @@ public class TransferService {
 		}
 
 		// b. Call consumer.withdraw(amount): i. Reduce consumer balance
-		customer.withdraw(amount);
+		companyAccountService.balanceOfSender(sender);
 
 		// ii. Add in accountancy transaction with amount
 		Transfer withdrawal = new Transfer(customer.getUserAccount(), "Withdrawal", LocalDateTime.now(), -amount);
