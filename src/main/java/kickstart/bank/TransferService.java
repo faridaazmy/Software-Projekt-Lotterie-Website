@@ -6,11 +6,10 @@ import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.text.NumberFormat;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -19,6 +18,7 @@ public class TransferService {
 	private final CustomerRepository customerRepository;
 	private final CompanyAccountService companyAccountService;
 	private Consumer sender;
+	private Customer customer;
 
 	public TransferService(CustomerRepository customerRepository, CompanyAccountService companyAccountService) {
 		this.customerRepository = customerRepository;
@@ -38,10 +38,9 @@ public class TransferService {
 		}
 
 		// b. Call consumer.withdraw(amount): i. Reduce consumer balance
-		companyAccountService.balanceOfSender(sender);
 
 		// ii. Add in accountancy transaction with amount
-		Transfer withdrawal = new Transfer((Customer) sender, "Withdrawal", LocalDateTime.now(), -amount);
+		Transfer withdrawal = new Transfer(customer, "Withdrawal", LocalDateTime.now(), -amount);
 
 		// c. Call companyAccount.save(Transfer): Pass transfer class with amount, current date and details
 		companyAccountService.save(withdrawal);
@@ -56,10 +55,10 @@ public class TransferService {
 		}
 
 		// ii.	Add in accountancy transaction with amount
-		Transfer deposit = new Transfer((Customer) sender, "Deposit", LocalDateTime.now(), amount);
+		Transfer deposit = new Transfer(customer, "Deposit", LocalDateTime.now(), amount);
 		//c. Call companyAccount.save(Transfer):
 		//i. Pass transfer class with amount, current date and details
-		companyAccountService.balanceOfSender(sender);
+
 		companyAccountService.save(deposit);
 		return "redirect:/customerTransfer";
 	}
@@ -68,18 +67,21 @@ public class TransferService {
 
 
 
-	public void TransferPage(Customer customer, Model model) {
+	public void TransferPage(Consumer sender, Model model) {
 		// Format the balance and add to model
 		NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 		String formattedBalance = currencyFormatter.format(companyAccountService.balanceOfSender(sender));
 		model.addAttribute("balance", formattedBalance);
 	}
 
-	public void populateTransferHistory(Model model) {
+	public void transferHistoryTable(Model model) {
 		// c. Transfer Table Display:
 		// i. Get List of Transfer from CompanyAccount.GetTransferHistoryByConsumer() which returns a Transfer[] Array
 		List<Transfer> transfers = companyAccountService.findAll();
 
+		if (transfers == null) {
+			transfers = new ArrayList<>();
+		}
 		// ii. Sort Transfer[] Date Desc
 		transfers.sort((t1, t2) -> t2.getDate().compareTo(t1.getDate()));
 

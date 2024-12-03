@@ -1,6 +1,5 @@
 package kickstart.bank;
 
-import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 import org.salespointframework.useraccount.UserAccount;
@@ -13,7 +12,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Controller
@@ -24,7 +22,6 @@ public class TransferController {
 	private final CompanyAccountService companyAccountService;
 
 	private Customer customer;
-	private Consumer sender;
 	private UserAccount userAccount;
 
 	public TransferController(UserAccountManagement userAccountManagement, TransferService transferService, CustomerRepository customerRepository, CompanyAccountService companyAccountService) {
@@ -43,10 +40,8 @@ public class TransferController {
 			return "customerTransfer";
 		}
 
-		// Delegate withdrawal process to service
-		String result = transferService.processWithdrawal(amount, sender, model);
+		String result = transferService.processWithdrawal(amount, customer, model);
 
-		// Handle error or success
 		if ("error".equals(result)) {
 			transferService.TransferPage(customer, model);
 			showTransferPage(model);
@@ -64,10 +59,8 @@ public class TransferController {
 			return "customerTransfer";
 		}
 
-		// Delegate deposit process to service
-		String result = transferService.processDeposit(amount, sender, model);
+		String result = transferService.processDeposit(amount, customer, model);
 
-		// Handle error or success
 		if ("error".equals(result)) {
 			transferService.TransferPage(customer, model);
 			showTransferPage(model);
@@ -102,14 +95,14 @@ public class TransferController {
 			customer = optionalCustomer.orElseGet(() -> new Customer(userAccount));
 
 				// For simulation: Create new customer and initialize balance
-				if ( customer.getBalance() == 0 ) {
+				/*if ( companyAccountService.balanceOfSender(sender) == 0 ) {
 					double initialDeposit = 4150.0;
-					customer.deposit(initialDeposit);
+					// customer.deposit(initialDeposit);
 
 					// Add transaction for the initial deposit
 					Transfer initDeposit = new Transfer((Customer) sender, "Deposit", LocalDateTime.now(), initialDeposit);
 					companyAccountService.save(initDeposit);
-				}
+				}*/
 
 		} else {
 			// Handle user account not found
@@ -119,7 +112,7 @@ public class TransferController {
 
 		// Populate balance and transfer history
 		transferService.TransferPage(customer, model);
-		transferService.populateTransferHistory(model);
+		transferService.transferHistoryTable(model);
 
 		return "customerTransfer";
 	}
