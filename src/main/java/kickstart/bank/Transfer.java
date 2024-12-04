@@ -25,7 +25,6 @@ public class Transfer {
 	@GeneratedValue
 	private Long ID;
 
-
 	@ManyToOne
 	@JoinColumn
 	private Consumer sender;

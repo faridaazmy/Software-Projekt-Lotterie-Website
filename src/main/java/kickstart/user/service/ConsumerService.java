@@ -1,7 +1,9 @@
 package kickstart.user.service;
 
 import kickstart.bank.CompanyAccountService;
+import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Consumer;
+import kickstart.user.data.Customer;
 import kickstart.user.data.Role;
 import kickstart.user.repository.BettingGroupRepository;
 import kickstart.user.repository.CustomerRepository;
@@ -47,4 +49,18 @@ public class ConsumerService {
 
 		return ret;
 	}
+
+	public Consumer saveConsumer(Consumer consumer){
+		Consumer ret;
+		if (Role.BETTING_GROUP.getRole().equals(consumer.getUserAccount().getRoles().stream().findFirst().get().getName())){
+			ret = bettingGroupRepository.save((BettingGroup) consumer);
+
+		}else{
+
+			ret = customerRepository.save((Customer) consumer);
+		}
+
+		return ret;
+	}
+
 }

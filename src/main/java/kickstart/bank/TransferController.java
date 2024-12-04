@@ -25,8 +25,6 @@ public class TransferController {
 	private final CustomerRepository customerRepository;
 	private final CompanyAccountService companyAccountService;
 
-	private Customer customer;
-	private UserAccount userAccount;
 
 	public TransferController(UserAccountManagement userAccountManagement, TransferService transferService, CustomerRepository customerRepository, CompanyAccountService companyAccountService) {
 		this.userAccountManagement = userAccountManagement;
@@ -37,35 +35,43 @@ public class TransferController {
 
 	@PostMapping(path = "/customerTransferWithdrawal")
 	public String makeWithdrawal(@RequestParam double amount, Model model) {
-		if (customer == null) {
+
+		String consumerUsername = SecurityContextHolder.getContext().getAuthentication().getName();
+
+		if (consumerUsername == null) {
 			model.addAttribute("error", "Customer is not found");
 			showTransferPage(model);
 			return "customerTransfer";
 		}
 
-		String result = transferService.processWithdrawal(amount, customer, model);
+		String result = transferService.processWithdrawal(amount, consumerUsername, model);
 
-		if ("error".equals(result)) {
+
+
+		/*if ("error".equals(result)) {
 			transferService.TransferPage(customer, model);
 			showTransferPage(model);
 			return "customerTransfer";
-		}
+		}*/
 
 		return "redirect:/customerTransfer";
 	}
 
 	@PostMapping(path = "/customerTransferDeposit")
 	public String makeDeposit(@RequestParam double amount, Model model) {
-		if (customer == null) {
+
+		String consumerUsername = SecurityContextHolder.getContext().getAuthentication().getName();
+
+		if (consumerUsername == null) {
 			model.addAttribute("error", "Customer not initialized");
 			showTransferPage(model);
 			return "customerTransfer";
 		}
 
-		String result = transferService.processDeposit(amount, customer, model);
+		String result = transferService.processDeposit(amount, model, consumerUsername);
 
 		if ("error".equals(result)) {
-			transferService.TransferPage(customer, model);
+			//transferService.TransferPage(customer, model);
 			showTransferPage(model);
 			return "customerTransfer";
 		}
@@ -81,10 +87,12 @@ public class TransferController {
 		String userFullName = SecurityContextHolder.getContext().getAuthentication().getName();
 		model.addAttribute("userName", userFullName);
 
+		Customer customer;
+
 		// Fetch user account by username
 		Optional<UserAccount> userAccountOpt = userAccountManagement.findByUsername(customerUsername);
 		if (userAccountOpt.isPresent()) {
-			userAccount = userAccountOpt.get();
+			UserAccount userAccount = userAccountOpt.get();
 
 			// Add user email to the model
 			model.addAttribute("userEmail", userAccount.getEmail());

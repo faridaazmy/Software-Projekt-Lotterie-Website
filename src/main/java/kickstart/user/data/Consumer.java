@@ -30,6 +30,9 @@ public abstract class Consumer {
 	 */
 	private double payoutAmount = 0.0;
 
+	@OneToMany
+	private List<Transfer> transfers;
+
 	@Id
 	@GeneratedValue
 	/**
