@@ -42,7 +42,7 @@ public class WorkerController {
      */
     @GetMapping("")
     public String getWorkerMenu(@RequestParam(value = "username", defaultValue = "") String username, Model model) {
-        model.addAttribute("title", "Worker Menu");
+        model.addAttribute("title", "Mitarbeiter Menü");
 
         CustomerInfo customer = new CustomerInfo();
 
