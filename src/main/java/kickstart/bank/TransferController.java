@@ -34,8 +34,7 @@ public class TransferController {
 	@PostMapping(path = "/customerTransferWithdrawal")
 	public String makeWithdrawal(@RequestParam double amount, Model model) {
 		if (customer == null) {
-			// Ensure customer is initialized
-			model.addAttribute("error", "Customer not initialized");
+			model.addAttribute("error", "Customer is not found");
 			showTransferPage(model);
 			return "customerTransfer";
 		}

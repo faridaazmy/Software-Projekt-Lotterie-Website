@@ -44,9 +44,9 @@ public class TransferServiceTests {
 	@Test
 	public void withdrawalExceedsBalance(){
 		Customer customer = mock(Customer.class);
-		Consumer sender = mock(Customer.class);
+		//Consumer sender = mock(Customer.class);
 		Model model = mock(Model.class);
-		when(companyAccountService.balanceOfSender(sender)).thenReturn(100.0);
+		when(companyAccountService.balanceOfSender(customer)).thenReturn(100.0);
 
 		String exceedingBalanceAmount = transferService.processWithdrawal(150, customer, model);
 		assertEquals("error", exceedingBalanceAmount);
@@ -54,10 +54,10 @@ public class TransferServiceTests {
 
 	@Test
 	public void processWithdrawal() {
-		Consumer sender = mock(Customer.class);
+		//Consumer sender = mock(Customer.class);
 		Customer customer = mock(Customer.class);
 		Model model = mock(Model.class);
-		when(companyAccountService.balanceOfSender(sender)).thenReturn(100.0);
+		when(companyAccountService.balanceOfSender(customer)).thenReturn(100.0);
 
 		String withdrawSuccess = transferService.processWithdrawal(30, customer, model);
 

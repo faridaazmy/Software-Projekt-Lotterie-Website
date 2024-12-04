@@ -17,8 +17,8 @@ import java.util.Locale;
 public class TransferService {
 	private final CustomerRepository customerRepository;
 	private final CompanyAccountService companyAccountService;
-	private Consumer sender;
-	private Customer customer;
+	//private Consumer sender;
+	//private Customer customer;
 
 	public TransferService(CustomerRepository customerRepository, CompanyAccountService companyAccountService) {
 		this.customerRepository = customerRepository;
@@ -27,12 +27,12 @@ public class TransferService {
 
 	// a. Validation: check if required amount is greater than consumer balance (return error)
 	@Transactional
-	public String processWithdrawal(double amount, Consumer sender, Model model) {
+	public String processWithdrawal(double amount, Customer customer, Model model) {
 		if (amount <= 0) {
 			model.addAttribute("error", "Amount can't be negative");
 			return "error";
 		}
-		if (amount > companyAccountService.balanceOfSender(sender)) {
+		if (amount > companyAccountService.balanceOfSender(customer)) {
 			model.addAttribute("error", "Amount can't be greater than balance");
 			return "error";
 		}
@@ -48,7 +48,7 @@ public class TransferService {
 	}
 
 	@Transactional
-	public String processDeposit(double amount, Consumer sender, Model model) {
+	public String processDeposit(double amount, Customer customer, Model model) {
 		if (amount <= 0) {
 			model.addAttribute("error", "Amount can't be negative");
 			return "error";
