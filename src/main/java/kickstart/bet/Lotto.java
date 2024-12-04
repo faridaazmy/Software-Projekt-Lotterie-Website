@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 import org.javamoney.moneta.Money;
 
 import java.time.LocalDateTime;
@@ -19,6 +20,7 @@ import java.util.Map;
 @Setter
 @Getter
 @Entity
+@ToString
 public class Lotto extends Bet {
 
 	/**
@@ -51,9 +53,9 @@ public class Lotto extends Bet {
 	 * @param details Ein Array von Ganzzahlen, das die vom Benutzer gewählten Lottozahlen darstellt.
 	 * @param UserID  Die eindeutige Kennung des Benutzers, der den Eintrag erstellt.
 	 */
-	public void createULotto(int[] details, String UserID) {
-		uLottos.put(UserID, new ULotto(this, details, UserID));
-	}
+	//public void createULotto(int[] details, String UserID) {
+	//	ULottoService.save(new ULotto(this, details, UserID),123);
+	//}
 
 	/**
 	 * Beendet das Lotto und bewertet die Ergebnisse basierend auf der angegebenen Lotterieziehung.

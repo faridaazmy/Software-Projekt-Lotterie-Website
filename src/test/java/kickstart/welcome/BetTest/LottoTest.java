@@ -14,7 +14,7 @@ class LottoTest {
 	void testCreateULotto() {
 		Lotto lotto = new Lotto(Money.of(5, "EUR"), Money.of(1000, "EUR"), "TestLotto", LocalDateTime.now().plusDays(1));
 		int[] details = {1, 2, 3, 4, 5, 6, 7};
-		lotto.createULotto(details, "user1");
+		//lotto.createULotto(details, "user1");
 		assertTrue(lotto.getULottos().containsKey("user1"));
 		assertArrayEquals(details, lotto.getULottos().get("user1").getDetails());
 	}
@@ -24,7 +24,7 @@ class LottoTest {
 		Lotto lotto = new Lotto(Money.of(5, "EUR"), Money.of(1000, "EUR"), "TestLotto", LocalDateTime.now().plusDays(1));
 		int[] userNumbers = {1, 2, 3, 4, 5, 6, 7};
 		int[] winningNumbers = {1, 2, 3, 4, 5, 6, 7};
-		lotto.createULotto(userNumbers, "user1");
+		//lotto.createULotto(userNumbers, "user1");
 
 		lotto.ended(winningNumbers);
 

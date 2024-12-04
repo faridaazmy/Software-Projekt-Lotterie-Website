@@ -79,6 +79,10 @@ public class BetService {
 		createSoccerBets(bl1Data);
 		createSoccerBets(bl2Data);
 	}
+
+	public void createLotto(Lotto lotto){
+		this.betRepository.save(lotto);
+	}
 	/**
 	 * Erstellt Fußballwetten basierend auf den übergebenen JSON-Daten.
 	 *
@@ -137,15 +141,6 @@ public class BetService {
 		return content.toString();
 	}
 	/**
-	 * Erstellt Lottowetten, falls noch keine existieren.
-	 */
-	public void createLottos(){
-		List<Bet> lottos = betRepository.findAll().toList();
-		if (lottos.isEmpty()) {
-			betRepository.save(new Lotto(Money.of(10,"EUR"),Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7)));
-		}
-	}
-	/**
 	 * Fügt eine Benutzerspezifische Fußballwette hinzu.
 	 *
 	 * @param amount Der Wetteinsatz.
@@ -155,6 +150,10 @@ public class BetService {
 	public void addUSoccerBet(Money amount, Product.ProductIdentifier id, int button ){
 		USoccerBet uSoccerBet = new USoccerBet(amount, betRepository.findBetById(id), button);
 		System.out.println("Added USoccerBet" + uSoccerBet.getID());
+	}
+
+	public void saveLotto(Lotto lotto){
+		betRepository.save(lotto);
 	}
 
 

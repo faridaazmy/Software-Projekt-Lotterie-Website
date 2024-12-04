@@ -1,9 +1,6 @@
 package kickstart.bet.controller;
 
-import kickstart.bet.BetRepository;
-import kickstart.bet.BetService;
-import kickstart.bet.SoccerBet;
-import kickstart.bet.USoccerBet;
+import kickstart.bet.*;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
@@ -28,6 +25,7 @@ public class SoccerCatalogController{
 	private static final String ATTRIBUTE_TITLE = "title";
 	private final BetRepository betRepository;
 	private final BetService betService;
+	private final USoccerBetRepo uSoccerBetRepo;
 
 	@GetMapping("all/")
 	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
@@ -125,6 +123,7 @@ public class SoccerCatalogController{
 		Model model) throws IOException {
 		SoccerBet bet = betRepository.findBetById(id);
 		USoccerBet userBet = new USoccerBet(Money.of(amount, "EUR"), bet, button);
+		uSoccerBetRepo.save(userBet);
 
 		return "redirect:/soccer/" + league + "/";
 	}
