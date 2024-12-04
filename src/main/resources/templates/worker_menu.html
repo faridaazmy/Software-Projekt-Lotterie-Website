@@ -9,11 +9,11 @@
     <section layout:fragment="content">
         <div class="content">
             <!-- Find the customer section -->
-            <form class="section" role="form" th:action="@{/findCustomer}" method="post">
+            <form class="section" role="form" th:action="@{/worker/findCustomer}" method="post">
                 <label th:text="#{worker.find_user}" for="username" style="margin-right: 10px;">Username</label>
                 <div class="field" style="display: flex; align-items: center;">
                     <input type="text" th:placeholder="#{worker.username}" id="username" name="username" style="margin-right: 10px;" />
-                    <button type="submit" th:text="#{worker.enter}" class="ui button">Log in</button>
+                    <button type="submit" th:text="#{worker.enter}" class="ui button">Enter</button>
                 </div>
             </form>
             
@@ -24,37 +24,43 @@
             <!-- Customer info and balance manager -->
 
             <div class="section">
-                <label th:text="#{worker.user_info}" style="margin-right: 10px;">Username</label>
+                <label th:text="#{worker.user_info}" style="margin-right: 10px;">User Info</label>
                 <div class="field" style="display: flex; align-items: center;">
                     <label style="margin-right: 10px;">Username:</label>
-                    <input type="text" th:value="${customer.username != null ? customer.username : '*******'}" disabled>
+                    <span th:text="${customer.username != null ? customer.username : '*******'}" style="font-weight: bold;"></span>
                 </div>
                 <div class="field" style="display: flex; align-items: center;">
-                    <label style="margin-right: 10px;">E-Mail::</label>
-                    <input type="text" value="*******@mail.com" disabled>
+                    <label style="margin-right: 10px;">E-Mail:</label>
+                    <span th:text="${customer.email != null ? customer.email : '*******'}" style="font-weight: bold;"></span>
                 </div>
                 <div class="field" style="display: flex; align-items: center;">
                     <label style="margin-right: 10px;">Balance:</label>
-                    <input type="text" value="**,**€" disabled>
-                    <form method="post" th:action="@{/reloadBalance}">
-                        <button class="ui button" type="submit">Reload</button>
-                    </form>
+                    <span th:text="${customer.balance != null ? customer.balance : '**,**€'}" style="font-weight: bold;"></span>
+                    
                 </div>
+                <form method="post" th:action="@{/worker/reloadBalance}">
+                    <input type="hidden" name="username" th:value="${customer.username}" />
+                    <button class="ui button" type="submit">Reload</button>
+                </form>
             </div>
+            
             <div class="section">
             <label th:text="#{worker.balance}">Balance Manager</label>
-            <form role="form" th:action="@{/uploadMoney}" method="post">
+            <form role="form" th:action="@{/worker/uploadMoney}" method="post">
                 <label th:text="#{worker.balance.add}" style="margin-right: 10px;">Add to balance</label>
                 <div class="field" style="display: flex; align-items: center;">
-                    <input type="number" th:placeholder="#{worker.balance.amount}" id="uploadValue" name="value" style="margin-right: 10px;"/> 
+                    <input type="number" th:placeholder="#{worker.balance.amount}" id="uploadValue" name="value" style="margin-right: 10px;" />
+                    <input type="hidden" name="username" th:value="${customer.username}" />
                     <button type="submit" th:text="#{worker.enter}" class="ui button">Upload money</button>
                 </div>
             </form>
             
-            <form role="form" th:action="@{/removeMoney}" method="post">
+            
+            <form role="form" th:action="@{/worker/removeMoney}" method="post">
                 <label th:text="#{worker.balance.deduct}" style="margin-right: 10px;">Deduct from balance</label>
                 <div class="field" style="display: flex; align-items: center;">
                     <input type="number" th:placeholder="#{worker.balance.amount}" id="removeValue" name="value" style="margin-right: 10px;"/> 
+                    <input type="hidden" name="username" th:value="${customer.username}" />
                     <button type="submit" th:text="#{worker.enter}" class="ui button">Deduct money</button>
                 </div>
             </form>

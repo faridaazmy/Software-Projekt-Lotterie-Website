@@ -4,12 +4,133 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttributes;
 
+import groovyjarjarantlr4.v4.parse.ANTLRParser.ruleAction_return;
+import kickstart.Managment.Worker.CustomerInfo;
+
+import org.springframework.ui.Model;
+
+/**
+ * Der Controller für das Admin-Panel, das die Verwaltung von Lotto- und Fußballstatistiken ermöglicht.
+ * Diese Klasse verwaltet die Anzeige von Statistiken und das Eingeben von Gewinnzahlen.
+ * 
+ * @author DENIS
+ * @version 0.2
+ */
 @Controller
+@SessionAttributes({"lottoStats", "soccerStats"})
+@RequestMapping("/admin")
 public class AdminController {
 
-    @GetMapping("/admin")
-    public String getAdminPanel() {
-        return "admin_panel";
+    /**
+     * Initialisiert ein {@code LottoStats}-Objekt, das die Lotto-Statistiken speichert.
+     * 
+     * @return ein neues {@code LottoStats}-Objekt
+     */
+    @ModelAttribute("lottoStats")
+    LottoStats initializeLottoStats() {
+        return new LottoStats();
+    }
+
+    /**
+     * Initialisiert ein {@code LottoStats}-Objekt für Fußball-Statistiken.
+     * 
+     * @return ein neues {@code LottoStats}-Objekt für Fußball
+     */
+    @ModelAttribute("soccerStats")
+    LottoStats initializeSoccerStats() {
+        return new LottoStats();
+    }
+
+    /**
+     * Zeigt das Admin-Panel an, das Lotto- und Fußball-Statistiken enthält.
+     * Hier können Funktionen zum Abrufen von Lotto- und Fußball-Statistiken eingebaut werden.
+     * 
+     * @param model das Model-Objekt, das an die View übergeben wird
+     * @return der Name der View "admin_panel"
+     */
+    @GetMapping("")
+    public String getAdminPanel(Model model) {
+        // Platz für eine Funktion zum Abrufen von Lotto- und Fußball-Infos
+        
+        LottoStats lottoStats = new LottoStats(1, 1, 1, 1);
+        SoccerStats soccerStats = new SoccerStats(1, 1, 1, 1);
+
+        model.addAttribute("lottoStats", lottoStats);
+        model.addAttribute("soccerStats", soccerStats);
+
+        model.addAttribute("title", "Admin Panel");
+        return "admin_panel"; 
+    }
+
+    /**
+     * Verarbeitet das Posten der Gewinnzahlen für Lotto und Fußball.
+     * Diese Funktion speichert die Gewinnzahlen und leitet den Benutzer zurück zum Admin-Panel.
+     * 
+     * @param number1 die erste Gewinnzahl
+     * @param number2 die zweite Gewinnzahl
+     * @param number3 die dritte Gewinnzahl
+     * @param number4 die vierte Gewinnzahl
+     * @param number5 die fünfte Gewinnzahl
+     * @param number6 die sechste Gewinnzahl
+     * @param model das Model-Objekt
+     * @return eine Umleitung zum Admin-Panel
+     */
+    @PostMapping("/input_values")
+    public String inputWinningValues(
+        @RequestParam("number1") int number1,
+        @RequestParam("number2") int number2,
+        @RequestParam("number3") int number3,
+        @RequestParam("number4") int number4,
+        @RequestParam("number5") int number5,
+        @RequestParam("number6") int number6,
+        Model model) {
+            
+            // Platz für eine Funktion zum Speichern der Gewinnzahlen in der Datenbank
+            
+            
+            return "redirect:/admin";
+    }
+
+    @PostMapping("/create/employer")
+    public String getAdminCreationPanel(
+        Model model
+    ) {
+        model.addAttribute("title", "Create new Admin");
+        return "admin_create";
+    }
+
+    @PostMapping("/create/worker")
+    public String getWorkerCreationPanel(
+        Model model
+    ) {
+        model.addAttribute("title", "Create new Mittarbeiter");
+
+        return "worker_create";
+    }
+
+    @PostMapping("/create/employer/submit")
+    public String createNewAdmin(
+        Model model,
+        @RequestParam("username") String username,
+        @RequestParam("password") String password
+    ){
+
+        return "redirect:/admin";
+    }
+
+    @PostMapping("/create/worker/submit")
+    public String createNewWorker(
+        Model model,
+        @RequestParam("username") String username,
+        @RequestParam("password") String password
+    ){
+
+        return "redirect:/admin";
     }
 }
