@@ -1,6 +1,7 @@
 package kickstart.user.controller;
 
 import jakarta.validation.Valid;
+import kickstart.bank.CompanyAccountService;
 import kickstart.user.data.Customer;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
@@ -31,6 +32,7 @@ public class UserController {
 	private final CustomerService customerService;
 	private final UserAccountManagement userAccountManagement;
 	private final ConsumerService consumerService;
+	private final CompanyAccountService companyAccountService;
 
 	@GetMapping(path="/test")
 	public String getIndex() {

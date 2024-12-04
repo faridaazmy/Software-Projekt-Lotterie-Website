@@ -1,16 +1,21 @@
 package kickstart.user.data;
 
 import jakarta.persistence.*;
+import kickstart.bank.CompanyAccountService;
+import kickstart.bank.Transfer;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.salespointframework.useraccount.UserAccount;
+import java.util.List;
+
 
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
-@MappedSuperclass
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@Entity
 /**
  *Abstrakte Klasse für alle Benutzer Accounts. Umfasst Customer und BettingGroups
  */
@@ -18,7 +23,8 @@ public abstract class Consumer {
 	/**
 	 *Kontostand
 	 */
-	private double balance = 0.0;
+	@Setter
+	private double balance = 0;
 	/**
 	 * * Betrag der ausgezahlt werden soll
 	 */
@@ -27,7 +33,7 @@ public abstract class Consumer {
 	@Id
 	@GeneratedValue
 	/**
-	 *Schlüsselattribut
+	 *
 	 */
 	private Long ID;
 
