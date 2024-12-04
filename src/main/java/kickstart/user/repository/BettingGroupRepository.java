@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 /**
- * Repository um BettingGroups zu speichern.
+ * Repository um BettingGroups zu speichern und zu finden.
  */
 public interface BettingGroupRepository extends JpaRepository<BettingGroup, Long> {
 	BettingGroup findByUserAccount(UserAccount userAccount);
