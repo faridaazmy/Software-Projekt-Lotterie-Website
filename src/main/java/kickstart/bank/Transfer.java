@@ -2,6 +2,8 @@ package kickstart.bank;
 
 import jakarta.persistence.*;
 import kickstart.user.data.Consumer;
+import kickstart.user.data.Consumer;
+import kickstart.user.data.Customer;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
