@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
+import groovyjarjarantlr4.v4.parse.ANTLRParser.ruleAction_return;
 import kickstart.Managment.Worker.CustomerInfo;
 
 import org.springframework.ui.Model;
@@ -92,7 +93,44 @@ public class AdminController {
             
             // Platz für eine Funktion zum Speichern der Gewinnzahlen in der Datenbank
             
-            model.addAttribute("title", "Admin Panel");
+            
             return "redirect:/admin";
+    }
+
+    @PostMapping("/create/employer")
+    public String getAdminCreationPanel(
+        Model model
+    ) {
+        model.addAttribute("title", "Create new Admin");
+        return "admin_create";
+    }
+
+    @PostMapping("/create/worker")
+    public String getWorkerCreationPanel(
+        Model model
+    ) {
+        model.addAttribute("title", "Create new Mittarbeiter");
+
+        return "worker_create";
+    }
+
+    @PostMapping("/create/employer/submit")
+    public String createNewAdmin(
+        Model model,
+        @RequestParam("username") String username,
+        @RequestParam("password") String password
+    ){
+
+        return "redirect:/admin";
+    }
+
+    @PostMapping("/create/worker/submit")
+    public String createNewWorker(
+        Model model,
+        @RequestParam("username") String username,
+        @RequestParam("password") String password
+    ){
+
+        return "redirect:/admin";
     }
 }
