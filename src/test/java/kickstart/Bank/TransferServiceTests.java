@@ -9,6 +9,7 @@ import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.ConsumerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.ui.Model;
 
 import java.time.LocalDateTime;
@@ -115,8 +116,9 @@ public class TransferServiceTests {
 		when(companyAccountService.findAll()).thenReturn(transfers);
 
 		transferService.transferHistoryTable(model);
-		assertEquals("Deposit", transfers.get(0).getDetails());
-		assertEquals("Withdrawal", transfers.get(1).getDetails());
+
+		assertEquals("Withdrawal", transfers.get(0).getDetails());
+		assertEquals("Deposit", transfers.get(1).getDetails());
 	}
 
 
