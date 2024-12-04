@@ -1,4 +1,4 @@
-package kickstart.welcome.BankTest;
+package kickstart.Bank;
 
 import kickstart.bank.CompanyAccountService;
 import kickstart.bank.Transfer;
