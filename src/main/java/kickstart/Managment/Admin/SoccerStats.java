@@ -1,0 +1,138 @@
+package kickstart.Managment.Admin;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Klasse zur Speicherung von Informationen über Fußballwetten für die Anzeige
+ * in der Admin-Panel-Seite.
+ * Diese Klasse speichert Details wie die Anzahl der Mitglieder, Beiträge, 
+ * Gewinnscheine und die gesamten Gewinne.
+ * 
+ * @author DENIS
+ * @version 1.0
+ */
+public class SoccerStats {
+
+    /** Die Anzahl der Mitglieder, die an den Wetten teilnehmen. */
+    private int memberCount;
+
+    /** Die Anzahl der Beiträge (Wettbeträge) in den Wetten. */
+    private int contributionCount;
+
+    /** Die Anzahl der Gewinnscheine in den Wetten. */
+    private int winningTicketCount;
+
+    /** Die Gesamtsumme der Gewinne aus den Wetten. */
+    private double winnings;
+
+    /**
+     * Standardkonstruktor. Erstellt eine leere Instanz der Klasse {@code SoccerStats}.
+     */
+    public SoccerStats() {
+    }
+
+    /**
+     * Konstruktor mit Parametern.
+     * Erstellt eine Instanz der Klasse {@code SoccerStats} mit den angegebenen Werten.
+     * 
+     * @param memberCount die Anzahl der Mitglieder
+     * @param contributionCount die Anzahl der Beiträge
+     * @param winningTicketCount die Anzahl der Gewinnscheine
+     * @param winnings die gesamten Gewinne
+     */
+    public SoccerStats(int memberCount, int contributionCount, int winningTicketCount, double winnings) {
+        this.memberCount = memberCount;
+        this.contributionCount = contributionCount;
+        this.winningTicketCount = winningTicketCount;
+        this.winnings = winnings;
+    }
+
+    /**
+     * Gibt die Anzahl der Mitglieder zurück.
+     * 
+     * @return die Anzahl der Mitglieder
+     */
+    public int getMemberCount() {
+        return memberCount;
+    }
+
+    /**
+     * Setzt die Anzahl der Mitglieder.
+     * 
+     * @param memberCount die neue Anzahl der Mitglieder
+     */
+    public void setMemberCount(int memberCount) {
+        this.memberCount = memberCount;
+    }
+
+    /**
+     * Gibt die Anzahl der Beiträge zurück.
+     * 
+     * @return die Anzahl der Beiträge
+     */
+    public int getContributionCount() {
+        return contributionCount;
+    }
+
+    /**
+     * Setzt die Anzahl der Beiträge.
+     * 
+     * @param contributionCount die neue Anzahl der Beiträge
+     */
+    public void setContributionCount(int contributionCount) {
+        this.contributionCount = contributionCount;
+    }
+
+    /**
+     * Gibt die Anzahl der Gewinnscheine zurück.
+     * 
+     * @return die Anzahl der Gewinnscheine
+     */
+    public int getWinningTicketCount() {
+        return winningTicketCount;
+    }
+
+    /**
+     * Setzt die Anzahl der Gewinnscheine.
+     * 
+     * @param winningTicketCount die neue Anzahl der Gewinnscheine
+     */
+    public void setWinningTicketCount(int winningTicketCount) {
+        this.winningTicketCount = winningTicketCount;
+    }
+
+    /**
+     * Gibt die gesamten Gewinne zurück.
+     * 
+     * @return die gesamten Gewinne
+     */
+    public double getWinnings() {
+        return winnings;
+    }
+
+    /**
+     * Setzt die gesamten Gewinne.
+     * 
+     * @param winnings die neuen gesamten Gewinne
+     */
+    public void setWinnings(double winnings) {
+        this.winnings = winnings;
+    }
+
+    /**
+     * Gibt eine Liste mit Statistiken als Strings zurück.
+     * 
+     * @return eine Liste von Strings, die die Statistiken repräsentieren
+     */
+    public List<String> getStats() {
+        List<String> stats = new ArrayList<>();
+
+        stats.add("" + memberCount);
+        stats.add("" + contributionCount);
+        stats.add("" + winningTicketCount);
+        stats.add("" + winnings);
+
+        return stats;
+    }
+}
