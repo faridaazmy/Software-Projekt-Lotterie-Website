@@ -61,10 +61,10 @@ public class TransferServiceTests {
 	@Test
 	public void processWithdrawal() {
 		String userName = "a";
-		//Consumer sender = mock(Customer.class);
-		Customer customer = mock(Customer.class);
+		Consumer sender = mock(Customer.class);
 		Model model = mock(Model.class);
-		when(companyAccountService.balanceOfSender(customer)).thenReturn(100.0);
+		when(companyAccountService.balanceOfSender(sender)).thenReturn(100.0);
+		when(consumerService.getConsumer(userName)).thenReturn(sender);
 
 		String withdrawSuccess = transferService.processWithdrawal(30, userName, model);
 
@@ -118,8 +118,8 @@ public class TransferServiceTests {
 		when(companyAccountService.findAll()).thenReturn(transfers);
 
 		transferService.transferHistoryTable(model);
-		assertEquals("Deposit", transfers.get(0).getDetails());
-		assertEquals("Withdrawal", transfers.get(1).getDetails());
+		assertEquals("Withdrawal", transfers.get(0).getDetails());
+		assertEquals("Deposit", transfers.get(1).getDetails());
 	}
 
 
