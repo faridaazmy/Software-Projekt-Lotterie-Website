@@ -9,7 +9,6 @@ import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.ConsumerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 import org.springframework.ui.Model;
 
 import java.time.LocalDateTime;
@@ -62,10 +61,10 @@ public class TransferServiceTests {
 	@Test
 	public void processWithdrawal() {
 		String userName = "a";
-		//Consumer sender = mock(Customer.class);
-		Customer customer = mock(Customer.class);
+		Consumer sender = mock(Customer.class);
 		Model model = mock(Model.class);
-		when(companyAccountService.balanceOfSender(customer)).thenReturn(100.0);
+		when(companyAccountService.balanceOfSender(sender)).thenReturn(100.0);
+		when(consumerService.getConsumer(userName)).thenReturn(sender);
 
 		String withdrawSuccess = transferService.processWithdrawal(30, userName, model);
 
@@ -89,6 +88,8 @@ public class TransferServiceTests {
 		String userName = "a";
 		Customer customer = mock(Customer.class);
 		Model model = mock(Model.class);
+
+		when(consumerService.getConsumer(userName)).thenReturn(customer);
 		when(companyAccountService.balanceOfSender(customer)).thenReturn(100.0);
 
 		String deposit = transferService.processDeposit(30, model, userName);
@@ -106,17 +107,17 @@ public class TransferServiceTests {
 
 	@Test
 	public void transferHistoryTable() {
+		Consumer sender = mock(Consumer.class);
 		Model model = mock(Model.class);
 		List<Transfer> transfers = new ArrayList<>();
-		Transfer transfer1 = new Transfer(null, "Withdrawal", LocalDateTime.of(2023, 12, 4, 10, 0), -50);
-		Transfer transfer2 = new Transfer(null, "Deposit", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer transfer1 = new Transfer(sender, "Withdrawal", LocalDateTime.of(2023, 12, 4, 10, 0), -50);
+		Transfer transfer2 = new Transfer(sender, "Deposit", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
 		transfers.add(transfer1);
 		transfers.add(transfer2);
 
 		when(companyAccountService.findAll()).thenReturn(transfers);
 
 		transferService.transferHistoryTable(model);
-
 		assertEquals("Withdrawal", transfers.get(0).getDetails());
 		assertEquals("Deposit", transfers.get(1).getDetails());
 	}
