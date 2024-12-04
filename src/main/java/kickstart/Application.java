@@ -44,20 +44,10 @@ public class Application {
 	 *
 	 * @param args application arguments
 	 */
-
-//	@Autowired
-//	private UserService userService;
-
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
-//		new Application().init();
 	}
 
-//	public void init(){
-//		userService.createUser(new UserForm("Hans", "123", "hans@gmail.com"));
-//		userService.createUser(new UserForm("Franz", "123", "franz@gmail.com"));
-//		userService.createUser(new UserForm("Kranz", "123", "kranz@gmail.com"));
-//	}
 
 	@Configuration
 	@AllArgsConstructor

@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
+import java.util.Set;
 
 
 @RequiredArgsConstructor
@@ -65,9 +66,10 @@ public class CustomerController {
 	public String bettingGroupToRemoveSelection(Model model) {
 		System.out.println("inside");
 		System.out.println(((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups());
-		List<BettingGroup> myBettingGroups = ((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups().stream().map(CustomerToBettingGroup::getBettingGroup).toList();
-		model.addAttribute("bettingGroups", myBettingGroups);
+		Set<CustomerToBettingGroup> myBettingGroups = ((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups();
+		model.addAttribute("bettingGroups", myBettingGroups.stream().map(CustomerToBettingGroup::getBettingGroup).toList());
 		model.addAttribute("bettingGroup", new BettingGroup());
+		model.addAttribute("details", myBettingGroups.stream().toList());
 		return "leaveGroup";
 	}
 }

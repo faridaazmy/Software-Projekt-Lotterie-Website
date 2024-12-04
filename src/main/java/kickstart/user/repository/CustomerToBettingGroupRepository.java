@@ -7,6 +7,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.stereotype.Repository;
 
 @Repository
+/**
+ * Repository um CustomerToBettingGroup Beziehungen zu speichern.
+ */
 public interface CustomerToBettingGroupRepository extends JpaRepository<CustomerToBettingGroup, CustomerBettingGroupID> {
 
 }

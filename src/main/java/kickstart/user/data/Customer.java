@@ -12,17 +12,30 @@ import java.util.Map;
 
 @NoArgsConstructor
 @Entity
+/**
+ * Einzelner Kunde. Kann Wetten abgeben und Teil einer Gewinngemeinschaft sein.
+ */
 public class Customer extends Consumer {
 
 	@Getter
 	@OneToMany
+	/**
+	 * Liste aller Wettgemeinscahften, in dem der Customer Mitglied ist.
+	 */
 	private Set<CustomerToBettingGroup> groups = new HashSet<>();
 
+	/**
+	 * Constructor
+	 */
 	public Customer(UserAccount userAccount) {
  		super(userAccount);
 
 	}
 
+	/**
+	 * Methode zum beitreten einer Wettgemeinscahft
+	 * @param cbg Wettgemeinschaft, der beigetreten werden soll
+	 */
 	public void addBettingGroup(CustomerToBettingGroup cbg) {
 		if(this.groups == null) {
 			this.groups = new HashSet<>();
@@ -30,6 +43,10 @@ public class Customer extends Consumer {
 		groups.add(cbg);
 	}
 
+	/**
+	 * Methode um aus einer Wettgemeinschaft auszutreten
+	 * @param cbg Wettgemeinschaft aus der ausgetreten werden soll
+	 */
 	public void removeBettingGroup(CustomerToBettingGroup cbg) {
 		if(this.groups == null) {
 			this.groups = new HashSet<>();
@@ -37,7 +54,11 @@ public class Customer extends Consumer {
 		groups.remove(cbg);
 	}
 
-
+	/**
+	 * Methode um Einsatz für eine Gruppe zu ändern
+	 * @param group Gruppe, für die der Einsatz geändert wird
+	 * @param newPortion Einsatz, der gesetzt werden soll
+	 */
 	public void changeGroupPortion(BettingGroup group, double newPortion) {
 
 	}
