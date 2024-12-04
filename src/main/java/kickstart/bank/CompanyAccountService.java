@@ -1,6 +1,7 @@
 package kickstart.bank;
 
 import kickstart.user.data.Consumer;
+import org.hibernate.TransientObjectException;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,12 @@ public class CompanyAccountService {
 	}
 
 	public List<Transfer> findBySender(Consumer sender) {
-		return companyAccountRepository.findBySender(sender);
+
+		try {
+			return companyAccountRepository.findBySender(sender);
+		}catch (Exception e) {
+			return List.of();
+		}
 	}
 
 	public double balanceOfSender(Consumer sender) {

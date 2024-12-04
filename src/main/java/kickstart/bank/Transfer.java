@@ -26,7 +26,6 @@ public class Transfer {
 	private Long ID;
 
 
-	@Getter
 	@ManyToOne
 	@JoinColumn
 	private Consumer sender;
@@ -46,19 +45,5 @@ public class Transfer {
 
 		NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 		formattedAmount = currencyFormatter.format(amount);
-	}
-
-	public double getAmount() {
-		return amount;
-	}
-
-	public LocalDateTime getDate() {
-		return date;
-	}
-
-
-	public String getDetails() {
-		return details;
-
 	}
 }

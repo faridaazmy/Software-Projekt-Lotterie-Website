@@ -1,7 +1,6 @@
 package kickstart.bank;
 
 import jakarta.transaction.Transactional;
-import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
@@ -67,7 +66,7 @@ public class TransferService {
 
 
 
-	public void TransferPage(Consumer sender, Model model) {
+	public void TransferPage(Customer sender, Model model) {
 		// Format the balance and add to model
 		NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 		String formattedBalance = currencyFormatter.format(companyAccountService.balanceOfSender(sender));
