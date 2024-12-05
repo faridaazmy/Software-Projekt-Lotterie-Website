@@ -49,29 +49,37 @@
             text-align: center;
         }
 
-        .new-bet-section {
-            margin-left: auto;
-            margin-right: auto;
-            width: 60%; /* You can adjust this to suit your needs */
-            padding-left: 20px;
-            padding-top: 20px;
-            text-align: center;
+        .button-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center; /* Buttons zentrieren */
+            gap: 15px; /* Abstand zwischen Buttons */
         }
 
-        .new-bet-section input[type="text"] {
-            padding: 10px;
+        .button {
+            padding: 10px 20px;
             font-size: 16px;
-            width: 80%; /* Adjust the width of the input */
-            margin: 10px 0;
+            color: #fff;
+            background-color: #5a4ea3;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
         }
 
+        .manage-group-container p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #aaa;
+            text-align: center; /* Zentriert den Text */
+        }
     </style>
 </head>
+<div th:insert="navbar :: navbar"></div>
 <body>
 <div class="content">
     <h1 style="text-align: center">Gewinngemeinschaft</h1>
 
-    <div class="container" style=" box-shadow: 0px 8px 10px 0px black">
+    <div class="container" style="box-shadow: 0px 8px 10px 0px black">
 
         <div class="tip-section">
             <p>Abgegebener Tipp:</p>
@@ -112,30 +120,24 @@
 
         </div>
     </div>
-    <div class="new-bet-section">
-        <form action="/gewinngemeinschaft" method="post">
-            <p>Neue Wette:</p>
-            <input type="text" name="betAmount" placeholder="Wetteinsatz (€)">
-            <button type="submit">Bestätigen</button>
-        </form>
-        <div class="button-container">
-            <a href="joinGroup">
-                <button class="button pretty"><strong>Gruppe Beitreten</strong></button>
-            </a>
-            <a href="leaveGroup">
-                <button class="button pretty"><strong>Gruppe Verlassen</strong></button>
-            </a>
-            <div class="manage-group-container">
-                <a href="groupOverview">
-                    <button class="button pretty"><strong>Gruppe Verwalten</strong></button>
-                </a>
-                <p>Nur für Gemeinschaftsaccounts</p>
-            </div>
-        </div>
+</div>
+
+<!-- Button Container -->
+<div class="button-container">
+    <a href="joinGroup">
+        <button class="button pretty"><strong>Gruppe Beitreten</strong></button>
+    </a>
+    <a href="leaveGroup">
+        <button class="button pretty"><strong>Gruppe Verlassen</strong></button>
+    </a>
+    <div class="manage-group-container">
+        <a href="groupOverview">
+            <button class="button pretty"><strong>Gruppe Verwalten</strong></button>
+        </a>
+        <p>Nur für Gemeinschaftsaccounts</p>
     </div>
 </div>
+
 </body>
 </html>
-
-
 
