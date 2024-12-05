@@ -34,7 +34,7 @@ import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 
 import kickstart.bank.CompanyAccountService;
-
+import kickstart.bank.TransferService;
 
 /**
  * Controller zur Handhabung der Arbeitsfunktionen für Mitarbeiter.
@@ -54,7 +54,7 @@ public class WorkerController {
     private final UserAccountManagement userAccountManagement;
     private final CompanyAccountService companyAccountService;
     private final CustomerRepository customerRepository;
-
+    private final TransferService transferService;
 
 
 
@@ -86,7 +86,7 @@ public class WorkerController {
             Optional<UserAccount> optionalUser = userAccountManagement.findByUsername(username);
             if (optionalUser.isPresent()) {
                 user = optionalUser.get();
-            customer = customerRepository.findByUserAccount(user);
+                customer = customerRepository.findByUserAccount(user);
             }
             if(user != null) {
                 customerInfo.setUsername(username);
@@ -128,11 +128,23 @@ public class WorkerController {
      */
     @PostMapping("/uploadMoney")
     public String uploadMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
+        
+        if (!username.isEmpty()) {
+            UserAccount user = null;
+            Customer customer = null;
+            Optional<UserAccount> optionalUser = userAccountManagement.findByUsername(username);
+            if (optionalUser.isPresent()) {
+                user = optionalUser.get();
+                customer = customerRepository.findByUserAccount(user);
+                transferService.processDeposit(value, customer, model);
+
+            }
+        }
+
+
+        
         model.addAttribute("message", "Added " + value + " to your balance");
         model.addAttribute("customer", username);
-
-        // Platzhalter für Funktion zum Hinzufügen von Geld
-
         return "redirect:/worker?username=" + username; 
     }
 
@@ -146,11 +158,21 @@ public class WorkerController {
      */
     @PostMapping("/removeMoney")
     public String removeMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
+        
+        if (!username.isEmpty()) {
+            UserAccount user = null;
+            Customer customer = null;
+            Optional<UserAccount> optionalUser = userAccountManagement.findByUsername(username);
+            if (optionalUser.isPresent()) {
+                user = optionalUser.get();
+                customer = customerRepository.findByUserAccount(user);
+                transferService.processWithdrawal(value, customer, model);
+
+            }
+        }
+
         model.addAttribute("message", "Deducted " + value + " from your balance");
         model.addAttribute("customer", username);
-
-        // Platzhalter für Funktion zum Abziehen von Geld
-
         return "redirect:/worker?username=" + username; 
     }
 
