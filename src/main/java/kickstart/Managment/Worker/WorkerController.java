@@ -129,21 +129,9 @@ public class WorkerController {
     @PostMapping("/uploadMoney")
     public String uploadMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
         
-        if (!username.isEmpty()) {
-            UserAccount user = null;
-            Customer customer = null;
-            Optional<UserAccount> optionalUser = userAccountManagement.findByUsername(username);
-            if (optionalUser.isPresent()) {
-                user = optionalUser.get();
-                customer = customerRepository.findByUserAccount(user);
-                transferService.processDeposit(value, customer, model);
-
-            }
-        }
-
-
+        transferService.processDeposit(value, model, username);
         
-        model.addAttribute("message", "Added " + value + " to your balance");
+        model.addAttribute("message", "Added " + value + " to balance");
         model.addAttribute("customer", username);
         return "redirect:/worker?username=" + username; 
     }
@@ -158,20 +146,10 @@ public class WorkerController {
      */
     @PostMapping("/removeMoney")
     public String removeMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
-        
-        if (!username.isEmpty()) {
-            UserAccount user = null;
-            Customer customer = null;
-            Optional<UserAccount> optionalUser = userAccountManagement.findByUsername(username);
-            if (optionalUser.isPresent()) {
-                user = optionalUser.get();
-                customer = customerRepository.findByUserAccount(user);
-                transferService.processWithdrawal(value, customer, model);
+            
+        transferService.processWithdrawal(value, username, model);
 
-            }
-        }
-
-        model.addAttribute("message", "Deducted " + value + " from your balance");
+        model.addAttribute("message", "Deducted " + value + " from balance");
         model.addAttribute("customer", username);
         return "redirect:/worker?username=" + username; 
     }
