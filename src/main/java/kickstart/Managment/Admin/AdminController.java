@@ -43,8 +43,8 @@ public class AdminController {
      * @return ein neues {@code LottoStats}-Objekt für Fußball
      */
     @ModelAttribute("soccerStats")
-    LottoStats initializeSoccerStats() {
-        return new LottoStats();
+    SoccerStats initializeSoccerStats() {
+        return new SoccerStats();
     }
 
     /**
