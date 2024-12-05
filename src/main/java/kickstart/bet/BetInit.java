@@ -5,6 +5,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 
+import java.io.IOException;
 import java.sql.Date;
 import java.text.SimpleDateFormat;
 
@@ -20,8 +21,8 @@ public class BetInit {
 	private static final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
 
 	@Scheduled(fixedRate = 1000*24*60*60, initialDelay = 0)
-	public void updateBets() {
-		betService.getSoccerBets();
+	public void updateBets() throws IOException {
+		betService.initSoccerBets();
 	}
 
 }
