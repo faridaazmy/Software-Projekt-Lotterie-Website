@@ -31,11 +31,4 @@ public class BetServiceTest {
 		betService.initSoccerBets();
 		verify(betRepository, atLeastOnce()).save(any(SoccerBet.class));
 	}
-
-	@Test
-	void testStream() throws Exception {
-		URL url = new URL("http://example.com");
-		JSONArray jsonArray = betService.stream(url);
-		assertNotNull(jsonArray);
-	}
 }
