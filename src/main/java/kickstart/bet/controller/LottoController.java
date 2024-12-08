@@ -21,9 +21,6 @@ import java.util.List;
 public class LottoController {
 	private static final String LOTTO_VIEW = "lotto";
 	private static final String ATTRIBUTE_TIME = "time";
-	private static final String ATTRIBUTE_TITLE = "title";
-	private final ApplicationAvailabilityAutoConfiguration applicationAvailabilityAutoConfiguration;
-	private final WebApplicationContext webApplicationContext;
 	private final BetService betService;
 	private final ULottoService ulottoService;
 	private final BetRepository betRepository;
@@ -32,11 +29,7 @@ public class LottoController {
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
 
-		//BetRepository betrepo = new BetRepository();
-		//betrepo.updateBet();
-		//List<Lotto> lottos  = betrepo.getLotto();
 		Lotto lotto1 = new Lotto(Money.of(10,"EUR"), Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7));
-		//lottos.save(lotto1);
 		betService.createLotto(lotto1);
 		model.addAttribute("bets", lotto1);
 		model.addAttribute("title", "Lotto");
@@ -76,7 +69,6 @@ public class LottoController {
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
 		ULotto ulotto = new ULotto(bets, selectedNumbersArray,"123");
 		ulottoService.save(ulotto);
-		//bets.createULotto(selectedNumbersArray,"123");
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		return LOTTO_VIEW;
 	}
