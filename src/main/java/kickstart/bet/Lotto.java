@@ -48,16 +48,6 @@ public class Lotto extends Bet {
 	}
 
 	/**
-	 * Erstellt einen benutzerspezifischen Lotterieeintrag (ULotto) und verknüpft ihn mit diesem Lotto.
-	 *
-	 * @param details Ein Array von Ganzzahlen, das die vom Benutzer gewählten Lottozahlen darstellt.
-	 * @param UserID  Die eindeutige Kennung des Benutzers, der den Eintrag erstellt.
-	 */
-	//public void createULotto(int[] details, String UserID) {
-	//	ULottoService.save(new ULotto(this, details, UserID),123);
-	//}
-
-	/**
 	 * Beendet das Lotto und bewertet die Ergebnisse basierend auf der angegebenen Lotterieziehung.
 	 * Aktualisiert den Status jedes ULotto-Eintrags und berechnet die Gewinne.
 	 *
@@ -82,26 +72,14 @@ public class Lotto extends Bet {
 				superCorrect = true;
 			}
 
-			Money win = null;
-			switch (correct) {
-				case 2:
-					win = Money.of(3, "EUR");
-					break;
-				case 3:
-					win = Money.of(6, "EUR");
-					break;
-				case 4:
-					win = Money.of(50, "EUR");
-					break;
-				case 5:
-					win = Money.of(5000, "EUR");
-					break;
-				case 6:
-					win = Money.of(8000000, "EUR");
-					break;
-				default:
-					win = Money.of(0, "EUR");
-			}
+			Money win = switch (correct) {
+				case 2 -> Money.of(3, "EUR");
+				case 3 -> Money.of(6, "EUR");
+				case 4 -> Money.of(50, "EUR");
+				case 5 -> Money.of(5000, "EUR");
+				case 6 -> Money.of(8000000, "EUR");
+				default -> Money.of(0, "EUR");
+			};
 
 			if (superCorrect) {
 				bet.win(win.multiply(2));
