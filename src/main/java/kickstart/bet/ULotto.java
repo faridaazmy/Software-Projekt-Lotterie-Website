@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.salespointframework.useraccount.UserAccount;
 
 import javax.money.MonetaryAmount;
 
@@ -38,9 +39,11 @@ public class ULotto {
 	/**
 	 * Die eindeutige Kennung des Benutzers, der diesen ULotto-Eintrag erstellt hat.
 	 */
-	private String UserID = null;
+	private UserAccount.UserAccountIdentifier UserID = null;
 
-	public ULotto(Lotto lotto, int[] details, String UserID) {
+	private int weeks =0;
+
+	public ULotto(Lotto lotto, int[] details, UserAccount.UserAccountIdentifier UserID) {
 		this.lotto = lotto;
 		this.UserID = UserID;
 
@@ -75,6 +78,6 @@ public class ULotto {
 	 * @param winAmount Der gewonnene Betrag, der dem Benutzer gutgeschrieben werden soll.
 	 */
 	public void win(MonetaryAmount winAmount) {
-		//schreibt gewinn user gut
+
 	}
 }
