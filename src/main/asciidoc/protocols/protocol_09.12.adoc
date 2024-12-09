@@ -1,0 +1,61 @@
+= Protokoll Gruppe XX
+
+Treffen am XX.XX.20XX
+
+Ort:      Apb +
+Beginn:   10:00 Uhr +
+Ende:     10:45 Uhr
+
+__Schriftführer: Matthias__
+
+*Nächstes Treffen:* +
+09.12.2024, 09:50 Uhr, Ort des nächsten Treffens
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Matthias
+- Darius
+- Farida
+- Denis
+- Elias
+- Marlon
+
+== Bemerkungen
+- Protokole immer noch nicht einheitlich
+- Vorschlag: Dummy Spiele im für Fußballtoto
+- Link 1 und Link 2 entfernen
+- Gewinngemeinschaft fixen
+- bis Ende der Woche Pflichtenheft fertigmachen und Programm für Crosstesting fertig machen
+* .jar Datei
+* Pflichtenheft
+* sowas wie admin ansicht im pflichtenheft erklären
+- Wenn zu viele Sachen fehlen, kann man das um eine Woche verschieben und dann Crosstesting über Weihnachten machen
+
+
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+Anmerkungen und Kritik zum aktuellen Stand der Software, den Diagrammen und den
+Dokumenten.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===
