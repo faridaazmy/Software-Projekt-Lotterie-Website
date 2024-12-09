@@ -1,6 +1,7 @@
 package kickstart.bet.controller;
 
 import kickstart.bet.*;
+import kickstart.user.data.Consumer;
 import kickstart.user.service.ConsumerService;
 import kickstart.user.service.CustomerService;
 import lombok.RequiredArgsConstructor;
@@ -53,7 +54,7 @@ public class LottoController {
 
 		bets= (Lotto) betRepository.findAll().filter(b -> b instanceof Lotto).toList().getLast();
 
-		UserAccount userAcount = consumerService.getConsumer(String.valueOf(SecurityContextHolder.getContext().getAuthentication())).getUserAccount();
+		Consumer userAcount = consumerService.getConsumer(String.valueOf(SecurityContextHolder.getContext().getAuthentication()));
 
 		if (selectedNumbers == null || selectedNumbers.isEmpty()) {
 			model.addAttribute("error", "Du musst Zahlen auswählen.");
@@ -71,7 +72,7 @@ public class LottoController {
 		}
 
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
-		ULotto ulotto = new ULotto(bets, selectedNumbersArray,userAcount.getId());
+		ULotto ulotto = new ULotto(bets, selectedNumbersArray,userAcount);
 		ulottoService.save(ulotto);
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		return LOTTO_VIEW;

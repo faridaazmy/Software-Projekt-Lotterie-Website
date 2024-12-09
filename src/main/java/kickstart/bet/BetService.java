@@ -1,4 +1,5 @@
 package kickstart.bet;
+import kickstart.bank.CompanyAccountService;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
@@ -7,6 +8,7 @@ import org.json.JSONObject;
 import org.salespointframework.catalog.Product;
 import org.springframework.stereotype.Service;
 
+import javax.money.MonetaryAmount;
 import java.io.*;
 import java.net.URL;
 import java.time.Instant;
@@ -33,6 +35,8 @@ import java.util.List;
 @Getter
 @Service
 public class BetService {
+
+	private CompanyAccountService companyAccountService;
 
 	/**
 	 * Repository zur Speicherung und Abfrage von Wetten.
@@ -155,7 +159,5 @@ public class BetService {
 	public void saveLotto(Lotto lotto){
 		betRepository.save(lotto);
 	}
-
-
 
 }
