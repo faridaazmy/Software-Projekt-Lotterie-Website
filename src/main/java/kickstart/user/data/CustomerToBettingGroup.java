@@ -1,6 +1,7 @@
 package kickstart.user.data;
 
 import jakarta.persistence.*;
+import kickstart.bank.CompanyAccountService;
 import kickstart.bank.Transfer;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -54,6 +55,7 @@ public class CustomerToBettingGroup {
 	 */
 	public void warnMember(){
 		this.warnings++;
+		Transfer transfer = new Transfer(customer, "Warnung der Wettgemeinscahft", LocalDateTime.now(), -2);
 		if (this.warnings>=10){
 			this.removeMember();
 		}
