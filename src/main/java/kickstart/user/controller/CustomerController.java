@@ -56,9 +56,7 @@ public class CustomerController {
 	public String leaveBettingGroup(@RequestParam("ID") String ID, @ModelAttribute("bettingGroup") BettingGroup b){
 		System.out.println(ID);
 		String customer_username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
-
 		customerService.removeBettingGroup(userAccountManagement.findByUsername(customer_username).get(), Long.parseLong(ID));
-
 		return "redirect:/leaveGroup";
 	}
 

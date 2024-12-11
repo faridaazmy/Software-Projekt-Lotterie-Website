@@ -27,19 +27,19 @@
                 <label th:text="#{worker.user_info}" style="margin-right: 10px;">User Info</label>
                 <div class="field" style="display: flex; align-items: center;">
                     <label style="margin-right: 10px;">Username:</label>
-                    <span th:text="${customer.username != null ? customer.username : '*******'}" style="font-weight: bold;"></span>
+                    <span th:text="${customerInfo.username}" style="font-weight: bold;"></span>
                 </div>
                 <div class="field" style="display: flex; align-items: center;">
                     <label style="margin-right: 10px;">E-Mail:</label>
-                    <span th:text="${customer.email != null ? customer.email : '*******'}" style="font-weight: bold;"></span>
+                    <span th:text="${customerInfo.email != null ? customerInfo.email : '*******'}" style="font-weight: bold;"></span>
                 </div>
                 <div class="field" style="display: flex; align-items: center;">
                     <label style="margin-right: 10px;">Balance:</label>
-                    <span th:text="${customer.balance != null ? customer.balance : '**,**€'}" style="font-weight: bold;"></span>
+                    <span th:text="${customerInfo.balance != null ? customerInfo.balance : '**,**€'}" style="font-weight: bold;"></span>
                     
                 </div>
                 <form method="post" th:action="@{/worker/reloadBalance}">
-                    <input type="hidden" name="username" th:value="${customer.username}" />
+                    <input type="hidden" name="username" th:value="${customerInfo.username}" />
                     <button class="ui button" type="submit">Reload</button>
                 </form>
             </div>
@@ -50,7 +50,7 @@
                 <label th:text="#{worker.balance.add}" style="margin-right: 10px;">Add to balance</label>
                 <div class="field" style="display: flex; align-items: center;">
                     <input type="number" th:placeholder="#{worker.balance.amount}" id="uploadValue" name="value" style="margin-right: 10px;" />
-                    <input type="hidden" name="username" th:value="${customer.username}" />
+                    <input type="hidden" name="username" th:value="${customerInfo.username}" />
                     <button type="submit" th:text="#{worker.enter}" class="ui button">Upload money</button>
                 </div>
             </form>
@@ -60,7 +60,7 @@
                 <label th:text="#{worker.balance.deduct}" style="margin-right: 10px;">Deduct from balance</label>
                 <div class="field" style="display: flex; align-items: center;">
                     <input type="number" th:placeholder="#{worker.balance.amount}" id="removeValue" name="value" style="margin-right: 10px;"/> 
-                    <input type="hidden" name="username" th:value="${customer.username}" />
+                    <input type="hidden" name="username" th:value="${customerInfo.username}" />
                     <button type="submit" th:text="#{worker.enter}" class="ui button">Deduct money</button>
                 </div>
             </form>

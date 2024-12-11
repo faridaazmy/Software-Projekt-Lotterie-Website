@@ -1,5 +1,14 @@
 package kickstart.Managment.Worker;
 
+import java.text.NumberFormat;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.concurrent.CountDownLatch;
+
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -9,6 +18,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.ui.Model;
+import lombok.AllArgsConstructor;
+
+
+import org.salespointframework.core.SalespointRepository;
+import org.salespointframework.useraccount.Password;
+import org.salespointframework.useraccount.Role;
+
+import org.springframework.stereotype.Service;
+
+
+import kickstart.user.service.UserService;
+import kickstart.user.data.UserForm;
+import kickstart.user.data.Customer;
+import kickstart.user.repository.CustomerRepository;
+
+import kickstart.bank.CompanyAccountService;
+import kickstart.bank.TransferService;
 
 /**
  * Controller zur Handhabung der Arbeitsfunktionen für Mitarbeiter.
@@ -18,16 +44,26 @@ import org.springframework.ui.Model;
  * @version 0.2
  */
 @Controller
+@AllArgsConstructor
 @SessionAttributes("customer")
 @RequestMapping("/worker")
 public class WorkerController {
+
+    private final UserService userService;
+    @Autowired
+    private final UserAccountManagement userAccountManagement;
+    private final CompanyAccountService companyAccountService;
+    private final CustomerRepository customerRepository;
+    private final TransferService transferService;
+
+
 
     /**
      * Initialisiert ein neues {@code CustomerInfo}-Objekt und legt es in der Session ab.
      * 
      * @return ein neues {@code CustomerInfo}-Objekt
      */
-    @ModelAttribute("customer")
+    @ModelAttribute("customerInfo")
     CustomerInfo initializeCustomer() {
         return new CustomerInfo();
     }
@@ -42,19 +78,31 @@ public class WorkerController {
      */
     @GetMapping("")
     public String getWorkerMenu(@RequestParam(value = "username", defaultValue = "") String username, Model model) {
-        model.addAttribute("title", "Mitarbeiter Menü");
 
-        CustomerInfo customer = new CustomerInfo();
-
+        CustomerInfo customerInfo = new CustomerInfo();
         if (!username.isEmpty()) {
-            // Platzhalter für Funktion zum Abrufen von Kundendaten
-            customer.setBalance(1231.213);
-            customer.setEmail("default@mail.de");
-            customer.setUsername(username);
+            UserAccount user = null;
+            Customer customer = null;
+            Optional<UserAccount> optionalUser = userAccountManagement.findByUsername(username);
+            if (optionalUser.isPresent()) {
+                user = optionalUser.get();
+                customer = customerRepository.findByUserAccount(user);
+            }
+            if(user != null) {
+                customerInfo.setUsername(username);
+                customerInfo.setEmail(user.getEmail());
+		        double balance = companyAccountService.balanceOfSender(customer);
+                customerInfo.setBalance(balance);
+
+            } else {
+                customerInfo.setUsername("USER WITH USERNAME: " + username);
+                customerInfo.setEmail("NOT FOUNDED");
+                customerInfo.setBalance(80085);
+            }
         }
 
-        model.addAttribute("customer", customer);
-
+        model.addAttribute("customerInfo", customerInfo);
+        model.addAttribute("title", "Mitarbeiter Menü");
         return "worker_menu";
     }
 
@@ -80,11 +128,11 @@ public class WorkerController {
      */
     @PostMapping("/uploadMoney")
     public String uploadMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
-        model.addAttribute("message", "Added " + value + " to your balance");
+        
+        transferService.processDeposit(value, model, username);
+        
+        model.addAttribute("message", "Added " + value + " to balance");
         model.addAttribute("customer", username);
-
-        // Platzhalter für Funktion zum Hinzufügen von Geld
-
         return "redirect:/worker?username=" + username; 
     }
 
@@ -98,11 +146,11 @@ public class WorkerController {
      */
     @PostMapping("/removeMoney")
     public String removeMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
-        model.addAttribute("message", "Deducted " + value + " from your balance");
+            
+        transferService.processWithdrawal(value, username, model);
+
+        model.addAttribute("message", "Deducted " + value + " from balance");
         model.addAttribute("customer", username);
-
-        // Platzhalter für Funktion zum Abziehen von Geld
-
         return "redirect:/worker?username=" + username; 
     }
 

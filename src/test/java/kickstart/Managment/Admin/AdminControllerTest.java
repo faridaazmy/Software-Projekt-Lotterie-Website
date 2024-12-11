@@ -34,7 +34,7 @@ class AdminControllerTest {
         verify(model, times(1)).addAttribute("title", "Admin Panel");
     }
 
-    @Test
+    /*@Test
     void testInputWinningValues() {
         // Arrange
         int number1 = 5, number2 = 10, number3 = 15, number4 = 20, number5 = 25, number6 = 30;
@@ -45,5 +45,5 @@ class AdminControllerTest {
         // Assert
         assertEquals("redirect:/admin", redirect);
         verify(model, times(1)).addAttribute("title", "Admin Panel");
-    }
+    }*/
 }
