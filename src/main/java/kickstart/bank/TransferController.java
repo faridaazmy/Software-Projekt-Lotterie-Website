@@ -123,7 +123,7 @@ public class TransferController {
 
 		// Populate balance and transfer history
 		transferService.TransferPage(customer, model);
-		transferService.transferHistoryTable(model);
+		transferService.transferHistoryTable(model, customerUsername);
 
 		return "customerTransfer";
 	}

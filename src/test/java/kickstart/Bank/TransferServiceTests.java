@@ -98,15 +98,17 @@ public class TransferServiceTests {
 
 	@Test
 	public void transferPage(){
+		String userName = "a";
 		Consumer sender = mock(Consumer.class);
 		Model model = mock(Model.class);
 		when(companyAccountService.balanceOfSender(sender)).thenReturn(4150.50);
-
-		transferService.transferHistoryTable(model);
+		when(consumerService.getConsumer(userName)).thenReturn(sender);
+		transferService.transferHistoryTable(model, userName);
 	}
 
 	@Test
 	public void transferHistoryTable() {
+		String userName = "a";
 		Consumer sender = mock(Consumer.class);
 		Model model = mock(Model.class);
 		List<Transfer> transfers = new ArrayList<>();
@@ -116,8 +118,8 @@ public class TransferServiceTests {
 		transfers.add(transfer2);
 
 		when(companyAccountService.findAll()).thenReturn(transfers);
-
-		transferService.transferHistoryTable(model);
+		when(consumerService.getConsumer(userName)).thenReturn(sender);
+		transferService.transferHistoryTable(model, userName);
 		assertEquals("Withdrawal", transfers.get(0).getDetails());
 		assertEquals("Deposit", transfers.get(1).getDetails());
 	}
