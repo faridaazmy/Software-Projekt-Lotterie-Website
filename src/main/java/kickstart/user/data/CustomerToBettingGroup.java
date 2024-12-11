@@ -55,7 +55,7 @@ public class CustomerToBettingGroup {
 	 */
 	public void warnMember(){
 		this.warnings++;
-		Transfer transfer = new Transfer(customer, "Warnung der Wettgemeinscahft", LocalDateTime.now(), -2);
+
 		if (this.warnings>=10){
 			this.removeMember();
 		}
