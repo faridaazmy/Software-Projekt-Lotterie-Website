@@ -1,6 +1,7 @@
 package kickstart.bet;
 
 import jakarta.persistence.*;
+import kickstart.user.data.Consumer;
 import lombok.*;
 import org.javamoney.moneta.Money;
 
@@ -25,8 +26,8 @@ public final class SoccerBet extends Bet {
 	 * Value: USoccerBet-Objekt
 	 */
 	@OneToMany(mappedBy = "soccerbet")
-	@MapKey(name = "UserID")
-	private Map<String, USoccerBet> USoccerMap = new HashMap<>();
+	@MapKey(name = "consumer")
+	private Map<Consumer, USoccerBet> USoccerMap = new HashMap<>();
 
 
 	private String jsonId;
@@ -86,15 +87,15 @@ public final class SoccerBet extends Bet {
 	 *
 	 * @param lotteryDrawing Nicht verwendet in dieser Implementierung, aber erforderlich durch die Vererbung.
 	 */
-	public void ended(int[] lotteryDrawing) {
+	/*public void ended(int[] lotteryDrawing) {
 		setActive(false);
 
-		for (String UserID : USoccerMap.keySet()) {
-			USoccerBet soccerbet = USoccerMap.get(UserID);
+		for (Consumer consumer : USoccerMap.keySet()) {
+			USoccerBet soccerbet = USoccerMap.get(consumer);
 
 			if (soccerbet.getBet() == result) {
 				soccerbet.win(soccerbet.getMoneyBet().multiply(quotas[soccerbet.getBet()]));
 			}
 		}
-	}
+	}*/
 }

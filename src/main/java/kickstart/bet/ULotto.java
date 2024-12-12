@@ -3,12 +3,9 @@ package kickstart.bet;
 import jakarta.persistence.*;
 import kickstart.bank.Transfer;
 import kickstart.user.data.Consumer;
-import kickstart.user.service.ConsumerService;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.salespointframework.useraccount.UserAccount;
-
 import javax.money.MonetaryAmount;
 
 import kickstart.bank.CompanyAccountService;
@@ -23,9 +20,6 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 public class ULotto {
-
-	private CompanyAccountService companyAccountService;
-
 	/**
 	 * Eindeutige ID für den ULotto-Eintrag.
 	 */
@@ -48,15 +42,16 @@ public class ULotto {
 	/**
 	 * Die eindeutige Kennung des Benutzers, der diesen ULotto-Eintrag erstellt hat.
 	 */
+
 	@ManyToOne
-	@JoinColumn
-	private Consumer User = null;
+	@JoinColumn(name = "consumer_id")
+	private Consumer consumer;
 
 	private int weeks =0;
 
-	public ULotto(Lotto lotto, int[] details, Consumer User) {
+	public ULotto(Lotto lotto, int[] details, Consumer consumer) {
 		this.lotto = lotto;
-		this.User = User;
+		this.consumer = consumer;
 
 		// Generiert Zufallszahlen, falls keine angegeben sind
 		if (details == null) {
@@ -73,16 +68,4 @@ public class ULotto {
 			this.details = details;
 		}
 	}
-
-	/**
-	 * Verarbeitet den Gewinnbetrag für diesen ULotto-Eintrag.
-	 *
-	 * @param winAmount Der gewonnene Betrag, der dem Benutzer gutgeschrieben werden soll.
-	 */
-
-	public void win(MonetaryAmount winAmount) {
-		Transfer tranfer = new Transfer(User,"lol",LocalDateTime.now(), winAmount.signum());
-		companyAccountService.save(tranfer);
-	}
-
 }

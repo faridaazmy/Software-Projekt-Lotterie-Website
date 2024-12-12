@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,12 +50,12 @@ public class LottoController {
 		@RequestParam("superNumber") int superNumber,
 		@RequestParam("weeks") Integer weeks,
 		@ModelAttribute Lotto bets,
+		Principal principal,
 		@RequestParam(name="selectedNumbers", required = false) List<Integer> selectedNumbers,
  		Model model) {
 
 		bets= (Lotto) betRepository.findAll().filter(b -> b instanceof Lotto).toList().getLast();
 
-		Consumer userAcount = consumerService.getConsumer(String.valueOf(SecurityContextHolder.getContext().getAuthentication()));
 
 		if (selectedNumbers == null || selectedNumbers.isEmpty()) {
 			model.addAttribute("error", "Du musst Zahlen auswählen.");
@@ -72,7 +73,7 @@ public class LottoController {
 		}
 
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
-		ULotto ulotto = new ULotto(bets, selectedNumbersArray,userAcount);
+		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()));
 		ulottoService.save(ulotto);
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		return LOTTO_VIEW;

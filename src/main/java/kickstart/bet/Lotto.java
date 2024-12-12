@@ -1,6 +1,7 @@
 package kickstart.bet;
 
 import jakarta.persistence.*;
+import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -46,44 +47,4 @@ public class Lotto extends Bet {
 		this.jackpot = jackpot;
 	}
 
-	/**
-	 * Beendet das Lotto und bewertet die Ergebnisse basierend auf der angegebenen Lotterieziehung.
-	 * Aktualisiert den Status jedes ULotto-Eintrags und berechnet die Gewinne.
-	 *
-	 * @param lotteryDrawing Ein Array von Ganzzahlen, das die Gewinnzahlen der Lotterie darstellt.
-	 */
-	public void ended(int[] lotteryDrawing) {
-		setActive(false); // Markiert das Lotto als inaktiv
-
-
-		for (ULotto bet : uLottos) {
-			int[] details = bet.getDetails();
-			int correct = 0;
-			boolean superCorrect = false;
-
-			for (int i = 0; i < 6; i++) {
-				if (details[i] == lotteryDrawing[i]) {
-					correct++;
-				}
-			}
-			if (details[6] == lotteryDrawing[6]) {
-				superCorrect = true;
-			}
-
-			Money win = switch (correct) {
-				case 2 -> Money.of(3, "EUR");
-				case 3 -> Money.of(6, "EUR");
-				case 4 -> Money.of(50, "EUR");
-				case 5 -> Money.of(5000, "EUR");
-				case 6 -> Money.of(8000000, "EUR");
-				default -> Money.of(0, "EUR");
-			};
-
-			if (superCorrect) {
-				bet.win(win.multiply(2));
-			} else {
-				bet.win(win);
-			}
-		}
-	}
 }

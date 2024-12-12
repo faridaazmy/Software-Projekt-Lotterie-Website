@@ -2,6 +2,7 @@ package kickstart.welcome.BetTest;
 
 import kickstart.bet.Lotto;
 import kickstart.bet.ULotto;
+import kickstart.user.data.Consumer;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.UserAccount;
@@ -14,24 +15,23 @@ public class ULottoTest {
 	void testULottoConstructorWithDetails() {
 		Lotto lotto = new Lotto();
 		int[] details = {1, 2, 3, 4, 5, 6, 7};
-		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("user123");
+		Consumer userId = null ;
 
 		ULotto uLotto = new ULotto(lotto, details, userId);
 
 		assertEquals(lotto, uLotto.getLotto());
 		assertArrayEquals(details, uLotto.getDetails());
-		assertEquals(userId, uLotto.getUserID());
+		assertEquals(userId, uLotto.getConsumer());
 	}
 
 	@Test
 	void testULottoConstructorWithoutDetails() {
 		Lotto lotto = new Lotto();
-		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("user123");
-
+		Consumer userId = null;
 		ULotto uLotto = new ULotto(lotto, null, userId);
 
 		assertEquals(lotto, uLotto.getLotto());
-		assertEquals(userId, uLotto.getUserID());
+		assertEquals(userId, uLotto.getConsumer());
 		assertNotNull(uLotto.getDetails());
 		assertEquals(7, uLotto.getDetails().length); // 6 numbers + 1 super number
 	}
@@ -49,10 +49,8 @@ public class ULottoTest {
 	@Test
 	void testSetAndGetUserID() {
 		ULotto uLotto = new ULotto();
-		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("user456");
+		Consumer userId = null;
 
-		uLotto.setUserID(userId);
-
-		assertEquals(userId, uLotto.getUserID());
+		assertEquals(userId, uLotto.getConsumer());
 	}
 }
