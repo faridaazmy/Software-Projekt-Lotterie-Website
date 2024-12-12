@@ -32,6 +32,10 @@ public class DataInitializer implements ApplicationRunner {
 		bettingGroupService.createBettingGroup(c);
 		UserAccount d = userService.createUser(new UserForm("d", "d", "d", Role.BETTING_GROUP));
 		bettingGroupService.createBettingGroup(d);
+		UserAccount e = userService.createUser(new UserForm("e", "e", "e", Role.ADMIN));
+		customerService.createCustomer(e);
+		UserAccount f = userService.createUser(new UserForm("f", "f", "f", Role.EMPLOYEE));
+		customerService.createCustomer(f);
 	}
 }
 

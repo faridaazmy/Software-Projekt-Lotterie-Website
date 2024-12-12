@@ -12,20 +12,22 @@
             <div class="section">
                 <form role ="form" method="post" th:action="@{employer/submit}">
                     <div class="field" style="display: flex; align-items: center;">
-
-                    <label th:text="#{admin.create.username} + ':'" style="margin-right: 10px; font-weight: bold;">
-
-                    </label>
+                    <label th:text="#{admin.create.username} + ':'" style="margin-right: 10px; font-weight: bold;"></label>
                     <input type="text" th:placeholder="#{admin.create.username}" id="username" name="username" style="margin-right: 10px;" />
                     </div>
+
                     <div class="field" style="display: flex; align-items: center;">
+                    <label th:text="#{admin.create.email} + ':'" style="margin-right: 10px; font-weight: bold;"></label>
+                    <input type="email" th:placeholder="#{admin.create.email}" id="email" name="email" style="margin-right: 10px;" />
+                    </div>
 
-                    <label th:text="#{admin.create.password} + ':'" style="margin-right: 10px; font-weight: bold;">
-
-                    </label>
+                    <div class="field" style="display: flex; align-items: center;">
+                    <label th:text="#{admin.create.password} + ':'" style="margin-right: 10px; font-weight: bold;"></label>
                     <input type="password" th:placeholder="#{admin.create.password}" id="password" name="password" style="margin-right: 10px;" />
                     </div>
+
                     <button type="submit" th:text="#{admin.enter}" class="ui button">Enter</button>
+
                 </form>
             </div>
 
