@@ -1,16 +1,22 @@
 package kickstart.bet.controller;
 
 import kickstart.bet.*;
+import kickstart.user.data.Consumer;
+import kickstart.user.service.ConsumerService;
+import kickstart.user.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +30,7 @@ public class LottoController {
 	private final BetService betService;
 	private final ULottoService ulottoService;
 	private final BetRepository betRepository;
-
+	private final ConsumerService consumerService;
 
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
@@ -44,12 +50,12 @@ public class LottoController {
 		@RequestParam("superNumber") int superNumber,
 		@RequestParam("weeks") Integer weeks,
 		@ModelAttribute Lotto bets,
+		Principal principal,
 		@RequestParam(name="selectedNumbers", required = false) List<Integer> selectedNumbers,
  		Model model) {
 
 		bets= (Lotto) betRepository.findAll().filter(b -> b instanceof Lotto).toList().getLast();
 
-		System.out.println(bets);
 
 		if (selectedNumbers == null || selectedNumbers.isEmpty()) {
 			model.addAttribute("error", "Du musst Zahlen auswählen.");
@@ -67,7 +73,7 @@ public class LottoController {
 		}
 
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
-		ULotto ulotto = new ULotto(bets, selectedNumbersArray,"123");
+		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()));
 		ulottoService.save(ulotto);
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		return LOTTO_VIEW;

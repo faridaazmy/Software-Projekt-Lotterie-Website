@@ -1,10 +1,15 @@
 package kickstart.bet;
 
 import jakarta.persistence.*;
+import kickstart.bank.Transfer;
+import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.javamoney.moneta.Money;
+
+import javax.money.MonetaryAmount;
+import java.time.LocalDateTime;
 
 /**
  * Repräsentiert eine spezifische Wette (USoccerBet) eines Benutzers auf ein Fußballspiel.
@@ -41,21 +46,14 @@ public class USoccerBet {
 	 */
 	private int win = 0;
 
-	private String UserID;
+	@ManyToOne
+	@JoinColumn(name = "consumer_id")
+	private Consumer consumer;
 
-	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet) {
+	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet, Consumer consumer) {
 		this.soccerbet = soccerbet;
 		this.moneyBet = moneyBet;
 		this.bet = bet;
-	}
-
-	/**
-	 * Verarbeitet den Gewinnbetrag für diese Wette.
-	 * Diese Methode sollte Logik enthalten, um den Gewinnbetrag auf das Benutzerkonto anzuwenden.
-	 *
-	 * @param winAmount Der gewonnene Betrag, der dem Benutzer gutgeschrieben werden soll.
-	 */
-	public void win(Money winAmount) {
-		//schreibt gewinn user gut
+		this.consumer = consumer;
 	}
 }

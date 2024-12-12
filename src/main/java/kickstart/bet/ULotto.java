@@ -1,11 +1,16 @@
 package kickstart.bet;
 
 import jakarta.persistence.*;
+import kickstart.bank.Transfer;
+import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 import javax.money.MonetaryAmount;
+
+import kickstart.bank.CompanyAccountService;
+
+import java.time.LocalDateTime;
 
 /**
  * Repräsentiert einen benutzerspezifischen Lotterieeintrag (ULotto), der zu einem bestimmten Lotto gehört.
@@ -15,7 +20,6 @@ import javax.money.MonetaryAmount;
 @NoArgsConstructor
 @Entity
 public class ULotto {
-
 	/**
 	 * Eindeutige ID für den ULotto-Eintrag.
 	 */
@@ -38,11 +42,16 @@ public class ULotto {
 	/**
 	 * Die eindeutige Kennung des Benutzers, der diesen ULotto-Eintrag erstellt hat.
 	 */
-	private String UserID = null;
 
-	public ULotto(Lotto lotto, int[] details, String UserID) {
+	@ManyToOne
+	@JoinColumn(name = "consumer_id")
+	private Consumer consumer;
+
+	private int weeks =0;
+
+	public ULotto(Lotto lotto, int[] details, Consumer consumer) {
 		this.lotto = lotto;
-		this.UserID = UserID;
+		this.consumer = consumer;
 
 		// Generiert Zufallszahlen, falls keine angegeben sind
 		if (details == null) {
@@ -58,23 +67,5 @@ public class ULotto {
 		} else {
 			this.details = details;
 		}
-	}
-
-	/**
-	 * Gibt die vom Benutzer gewählten Lottozahlen zurück.
-	 *
-	 * @return Ein Array mit den Lottozahlen.
-	 */
-	public int[] getDetails() {
-		return details;
-	}
-
-	/**
-	 * Verarbeitet den Gewinnbetrag für diesen ULotto-Eintrag.
-	 *
-	 * @param winAmount Der gewonnene Betrag, der dem Benutzer gutgeschrieben werden soll.
-	 */
-	public void win(MonetaryAmount winAmount) {
-		//schreibt gewinn user gut
 	}
 }

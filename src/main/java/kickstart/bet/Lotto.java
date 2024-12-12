@@ -1,15 +1,16 @@
 package kickstart.bet;
 
 import jakarta.persistence.*;
+import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import org.javamoney.moneta.Money;
+import org.jetbrains.annotations.NotNull;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Repräsentiert ein Lotto-Spiel, welches eine Art von Wette (Bet) ist.
@@ -29,8 +30,7 @@ public class Lotto extends Bet {
 	 * Wert: ULotto-Objekt
 	 */
 	@OneToMany(mappedBy = "lotto")
-	@MapKey(name = "UserID")
-	private Map<String, ULotto> uLottos = new HashMap<>();
+	private List<ULotto> uLottos = new ArrayList<>();
 
 	private Money jackpot = Money.of(0, "EUR");
 
@@ -47,45 +47,4 @@ public class Lotto extends Bet {
 		this.jackpot = jackpot;
 	}
 
-	/**
-	 * Beendet das Lotto und bewertet die Ergebnisse basierend auf der angegebenen Lotterieziehung.
-	 * Aktualisiert den Status jedes ULotto-Eintrags und berechnet die Gewinne.
-	 *
-	 * @param lotteryDrawing Ein Array von Ganzzahlen, das die Gewinnzahlen der Lotterie darstellt.
-	 */
-	public void ended(int[] lotteryDrawing) {
-		setActive(false); // Markiert das Lotto als inaktiv
-
-
-		for (String UserID : uLottos.keySet()) {
-			ULotto bet = uLottos.get(UserID);
-			int[] details = bet.getDetails();
-			int correct = 0;
-			boolean superCorrect = false;
-
-			for (int i = 0; i < 6; i++) {
-				if (details[i] == lotteryDrawing[i]) {
-					correct++;
-				}
-			}
-			if (details[6] == lotteryDrawing[6]) {
-				superCorrect = true;
-			}
-
-			Money win = switch (correct) {
-				case 2 -> Money.of(3, "EUR");
-				case 3 -> Money.of(6, "EUR");
-				case 4 -> Money.of(50, "EUR");
-				case 5 -> Money.of(5000, "EUR");
-				case 6 -> Money.of(8000000, "EUR");
-				default -> Money.of(0, "EUR");
-			};
-
-			if (superCorrect) {
-				bet.win(win.multiply(2));
-			} else {
-				bet.win(win);
-			}
-		}
-	}
 }

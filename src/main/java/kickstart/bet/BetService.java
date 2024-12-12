@@ -3,17 +3,17 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 import org.salespointframework.catalog.Product;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
 import java.net.URL;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.nio.charset.StandardCharsets;
+import java.io.File;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Der BetService verwaltet Wetten und bietet Funktionalitäten zum Abrufen, Verarbeiten und Speichern von Sportwetten-Daten.
@@ -64,18 +64,40 @@ public class BetService {
 	 * Initialisiert Fußballwetten, indem JSON-Daten aus einer api verarbeitet werden.
 	 * @throws IOException Falls ein Problem beim Lesen der Dateien auftritt.
 	 */
-	public void initSoccerBets() throws IOException {
-		//URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
-		//URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
-		//JSONArray bl1Data = stream(bundesliga_1);
-		//JSONArray bl2Data = stream(bundesliga_2);
+	public void initSoccerBets() throws IOException, JSONException {
+		File historyDir = new File("src/main/java/kickstart/bet/history");
+		String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+		String fileName = currentDate + "_bundesliga.txt";
+		File file = new File(historyDir, fileName);
+		if (!file.exists()) {
+			System.out.println("creating Soccerbet-Files");
+			URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
+			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
+			JSONArray bl1Data = stream(bundesliga_1);
+			JSONArray bl2Data = stream(bundesliga_2);
+			//JSONArray bl1Data = new JSONArray("[hello world bl1]");
+			//JSONArray bl2Data = new JSONArray("[hello world bl2]");
+			if(!historyDir.exists()) {
+				historyDir.mkdir();
+			}
+			File file_bl = new File(historyDir,currentDate + "_bundesliga.txt");
+			File file_bl2 = new File(historyDir, currentDate + "_bundesliga2.txt");
+			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
+				writer.write(bl1Data.toString(2)); // Pretty print with indentation
+			}
 
-		String bl1DataPath = "src/main/java/kickstart/bet/bundesliga.txt";
-		String bl1DataString = readFile(bl1DataPath);
-		JSONArray bl1Data = new JSONArray(bl1DataString);
-		String bl2DataPath = "src/main/java/kickstart/bet/bundesliga2.txt";
-		String bl2DataString = readFile(bl2DataPath);
-		JSONArray bl2Data = new JSONArray(bl2DataString);
+			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl2, StandardCharsets.UTF_8))) {
+				writer.write(bl2Data.toString(2)); // Pretty print with indentation
+			}
+			System.out.println("Data successfully written to " + file.getAbsolutePath());
+		} else {
+			System.out.println("Soccerbet-Files already exist. No new data written.");
+		}
+		System.out.println("Soccerbet-Files read");
+		String bl1DataPath = "src/main/java/kickstart/bet/history/" + currentDate + "_bundesliga.txt";
+		JSONArray bl1Data = readFile(bl1DataPath);
+		String bl2DataPath = "src/main/java/kickstart/bet/history/" + currentDate + "_bundesliga2.txt";
+		JSONArray bl2Data = readFile(bl2DataPath);
 		createSoccerBets(bl1Data);
 		createSoccerBets(bl2Data);
 	}
@@ -93,31 +115,24 @@ public class BetService {
 			JSONObject match = data.getJSONObject(element);
 			String id = match.getString("id");
 			String sportKey = match.getString("sport_key");
-			String sportTitle = match.getString("sport_title");
 			String homeTeam = match.getString("home_team");
 			String awayTeam = match.getString("away_team");
 			String commence_time = match.getString("commence_time");
-			Date date = Date.from(Instant.parse(commence_time));
 
 			JSONArray bookmakers = match.getJSONArray("bookmakers");
 
 			for (int i = 0; i < bookmakers.length(); i++) {
 				JSONObject bookmaker = bookmakers.getJSONObject(i);
-				String bookmakerKey = bookmaker.getString("key");
-				String title = bookmaker.getString("title");
-				String lastUpdate = bookmaker.getString("last_update");
 
 				JSONArray markets = bookmaker.getJSONArray("markets");
 				for (int j = 0; j < markets.length(); j++) {
 					JSONObject market = markets.getJSONObject(j);
-					String marketKey = market.getString("key");
 
 					JSONArray outcomes = market.getJSONArray("outcomes");
 					double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
 					double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
 					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
 					SoccerBet new_element= new SoccerBet(id,homeTeam,awayTeam,homeTeamPrice,awayTeamPrice,drawPrice,commence_time,sportKey);
-					//this.addBet(new_element);
 					this.betRepository.save(new_element);
 				}
 			}
@@ -130,7 +145,7 @@ public class BetService {
 	 * @return Der Inhalt der Datei als String.
 	 * @throws IOException Falls ein Problem beim Lesen der Datei auftritt.
 	 */
-	private static String readFile(String filePath) throws IOException {
+	private static JSONArray readFile(String filePath) throws IOException {
 		StringBuilder content = new StringBuilder();
 		try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
 			String line;
@@ -138,18 +153,8 @@ public class BetService {
 				content.append(line).append("\n");
 			}
 		}
-		return content.toString();
-	}
-	/**
-	 * Fügt eine Benutzerspezifische Fußballwette hinzu.
-	 *
-	 * @param amount Der Wetteinsatz.
-	 * @param id Die Produkt-ID der Wette.
-	 * @param button Der Knopf, der die Wette beschreibt.
-	 */
-	public void addUSoccerBet(Money amount, Product.ProductIdentifier id, int button ){
-		USoccerBet uSoccerBet = new USoccerBet(amount, betRepository.findBetById(id), button);
-		System.out.println("Added USoccerBet" + uSoccerBet.getID());
+		// Parse the content as a JSONArray and return it
+		return new JSONArray(content.toString());
 	}
 
 	public void saveLotto(Lotto lotto){
