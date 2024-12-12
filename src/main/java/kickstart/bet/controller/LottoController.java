@@ -34,12 +34,12 @@ public class LottoController {
 
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
-
 		List<Lotto> lottos = betRepository.findAll().stream()
 				.filter(lotto -> lotto instanceof Lotto)
 				.map(lotto -> (Lotto) lotto)
 				.collect(Collectors.toList());
 		Lotto lotto = lottos.stream().filter(Lotto :: isActive).findFirst().orElse(null);
+		lottos.remove(lotto);
 		model.addAttribute("bets", lotto);
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
