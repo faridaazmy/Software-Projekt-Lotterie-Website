@@ -39,8 +39,7 @@ public class LottoController {
 				.filter(lotto -> lotto instanceof Lotto)
 				.map(lotto -> (Lotto) lotto)
 				.collect(Collectors.toList());
-		Lotto lotto = lottos.stream().filter();
-
+		Lotto lotto = lottos.stream().filter(Lotto :: isActive).findFirst().orElse(null);
 		model.addAttribute("bets", lotto);
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
