@@ -63,8 +63,4 @@ public interface BetRepository extends Catalog<Bet> {
 	 */
 	SoccerBet findBetById(Product.ProductIdentifier id);
 
-	//List<Bet> findByObject(Bet bet);
-
-	//Streamable<Bet> findByType(Bet bet, Sort sort);
-
 }

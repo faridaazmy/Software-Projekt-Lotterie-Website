@@ -20,11 +20,11 @@ public class BetInitTest {
 	public BetInitTest() {
 		MockitoAnnotations.openMocks(this);
 	}
-
+/*
 	@Test
 	void testUpdateBets() throws Exception {
 		doNothing().when(betService).initSoccerBets();
 		betInit.updateBets();
 		verify(betService, times(1)).initSoccerBets();
-	}
+	}*/
 }

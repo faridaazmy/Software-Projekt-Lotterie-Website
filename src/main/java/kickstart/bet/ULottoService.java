@@ -22,6 +22,8 @@ public class ULottoService {
 
 	private final ULottoRepo uLottoRepo;
 
+	private final BetService betService;
+
 	public void save(ULotto uLotto){
 		uLottoRepo.save(uLotto);
 	}
@@ -29,6 +31,14 @@ public class ULottoService {
 	public void win(MonetaryAmount winAmount, Consumer consumer) {
 		Transfer tranfer = new Transfer(consumer,"lol",LocalDateTime.now(), winAmount.signum());
 		companyAccountService.save(tranfer);
+	}
+
+	/**
+	 *
+	 */
+	public void initLotto(){
+		Lotto lotto = new Lotto(Money.of(10,"EUR"), Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7));
+		betService.createLotto(lotto);
 	}
 
 	/**

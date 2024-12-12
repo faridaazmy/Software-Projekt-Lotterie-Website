@@ -20,6 +20,7 @@ import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/lotto")
@@ -27,7 +28,6 @@ import java.util.List;
 public class LottoController {
 	private static final String LOTTO_VIEW = "lotto";
 	private static final String ATTRIBUTE_TIME = "time";
-	private final BetService betService;
 	private final ULottoService ulottoService;
 	private final BetRepository betRepository;
 	private final ConsumerService consumerService;
@@ -35,9 +35,13 @@ public class LottoController {
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
 
-		Lotto lotto1 = new Lotto(Money.of(10,"EUR"), Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7));
-		betService.createLotto(lotto1);
-		model.addAttribute("bets", lotto1);
+		List<Lotto> lottos = betRepository.findAll().stream()
+				.filter(lotto -> lotto instanceof Lotto)
+				.map(lotto -> (Lotto) lotto)
+				.collect(Collectors.toList());
+		Lotto lotto = lottos.stream().filter();
+
+		model.addAttribute("bets", lotto);
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 
