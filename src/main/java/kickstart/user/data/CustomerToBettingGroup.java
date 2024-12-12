@@ -42,7 +42,7 @@ public class CustomerToBettingGroup {
 
 
 	public CustomerToBettingGroup(Customer customer, BettingGroup bettingGroup) {
-		this.memberPassword = ""+((int)(Math.random() * 8032 + 1000));
+		this.memberPassword = null;
 		this.customer = customer;
 		this.bettingGroup = bettingGroup;
 		wasKicked = false;
@@ -57,6 +57,13 @@ public class CustomerToBettingGroup {
 		if (this.warnings>=10){
 			this.removeMember();
 		}
+	}
+
+	/**
+	 * Generiere einen zufälligen Wert für das Member Password für einen User einer BettingGroup
+	 */
+	public void generateMemberPassword(){
+		this.memberPassword = ""+((int)(Math.random() * 8032 + 1000));
 	}
 
 	/**

@@ -2,8 +2,10 @@ package kickstart.user.service;
 
 import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
+import kickstart.user.data.CustomerToBettingGroup;
 import kickstart.user.repository.BettingGroupRepository;
 import kickstart.user.repository.CustomerRepository;
+import kickstart.user.repository.CustomerToBettingGroupRepository;
 import lombok.AllArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
@@ -23,6 +25,19 @@ public class BettingGroupService {
 	private final BettingGroupRepository bettingGroupRepository;
 	private final CustomerRepository customerRepository;
 	private final UserAccountManagement userAccountManagement;
+	private final CustomerToBettingGroupRepository cbgRepository;
+
+	public String distributeMemberPassword(String bettingGroupEmail, Long ID){
+		BettingGroup group = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(bettingGroupEmail).get());
+		Customer customer = customerRepository.findById(ID).get();
+		CustomerToBettingGroup cbg = cbgRepository.findByBettingGroupAndCustomer(group, customer);
+
+		cbg.generateMemberPassword();
+		
+		cbg = cbgRepository.save(cbg);
+
+		return cbg.getMemberPassword();
+	}
 
 	/**
 	 * Entfernt ein Mitglied aus einer Wettgruppe.

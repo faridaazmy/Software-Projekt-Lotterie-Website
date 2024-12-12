@@ -100,7 +100,7 @@ public class TransferController {
 			// Initialize customer if not already set
 
 				// Use the useraccount to find customer
-				Optional<Customer> optionalCustomer = Optional.ofNullable(customerRepository.findByUserAccount(userAccount));
+			Optional<Customer> optionalCustomer = Optional.ofNullable(customerRepository.findByUserAccount(userAccount));
 
 				// If customer not found, simulate customer initialization
 			customer = optionalCustomer.orElseGet(() -> new Customer(userAccount));
