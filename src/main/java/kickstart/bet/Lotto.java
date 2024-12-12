@@ -6,10 +6,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import org.javamoney.moneta.Money;
+import org.jetbrains.annotations.NotNull;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Repräsentiert ein Lotto-Spiel, welches eine Art von Wette (Bet) ist.
@@ -29,8 +29,7 @@ public class Lotto extends Bet {
 	 * Wert: ULotto-Objekt
 	 */
 	@OneToMany(mappedBy = "lotto")
-	@MapKey(name = "UserID")
-	private Map<String, ULotto> uLottos = new HashMap<>();
+	private List<ULotto> uLottos = new ArrayList<>();
 
 	private Money jackpot = Money.of(0, "EUR");
 
@@ -57,8 +56,7 @@ public class Lotto extends Bet {
 		setActive(false); // Markiert das Lotto als inaktiv
 
 
-		for (String UserID : uLottos.keySet()) {
-			ULotto bet = uLottos.get(UserID);
+		for (ULotto bet : uLottos) {
 			int[] details = bet.getDetails();
 			int correct = 0;
 			boolean superCorrect = false;

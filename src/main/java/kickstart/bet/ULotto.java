@@ -75,15 +75,6 @@ public class ULotto {
 	}
 
 	/**
-	 * Gibt die vom Benutzer gewählten Lottozahlen zurück.
-	 *
-	 * @return Ein Array mit den Lottozahlen.
-	 */
-	public int[] getDetails() {
-		return details;
-	}
-
-	/**
 	 * Verarbeitet den Gewinnbetrag für diesen ULotto-Eintrag.
 	 *
 	 * @param winAmount Der gewonnene Betrag, der dem Benutzer gutgeschrieben werden soll.
