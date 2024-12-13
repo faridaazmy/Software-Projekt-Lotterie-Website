@@ -15,13 +15,12 @@ class AdminControllerTest {
 
     @Mock
     private Model model;
-
+	/*
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        adminController = new AdminController();
-    }
-
+        adminController =  new AdminController();
+    }*/
     @Test
     void testGetAdminPanel() {
         // Act

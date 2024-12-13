@@ -33,8 +33,11 @@ public abstract class UBet {
 	@JoinColumn(name = "consumer_id")
 	private Consumer consumer;
 
+	private String title;
 
-	public UBet(Product original, Consumer consumer) {
+
+	public UBet(Product original, Consumer consumer ,String title) {
+		this.title = title;
 		this.original = original;
 		this.consumer = consumer;
 	}

@@ -3,55 +3,36 @@
 <head>
     <meta charset="utf-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
-    <title th:text="@{title}">Abgeschlossene Wetten</title>
+    <title>Wettverlauf</title>
 </head>
 <body>
 <div th:insert="navbar :: navbar"></div>
 <div class="content">
-    <h1 class="league-title" th:text="${title}">Welche Liga/Sportart</h1>
+    <h1 class="league-title" th:text="${title}">Hallo</h1>
 
     <div class="table">
-        <form th:action="@{./bet/}" th:object="${soccer_bet}" method="post" class="table-row" th:each="bet : ${bets}">
-            <div class="column" th:text="${bet.getHomeTeam} + ' vs. ' + ${bet.getAwayTeam}">
+        <form th:action="@{./bet/}" th:object="${ubet}" method="post" class="table-row" th:each="ubet : ${ubets}">
+            <div class="column" th:text="${ubet.getTitle()}">
                 Team vs TEAM 2<br><span>Spielzeit</span>
-            </div>
-            <label>
-                <input class="button pretty" name="inputAmount" type="number" step="0.01" required/>
-            </label>
-            <div class="column" style="padding-left:100px; display: inline;">
-                <input type="radio"
-                       th:name="buttonValue"
-                       th:id="'1_' + ${bet.id}"
-                       th:value="1">
-                <label th:for="'1_' + ${bet.id}" th:text="${bet.getHomeTeamPrice}" th:name="label1"></label>
-
-                <input type="radio"
-                       th:name="buttonValue"
-                       th:id="'2_' + ${bet.id}"
-                       th:value="2">
-                <label th:for="'2_' + ${bet.id}" th:text="${bet.getDrawPrice}" th:name="label2"></label>
-
-                <input type="radio"
-                       th:name="buttonValue"
-                       th:id="'3_' + ${bet.id}"
-                       th:value="3">
-                <label th:for="'3_' + ${bet.id}" th:text="${bet.getAwayTeamPrice}" th:name="label3"></label>
-            </div>
-            <div class="column" style="font-weight: bold" th:text="${possibleWinning}">
-                mögl. Gewinn
             </div>
             <div class="column">
                 <button type="submit"
                         class="button pretty"
                         style="width: 50px; height: 50px; padding-right: 0;"
                         name="id"
-                        th:text="'kaufen'"
-                        th:value="${bet.id}">
+                        th:text="'stornieren'"
+                        >
+                </button>
+                <button type="submit"
+                        class="button pretty"
+                        style="width: 50px; height: 50px; padding-right: 0;"
+                        name="id"
+                        th:text="'details'"
+                        >
                 </button>
             </div>
         </form>
     </div>
-
 </div>
 </body>
 </html>

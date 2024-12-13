@@ -36,7 +36,7 @@ public class USoccerBet extends UBet {
 	private int win = 0;
 
 	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet, Consumer consumer) {
-		super(soccerbet, consumer);
+		super(soccerbet, consumer,soccerbet.getHomeTeam() + " Vs. " + soccerbet.getAwayTeam() + " Bet: " + bet + " WIN/LOSS");
 		this.moneyBet = moneyBet;
 		this.bet = bet;
 	}

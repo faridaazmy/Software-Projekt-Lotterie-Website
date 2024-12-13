@@ -33,7 +33,7 @@ public class SoccerCatalogController{
 	@GetMapping("all/")
 	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		List<SoccerBet> bets = betRepository.findAll().stream()
-			.filter(bet -> bet instanceof SoccerBet) // Filter SoccerBet instances
+			.filter(bet -> bet instanceof SoccerBet)// Filter SoccerBet instances
 			.map(bet -> (SoccerBet) bet)			 // Cast Bet to SoccerBet
 			.collect(Collectors.toList());
 		if(selectedDate.equals("today")) {
@@ -50,7 +50,6 @@ public class SoccerCatalogController{
 
 		}
 		model.addAttribute("bets", bets);
-		model.addAttribute("title", "Fußball");
 		model.addAttribute("selectedDate", selectedDate);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;

@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.UserAccount;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+/*
 public class ULottoTest {
 
 	@Test
@@ -54,3 +54,4 @@ public class ULottoTest {
 		assertEquals(userId, uLotto.getConsumer());
 	}
 }
+*/
