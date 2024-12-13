@@ -19,21 +19,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @Entity
-public class ULotto {
-	/**
-	 * Eindeutige ID für den ULotto-Eintrag.
-	 */
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long ID;
-
-	/**
-	 * Referenz auf das zugehörige Lotto.
-	 */
-	@ManyToOne
-	@JoinColumn(name = "lotto_id")
-	private Lotto lotto;
-
+public class ULotto extends UBet{
 	/**
 	 * Die vom Benutzer gewählten oder generierten Lottozahlen.
 	 */
@@ -43,15 +29,10 @@ public class ULotto {
 	 * Die eindeutige Kennung des Benutzers, der diesen ULotto-Eintrag erstellt hat.
 	 */
 
-	@ManyToOne
-	@JoinColumn(name = "consumer_id")
-	private Consumer consumer;
-
 	private int weeks =0;
 
 	public ULotto(Lotto lotto, int[] details, Consumer consumer) {
-		this.lotto = lotto;
-		this.consumer = consumer;
+		super(lotto, consumer);
 
 		// Generiert Zufallszahlen, falls keine angegeben sind
 		if (details == null) {

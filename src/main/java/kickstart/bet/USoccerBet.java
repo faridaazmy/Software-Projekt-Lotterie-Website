@@ -19,23 +19,12 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
-public class USoccerBet {
-
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long ID;
+public class USoccerBet extends UBet {
 
 	/**
 	 * Der Geldbetrag, den der Benutzer auf diese Wette gesetzt hat.
 	 */
 	private Money moneyBet = null;
-
-	/**
-	 * Referenz auf das Fußballwettspiel (SoccerBet), auf das diese Wette gesetzt wurde.
-	 */
-	@ManyToOne
-	private SoccerBet soccerbet = null;
-
 	/**
 	 * Die vom Benutzer abgegebene Wette (z. B. ein Tipp auf das Ergebnis).
 	 */
@@ -46,14 +35,9 @@ public class USoccerBet {
 	 */
 	private int win = 0;
 
-	@ManyToOne
-	@JoinColumn(name = "consumer_id")
-	private Consumer consumer;
-
 	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet, Consumer consumer) {
-		this.soccerbet = soccerbet;
+		super(soccerbet, consumer);
 		this.moneyBet = moneyBet;
 		this.bet = bet;
-		this.consumer = consumer;
 	}
 }

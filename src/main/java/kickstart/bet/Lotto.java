@@ -29,7 +29,7 @@ public class Lotto extends Bet {
 	 * Schlüssel: UserID (String)
 	 * Wert: ULotto-Objekt
 	 */
-	@OneToMany(mappedBy = "lotto")
+	@OneToMany
 	private List<ULotto> uLottos = new ArrayList<>();
 
 	private Money jackpot = Money.of(0, "EUR");
