@@ -21,6 +21,8 @@ public class BetInit {
 	@Scheduled(fixedRate = 1000*24*60*60, initialDelay = 0)
 	public void updateBets() throws IOException {
 		betService.initSoccerBets();
+		betService.initSoccerBetsResult();
+
 	}
 
 	@Scheduled(fixedRate = 1000*24*60*60*7, initialDelay = 0)

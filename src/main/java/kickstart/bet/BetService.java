@@ -1,17 +1,15 @@
 package kickstart.bet;
+
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.javamoney.moneta.Money;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.salespointframework.catalog.Product;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.io.File;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -38,6 +36,7 @@ public class BetService {
 	 * Repository zur Speicherung und Abfrage von Wetten.
 	 */
 	private final BetRepository betRepository;
+	private final SoccerBetResultRepo soccerBetResultRepository;
 	/**
 	 * Liest JSON-Daten aus einem Stream von der angegebenen URL.
 	 *
@@ -75,8 +74,6 @@ public class BetService {
 			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
 			JSONArray bl1Data = stream(bundesliga_1);
 			JSONArray bl2Data = stream(bundesliga_2);
-			//JSONArray bl1Data = new JSONArray("[hello world bl1]");
-			//JSONArray bl2Data = new JSONArray("[hello world bl2]");
 			if(!historyDir.exists()) {
 				historyDir.mkdir();
 			}
@@ -157,10 +154,66 @@ public class BetService {
 		return new JSONArray(content.toString());
 	}
 
+
+
+
 	public void saveLotto(Lotto lotto){
 		betRepository.save(lotto);
 	}
 
 
+	public void initSoccerBetsResult() throws IOException {
+		File historyDir = new File("src/main/java/kickstart/bet/history");
+		String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+		String fileName = currentDate + "_bundesliga_result.txt";
+		File file = new File(historyDir, fileName);
+		if (!file.exists()) {
+			System.out.println("creating SoccerbetResult-Files");
+			URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/scores?apiKey=09448b0b2e8e24a18c9843f8c12d4689&daysFrom=3&dateFormat=iso");
+			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/scores?apiKey=09448b0b2e8e24a18c9843f8c12d4689&daysFrom=3&dateFormat=iso");
+			JSONArray bl1Data = stream(bundesliga_1);
+			JSONArray bl2Data = stream(bundesliga_2);
+			if(!historyDir.exists()) {
+				historyDir.mkdir();
+			}
+			File file_bl = new File(historyDir,currentDate + "_bundesliga_result.txt");
+			File file_bl2 = new File(historyDir, currentDate + "_bundesliga2_result.txt");
+			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
+				writer.write(bl1Data.toString(2)); // Pretty print with indentation
+			}
+
+			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl2, StandardCharsets.UTF_8))) {
+				writer.write(bl2Data.toString(2)); // Pretty print with indentation
+			}
+			System.out.println("Data successfully written to " + file.getAbsolutePath());
+		} else {
+			System.out.println("SoccerbetResult-Files already exist. No new data written.");
+		}
+		System.out.println("SoccerbetResult-Files read");
+		String bl1DataPath = "src/main/java/kickstart/bet/history/" + currentDate + "_bundesliga_result.txt";
+		JSONArray bl1Data = readFile(bl1DataPath);
+		String bl2DataPath = "src/main/java/kickstart/bet/history/" + currentDate + "_bundesliga2_result.txt";
+		JSONArray bl2Data = readFile(bl2DataPath);
+		createSoccerBetsResults(bl1Data);
+		createSoccerBetsResults(bl2Data);
+	}
+
+	private void createSoccerBetsResults(JSONArray data){
+		for (int element = 0; element < data.length(); element++) {
+			JSONObject match = data.getJSONObject(element);
+			String id = match.getString("id");
+			boolean completed = match.getBoolean("completed");
+			if (completed) {
+				JSONArray scores = match.getJSONArray("scores");
+				int team1Score = scores.getJSONObject(1).getInt("score");
+				String team1 = scores.getJSONObject(1).getString("name");
+				int team2Score = scores.getJSONObject(0).getInt("score");
+				String team2 = scores.getJSONObject(0).getString("name");
+				System.out.println(id + " Team1: " + team1 + " " + team1Score + " Team2: " + team2 + " " + team2Score);
+				SoccerBetResult result = new SoccerBetResult(id, team1, team2, team1Score, team2Score);
+				this.soccerBetResultRepository.save(result);
+			}
+		}
+	}
 
 }
