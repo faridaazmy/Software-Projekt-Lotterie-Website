@@ -3,6 +3,7 @@ package kickstart.bet.controller;
 import kickstart.bet.BetRepository;
 import kickstart.bet.Lotto;
 import lombok.RequiredArgsConstructor;
+import org.javamoney.moneta.Money;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;

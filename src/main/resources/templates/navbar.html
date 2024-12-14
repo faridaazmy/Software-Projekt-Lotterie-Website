@@ -30,7 +30,14 @@
                 <a th:href="@{/soccer/bundesliga_2/}">2. Bundesliga</a>
             </div>
         </li>
-        <li><a th:href="@{/lotto/}">Lotto</a></li>
+        <li class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">Lotto</a>
+            <div class="dropdown-content">
+                <a th:href="@{/lotto/}">Spielen</a>
+                <a th:href="@{/results/}">Ergebnisse</a>
+            </div>
+
+        </li>
         <li><a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">Admin</a></li>
         <li><a th:href="@{/worker}" sec:authorize="hasRole('EMPLOYEE')">MitarbeiterMenü</a></li>
     </ul>

@@ -1,5 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+<style>
+    .left-header {
+        float: left;
+    }
+    .right-header {
+        float: right;
+    }
+    .clearfix::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+</style>
 <head>
     <meta charset="utf-8">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
@@ -8,11 +21,15 @@
 <body>
 <div th:insert="navbar :: navbar"></div>
 <div class="content">
+    <h2 class="left-header">Ziehungsdatum</h2>
+    <h2 class="right-header">Lottozahlen</h2>
+    <br>
+    <br>
     <div th:each="lotto : ${lottos}">
-            <button type="button" th:text="${lotto.getEndDate}"></button>
-            <div th:if="${lotto != null}" th:each="number : ${lotto.getwinningNumbers}">Lotto Titel
-                <p th:text="${number}">Lotto Beschreibung</p>
-            </div>
+        <div type="button" th:text="${lotto.getEndDate().getDayOfMonth() +' '+ lotto.getEndDate().getMonth() + ' ' + lotto.getEndDate().getYear()}"></div>
+        <ul>
+            <li th:each="number : ${lotto.getWinningNumbers()}" th:text="${number}"></li>
+        </ul>
     </div>
 </div>
 </body>
