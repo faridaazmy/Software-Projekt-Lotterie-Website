@@ -34,6 +34,8 @@ public class Lotto extends Bet {
 
 	private Money jackpot = Money.of(0, "EUR");
 
+	private int[] winningNumbers= new int[7];;
+
 	/**
 	 * Konstruktor für ein Lotto-Objekt.
 	 *
@@ -45,6 +47,13 @@ public class Lotto extends Bet {
 	public Lotto(Money price, Money jackpot, String name, LocalDateTime endDate) {
 		super(name, price, endDate);
 		this.jackpot = jackpot;
+		winningNumbers[0] = 0;
+		winningNumbers[1] = 1;
+		winningNumbers[2] = 2;
+		winningNumbers[3] = 3;
+		winningNumbers[4] = 4;
+		winningNumbers[5] = 5;
+		winningNumbers[6] = 6;
 	}
 
 }
