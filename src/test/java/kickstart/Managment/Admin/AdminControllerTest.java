@@ -1,25 +1,42 @@
 package kickstart.Managment.Admin;
 
+import static org.mockito.Mockito.*;
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
+import org.mockito.InjectMocks;
 import org.mockito.MockitoAnnotations;
 import org.springframework.ui.Model;
+import org.salespointframework.useraccount.UserAccount;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.*;
+import kickstart.user.data.UserForm;
+import kickstart.user.service.CustomerService;
+import kickstart.user.service.UserService;
+import kickstart.bank.TransferService;
 
-class AdminControllerTest {
 
-    private AdminController adminController;
+public class AdminControllerTest {
+
+    @Mock
+    private UserService userService;
+
+    @Mock
+    private CustomerService customerService;
+
+    @Mock
+    private TransferService transferService;
 
     @Mock
     private Model model;
 
+    @InjectMocks
+    private AdminController adminController;
+
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        adminController = new AdminController();
     }
 
     @Test
@@ -28,22 +45,57 @@ class AdminControllerTest {
         String viewName = adminController.getAdminPanel(model);
 
         // Assert
-        assertEquals("admin_panel", viewName);
-        verify(model, times(1)).addAttribute(eq("lottoStats"), any(LottoStats.class));
-        verify(model, times(1)).addAttribute(eq("soccerStats"), any(SoccerStats.class));
-        verify(model, times(1)).addAttribute("title", "Admin Panel");
+        verify(model).addAttribute(eq("lottoStats"), any(LottoStats.class));
+        verify(model).addAttribute(eq("soccerStats"), any(SoccerStats.class));
+        verify(model).addAttribute("title", "Admin Panel");
+        assertThat(viewName).isEqualTo("admin_panel");
     }
 
-    /*@Test
+    @Test
     void testInputWinningValues() {
-        // Arrange
-        int number1 = 5, number2 = 10, number3 = 15, number4 = 20, number5 = 25, number6 = 30;
-
         // Act
-        String redirect = adminController.inputWinningValues(number1, number2, number3, number4, number5, number6, model);
+        String viewName = adminController.inputWinningValues(1, 2, 3, 4, 5, 6, model);
 
         // Assert
-        assertEquals("redirect:/admin", redirect);
-        verify(model, times(1)).addAttribute("title", "Admin Panel");
-    }*/
+        assertThat(viewName).isEqualTo("redirect:/admin");
+    }
+
+    @Test
+    void testGetAdminCreationPanel() {
+        // Act
+        String viewName = adminController.getAdminCreationPanel(model);
+
+        // Assert
+        verify(model).addAttribute("title", "Create new Admin");
+        assertThat(viewName).isEqualTo("admin_create");
+    }
+
+    @Test
+    void testCreateNewAdmin() {
+        // Arrange
+        String username = "admin";
+        String password = "password";
+        String email = "admin@example.com";
+
+        // Act
+        String viewName = adminController.createNewAdmin(model, username, password, email);
+
+        // Assert
+        verify(userService).createUser(any(UserForm.class));
+        verify(customerService).createCustomer(any(UserAccount.class));
+        assertThat(viewName).isEqualTo("redirect:/admin");
+    }
+
+    @Test
+    void testGetTransferHistory() {
+        // Arrange
+        String username = "user123";
+
+        // Act
+        String viewName = adminController.getTransferHistory(model, username);
+
+        // Assert
+        verify(transferService).transferHistoryTable(model, username);
+        assertThat(viewName).isEqualTo("admin_transfers");
+    }
 }
