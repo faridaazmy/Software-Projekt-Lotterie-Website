@@ -13,6 +13,6 @@ import java.util.List;
 // Interface extending CrudRepository
 public interface CompanyAccountRepository extends JpaRepository<Transfer, Integer> {
 
-	public List<Transfer> findBySender(Consumer sender);
+	List<Transfer> findBySender(Consumer sender);
 
 }

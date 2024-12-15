@@ -1,7 +1,8 @@
 package kickstart.bet;
 
+import kickstart.bet.repository.ULottoRepo;
+import kickstart.bet.repository.USoccerBetRepo;
 import kickstart.user.data.Consumer;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

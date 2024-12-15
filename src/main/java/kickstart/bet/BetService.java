@@ -1,5 +1,7 @@
 package kickstart.bet;
 
+import kickstart.bet.repository.BetRepository;
+import kickstart.bet.repository.SoccerBetResultRepo;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.json.JSONArray;

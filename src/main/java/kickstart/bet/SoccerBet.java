@@ -27,17 +27,11 @@ public final class SoccerBet extends Bet {
 	@OneToMany
 	private List<USoccerBet> uSoccerBetListSoccerList;
 
-
 	private String jsonId;
-
 	private String homeTeam;
-
 	private String awayTeam;
-
 	private double homeTeamPrice;
-
 	private double awayTeamPrice;
-
 	private double drawPrice;
 
 	/**

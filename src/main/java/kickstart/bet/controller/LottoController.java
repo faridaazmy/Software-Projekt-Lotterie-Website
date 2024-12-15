@@ -1,24 +1,16 @@
 package kickstart.bet.controller;
 
 import kickstart.bet.*;
-import kickstart.user.data.Consumer;
+import kickstart.bet.repository.BetRepository;
 import kickstart.user.service.ConsumerService;
-import kickstart.user.service.CustomerService;
 import lombok.RequiredArgsConstructor;
-import org.javamoney.moneta.Money;
-import org.salespointframework.useraccount.UserAccount;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.context.WebApplicationContext;
 
 import java.io.IOException;
 import java.security.Principal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 

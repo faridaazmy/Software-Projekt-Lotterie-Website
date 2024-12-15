@@ -35,10 +35,13 @@ public abstract class UBet {
 
 	private String title;
 
+	private boolean isPayed;
+
 
 	public UBet(Product original, Consumer consumer ,String title) {
 		this.title = title;
 		this.original = original;
 		this.consumer = consumer;
+		this.isPayed = false;
 	}
 }

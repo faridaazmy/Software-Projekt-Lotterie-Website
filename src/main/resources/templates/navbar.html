@@ -10,16 +10,13 @@
 <body>
 
 <nav th:fragment="navbar">
-    <ul style="float: left">
-        <li><a th:href="@{/}">MachDeinGlück</a></li>
-    </ul>
     <ul>
+        <li class="left-item"><a th:href="@{/}">MachDeinGlück</a></li>
         <li class="dropdown">
             <a href="javascript:void(0)" class="dropbtn">Konto</a>
             <div class="dropdown-content">
                 <a th:href="@{/konto}">konto</a>
-                <a th:href="@{/gewinngemeinschaft/}">Link 2</a>
-                <a th:href="@{/soccer/}">Link 3</a>
+                <a th:href="@{/history/}">Wettverlauf</a>
             </div>
         </li>
         <li class="dropdown">
@@ -38,8 +35,8 @@
             </div>
 
         </li>
-        <li><a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">Admin</a></li>
-        <li><a th:href="@{/worker}" sec:authorize="hasRole('EMPLOYEE')">MitarbeiterMenü</a></li>
+        <li><a th:href="@{/admin}">Admin</a></li>
+        <li><a th:href="@{/worker}">MitarbeiterMenü</a></li>
     </ul>
 </nav><!-- Link to Bootstrap JS -->
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>

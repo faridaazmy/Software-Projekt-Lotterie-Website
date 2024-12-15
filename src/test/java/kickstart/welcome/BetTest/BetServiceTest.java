@@ -1,15 +1,12 @@
 package kickstart.welcome.BetTest;
 
-import kickstart.bet.BetRepository;
+import kickstart.bet.repository.BetRepository;
 import kickstart.bet.BetService;
 import kickstart.bet.SoccerBet;
-import org.json.JSONArray;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-
-import java.net.URL;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;

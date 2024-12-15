@@ -3,6 +3,7 @@ package kickstart.bet;
 import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.CompanyAccountService;
 import kickstart.bank.Transfer;
+import kickstart.bet.repository.ULottoRepo;
 import kickstart.user.data.Consumer;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;

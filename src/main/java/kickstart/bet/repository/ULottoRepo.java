@@ -1,8 +1,9 @@
-package kickstart.bet;
+package kickstart.bet.repository;
 
+import kickstart.bet.UBet;
+import kickstart.bet.ULotto;
 import kickstart.user.data.Consumer;
 import org.jmolecules.ddd.annotation.Repository;
-import org.salespointframework.catalog.Catalog;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Collection;

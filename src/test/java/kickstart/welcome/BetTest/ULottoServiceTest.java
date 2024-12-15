@@ -1,7 +1,7 @@
 package kickstart.welcome.BetTest;
 
 import kickstart.bet.ULotto;
-import kickstart.bet.ULottoRepo;
+import kickstart.bet.repository.ULottoRepo;
 import kickstart.bet.ULottoService;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

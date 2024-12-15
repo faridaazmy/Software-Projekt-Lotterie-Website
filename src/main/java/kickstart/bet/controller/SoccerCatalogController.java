@@ -1,6 +1,8 @@
 package kickstart.bet.controller;
 
 import kickstart.bet.*;
+import kickstart.bet.repository.BetRepository;
+import kickstart.bet.repository.USoccerBetRepo;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
@@ -14,7 +16,6 @@ import java.security.Principal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -90,7 +91,7 @@ public class SoccerCatalogController{
 	@GetMapping("bundesliga_2/")
 	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		String sportKey = "soccer_germany_bundesliga2";
-		//betService.updateBets();
+		boolean lockBet = false;
 		List<SoccerBet> bets = betRepository.findAll().stream()
 			.filter(bet -> bet instanceof SoccerBet) // Filter SoccerBet instances
 			.map(bet -> (SoccerBet) bet)			 // Cast Bet to SoccerBet
@@ -102,6 +103,7 @@ public class SoccerCatalogController{
 			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
 			System.out.println(formattedDate);
 			bets = bets.stream().filter(bet -> sportKey.equals(bet.getSportKey())).filter(bet -> formattedDate.equals(bet.getLocalCommenceTime().format(DateTimeFormatter.ofPattern("dd.MM"))) ).collect(Collectors.toList());
+			lockBet = true;
 		}
 		else{
 			System.out.println("not today");
@@ -111,6 +113,7 @@ public class SoccerCatalogController{
 		model.addAttribute("bets", bets);
 		model.addAttribute("title", "2. Bundesliga");
 		model.addAttribute("selectedDate", selectedDate);
+		model.addAttribute("lockBet", lockBet);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;
 	}
