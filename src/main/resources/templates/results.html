@@ -26,7 +26,7 @@
     <br>
     <br>
     <div th:each="lotto : ${lottos}">
-        <div type="button" th:text="${lotto.getEndDate().getDayOfMonth() +' '+ lotto.getEndDate().getMonth() + ' ' + lotto.getEndDate().getYear()}"></div>
+        <div type="content" th:text="${lotto.getEndDate().getDayOfMonth() +' '+ lotto.getEndDate().getMonth() + ' ' + lotto.getEndDate().getYear()}"></div>
         <ul>
             <li th:each="number : ${lotto.getWinningNumbers()}" th:text="${number}"></li>
         </ul>

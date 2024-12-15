@@ -9,8 +9,11 @@ import org.javamoney.moneta.Money;
 import org.springframework.stereotype.Service;
 
 import javax.money.MonetaryAmount;
+import java.time.DayOfWeek;
 import java.time.LocalDateTime;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
@@ -24,21 +27,14 @@ public class ULottoService {
 
 	private final BetService betService;
 
+	private final BetRepository betRepository;
+
 	public void save(ULotto uLotto){
 		uLottoRepo.save(uLotto);
 	}
 
 	public void win(MonetaryAmount winAmount, Consumer consumer) {
-		Transfer tranfer = new Transfer(consumer,"lol",LocalDateTime.now(), winAmount.signum());
-		companyAccountService.save(tranfer);
-	}
 
-	/**
-	 *
-	 */
-	public void initLotto(){
-		Lotto lotto = new Lotto(Money.of(10,"EUR"), Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7));
-		betService.createLotto(lotto);
 	}
 
 	/**
@@ -76,10 +72,10 @@ public class ULottoService {
 			};
 
 			if (superCorrect) {
-				win(win.multiply(2) ,bet.getConsumer());
-			} else {
-				win(win, bet.getConsumer());
+				win =win.multiply(2);
 			}
+			Transfer tranfer = new Transfer(bet.getConsumer(),"lol",LocalDateTime.now(), win.signum());
+			companyAccountService.save(tranfer);
 		}
 	}
 }

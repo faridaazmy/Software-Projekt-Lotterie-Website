@@ -1,5 +1,6 @@
 package kickstart.bet;
 
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -14,7 +15,10 @@ import java.text.SimpleDateFormat;
 public class BetInit {
 
 	private final BetService betService;
-	private final ULottoService uLottoService;
+
+	private final ULottoService ulottoService;
+
+	private final LottoService lottoService;
 
 	private static final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
 
@@ -23,9 +27,14 @@ public class BetInit {
 		betService.initSoccerBets();
 	}
 
-	@Scheduled(fixedRate = 1000*24*60*60*7, initialDelay = 0)
+	@PostConstruct
+	public void runOnStartup() throws IOException {
+		updateLotto();
+	}
+
+	@Scheduled(cron = "0 0 12 * * SUN", zone = "Europe/Berlin")
 	public void updateLotto() throws IOException {
-		uLottoService.initLotto();
+		lottoService.initLotto();
 	}
 
 }

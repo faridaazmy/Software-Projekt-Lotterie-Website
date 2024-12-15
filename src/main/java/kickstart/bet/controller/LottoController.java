@@ -31,13 +31,11 @@ public class LottoController {
 	private final ULottoService ulottoService;
 	private final BetRepository betRepository;
 	private final ConsumerService consumerService;
+	private final LottoService lottoService;
 
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
-		List<Lotto> lottos = betRepository.findAll().stream()
-				.filter(lotto -> lotto instanceof Lotto)
-				.map(lotto -> (Lotto) lotto)
-				.collect(Collectors.toList());
+		List<Lotto> lottos = lottoService.getLottoList();
 		Lotto lotto = lottos.stream().filter(Lotto :: isActive).findFirst().orElse(null);
 		lottos.remove(lotto);
 		model.addAttribute("bets", lotto);
@@ -47,7 +45,7 @@ public class LottoController {
 
 		return LOTTO_VIEW;
 	}
-
+	
 	@PostMapping("/submit")
 	public String submitLotto(
 		@RequestParam("superNumber") int superNumber,
