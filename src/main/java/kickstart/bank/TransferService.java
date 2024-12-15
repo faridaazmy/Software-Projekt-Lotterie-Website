@@ -15,6 +15,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Dienst zur Abwicklung von Überweisungen wie Abhebungen, Einzahlungen und Überweisungshistorie
+ */
 @RequiredArgsConstructor
 @Service
 public class TransferService {
@@ -23,13 +26,20 @@ public class TransferService {
 	//private Consumer sender;
 	//private Customer customer;
 
-
-	// a. Validation: check if required amount is greater than consumer balance (return error)
+	/**
+	 * Verarbeitet eine Abhebung für den Consumer.
+	 *
+	 * @param amount           der abzuhebende Betrag
+	 * @param consumerUsername der Benutzername des Consumer, der die Abhebung vornimmt
+	 * @param model            das Modell zur Übergabe von Attributen an die Ansicht
+	 * @return eine String, der das Ergebnis der Operation angibt („error“ oder „success“)
+	 */
 	@Transactional
 	public String processWithdrawal(double amount, String consumerUsername, Model model) {
 
 		Consumer sender = consumerService.getConsumer(consumerUsername);
 
+		// a. Validation: check if required amount is greater than consumer balance (return error)
 		if (amount <= 0) {
 			model.addAttribute("error", "Amount can't be negative");
 			return "error";
@@ -42,13 +52,22 @@ public class TransferService {
 		// b. Call consumer.withdraw(amount): i. Reduce consumer balance
 
 		// ii. Add in accountancy transaction with amount
-		Transfer withdrawal = new Transfer(sender, "Withdrawal", LocalDateTime.now(), -amount);
+		Transfer withdrawal = new Transfer(sender, "Abhebung", LocalDateTime.now(), -amount);
 
 		// c. Call companyAccount.save(Transfer): Pass transfer class with amount, current date and details
 		companyAccountService.save(withdrawal);
 		return "success";
 	}
 
+
+	/**
+	 * Processes a deposit for a consumer.
+	 *
+	 * @param amount           der einzuzahlende Betrag
+	 * @param model            das Modell zur Übergabe von Attributen an die Ansicht
+	 * @param consumerUsername der Benutzername des Kunden, der die Einzahlung vornimmt
+	 * @return  ein String, der das Ergebnis der Operation angibt („redirect:/customerTransfer“ oder „customerTransfer“)
+	 */
 	@Transactional
 	public String processDeposit(double amount, Model model, String consumerUsername) {
 		if (amount <= 0) {
@@ -58,7 +77,7 @@ public class TransferService {
 
 		Consumer sender = consumerService.getConsumer(consumerUsername);
 		// ii.	Add in accountancy transaction with amount
-		Transfer deposit = new Transfer(sender, "Deposit", LocalDateTime.now(), amount);
+		Transfer deposit = new Transfer(sender, "Einzahlung", LocalDateTime.now(), amount);
 		//c. Call companyAccount.save(Transfer):
 		//i. Pass transfer class with amount, current date and details
 		sender.getTransfers().add(deposit);
@@ -70,10 +89,12 @@ public class TransferService {
 		return "redirect:/customerTransfer";
 	}
 
-
-
-
-
+	/**
+	 * Bereitet die Überweisungsseite mit dem Saldo des Kunden vor.
+	 *
+	 * @param sender der Verbraucher, der die Überweisung tätigt
+	 * @param model  das Modell zur Übergabe von Attributen an die Ansicht
+	 */
 	public void TransferPage(Customer sender, Model model) {
 		// Format the balance and add to model
 		NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
@@ -81,6 +102,12 @@ public class TransferService {
 		model.addAttribute("balance", formattedBalance);
 	}
 
+	/**
+	 * Ruft die Transaktionen für einen Verbraucher ab und fügt sie dem Modell hinzu.
+	 *
+	 * @param model            das Modell zur Übergabe von Attributen an die Ansicht
+	 * @param consumerUsername den Benutzernamen des Verbrauchers, dessen Transaktionen abgerufen werden sollen
+	 */
 	public void transferHistoryTable(Model model, String consumerUsername) {
 		// c. Transfer Table Display:
 		// i. Get List of Transfer from CompanyAccount.GetTransferHistoryByConsumer() which returns a Transfer[] Array

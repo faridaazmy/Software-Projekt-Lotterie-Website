@@ -22,14 +22,15 @@
     </style>
 </head>
     <body>
-    <h1> Customer Transfer</h1>
+    <div th:insert="navbar :: navbar">  </div>
+    <h1> Kunden Überweisung</h1>
     <div style="text-align: center;">
         <span style="color: red; font-weight: bold;" th:text="${error}"></span>
     </div>
     <table class="ui celled table">
         <thead>
         <tr>
-            <th>Customer info</th>
+            <th>Kundeninfo</th>
             <th>Balance Manager</th>
         </tr>
         </thead>
@@ -45,7 +46,7 @@
                     <table class="ui celled table"  style="width: 100%;">
                         <thead>
                         <tr>
-                            <td colspan="3">Deduct from Balance</td>
+                            <td colspan="3">Einzahlung und Abzug vom Saldo</td>
                         </tr>
                         </thead>
                         <tbody>
@@ -54,12 +55,12 @@
                             <td><form action="/customerTransferWithdrawal" method="post">
                                 <label for="amount"></label>
                                 <input type="number" id="amount" name="amount" step="0.01" required><br><br>
-                                <button type="submit">Make Withdrawal</button>
+                                <button type="submit">Geld abheben</button>
                             </form></td>
                             <td><form action="/customerTransferDeposit" method="post">
                                 <label for="deposit"></label>
                                 <input type="number" id="deposit" name="amount" step="0.01" required><br><br>
-                                <button type="submit">Make Deposit</button>
+                                <button type="submit">Geld einzahlen</button>
                             </form></td>
                         </tr>
                         </tbody>
@@ -69,15 +70,15 @@
         </tbody>
     </table>
 
-    <h2> Transfer History </h2>
+    <h2> Transaktionen </h2>
 
 
         <table class="ui celled table">
             <thead>
             <tr>
-                <th>Date</th>
-                <th>Description</th>
-                <th>Amount</th>
+                <th>Datum</th>
+                <th>Beschreibung</th>
+                <th>Betrag</th>
             </tr>
             </thead>
             <tbody>
