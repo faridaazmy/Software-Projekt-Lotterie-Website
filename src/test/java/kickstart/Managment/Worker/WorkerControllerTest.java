@@ -20,11 +20,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.anyDouble;
-import static org.mockito.Mockito.eq;
-import static org.mockito.Mockito.anyString;
 
 import java.util.Optional;
 import kickstart.user.repository.CustomerRepository;
@@ -42,7 +38,7 @@ class WorkerControllerTest {
     private TransferService transferService;
 
     @Mock
-    private CustomerRepository customerRepository; // Мок для CustomerRepository
+    private CustomerRepository customerRepository;
 
     @Mock
     private CompanyAccountService companyAccountService;
@@ -63,20 +59,19 @@ class WorkerControllerTest {
 
     @Test
     void testGetWorkerMenu() throws Exception {
-        // Мокаем UserAccount
+        
         UserAccount mockUserAccount = mock(UserAccount.class);
 
-        // Мокаем CustomerRepository
+        
         when(customerRepository.findByUserAccount(any(UserAccount.class)))
             .thenReturn(mock(Customer.class));
 
-        // Настраиваем мок для userAccountManagement
+        
         when(userAccountManagement.findByUsername("john_doe")).thenReturn(Optional.of(mockUserAccount));
 
-        // Мокаем CompanyAccountService
-        when(companyAccountService.balanceOfSender(any())).thenReturn(1000.0); // Пример баланса
+        
+        when(companyAccountService.balanceOfSender(any())).thenReturn(1000.0);
 
-        // Выполняем запрос и проверяем результаты
         mockMvc.perform(MockMvcRequestBuilders.get("/worker?username=john_doe"))
                 .andExpect(MockMvcResultMatchers.status().isOk())
                 .andExpect(MockMvcResultMatchers.view().name("worker_menu"))
@@ -86,8 +81,8 @@ class WorkerControllerTest {
 
     @Test
     void testUploadMoney() throws Exception {
-        // Мокаем метод transferService
-        when(transferService.processDeposit(anyDouble(), eq(model), anyString())).thenReturn("success"); // Возвращаем строку
+        
+        when(transferService.processDeposit(anyDouble(), eq(model), anyString())).thenReturn("success"); 
         mockMvc.perform(MockMvcRequestBuilders.post("/worker/uploadMoney")
                 .param("value", "100")
                 .param("username", "john_doe"))
@@ -97,7 +92,7 @@ class WorkerControllerTest {
 
     @Test
     void testRemoveMoney() throws Exception {
-        // Мокаем метод transferService
+        
         when(transferService.processWithdrawal(anyDouble(), anyString(), eq(model))).thenReturn("success");
         mockMvc.perform(MockMvcRequestBuilders.post("/worker/removeMoney")
                 .param("value", "50")

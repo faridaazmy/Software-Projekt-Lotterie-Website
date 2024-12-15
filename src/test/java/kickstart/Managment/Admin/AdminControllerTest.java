@@ -79,18 +79,16 @@ public class AdminControllerTest {
         String password = "password";
         String email = "admin@example.com";
 
-        // Создайте объект UserAccount, который будет передан в метод
         UserAccount userAccount = mock(UserAccount.class);
 
-        // Настройте mock для userService (если необходимо)
         when(userService.createUser(any(UserForm.class))).thenReturn(userAccount);
 
         // Act
         String viewName = adminController.createNewAdmin(model, username, password, email);
 
         // Assert
-        verify(userService).createUser(any(UserForm.class)); // Проверка вызова метода с UserForm
-        verify(customerService).createCustomer(userAccount); // Проверка вызова с UserAccount
+        verify(userService).createUser(any(UserForm.class)); 
+        verify(customerService).createCustomer(userAccount); 
         assertThat(viewName).isEqualTo("redirect:/admin");
     }
 
