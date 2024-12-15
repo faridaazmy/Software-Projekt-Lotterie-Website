@@ -53,7 +53,7 @@ public class CompanyAccountService {
 	}
 
 	public Transfer withdrawal(Consumer sender, double amount) {
-		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), amount);
+		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), -amount);
 		return save(transfer);
 	}
 
