@@ -11,23 +11,25 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
-import groovyjarjarantlr4.v4.parse.ANTLRParser.ruleAction_return;
-
 import kickstart.Managment.Worker.CustomerInfo;
 import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
+import kickstart.bank.TransferService;
 
 import org.springframework.ui.Model;
 
 /**
  * Der Controller für das Admin-Panel, das die Verwaltung von Lotto- und Fußballstatistiken ermöglicht.
  * Diese Klasse verwaltet die Anzeige von Statistiken und das Eingeben von Gewinnzahlen.
+ * <p>
+ * Version 0.3: Verbesserung der Funktionen zur Verwaltung von Nutzern und Transferhistorie.
+ * </p>
  * 
  * @author DENIS
- * @version 0.2
+ * @version 0.3
  */
 @Controller
 @AllArgsConstructor
@@ -38,6 +40,8 @@ public class AdminController {
 
     private final UserService userService;
     private final CustomerService customerService;
+    private final TransferService transferService;
+
 
     /**
      * Initialisiert ein {@code LottoStats}-Objekt, das die Lotto-Statistiken speichert.
@@ -50,9 +54,9 @@ public class AdminController {
     }
 
     /**
-     * Initialisiert ein {@code LottoStats}-Objekt für Fußball-Statistiken.
+     * Initialisiert ein {@code SoccerStats}-Objekt für Fußball-Statistiken.
      * 
-     * @return ein neues {@code LottoStats}-Objekt für Fußball
+     * @return ein neues {@code SoccerStats}-Objekt für Fußball
      */
     @ModelAttribute("soccerStats")
     SoccerStats initializeSoccerStats() {
@@ -109,6 +113,12 @@ public class AdminController {
             return "redirect:/admin";
     }
 
+    /**
+     * Zeigt das Formular zur Erstellung eines neuen Admins an.
+     * 
+     * @param model das Model-Objekt
+     * @return der Name der View "admin_create"
+     */
     @PostMapping("/create/employer")
     public String getAdminCreationPanel(
         Model model
@@ -117,6 +127,12 @@ public class AdminController {
         return "admin_create";
     }
 
+    /**
+     * Zeigt das Formular zur Erstellung eines neuen Mitarbeiters an.
+     * 
+     * @param model das Model-Objekt
+     * @return der Name der View "worker_create"
+     */
     @PostMapping("/create/worker")
     public String getWorkerCreationPanel(
         Model model
@@ -126,6 +142,15 @@ public class AdminController {
         return "worker_create";
     }
 
+    /**
+     * Erstellt einen neuen Admin und leitet den Benutzer zurück zum Admin-Panel.
+     * 
+     * @param model das Model-Objekt
+     * @param username der Benutzername des neuen Admins
+     * @param password das Passwort des neuen Admins
+     * @param email die E-Mail-Adresse des neuen Admins
+     * @return eine Umleitung zum Admin-Panel
+     */
     @PostMapping("/create/employer/submit")
     public String createNewAdmin(
         Model model,
@@ -140,6 +165,15 @@ public class AdminController {
         return "redirect:/admin";
     }
 
+    /**
+     * Erstellt einen neuen Mitarbeiter und leitet den Benutzer zurück zum Admin-Panel.
+     * 
+     * @param model das Model-Objekt
+     * @param username der Benutzername des neuen Mitarbeiters
+     * @param password das Passwort des neuen Mitarbeiters
+     * @param email die E-Mail-Adresse des neuen Mitarbeiters
+     * @return eine Umleitung zum Admin-Panel
+     */
     @PostMapping("/create/worker/submit")
     public String createNewWorker(
         Model model,
@@ -153,4 +187,23 @@ public class AdminController {
 
         return "redirect:/admin";
     }
+
+    /**
+     * Zeigt die Transferhistorie eines bestimmten Benutzers an.
+     * 
+     * @param model das Model-Objekt
+     * @param username der Benutzername des Benutzers, dessen Transaktionen angezeigt werden sollen
+     * @return der Name der View "admin_transfers"
+     */
+    @GetMapping("/transfers")
+    public String getTransferHistory(
+        Model model,
+        @RequestParam("username") String username
+    ){
+        model.addAttribute("title", "Transfer history");
+
+        transferService.transferHistoryTable(model, username);
+        return "admin_transfers";
+    }
+
 }

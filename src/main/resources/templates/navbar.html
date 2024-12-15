@@ -32,7 +32,7 @@
         </li>
         <li><a th:href="@{/lotto/}">Lotto</a></li>
         <li><a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">Admin</a></li>
-        <li><a th:href="@{/worker}" sec:authorize="hasRole('EMPLOYEE')">MitarbeiterMenü</a></li>
+        <li><a th:href="@{/worker}" sec:authorize="hasRole('EMPLOYEE') or hasRole('ADMIN')">MitarbeiterMenü</a></li>
     </ul>
 </nav><!-- Link to Bootstrap JS -->
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>

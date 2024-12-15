@@ -23,12 +23,14 @@ public class Customer extends Consumer {
 	 * Liste aller Wettgemeinscahften, in dem der Customer Mitglied ist.
 	 */
 	private Set<CustomerToBettingGroup> groups = new HashSet<>();
+	@OneToMany
+	private Set<CustomerToBettingGroup> groupsKickedFrom = new HashSet<>();
 
 	/**
 	 * Constructor
 	 */
 	public Customer(UserAccount userAccount) {
- 		super(userAccount);
+		super(userAccount);
 
 	}
 
@@ -37,11 +39,11 @@ public class Customer extends Consumer {
 	 * @param cbg Wettgemeinschaft, der beigetreten werden soll
 	 */
 	public void addBettingGroup(CustomerToBettingGroup cbg) {
-		if(this.groups == null) {
-			this.groups = new HashSet<>();
+			if(this.groups == null) {
+				this.groups = new HashSet<>();}
+			if(!groupsKickedFrom.contains(cbg)) {
+				groups.add(cbg);}
 		}
-		groups.add(cbg);
-	}
 
 	/**
 	 * Methode um aus einer Wettgemeinschaft auszutreten
@@ -49,9 +51,10 @@ public class Customer extends Consumer {
 	 */
 	public void removeBettingGroup(CustomerToBettingGroup cbg) {
 		if(this.groups == null) {
-			this.groups = new HashSet<>();
-		}
+			this.groups = new HashSet<>();}
 		groups.remove(cbg);
+		if(cbg.isWasKicked()) {
+			groupsKickedFrom.add(cbg);}
 	}
 
 	/**
@@ -67,4 +70,5 @@ public class Customer extends Consumer {
 
 
 }
+
 

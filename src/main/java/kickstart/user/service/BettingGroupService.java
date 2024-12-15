@@ -1,5 +1,8 @@
 package kickstart.user.service;
 
+import kickstart.bank.CompanyAccountRepository;
+import kickstart.bank.Transfer;
+import kickstart.bank.Type;
 import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.BettingGroupRepository;
@@ -10,6 +13,7 @@ import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -23,7 +27,7 @@ public class BettingGroupService {
 	private final BettingGroupRepository bettingGroupRepository;
 	private final CustomerRepository customerRepository;
 	private final UserAccountManagement userAccountManagement;
-
+	private final CompanyAccountRepository companyAccountRepository;
 	/**
 	 * Entfernt ein Mitglied aus einer Wettgruppe.
 	 *
@@ -67,8 +71,10 @@ public class BettingGroupService {
     public void warnMember(String name, Long id) {
 		//TODO
 		BettingGroup bettingGroup = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(name).get());
-		bettingGroup.warnMember(customerRepository.findById(id).get());
-
+		Customer customer = customerRepository.findById(id).get();
+		bettingGroup.warnMember(customer);
+		Transfer transfer = new Transfer(customer, Type.WARNING, LocalDateTime.now(), -2);
+		companyAccountRepository.save(transfer);
 		bettingGroupRepository.save(bettingGroup).getMembers().stream().forEach(cb -> System.out.println(cb.getWarnings()));
     }
 

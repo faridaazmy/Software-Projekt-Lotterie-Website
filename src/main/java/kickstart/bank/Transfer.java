@@ -2,7 +2,6 @@ package kickstart.bank;
 
 import jakarta.persistence.*;
 import kickstart.user.data.Consumer;
-import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -28,15 +27,15 @@ public class Transfer {
 	@ManyToOne
 	@JoinColumn
 	private Consumer sender;
-	private String details;
+	private Type type;
 	private LocalDateTime date;
 	private double amount;
 	public String formattedDate;
 	public String formattedAmount;
 
-	public Transfer(Consumer sender, String details, LocalDateTime date, double amount) {
+	public Transfer(Consumer sender, Type type, LocalDateTime date, double amount) {
 		this.sender = sender;
-		this.details = details;
+		this.type = type;
 		this.date = date;
 		this.amount = amount;
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM");

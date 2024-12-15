@@ -47,7 +47,7 @@ import kickstart.bank.TransferService;
 @Controller
 @AllArgsConstructor
 @SessionAttributes("customer")
-@PreAuthorize("hasRole('EMPLOYEE')")
+@PreAuthorize("hasRole('EMPLOYEE') or hasRole('ADMIN')")
 @RequestMapping("/worker")
 public class WorkerController {
 
