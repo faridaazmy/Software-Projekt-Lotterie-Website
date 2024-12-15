@@ -256,16 +256,11 @@ public class BetService {
 			for (SoccerBet soccerBet : soccerBets) {
 				if (soccerBet.getJsonId().equals(jsonID)) {
 					boolean fetch = result.getTeam1().equals(soccerBet.getHomeTeam());
-					System.out.println("Checkpoint CP3");
 					for (USoccerBet unit : uSoccerBets) {
-						System.out.println("Checkpoint CP4");
 						if (unit.getJsonId().equals(jsonID)) {
 							unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Loss " + team1Score + " | " + team2Score + " Verlust: " + unit.getMoneyBet().negate());
 							int bet = unit.getBet();
-							System.out.println("Checkpoint CP5");
-							System.out.println(unit.getConsumer());
 							if (bet == winning && bet == 2) {
-								System.out.println("DRAW WON");
 								transferService.deposit(unit.getConsumer(), unit.getWin().getNumber().doubleValue());
 								unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Won with Draw " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
 							}
@@ -273,7 +268,6 @@ public class BetService {
 								int tip = 1;
 								if (tip == winning) {
 									//HomeTeam won
-									System.out.println("HOMETEAM WON");
 									transferService.deposit(unit.getConsumer(), unit.getWin().getNumber().doubleValue());
 									unit.setPayed(true);
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Won with " + soccerBet.getHomeTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
@@ -283,7 +277,6 @@ public class BetService {
 								int tip = 3;
 								if (tip == winning) {
 									//AwayTeam won
-									System.out.println("AWAYTEAM WON");
 									transferService.deposit(unit.getConsumer(), unit.getWin().getNumber().doubleValue());
 									unit.setPayed(true);
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString()
@@ -291,6 +284,7 @@ public class BetService {
 									System.out.println(unit.getTitle());
 								}
 							}
+							uSoccerBetRepository.save(unit);
 						}
 					}
 				}
