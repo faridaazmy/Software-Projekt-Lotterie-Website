@@ -5,6 +5,7 @@ package kickstart.Bank;
 import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.CompanyAccountService;
 import kickstart.bank.Transfer;
+import kickstart.bank.Type;
 import kickstart.user.data.Consumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,7 +39,7 @@ public class CompanyAccountServiceTests {
 	public void testSafeTransfer() {
 		Consumer sender = mock(Consumer.class);
 
-		Transfer newTransfer = new Transfer(sender, "Test", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer newTransfer = new Transfer(sender, Type.DEPOSIT, LocalDateTime.of(2023, 12, 4, 10, 0), 100);
 
 		companyAccountRepository.save(newTransfer);
 
@@ -55,8 +56,8 @@ public class CompanyAccountServiceTests {
 	public void testFindBySender() {
 		Consumer sender = mock(Consumer.class);
 
-		Transfer newTransfer = new Transfer(sender, "Test", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
-		Transfer newTransfer2 = new Transfer(sender, "Test", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer newTransfer = new Transfer(sender, Type.DEPOSIT, LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer newTransfer2 = new Transfer(sender, Type.DEPOSIT, LocalDateTime.of(2023, 12, 4, 10, 0), 100);
 
 		List<Transfer> transfers = new ArrayList<>();
 
@@ -77,8 +78,8 @@ public class CompanyAccountServiceTests {
 	public void testBalance(){
 		Consumer sender = mock(Consumer.class);
 
-		Transfer newTransfer = new Transfer(sender, "Test", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
-		Transfer newTransfer2 = new Transfer(sender, "Test", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer newTransfer = new Transfer(sender, Type.DEPOSIT, LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer newTransfer2 = new Transfer(sender, Type.DEPOSIT, LocalDateTime.of(2023, 12, 4, 10, 0), 100);
 
 		List<Transfer> transfers = new ArrayList<>();
 
@@ -98,8 +99,8 @@ public class CompanyAccountServiceTests {
 	public void testBalanceOfSender(){
 		Consumer sender = mock(Consumer.class);
 
-		Transfer newTransfer = new Transfer(sender, "Test", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
-		Transfer newTransfer2 = new Transfer(sender, "Test", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer newTransfer = new Transfer(sender, Type.DEPOSIT, LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer newTransfer2 = new Transfer(sender, Type.DEPOSIT, LocalDateTime.of(2023, 12, 4, 10, 0), 100);
 
 		List<Transfer> transfers = new ArrayList<>();
 

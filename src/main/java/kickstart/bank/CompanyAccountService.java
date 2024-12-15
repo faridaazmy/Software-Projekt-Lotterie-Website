@@ -1,10 +1,9 @@
 package kickstart.bank;
 
 import kickstart.user.data.Consumer;
-import org.hibernate.TransientObjectException;
-import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -25,11 +24,8 @@ public class CompanyAccountService {
 
 	public List<Transfer> findBySender(Consumer sender) {
 
-		try {
 			return companyAccountRepository.findBySender(sender);
-		}catch (Exception e) {
-			return List.of();
-		}
+
 	}
 
 	public double balanceOfSender(Consumer sender) {
@@ -51,6 +47,25 @@ public class CompanyAccountService {
 		return balance;
 	}
 
+	public Transfer withdrawal(Consumer sender, double amount, LocalDateTime date) {
+		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, date, -amount);
+		return save(transfer);
+	}
+
+	public Transfer withdrawal(Consumer sender, double amount) {
+		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), amount);
+		return save(transfer);
+	}
+
+	public Transfer deposit(Consumer sender, double amount, LocalDateTime date) {
+		Transfer transfer = new Transfer(sender, Type.DEPOSIT, date, amount);
+		return save(transfer);
+	}
+
+	public Transfer deposit(Consumer sender, double amount) {
+		Transfer transfer = new Transfer(sender, Type.DEPOSIT, LocalDateTime.now(), amount);
+		return save(transfer);
+	}
 
 
 }

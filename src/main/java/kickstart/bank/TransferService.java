@@ -42,7 +42,7 @@ public class TransferService {
 		// b. Call consumer.withdraw(amount): i. Reduce consumer balance
 
 		// ii. Add in accountancy transaction with amount
-		Transfer withdrawal = new Transfer(sender, "Withdrawal", LocalDateTime.now(), -amount);
+		Transfer withdrawal = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), -amount);
 
 		// c. Call companyAccount.save(Transfer): Pass transfer class with amount, current date and details
 		companyAccountService.save(withdrawal);
@@ -58,7 +58,7 @@ public class TransferService {
 
 		Consumer sender = consumerService.getConsumer(consumerUsername);
 		// ii.	Add in accountancy transaction with amount
-		Transfer deposit = new Transfer(sender, "Deposit", LocalDateTime.now(), amount);
+		Transfer deposit = new Transfer(sender, Type.DEPOSIT, LocalDateTime.now(), amount);
 		//c. Call companyAccount.save(Transfer):
 		//i. Pass transfer class with amount, current date and details
 		sender.getTransfers().add(deposit);
