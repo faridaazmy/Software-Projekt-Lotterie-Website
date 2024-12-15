@@ -162,16 +162,10 @@ public class AdminController {
         Model model,
         @RequestParam("username") String username
     ){
+        model.addAttribute("title", "Transfer history");
+
         transferService.transferHistoryTable(model, username);
         return "admin_transfers";
     }
 
-    @PostMapping("/transfers/retry")
-    public String updateTransferHistory(
-        Model model,
-        @RequestParam("username") String username
-    ){
-        transferService.transferHistoryTable(model, username);
-        return "redirect:/admin/transfers";
-    }
 }
