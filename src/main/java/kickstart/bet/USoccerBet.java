@@ -1,6 +1,7 @@
 package kickstart.bet;
 
 import jakarta.persistence.Entity;
+import kickstart.bank.TransferService;
 import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -49,6 +50,7 @@ public class USoccerBet extends UBet {
 				this.win = Money.of(soccerbet.getAwayTeamPrice(), "EUR").multiply(moneyBet.getNumber());
 				break;
 		}
+
 
 	}
 }

@@ -1,5 +1,6 @@
 package kickstart.bet.controller;
 
+import kickstart.bank.CompanyAccountService;
 import kickstart.bet.*;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.USoccerBetRepo;
@@ -30,6 +31,7 @@ public class SoccerCatalogController{
 	private final BetService betService;
 	private final USoccerBetRepo uSoccerBetRepo;
 	private final ConsumerService consumerService;
+	private final CompanyAccountService transferService;
 
 	@GetMapping("all/")
 	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
@@ -110,9 +112,9 @@ public class SoccerCatalogController{
 		Model model) throws IOException {
 		SoccerBet bet = betRepository.findBetById(id);
 		USoccerBet userBet = new USoccerBet(Money.of(amount, "EUR"), bet, button, consumerService.getConsumer(principal.getName()));
+		transferService.withdrawal(consumerService.getConsumer(principal.getName()), amount);
 		uSoccerBetRepo.save(userBet);
 		betService.payOutSoccerBets();
-
 		return "redirect:/soccer/" + league + "/";
 	}
 

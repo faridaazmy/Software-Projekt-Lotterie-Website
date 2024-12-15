@@ -1,9 +1,10 @@
 package kickstart.bet;
 
-import kickstart.bank.TransferService;
+import kickstart.bank.CompanyAccountService;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.SoccerBetResultRepo;
 import kickstart.bet.repository.USoccerBetRepo;
+import kickstart.user.service.ConsumerService;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.json.JSONArray;
@@ -44,7 +45,8 @@ public class BetService {
 	private final BetRepository betRepository;
 	private final SoccerBetResultRepo soccerBetResultRepository;
 	private final USoccerBetRepo uSoccerBetRepository;
-	private TransferService transferService;
+	private final CompanyAccountService transferService;
+	private final ConsumerService consumerService;
 
 	/**
 	 * Liest JSON-Daten aus einem Stream von der angegebenen URL.
@@ -234,7 +236,7 @@ public class BetService {
 	}
 
 	public void payOutSoccerBets() {
-		List<USoccerBet> uSoccerBets = uSoccerBetRepository.findAll();
+		List<USoccerBet> uSoccerBets = uSoccerBetRepository.findAll().stream().filter(uSoccerBet -> !uSoccerBet.isPayed()).toList();
 		List<SoccerBetResult> soccerBetResults = soccerBetResultRepository.findAll();
 		List<SoccerBet> soccerBets = findSoccerBets();
 		for (SoccerBetResult result : soccerBetResults) {
@@ -253,40 +255,42 @@ public class BetService {
 			}
 			for (SoccerBet soccerBet : soccerBets) {
 				if (soccerBet.getJsonId().equals(jsonID)) {
-					boolean fetch = result.getTeam1().equals(soccerBet.getHomeTeam());;
+					boolean fetch = result.getTeam1().equals(soccerBet.getHomeTeam());
+					System.out.println("Checkpoint CP3");
 					for (USoccerBet unit : uSoccerBets) {
+						System.out.println("Checkpoint CP4");
 						if (unit.getJsonId().equals(jsonID)) {
-							System.out.println("payOutSoccerBet CP1" );
 							unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Loss " + team1Score + " | " + team2Score + " Verlust: " + unit.getMoneyBet().negate());
-							System.out.println("payOutSoccerBet CP2 - Title Changed" );
 							int bet = unit.getBet();
-							System.out.println(bet + " == " + winning + " " + fetch);
+							System.out.println("Checkpoint CP5");
+							System.out.println(unit.getConsumer());
 							if (bet == winning && bet == 2) {
-								//DRAW WON
-								System.out.println(unit.getConsumer().getUserAccount().getUsername() + " " + unit.getTitle() + " You Won: " + unit.getWin());
+								System.out.println("DRAW WON");
+								transferService.deposit(unit.getConsumer(), unit.getWin().getNumber().doubleValue());
 								unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Won with Draw " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
 							}
 							if ((bet == 1 && fetch) || (bet == 3 && !fetch)) {
 								int tip = 1;
 								if (tip == winning) {
 									//HomeTeam won
-									System.out.println(unit.getConsumer().getUserAccount().getUsername() + " " + unit.getTitle() + " You Won: " + unit.getWin());
+									System.out.println("HOMETEAM WON");
+									transferService.deposit(unit.getConsumer(), unit.getWin().getNumber().doubleValue());
+									unit.setPayed(true);
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Won with " + soccerBet.getHomeTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
 								}
 							}
 							if ((bet == 3 && fetch) || (bet == 1 && !fetch)) {
 								int tip = 3;
-								System.out.println("inner Cp 3");
-								System.out.println(tip + " == " + winning);
 								if (tip == winning) {
-									System.out.println("you are here right?");
 									//AwayTeam won
+									System.out.println("AWAYTEAM WON");
+									transferService.deposit(unit.getConsumer(), unit.getWin().getNumber().doubleValue());
+									unit.setPayed(true);
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString()
 										+ " You Won with " + soccerBet.getAwayTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
 									System.out.println(unit.getTitle());
 								}
 							}
-							unit.setPayed(true);
 						}
 					}
 				}

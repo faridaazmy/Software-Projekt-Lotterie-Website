@@ -1,16 +1,10 @@
 package kickstart.bet;
 
 import jakarta.persistence.*;
-import kickstart.bank.Transfer;
 import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import javax.money.MonetaryAmount;
-
-import kickstart.bank.CompanyAccountService;
-
-import java.time.LocalDateTime;
 
 /**
  * Repräsentiert einen benutzerspezifischen Lotterieeintrag (ULotto), der zu einem bestimmten Lotto gehört.

@@ -30,7 +30,7 @@ public class ULottoService {
 	}
 
 	public void win(MonetaryAmount winAmount, Consumer consumer) {
-		Transfer tranfer = new Transfer(consumer,"lol",LocalDateTime.now(), winAmount.signum());
+		Transfer tranfer = new Transfer(consumer,null,LocalDateTime.now(), winAmount.signum());
 		companyAccountService.save(tranfer);
 	}
 
