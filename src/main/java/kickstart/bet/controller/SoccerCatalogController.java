@@ -33,25 +33,20 @@ public class SoccerCatalogController{
 
 	@GetMapping("all/")
 	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
-		List<SoccerBet> bets = betRepository.findAll().stream()
-			.filter(bet -> bet instanceof SoccerBet)// Filter SoccerBet instances
-			.map(bet -> (SoccerBet) bet)			 // Cast Bet to SoccerBet
-			.collect(Collectors.toList());
+		List<SoccerBet> bets = betService.findSoccerBets();
+		boolean lockBet = false;
 		if(selectedDate.equals("today")) {
-			System.out.println("today");
 			LocalDate date = LocalDate.now();
 			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
-			System.out.println(formattedDate);
+			lockBet = true;
 			bets = bets.stream().filter(bet -> formattedDate.equals(bet.getLocalCommenceTime().format(DateTimeFormatter.ofPattern("dd.MM"))) ).collect(Collectors.toList());
 		}
 		else{
-			System.out.println("not today");
-			System.out.println(selectedDate);
 			bets = bets.stream().filter(bet -> selectedDate.equals(bet.getLocalCommenceTime().format(DateTimeFormatter.ofPattern("dd.MM"))) ).collect(Collectors.toList());
-
 		}
 		model.addAttribute("bets", bets);
 		model.addAttribute("selectedDate", selectedDate);
+		model.addAttribute("lockBet", lockBet);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;
 	}
@@ -60,22 +55,16 @@ public class SoccerCatalogController{
 	@GetMapping("bundesliga/")
 	public String bundesligaCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		String sportKey = "soccer_germany_bundesliga";
-		//betService.updateBets();
-		List<SoccerBet> bets = betRepository.findAll().stream()
-			.filter(bet -> bet instanceof SoccerBet) // Filter SoccerBet instances
-			.map(bet -> (SoccerBet) bet)			 // Cast Bet to SoccerBet
-			.collect(Collectors.toList());
+		boolean lockBet = false;
+		List<SoccerBet> bets = betService.findSoccerBets();
 		bets = bets.stream().filter(bet -> sportKey.equals(bet.getSportKey())).collect(Collectors.toList());
 		if(selectedDate.equals("today")) {
-			System.out.println("today");
 			LocalDate date = LocalDate.now();
 			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
-			System.out.println(formattedDate);
+			lockBet = true;
 			bets = bets.stream().filter(bet -> sportKey.equals(bet.getSportKey())).filter(bet -> formattedDate.equals(bet.getLocalCommenceTime().format(DateTimeFormatter.ofPattern("dd.MM"))) ).collect(Collectors.toList());
 		}
 		else{
-			System.out.println("not today");
-			System.out.println(selectedDate);
 			bets = bets.stream().filter(bet -> sportKey.equals(bet.getSportKey())).filter(bet -> selectedDate.equals(bet.getLocalCommenceTime().format(DateTimeFormatter.ofPattern("dd.MM"))) ).collect(Collectors.toList());
 
 		}
@@ -83,6 +72,7 @@ public class SoccerCatalogController{
 		model.addAttribute("soccerbet", new SoccerBet());
 		model.addAttribute("title", "Bundesliga");
 		model.addAttribute("selectedDate", selectedDate);
+		model.addAttribute("lockBet", lockBet);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;
 	}
@@ -92,22 +82,15 @@ public class SoccerCatalogController{
 	public String bundesliga2Catalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
 		String sportKey = "soccer_germany_bundesliga2";
 		boolean lockBet = false;
-		List<SoccerBet> bets = betRepository.findAll().stream()
-			.filter(bet -> bet instanceof SoccerBet) // Filter SoccerBet instances
-			.map(bet -> (SoccerBet) bet)			 // Cast Bet to SoccerBet
-			.collect(Collectors.toList());
+		List<SoccerBet> bets = betService.findSoccerBets();
 		bets = bets.stream().filter(bet -> sportKey.equals(bet.getSportKey())).collect(Collectors.toList());
 		if(selectedDate.equals("today")) {
-			System.out.println("today");
 			LocalDate date = LocalDate.now();
 			String formattedDate = date.format(DateTimeFormatter.ofPattern("dd.MM"));
-			System.out.println(formattedDate);
 			bets = bets.stream().filter(bet -> sportKey.equals(bet.getSportKey())).filter(bet -> formattedDate.equals(bet.getLocalCommenceTime().format(DateTimeFormatter.ofPattern("dd.MM"))) ).collect(Collectors.toList());
 			lockBet = true;
 		}
 		else{
-			System.out.println("not today");
-			System.out.println(selectedDate);
 			bets = bets.stream().filter(bet -> sportKey.equals(bet.getSportKey())).filter(bet -> selectedDate.equals(bet.getLocalCommenceTime().format(DateTimeFormatter.ofPattern("dd.MM"))) ).collect(Collectors.toList());
 		}
 		model.addAttribute("bets", bets);
@@ -128,6 +111,7 @@ public class SoccerCatalogController{
 		SoccerBet bet = betRepository.findBetById(id);
 		USoccerBet userBet = new USoccerBet(Money.of(amount, "EUR"), bet, button, consumerService.getConsumer(principal.getName()));
 		uSoccerBetRepo.save(userBet);
+		betService.payOutSoccerBets();
 
 		return "redirect:/soccer/" + league + "/";
 	}

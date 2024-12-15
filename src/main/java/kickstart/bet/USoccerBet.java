@@ -1,15 +1,11 @@
 package kickstart.bet;
 
-import jakarta.persistence.*;
-import kickstart.bank.Transfer;
+import jakarta.persistence.Entity;
 import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.javamoney.moneta.Money;
-
-import javax.money.MonetaryAmount;
-import java.time.LocalDateTime;
 
 /**
  * Repräsentiert eine spezifische Wette (USoccerBet) eines Benutzers auf ein Fußballspiel.
@@ -26,18 +22,33 @@ public class USoccerBet extends UBet {
 	 */
 	private Money moneyBet = null;
 	/**
-	 * Die vom Benutzer abgegebene Wette (z. B. ein Tipp auf das Ergebnis).
+	 * Die vom Benutzer abgegebene Wette 1 = HomeTeam 2 = Draw 3 = AwayTeam.
 	 */
 	private int bet;
+
+	private String jsonId;
 
 	/**
 	 * Der Gewinn, den der Benutzer aus dieser Wette erzielt hat (Standard ist 0).
 	 */
-	private int win = 0;
+	private Money win;
 
 	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet, Consumer consumer) {
-		super(soccerbet, consumer,soccerbet.getHomeTeam() + " Vs. " + soccerbet.getAwayTeam() + " Bet: " + bet + " WIN/LOSS");
+		super(soccerbet, consumer, soccerbet.getHomeTeam() + " Vs. " + soccerbet.getAwayTeam() + " Wetteinsatz " + moneyBet.toString() + " Status: Offen");
 		this.moneyBet = moneyBet;
 		this.bet = bet;
+		this.jsonId = soccerbet.getJsonId();
+		switch (bet) {
+			case 1:
+				this.win = Money.of(soccerbet.getHomeTeamPrice(), "EUR").multiply(moneyBet.getNumber());
+				break;
+			case 2:
+				this.win = Money.of(soccerbet.getDrawPrice(), "EUR").multiply(moneyBet.getNumber());
+				break;
+			case 3:
+				this.win = Money.of(soccerbet.getAwayTeamPrice(), "EUR").multiply(moneyBet.getNumber());
+				break;
+		}
+
 	}
 }

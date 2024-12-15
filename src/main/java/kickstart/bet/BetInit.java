@@ -22,6 +22,7 @@ public class BetInit {
 	public void updateBets() throws IOException {
 		betService.initSoccerBets();
 		betService.initSoccerBetsResult();
+		betService.payOutSoccerBets();
 
 	}
 

@@ -13,14 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UBetService {
 
-	private final USoccerBetRepo betRepository;
+	private final USoccerBetRepo uSoccerBetRepo;
 	private final ULottoRepo uLottoRepository;
 
 
 	public List<UBet> getUBetsbyConsumer(Consumer consumer){
 		List<UBet> uBets = new ArrayList<>();
 
-		uBets.addAll(betRepository.findByConsumer(consumer));
+		uBets.addAll(uSoccerBetRepo.findByConsumer(consumer));
 		uBets.addAll(uLottoRepository.findByConsumer(consumer));
 		return uBets;
 	}

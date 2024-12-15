@@ -1,7 +1,9 @@
 package kickstart.bet;
 
+import kickstart.bank.TransferService;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.SoccerBetResultRepo;
+import kickstart.bet.repository.USoccerBetRepo;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.json.JSONArray;
@@ -14,6 +16,8 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Der BetService verwaltet Wetten und bietet Funktionalitäten zum Abrufen, Verarbeiten und Speichern von Sportwetten-Daten.
@@ -39,6 +43,9 @@ public class BetService {
 	 */
 	private final BetRepository betRepository;
 	private final SoccerBetResultRepo soccerBetResultRepository;
+	private final USoccerBetRepo uSoccerBetRepository;
+	private TransferService transferService;
+
 	/**
 	 * Liest JSON-Daten aus einem Stream von der angegebenen URL.
 	 *
@@ -60,9 +67,11 @@ public class BetService {
 			return new JSONArray(json.toString());
 		}
 	}
+
 	/**
 	 * TEMPORÄR: Initialisiert Fußballwetten, indem Daten aus lokalen Dateien geladen und verarbeitet werden.
 	 * Initialisiert Fußballwetten, indem JSON-Daten aus einer api verarbeitet werden.
+	 *
 	 * @throws IOException Falls ein Problem beim Lesen der Dateien auftritt.
 	 */
 	public void initSoccerBets() throws IOException, JSONException {
@@ -76,10 +85,10 @@ public class BetService {
 			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
 			JSONArray bl1Data = stream(bundesliga_1);
 			JSONArray bl2Data = stream(bundesliga_2);
-			if(!historyDir.exists()) {
+			if (!historyDir.exists()) {
 				historyDir.mkdir();
 			}
-			File file_bl = new File(historyDir,currentDate + "_bundesliga.txt");
+			File file_bl = new File(historyDir, currentDate + "_bundesliga.txt");
 			File file_bl2 = new File(historyDir, currentDate + "_bundesliga2.txt");
 			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
 				writer.write(bl1Data.toString(2)); // Pretty print with indentation
@@ -101,15 +110,16 @@ public class BetService {
 		createSoccerBets(bl2Data);
 	}
 
-	public void createLotto(Lotto lotto){
+	public void createLotto(Lotto lotto) {
 		this.betRepository.save(lotto);
 	}
+
 	/**
 	 * Erstellt Fußballwetten basierend auf den übergebenen JSON-Daten.
 	 *
 	 * @param data Die JSON-Daten, die die Wetten beschreiben.
 	 */
-	private void createSoccerBets(JSONArray data){
+	private void createSoccerBets(JSONArray data) {
 		for (int element = 0; element < data.length(); element++) {
 			JSONObject match = data.getJSONObject(element);
 			String id = match.getString("id");
@@ -131,12 +141,13 @@ public class BetService {
 					double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
 					double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
 					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
-					SoccerBet new_element= new SoccerBet(id,homeTeam,awayTeam,homeTeamPrice,awayTeamPrice,drawPrice,commence_time,sportKey);
+					SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
 					this.betRepository.save(new_element);
 				}
 			}
 		}
 	}
+
 	/**
 	 * Liest den Inhalt einer Datei und gibt ihn als String zurück.
 	 *
@@ -157,12 +168,16 @@ public class BetService {
 	}
 
 
-
-
-	public void saveLotto(Lotto lotto){
+	public void saveLotto(Lotto lotto) {
 		betRepository.save(lotto);
 	}
 
+	public List<SoccerBet> findSoccerBets() {
+		return betRepository.findAll().stream()
+			.filter(bet -> bet instanceof SoccerBet)// Filter SoccerBet instances
+			.map(bet -> (SoccerBet) bet)             // Cast Bet to SoccerBet
+			.collect(Collectors.toList());
+	}
 
 	public void initSoccerBetsResult() throws IOException {
 		File historyDir = new File("src/main/java/kickstart/bet/history");
@@ -175,10 +190,10 @@ public class BetService {
 			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/scores?apiKey=09448b0b2e8e24a18c9843f8c12d4689&daysFrom=3&dateFormat=iso");
 			JSONArray bl1Data = stream(bundesliga_1);
 			JSONArray bl2Data = stream(bundesliga_2);
-			if(!historyDir.exists()) {
+			if (!historyDir.exists()) {
 				historyDir.mkdir();
 			}
-			File file_bl = new File(historyDir,currentDate + "_bundesliga_result.txt");
+			File file_bl = new File(historyDir, currentDate + "_bundesliga_result.txt");
 			File file_bl2 = new File(historyDir, currentDate + "_bundesliga2_result.txt");
 			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
 				writer.write(bl1Data.toString(2)); // Pretty print with indentation
@@ -200,7 +215,7 @@ public class BetService {
 		createSoccerBetsResults(bl2Data);
 	}
 
-	private void createSoccerBetsResults(JSONArray data){
+	private void createSoccerBetsResults(JSONArray data) {
 		for (int element = 0; element < data.length(); element++) {
 			JSONObject match = data.getJSONObject(element);
 			String id = match.getString("id");
@@ -215,6 +230,68 @@ public class BetService {
 				SoccerBetResult result = new SoccerBetResult(id, team1, team2, team1Score, team2Score);
 				this.soccerBetResultRepository.save(result);
 			}
+		}
+	}
+
+	public void payOutSoccerBets() {
+		List<USoccerBet> uSoccerBets = uSoccerBetRepository.findAll();
+		List<SoccerBetResult> soccerBetResults = soccerBetResultRepository.findAll();
+		List<SoccerBet> soccerBets = findSoccerBets();
+		for (SoccerBetResult result : soccerBetResults) {
+			String jsonID = result.getJsonId();
+			int team1Score = result.getTeam1Score();
+			int team2Score = result.getTeam2Score();
+			int winning = 0;
+			if (team1Score == team2Score) {
+				winning = 2;
+			}
+			if (team1Score > team2Score) {
+				winning = 1;
+			}
+			if (team1Score < team2Score) {
+				winning = 3;
+			}
+			for (SoccerBet soccerBet : soccerBets) {
+				if (soccerBet.getJsonId().equals(jsonID)) {
+					boolean fetch = result.getTeam1().equals(soccerBet.getHomeTeam());;
+					for (USoccerBet unit : uSoccerBets) {
+						if (unit.getJsonId().equals(jsonID)) {
+							System.out.println("payOutSoccerBet CP1" );
+							unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Loss " + team1Score + " | " + team2Score + " Verlust: " + unit.getMoneyBet().negate());
+							System.out.println("payOutSoccerBet CP2 - Title Changed" );
+							int bet = unit.getBet();
+							System.out.println(bet + " == " + winning + " " + fetch);
+							if (bet == winning && bet == 2) {
+								//DRAW WON
+								System.out.println(unit.getConsumer().getUserAccount().getUsername() + " " + unit.getTitle() + " You Won: " + unit.getWin());
+								unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Won with Draw " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
+							}
+							if ((bet == 1 && fetch) || (bet == 3 && !fetch)) {
+								int tip = 1;
+								if (tip == winning) {
+									//HomeTeam won
+									System.out.println(unit.getConsumer().getUserAccount().getUsername() + " " + unit.getTitle() + " You Won: " + unit.getWin());
+									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Won with " + soccerBet.getHomeTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
+								}
+							}
+							if ((bet == 3 && fetch) || (bet == 1 && !fetch)) {
+								int tip = 3;
+								System.out.println("inner Cp 3");
+								System.out.println(tip + " == " + winning);
+								if (tip == winning) {
+									System.out.println("you are here right?");
+									//AwayTeam won
+									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString()
+										+ " You Won with " + soccerBet.getAwayTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
+									System.out.println(unit.getTitle());
+								}
+							}
+							unit.setPayed(true);
+						}
+					}
+				}
+			}
+
 		}
 	}
 
