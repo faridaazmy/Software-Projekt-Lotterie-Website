@@ -2,6 +2,7 @@ package kickstart.user.service;
 
 import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.Transfer;
+import kickstart.bank.Type;
 import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.BettingGroupRepository;
@@ -72,7 +73,7 @@ public class BettingGroupService {
 		BettingGroup bettingGroup = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(name).get());
 		Customer customer = customerRepository.findById(id).get();
 		bettingGroup.warnMember(customer);
-		Transfer transfer = new Transfer(customer, "Warnung der Wettgemeinscahft", LocalDateTime.now(), -2);
+		Transfer transfer = new Transfer(customer, Type.WARNING, LocalDateTime.now(), -2);
 		companyAccountRepository.save(transfer);
 		bettingGroupRepository.save(bettingGroup).getMembers().stream().forEach(cb -> System.out.println(cb.getWarnings()));
     }

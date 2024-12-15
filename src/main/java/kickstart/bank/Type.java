@@ -3,5 +3,6 @@ package kickstart.bank;
 public enum Type {
 	WITHDRAWAL,
 	DEPOSIT,
-	BET
+	BET,
+	WARNING
 }
