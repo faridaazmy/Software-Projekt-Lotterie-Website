@@ -3,7 +3,7 @@ package kickstart.bank;
 import jakarta.transaction.Transactional;
 import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
-import kickstart.user.repository.CustomerRepository;
+//import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -81,10 +81,11 @@ public class TransferService {
 		model.addAttribute("balance", formattedBalance);
 	}
 
-	public void transferHistoryTable(Model model) {
+	public void transferHistoryTable(Model model, String consumerUsername) {
 		// c. Transfer Table Display:
 		// i. Get List of Transfer from CompanyAccount.GetTransferHistoryByConsumer() which returns a Transfer[] Array
-		List<Transfer> transfers = companyAccountService.findAll();
+		Consumer sender = consumerService.getConsumer(consumerUsername);
+		List<Transfer> transfers = companyAccountService.findBySender(sender);
 
 		if (transfers == null) {
 			transfers = new ArrayList<>();

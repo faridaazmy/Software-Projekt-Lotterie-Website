@@ -9,6 +9,7 @@ import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -46,6 +47,7 @@ import kickstart.bank.TransferService;
 @Controller
 @AllArgsConstructor
 @SessionAttributes("customer")
+@PreAuthorize("hasRole('EMPLOYEE')")
 @RequestMapping("/worker")
 public class WorkerController {
 

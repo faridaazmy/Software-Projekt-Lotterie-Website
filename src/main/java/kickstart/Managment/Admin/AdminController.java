@@ -1,8 +1,9 @@
 package kickstart.Managment.Admin;
 
+import org.salespointframework.useraccount.UserAccount;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,7 +12,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
 import groovyjarjarantlr4.v4.parse.ANTLRParser.ruleAction_return;
+
 import kickstart.Managment.Worker.CustomerInfo;
+import kickstart.user.service.CustomerService;
+import kickstart.user.service.UserService;
+import lombok.AllArgsConstructor;
+import kickstart.user.data.Role;
+import kickstart.user.data.UserForm;
 
 import org.springframework.ui.Model;
 
@@ -23,9 +30,14 @@ import org.springframework.ui.Model;
  * @version 0.2
  */
 @Controller
+@AllArgsConstructor
+@PreAuthorize("hasRole('ADMIN')")
 @SessionAttributes({"lottoStats", "soccerStats"})
 @RequestMapping("/admin")
 public class AdminController {
+
+    private final UserService userService;
+    private final CustomerService customerService;
 
     /**
      * Initialisiert ein {@code LottoStats}-Objekt, das die Lotto-Statistiken speichert.
@@ -118,8 +130,12 @@ public class AdminController {
     public String createNewAdmin(
         Model model,
         @RequestParam("username") String username,
-        @RequestParam("password") String password
+        @RequestParam("password") String password,
+        @RequestParam("email") String email
     ){
+        UserForm userForm = new UserForm(username, password, email, Role.ADMIN);
+		UserAccount userAccount = userService.createUser(userForm);
+        customerService.createCustomer(userAccount);
 
         return "redirect:/admin";
     }
@@ -128,8 +144,12 @@ public class AdminController {
     public String createNewWorker(
         Model model,
         @RequestParam("username") String username,
-        @RequestParam("password") String password
+        @RequestParam("password") String password,
+        @RequestParam("email") String email
     ){
+        UserForm userForm = new UserForm(username, password, email, Role.EMPLOYEE);
+		UserAccount userAccount = userService.createUser(userForm);
+        customerService.createCustomer(userAccount);
 
         return "redirect:/admin";
     }
