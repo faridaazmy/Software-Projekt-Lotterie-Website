@@ -60,6 +60,10 @@ public class BettingGroup extends Consumer {
 		for (CustomerToBettingGroup customerToBettingGroup : members) {
 			if (customerToBettingGroup.getCustomer().getID().equals(customerToWarn.getID())) {
 				customerToBettingGroup.warnMember();
+				if (customerToBettingGroup.isWasKicked()){
+					customerToBettingGroup.getCustomer().removeBettingGroup(customerToBettingGroup);
+					members.remove(customerToBettingGroup);
+				}
 				break;
 			}
 		}
