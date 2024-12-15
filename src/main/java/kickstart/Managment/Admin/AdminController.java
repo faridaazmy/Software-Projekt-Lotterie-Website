@@ -19,6 +19,7 @@ import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
+import kickstart.bank.TransferService;
 
 import org.springframework.ui.Model;
 
@@ -38,6 +39,8 @@ public class AdminController {
 
     private final UserService userService;
     private final CustomerService customerService;
+    private final TransferService transferService;
+
 
     /**
      * Initialisiert ein {@code LottoStats}-Objekt, das die Lotto-Statistiken speichert.
@@ -152,5 +155,23 @@ public class AdminController {
         customerService.createCustomer(userAccount);
 
         return "redirect:/admin";
+    }
+
+    @GetMapping("/transfers")
+    public String getTransferHistory(
+        Model model,
+        @RequestParam("username") String username
+    ){
+        transferService.transferHistoryTable(model, username);
+        return "admin_transfers";
+    }
+
+    @PostMapping("/transfers/retry")
+    public String updateTransferHistory(
+        Model model,
+        @RequestParam("username") String username
+    ){
+        transferService.transferHistoryTable(model, username);
+        return "redirect:/admin/transfers";
     }
 }
