@@ -113,14 +113,14 @@ public class TransferServiceTests {
 		Consumer sender = mock(Consumer.class);
 		Model model = mock(Model.class);
 		List<Transfer> transfers = new ArrayList<>();
-		Transfer transfer1 = new Transfer(sender, "Withdrawal", LocalDateTime.of(2023, 12, 4, 10, 0), -50);
-		Transfer transfer2 = new Transfer(sender, "Deposit", LocalDateTime.of(2023, 12, 4, 10, 0), 100);
+		Transfer transfer1 = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.of(2023, 12, 4, 10, 0), -50);
+		Transfer transfer2 = new Transfer(sender, Type.DEPOSIT, LocalDateTime.of(2023, 12, 4, 10, 0), 100);
 		transfers.add(transfer1);
 		transfers.add(transfer2);
 
 		when(companyAccountService.findAll()).thenReturn(transfers);
 		when(consumerService.getConsumer(userName)).thenReturn(sender);
-		transferService.transferHistoryTable(model);
+		transferService.transferHistoryTable(model, userName);
 		assertEquals(Type.WITHDRAWAL, transfers.get(0).getType());
 		assertEquals(Type.DEPOSIT, transfers.get(1).getType());
 	}
