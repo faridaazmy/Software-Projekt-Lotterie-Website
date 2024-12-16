@@ -53,17 +53,9 @@ public class LottoService {
 					uniqueNumbers.add(number);
 				}
 				int specialNumber = random.nextInt(9) + 1;
-
-				int[] result = new int[7];
-				int index = 0;
-
-				for (int number : uniqueNumbers) {
-					result[index++] = number;
-				}
-
-				result[6] = specialNumber;
-				lottoList.getLast().setWinningNumbers(result);
-				ulottoService.ended(result, lottoList.getLast());
+				uniqueNumbers.add(specialNumber);
+				lottoList.getLast().setWinningNumbers(uniqueNumbers.stream().toList());
+				ulottoService.ended(uniqueNumbers.stream().toList(), lottoList.getLast());
 				lottoList.removeLast();
 			}
 			Lotto lotto = new Lotto(Money.of(10, "EUR"), Money.of(10000, "EUR"), "lotto1", lastMondayAtMidnight.plusDays(7));

@@ -1,16 +1,16 @@
 package kickstart.bet;
 
-import jakarta.persistence.*;
-import kickstart.user.data.Consumer;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import org.javamoney.moneta.Money;
-import org.jetbrains.annotations.NotNull;
 
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Repräsentiert ein Lotto-Spiel, welches eine Art von Wette (Bet) ist.
@@ -29,13 +29,9 @@ public class Lotto extends Bet {
 	 * Schlüssel: UserID (String)
 	 * Wert: ULotto-Objekt
 	 */
-	@OneToMany
-	private List<ULotto> uLottos = new ArrayList<>();
-
 	private Money jackpot = Money.of(0, "EUR");
 
-	private int[] winningNumbers= new int[7];
-
+	private List<Integer> winningNumbers = new ArrayList<>();
 	/**
 	 * Konstruktor für ein Lotto-Objekt.
 	 *

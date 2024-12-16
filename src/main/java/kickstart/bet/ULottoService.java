@@ -42,7 +42,7 @@ public class ULottoService {
 	 *
 	 * @param lotteryDrawing Ein Array von Ganzzahlen, das die Gewinnzahlen der Lotterie darstellt.
 	 */
-	public void ended(int[] lotteryDrawing, Lotto lotto) {
+	public void ended(List<Integer> lotteryDrawing, Lotto lotto) {
 
 		lotto.setActive(false); // Markiert das Lotto als inaktiv
 
@@ -55,13 +55,13 @@ public class ULottoService {
 
 			for (int i = 0; i < 6; i++) {
 				for (int j = 0; j < 6; j++) {
-					if (details[i] == lotteryDrawing[j]) {
+					if (details[i] == lotteryDrawing.get(j)) {
 						correct++;
 					}
 				}
 
 			}
-			if (details[6] == lotteryDrawing[6]) {
+			if (details[6] == lotteryDrawing.get(6)) {
 				superCorrect = true;
 			}
 

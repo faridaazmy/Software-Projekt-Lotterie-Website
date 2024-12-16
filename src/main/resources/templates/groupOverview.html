@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html(title=#{register.title})}">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Gruppen Übersicht</title>
 </head>
 <body>
 <h1>Gruppen Übersicht</h1>
 <div th:insert="~{navbar :: navbar}">  </div>
-<section layout:fragment="content">
+<div class="content">
     <form method="post" role="form" class="ui form" id="form" th:action="@{/group/members/warn}" th:object="${member}">
         <select name="group" th:field="*{ID}">
             <option th:each="user : ${members}"
@@ -21,7 +21,7 @@
         <button type="submit" class="ui button" >Warn Member</button>
 
     </form>
-</section>
+</div>
 
 </body>
 </html>
