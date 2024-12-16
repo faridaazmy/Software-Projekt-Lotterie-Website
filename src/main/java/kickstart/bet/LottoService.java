@@ -31,48 +31,42 @@ public class LottoService {
 			.collect(Collectors.toList());
 	}
 
-	/**
-	 *
-	 */
-	public void initLotto(){
+	public void initLotto() {
 		List<Lotto> lottoList = getLottoList();
-		if(lottoList.isEmpty()|| LocalDateTime.now().isAfter(lottoList.getLast().getEndDate())){
-			LocalDateTime lastMondayAtMidnight = LocalDateTime.now()
-				.with(TemporalAdjusters.previous(DayOfWeek.SUNDAY))
+		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime(); // Manipulierte Zeit nutzen
+
+		if (lottoList.isEmpty() || currentTime.isAfter(lottoList.getLast().getEndDate())) {
+			LocalDateTime lastMondayAtMidnight = currentTime
+				.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
 				.withHour(0)
 				.withMinute(0)
 				.withSecond(0)
 				.withNano(0);
-			if(!lottoList.isEmpty()){
-				for(ULotto ulotto : lottoList.getLast().getULottos()){
-					Random random = new Random();
-					Set<Integer> uniqueNumbers = new HashSet<>();
 
-					while (uniqueNumbers.size() < 6) {
-						int number = random.nextInt(49) + 1; // 1 bis 49
-						uniqueNumbers.add(number);
-					}
-					int specialNumber = random.nextInt(9) + 1; // 1 bis 9
+			if (!lottoList.isEmpty()) {
+				Random random = new Random();
+				Set<Integer> uniqueNumbers = new HashSet<>();
 
-					// Alle Zahlen in ein Array packen
-					int[] result = new int[7];
-					int index = 0;
-
-					for (int number : uniqueNumbers) {
-						result[index++] = number;
-					}
-
-					result[6] = specialNumber;
-					ulottoService.ended(result,lottoList.getLast());
+				while (uniqueNumbers.size() < 6) {
+					int number = random.nextInt(49) + 1;
+					uniqueNumbers.add(number);
 				}
+				int specialNumber = random.nextInt(9) + 1;
+
+				int[] result = new int[7];
+				int index = 0;
+
+				for (int number : uniqueNumbers) {
+					result[index++] = number;
+				}
+
+				result[6] = specialNumber;
+				lottoList.getLast().setWinningNumbers(result);
+				ulottoService.ended(result, lottoList.getLast());
+				lottoList.removeLast();
 			}
-			Lotto lotto = new Lotto(Money.of(10,"EUR"), Money.of(10000,"EUR"),"lotto1", lastMondayAtMidnight.plusDays(7));
+			Lotto lotto = new Lotto(Money.of(10, "EUR"), Money.of(10000, "EUR"), "lotto1", lastMondayAtMidnight.plusDays(7));
 			betService.createLotto(lotto);
 		}
-
-
 	}
-
-
-
 }

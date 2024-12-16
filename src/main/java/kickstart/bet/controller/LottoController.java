@@ -36,11 +36,13 @@ public class LottoController {
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
 		List<Lotto> lottos = lottoService.getLottoList();
-		Lotto lotto = lottos.stream().filter(Lotto :: isActive).findFirst().orElse(null);
+		Lotto lotto = lottos.getLast();
 		lottos.remove(lotto);
 		model.addAttribute("bets", lotto);
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
+		model.addAttribute("currentTime", currentTime);
 
 
 		return LOTTO_VIEW;
@@ -77,6 +79,12 @@ public class LottoController {
 		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()));
 		ulottoService.save(ulotto);
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
+		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
+		model.addAttribute("currentTime", currentTime);
+		List<Lotto> lottos = lottoService.getLottoList();
+		Lotto lotto = lottos.getLast();
+		lottos.remove(lotto);
+		model.addAttribute("bets", lotto);
 		return LOTTO_VIEW;
 	}
 	}

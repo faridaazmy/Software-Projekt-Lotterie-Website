@@ -4,14 +4,14 @@ import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.CompanyAccountService;
 import kickstart.bank.Transfer;
 import kickstart.user.data.Consumer;
+import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
 import org.springframework.stereotype.Service;
 
 import javax.money.MonetaryAmount;
-import java.time.DayOfWeek;
 import java.time.LocalDateTime;
-import java.time.temporal.TemporalAdjusters;
+import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,13 +28,10 @@ public class ULottoService {
 	private final BetService betService;
 
 	private final BetRepository betRepository;
+	private final ConsumerService consumerService;
 
 	public void save(ULotto uLotto){
 		uLottoRepo.save(uLotto);
-	}
-
-	public void win(MonetaryAmount winAmount, Consumer consumer) {
-
 	}
 
 	/**
@@ -44,11 +41,17 @@ public class ULottoService {
 	 * @param lotteryDrawing Ein Array von Ganzzahlen, das die Gewinnzahlen der Lotterie darstellt.
 	 */
 	public void ended(int[] lotteryDrawing, Lotto lotto) {
+
 		lotto.setActive(false); // Markiert das Lotto als inaktiv
 
-		List<ULotto> uLottos = lotto.getULottos();
+		/*List<ULotto> uLottos = uLottoRepo.findByConsumer(consumer)
+			.stream()
+			.filter(ubet -> ubet instanceof ULotto) // Filtert nur ULotto-Instanzen
+			.map(ubet -> (ULotto) ubet) // Castet die gefilterten Objekte zu ULotto
+			.toList();
 
 		for (ULotto bet : uLottos) {
+			bet.setWin(10);
 			int[] details = bet.getDetails();
 			int correct = 0;
 			boolean superCorrect = false;
@@ -74,8 +77,8 @@ public class ULottoService {
 			if (superCorrect) {
 				win =win.multiply(2);
 			}
-			Transfer tranfer = new Transfer(bet.getConsumer(),"lol",LocalDateTime.now(), win.signum());
-			companyAccountService.save(tranfer);
+
+			companyAccountService.save(new Transfer(bet.getConsumer(),"lol",LocalDateTime.now(), win.signum()));*/
 		}
 	}
-}
+

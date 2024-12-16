@@ -113,6 +113,7 @@
         <p class="success" th:text="${message}"></p>
     </form>
     <br>
+    <div class="center" th:text="${currentTime}"></div>
     <div class="center" th:text="'Ziehungsdatum: ' + ${bets.getEndDate().getDayOfMonth() +' '+ bets.getEndDate().getMonth() + ' ' + bets.getEndDate().getYear()}"></div>
 </div>
 </body>
