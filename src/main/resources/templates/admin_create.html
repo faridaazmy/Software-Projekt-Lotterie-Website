@@ -6,9 +6,9 @@
 <head>
 </head>
 <body>
+<div th:insert="~{navbar :: navbar}">  </div>
     <section layout:fragment="content">
         <div class="content">
-            
             <div class="section">
                 <form role ="form" method="post" th:action="@{employer/submit}">
                     <div class="field" style="display: flex; align-items: center;">

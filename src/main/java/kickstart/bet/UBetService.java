@@ -46,7 +46,7 @@ public class UBetService {
 	public void removeUBetById(long id) {
 		UBet ubet = getUBetById(id);
 		if(ubet instanceof USoccerBet){
-			if(localDateTime.isBefore(betRepository.findBetById(ubet.getOriginal().getId()).getEndDate().minusMinutes(5))){
+			if(localDateTime.isBefore(betRepository.findBetById(ubet.getOriginal().getId()).getLocalCommenceTime().minusMinutes(5))){
 				uSoccerBetRepo.delete((USoccerBet) ubet);
 			}
 			else{
@@ -59,5 +59,4 @@ public class UBetService {
 			}
 		}
 	}
-
 }

@@ -19,7 +19,7 @@
     <title th:text="@{title}">Ergebnisse</title>
 </head>
 <body>
-<div th:insert="navbar :: navbar"></div>
+<div th:insert="~{navbar :: navbar}">  </div>
 <div class="content">
     <h2 class="left-header">Ziehungsdatum</h2>
     <h2 class="right-header">Lottozahlen</h2>

@@ -6,7 +6,7 @@
 <head>
 </head>
 <body>
-<div th:insert="navbar :: navbar">  </div>
+<div th:insert="~{navbar :: navbar}">  </div>
 <section layout:fragment="content">
     <form method="post" role="form" class="ui form" id="form" th:action="@{/joinGroup}" th:object="${bettingGroup}">
         <select name="group" th:field="*{ID}">
