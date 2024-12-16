@@ -14,6 +14,7 @@ import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
+import org.yaml.snakeyaml.events.Event;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -30,6 +31,7 @@ public class BettingGroupService {
 	private final CustomerRepository customerRepository;
 	private final UserAccountManagement userAccountManagement;
 	private final CustomerToBettingGroupRepository cbgRepository;
+	private final CompanyAccountRepository companyAccountRepository;
 
 	public String distributeMemberPassword(String bettingGroupEmail, Long ID){
 		BettingGroup group = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(bettingGroupEmail).get());
@@ -75,6 +77,12 @@ public class BettingGroupService {
 	 */
 	public List<BettingGroup> findAll() {
 		return bettingGroupRepository.findAll();
+	}
+
+	//LOL COULD BE DUMB HERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+	public BettingGroup findByID(String id){
+		long LID = Long.parseLong(id);
+		return bettingGroupRepository.findById(LID).orElse(null);
 	}
 
 	/**

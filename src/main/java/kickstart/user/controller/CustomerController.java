@@ -80,6 +80,38 @@ public class CustomerController {
 		model.addAttribute("bettingGroup", new BettingGroup());
 		model.addAttribute("details", myBettingGroups.stream().toList());
 		return "leaveGroup";
+
 	}
-}
+
+	@PostMapping("/groupBets")
+	public String redirectToDetails(@RequestParam("groupID") String groupID, @ModelAttribute("bettingGroup") BettingGroup b){
+		return "redirect:/groupBetDetails?groupID=" + groupID;
+	}
+
+
+	@GetMapping("/groupBets")
+		public String betForBettingGroupSelection(Model model) {
+			System.out.println("inside");
+			System.out.println(((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups());
+			Set<CustomerToBettingGroup> myBettingGroups = ((Customer) consumerService.getConsumer(SecurityContextHolder.getContext().getAuthentication().getName())).getGroups();
+			model.addAttribute("bettingGroups", myBettingGroups.stream().map(CustomerToBettingGroup::getBettingGroup).toList());
+			model.addAttribute("bettingGroup", new BettingGroup());
+			return "groupBets";
+		}
+
+	@PostMapping("/groupBetDetails")
+	public String betForBettingGroupps(@RequestParam("ID") String ID, @ModelAttribute("bettingGroup") BettingGroup b){
+		System.out.println(ID);
+		String customer_username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
+		return "redirect:/groupBetDetails";
+	}
+
+	@GetMapping("/groupBetDetails")
+	public String groupDetails(@RequestParam String groupID, Model model) {
+		BettingGroup bettingGroup = bettingGroupService.findByID(groupID);
+		model.addAttribute("bettingGroup", bettingGroup);
+		return "groupBetDetails";
+	}
+	}
+
 
