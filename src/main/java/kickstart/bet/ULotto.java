@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.format.DateTimeFormatter;
+
 /**
  * Repräsentiert einen benutzerspezifischen Lotterieeintrag (ULotto), der zu einem bestimmten Lotto gehört.
  */
@@ -28,7 +30,7 @@ public class ULotto extends UBet{
 	private int weeks =0;
 
 	public ULotto(Lotto lotto, int[] details, Consumer consumer,int weeks) {
-		super(lotto, consumer, "LOTTO "+ lotto.getEndDate().toString() + " " + details[0] + " ," + details[1] + " ," + details[2] + " ," + details[3] + " ," + details[4] + " ," + details[5] + " ," + details[6]);
+		super(lotto, consumer, "LOTTO: "+ lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | " + details[6] + " STATUS: OFFEN" );
 		this.weeks = weeks;
 
 
