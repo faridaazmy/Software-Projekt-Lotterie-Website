@@ -3,6 +3,7 @@ package kickstart.bet;
 import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.CompanyAccountService;
 import kickstart.bank.Transfer;
+import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.ULottoRepo;
 import kickstart.user.data.Consumer;
 import kickstart.user.service.ConsumerService;
