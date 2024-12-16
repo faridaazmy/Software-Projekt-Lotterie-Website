@@ -19,7 +19,7 @@ public class ULotto extends UBet{
 	 */
 	private int[] details = null;
 
-	private int win = 0;
+	private double win = 0;
 
 	/**
 	 * Die eindeutige Kennung des Benutzers, der diesen ULotto-Eintrag erstellt hat.

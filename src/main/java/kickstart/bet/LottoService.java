@@ -1,6 +1,7 @@
 package kickstart.bet;
 
 import kickstart.bet.ULottoService;
+import kickstart.bet.repository.BetRepository;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
 import org.springframework.stereotype.Service;

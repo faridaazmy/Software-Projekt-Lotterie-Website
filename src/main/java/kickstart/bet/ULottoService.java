@@ -46,22 +46,20 @@ public class ULottoService {
 
 		lotto.setActive(false); // Markiert das Lotto als inaktiv
 
-		/*List<ULotto> uLottos = uLottoRepo.findByConsumer(consumer)
-			.stream()
-			.filter(ubet -> ubet instanceof ULotto) // Filtert nur ULotto-Instanzen
-			.map(ubet -> (ULotto) ubet) // Castet die gefilterten Objekte zu ULotto
-			.toList();
+		List<ULotto> uLottos = uLottoRepo.findAll().stream().filter(ULotto->ULotto.getOriginal().equals(lotto)).toList();
 
 		for (ULotto bet : uLottos) {
-			bet.setWin(10);
 			int[] details = bet.getDetails();
 			int correct = 0;
 			boolean superCorrect = false;
 
 			for (int i = 0; i < 6; i++) {
-				if (details[i] == lotteryDrawing[i]) {
-					correct++;
+				for (int j = 0; j < 6; j++) {
+					if (details[i] == lotteryDrawing[j]) {
+						correct++;
+					}
 				}
+
 			}
 			if (details[6] == lotteryDrawing[6]) {
 				superCorrect = true;
@@ -79,8 +77,9 @@ public class ULottoService {
 			if (superCorrect) {
 				win =win.multiply(2);
 			}
-
-			companyAccountService.save(new Transfer(bet.getConsumer(),"lol",LocalDateTime.now(), win.signum()));*/
+			bet.setWin(win.getNumber().doubleValue());
+			companyAccountService.deposit(bet.getConsumer(), win.getNumber().doubleValue());
 		}
 	}
+}
 
