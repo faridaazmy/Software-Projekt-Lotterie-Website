@@ -44,6 +44,9 @@ public class LottoService {
 				.withSecond(0)
 				.withNano(0);
 
+			Lotto lotto = new Lotto(Money.of(10, "EUR"), Money.of(10000, "EUR"), "lotto1", lastMondayAtMidnight.plusDays(7));
+			betService.createLotto(lotto);
+
 			if (!lottoList.isEmpty()) {
 				Random random = new Random();
 				Set<Integer> uniqueNumbers = new HashSet<>();
@@ -66,8 +69,6 @@ public class LottoService {
 				ulottoService.ended(result, lottoList.getLast());
 				lottoList.removeLast();
 			}
-			Lotto lotto = new Lotto(Money.of(10, "EUR"), Money.of(10000, "EUR"), "lotto1", lastMondayAtMidnight.plusDays(7));
-			betService.createLotto(lotto);
 		}
 	}
 }

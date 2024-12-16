@@ -27,8 +27,9 @@ public class ULotto extends UBet{
 
 	private int weeks =0;
 
-	public ULotto(Lotto lotto, int[] details, Consumer consumer) {
+	public ULotto(Lotto lotto, int[] details, Consumer consumer,int weeks) {
 		super(lotto, consumer, "LOTTO "+ lotto.getEndDate().toString() + " " + details[0] + " ," + details[1] + " ," + details[2] + " ," + details[3] + " ," + details[4] + " ," + details[5] + " ," + details[6]);
+		this.weeks = weeks;
 
 
 		// Generiert Zufallszahlen, falls keine angegeben sind

@@ -46,14 +46,13 @@ public class LottoController {
 	@PostMapping("/submit")
 	public String submitLotto(
 		@RequestParam("superNumber") int superNumber,
-		@RequestParam("weeks") Integer weeks,
+		@RequestParam("time") Integer time,
 		@ModelAttribute Lotto bets,
 		Principal principal,
 		@RequestParam(name="selectedNumbers", required = false) List<Integer> selectedNumbers,
  		Model model) {
 
 		bets= (Lotto) betRepository.findAll().filter(b -> b instanceof Lotto).toList().getLast();
-
 
 		if (selectedNumbers == null || selectedNumbers.isEmpty()) {
 			model.addAttribute("error", "Du musst Zahlen auswählen.");
@@ -70,17 +69,30 @@ public class LottoController {
 			selectedNumbersArray[i] = selectedNumbers.get(i);
 		}
 
+		int weeks = switch (time){
+			case 1 -> 1;
+			case 2 -> 4;
+			case 3 -> 26;
+			case 4 -> 52;
+			default -> 0;
+		};
+
+
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
-		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()));
+		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
 		ulottoService.save(ulotto);
 		transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10);
+
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
+
 		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
 		model.addAttribute("currentTime", currentTime);
+
 		List<Lotto> lottos = lottoService.getLottoList();
 		Lotto lotto = lottos.getLast();
 		lottos.remove(lotto);
 		model.addAttribute("bets", lotto);
+
 		return LOTTO_VIEW;
 	}
 	}

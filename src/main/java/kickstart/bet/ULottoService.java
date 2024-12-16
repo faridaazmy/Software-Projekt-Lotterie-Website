@@ -27,9 +27,8 @@ public class ULottoService {
 
 	private final ULottoRepo uLottoRepo;
 
-	private final BetService betService;
-
 	private final BetRepository betRepository;
+
 	private final ConsumerService consumerService;
 
 	public void save(ULotto uLotto){
@@ -78,6 +77,16 @@ public class ULottoService {
 				win =win.multiply(2);
 			}
 			bet.setWin(win.getNumber().doubleValue());
+			bet.setWeeks(bet.getWeeks()-1);
+			if(bet.getWeeks()!=0){
+				ULotto newulotto = new ULotto(betRepository.findAll().stream()
+					.filter(lottos -> lottos instanceof Lotto)
+					.map(lottos -> (Lotto) lottos)
+					.toList().getLast(), bet.getDetails(), bet.getConsumer(),bet.getWeeks());
+				uLottoRepo.save(newulotto);
+				companyAccountService.withdrawal(bet.getConsumer(), 10);
+			}
+
 			companyAccountService.deposit(bet.getConsumer(), win.getNumber().doubleValue());
 		}
 	}
