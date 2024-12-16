@@ -1,5 +1,7 @@
 package kickstart.Managment.Admin;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -77,14 +79,19 @@ public class AdminControllerTest {
         String password = "password";
         String email = "admin@example.com";
 
+        UserAccount userAccount = mock(UserAccount.class);
+
+        when(userService.createUser(any(UserForm.class))).thenReturn(userAccount);
+
         // Act
         String viewName = adminController.createNewAdmin(model, username, password, email);
 
         // Assert
-        verify(userService).createUser(any(UserForm.class));
-        verify(customerService).createCustomer(any(UserAccount.class));
+        verify(userService).createUser(any(UserForm.class)); 
+        verify(customerService).createCustomer(userAccount); 
         assertThat(viewName).isEqualTo("redirect:/admin");
     }
+
 
     @Test
     void testGetTransferHistory() {

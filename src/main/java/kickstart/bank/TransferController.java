@@ -48,11 +48,11 @@ public class TransferController {
 
 
 
-		/*if ("error".equals(result)) {
-			transferService.TransferPage(customer, model);
+		if ("error".equals(result)) {
+			//transferService.TransferPage(customer, model);
 			showTransferPage(model);
 			return "customerTransfer";
-		}*/
+		}
 
 		return "redirect:/customerTransfer";
 	}
