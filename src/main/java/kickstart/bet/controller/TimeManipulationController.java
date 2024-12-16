@@ -1,5 +1,7 @@
 package kickstart.bet.controller;
 
+import kickstart.bet.BetInit;
+import kickstart.bet.BetService;
 import kickstart.bet.LottoService;
 import kickstart.bet.TimeManager;
 import lombok.NoArgsConstructor;
@@ -9,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 @Controller
@@ -17,7 +20,7 @@ public class TimeManipulationController {
 
 	private static final String TIME_VIEW = "TimeManipulation";
 
-	private final LottoService lottoService;
+	private final BetInit betInit;
 
 	@GetMapping("/time")
 	public String getCurrentTime(Model model) {
@@ -28,10 +31,11 @@ public class TimeManipulationController {
 	}
 
 	@PostMapping("/advance-day")
-	public String advanceOneDay(Model model) {
+	public String advanceOneDay(Model model) throws IOException {
 		// Zeit im TimeManager um einen Tag vorspulen
 		TimeManager.getInstance().advanceOneDay();
-		lottoService.initLotto();
+		betInit.updateLotto();
+		betInit.updateBets();
 		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
 		model.addAttribute("currentTime", currentTime);
 		System.out.println("Aktuelle Zeit nach Vorspulen: " + currentTime);

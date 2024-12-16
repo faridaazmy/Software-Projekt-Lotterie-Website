@@ -1,8 +1,10 @@
 package kickstart.bet.controller;
 
+import kickstart.bank.CompanyAccountService;
 import kickstart.bet.*;
 import kickstart.bet.repository.BetRepository;
 import kickstart.user.service.ConsumerService;
+import kickstart.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,6 +26,7 @@ public class LottoController {
 	private final BetRepository betRepository;
 	private final ConsumerService consumerService;
 	private final LottoService lottoService;
+	private final CompanyAccountService transferService;
 
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
@@ -70,6 +73,7 @@ public class LottoController {
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
 		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()));
 		ulottoService.save(ulotto);
+		transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10);
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
 		model.addAttribute("currentTime", currentTime);

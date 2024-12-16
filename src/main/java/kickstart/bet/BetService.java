@@ -236,7 +236,11 @@ public class BetService {
 	}
 
 	public void payOutSoccerBets() {
-		List<USoccerBet> uSoccerBets = uSoccerBetRepository.findAll().stream().filter(uSoccerBet -> !uSoccerBet.isPayed()).toList();
+		System.out.println("payOutSoccerBets");
+		List<USoccerBet> uSoccerBets = uSoccerBetRepository.findAll().stream().filter(uSoccerBet -> uSoccerBet.getOriginal().isActive()).toList();
+		for(USoccerBet uSoccerBet : uSoccerBets){
+			System.out.println("SoccerBet: " + uSoccerBet.getOriginal().getName());
+		}
 		List<SoccerBetResult> soccerBetResults = soccerBetResultRepository.findAll();
 		List<SoccerBet> soccerBets = findSoccerBets();
 		for (SoccerBetResult result : soccerBetResults) {
@@ -282,7 +286,7 @@ public class BetService {
 									System.out.println(unit.getTitle());
 								}
 							}
-							unit.setPayed(true);
+							unit.getOriginal().setActive(false);
 							uSoccerBetRepository.save(unit);
 						}
 					}

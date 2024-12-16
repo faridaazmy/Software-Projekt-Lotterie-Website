@@ -17,7 +17,7 @@ import java.util.List;
 @Setter
 @Getter
 @Entity
-public final class SoccerBet extends Bet {
+public class SoccerBet extends Bet {
 
 	/**
 	 * Map, die die Benutzerwetten (USoccerBet) für diese Fußballwette speichert.
@@ -56,7 +56,7 @@ public final class SoccerBet extends Bet {
 	private int result;
 
 	public SoccerBet(String id, String homeTeam, String awayTeam, double homeTeamPrice, double awayTeamPrice, double drawPrice, String commenceTime, String sportKey) {
-		super(id, Money.of(1.5, "EUR"), null);
+		super(id, Money.of(1.5, "EUR"), LocalDateTime.parse(commenceTime, DateTimeFormatter.ISO_DATE_TIME));
 		this.jsonId = id;
 		this.homeTeam = homeTeam;
 		this.awayTeam = awayTeam;

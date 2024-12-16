@@ -27,7 +27,7 @@ public abstract class UBet {
 
 	@ManyToOne
 	@JoinColumn(name = "original")
-	private Product original;
+	private Bet original;
 
 	@ManyToOne
 	@JoinColumn(name = "consumer_id")
@@ -35,13 +35,9 @@ public abstract class UBet {
 
 	private String title;
 
-	private boolean isPayed;
-
-
-	public UBet(Product original, Consumer consumer ,String title) {
+	public UBet(Bet original, Consumer consumer ,String title) {
 		this.title = title;
 		this.original = original;
 		this.consumer = consumer;
-		this.isPayed = false;
 	}
 }

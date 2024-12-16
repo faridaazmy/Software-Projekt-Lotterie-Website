@@ -22,17 +22,17 @@ public class BetInit {
 
 	private static final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
 
-	@Scheduled(fixedRate = 1000*24*60*60, initialDelay = 0)
+	@Scheduled(cron = "0 0 1 * * *", zone = "Europe/Berlin")
 	public void updateBets() throws IOException {
 		betService.initSoccerBets();
 		betService.initSoccerBetsResult();
 		betService.payOutSoccerBets();
-
 	}
 
 	@PostConstruct
 	public void runOnStartup() throws IOException {
 		updateLotto();
+		updateBets();
 	}
 
 	@Scheduled(cron = "0 0 12 * * SUN", zone = "Europe/Berlin")

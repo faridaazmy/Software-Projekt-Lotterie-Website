@@ -114,7 +114,6 @@ public class SoccerCatalogController{
 		USoccerBet userBet = new USoccerBet(Money.of(amount, "EUR"), bet, button, consumerService.getConsumer(principal.getName()));
 		transferService.withdrawal(consumerService.getConsumer(principal.getName()), amount);
 		uSoccerBetRepo.save(userBet);
-		betService.payOutSoccerBets();
 		return "redirect:/soccer/" + league + "/";
 	}
 

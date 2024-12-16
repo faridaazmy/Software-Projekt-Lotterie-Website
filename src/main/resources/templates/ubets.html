@@ -12,10 +12,9 @@
 
     <div class="table">
         <form th:action="@{./revert/}" th:object="${ubet}" method="post" class="table-row" th:each="ubet : ${ubets}">
-            <div class="column" th:text="${ubet.getTitle()}">
+            <div class="column" th:text="${ubet.getTitle()}" th:style="${ubet.getOriginal().isActive()} ? 'background: linear-gradient(135deg, #7c2af9 1%, #a163ff 10%, #7c2af9 10%, transparent 11%), repeating-conic-gradient(rgba(60,53,77,0% ) 30%, rgba(79,72,102, 0%) 40%); font-weight: bold;'">
                 Team vs TEAM 2<br><span>Spielzeit</span>
             </div>
-            <div class="column"></div>
             <div>
                 <button type="submit"
                         class="button pretty"
@@ -23,6 +22,7 @@
                         name="id"
                         th:text="'stornieren'"
                         th:value="${ubet.getID()}"
+                        th:if="${ubet.getOriginal().isActive()}"
                         >
                 </button>
             </div>
