@@ -8,8 +8,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
-
 @Entity
 @NoArgsConstructor
 @Getter
@@ -55,7 +53,6 @@ public class CustomerToBettingGroup {
 	 */
 	public void warnMember(){
 		this.warnings++;
-
 		if (this.warnings>=10){
 			this.removeMember();
 		}

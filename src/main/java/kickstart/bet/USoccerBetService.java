@@ -7,7 +7,7 @@ import org.jmolecules.ddd.annotation.Service;
 @Service
 public class USoccerBetService {
 
-	USoccerBetRepo USoccerBetRepo;
+	kickstart.bet.repository.USoccerBetRepo USoccerBetRepo;
 
 	public void save(USoccerBet uSoccerBet){
 		USoccerBetRepo.save(uSoccerBet);

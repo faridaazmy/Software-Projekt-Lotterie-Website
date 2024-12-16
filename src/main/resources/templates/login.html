@@ -6,7 +6,7 @@
 <head>
 </head>
 <body>
-<div th:insert="navbar :: navbar">  </div>
+<div th:insert="~{navbar :: navbar}">  </div>
 <section layout:fragment="content">
     <form class="ui form" role="form" th:action="@{/login}" method="post">
 

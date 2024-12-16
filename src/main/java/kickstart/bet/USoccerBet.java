@@ -1,6 +1,8 @@
 package kickstart.bet;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import kickstart.bank.TransferService;
+import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -14,48 +16,41 @@ import org.javamoney.moneta.Money;
 @Getter
 @Setter
 @Entity
-public class USoccerBet {
-
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long ID;
+public class USoccerBet extends UBet {
 
 	/**
 	 * Der Geldbetrag, den der Benutzer auf diese Wette gesetzt hat.
 	 */
 	private Money moneyBet = null;
-
 	/**
-	 * Referenz auf das Fußballwettspiel (SoccerBet), auf das diese Wette gesetzt wurde.
-	 */
-	@ManyToOne
-	private SoccerBet soccerbet = null;
-
-	/**
-	 * Die vom Benutzer abgegebene Wette (z. B. ein Tipp auf das Ergebnis).
+	 * Die vom Benutzer abgegebene Wette 1 = HomeTeam 2 = Draw 3 = AwayTeam.
 	 */
 	private int bet;
+
+	private String jsonId;
 
 	/**
 	 * Der Gewinn, den der Benutzer aus dieser Wette erzielt hat (Standard ist 0).
 	 */
-	private int win = 0;
+	private Money win;
 
-	private String UserID;
-
-	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet) {
-		this.soccerbet = soccerbet;
+	public USoccerBet(Money moneyBet, SoccerBet soccerbet, int bet, Consumer consumer) {
+		super(soccerbet, consumer, soccerbet.getHomeTeam() + " Vs. " + soccerbet.getAwayTeam() + " Wetteinsatz " + moneyBet.toString() + " Status: Offen");
 		this.moneyBet = moneyBet;
 		this.bet = bet;
-	}
+		this.jsonId = soccerbet.getJsonId();
+		switch (bet) {
+			case 1:
+				this.win = Money.of(soccerbet.getHomeTeamPrice(), "EUR").multiply(moneyBet.getNumber());
+				break;
+			case 2:
+				this.win = Money.of(soccerbet.getDrawPrice(), "EUR").multiply(moneyBet.getNumber());
+				break;
+			case 3:
+				this.win = Money.of(soccerbet.getAwayTeamPrice(), "EUR").multiply(moneyBet.getNumber());
+				break;
+		}
 
-	/**
-	 * Verarbeitet den Gewinnbetrag für diese Wette.
-	 * Diese Methode sollte Logik enthalten, um den Gewinnbetrag auf das Benutzerkonto anzuwenden.
-	 *
-	 * @param winAmount Der gewonnene Betrag, der dem Benutzer gutgeschrieben werden soll.
-	 */
-	public void win(Money winAmount) {
-		//schreibt gewinn user gut
+
 	}
 }

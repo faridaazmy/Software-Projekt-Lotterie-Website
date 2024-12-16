@@ -1,19 +1,20 @@
 package kickstart.bet.controller;
 
+import kickstart.bank.CompanyAccountService;
 import kickstart.bet.*;
+import kickstart.bet.repository.BetRepository;
+import kickstart.user.service.ConsumerService;
+import kickstart.user.service.UserService;
 import lombok.RequiredArgsConstructor;
-import org.javamoney.moneta.Money;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.context.WebApplicationContext;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/lotto")
@@ -21,35 +22,38 @@ import java.util.List;
 public class LottoController {
 	private static final String LOTTO_VIEW = "lotto";
 	private static final String ATTRIBUTE_TIME = "time";
-	private final BetService betService;
 	private final ULottoService ulottoService;
 	private final BetRepository betRepository;
-
+	private final ConsumerService consumerService;
+	private final LottoService lottoService;
+	private final CompanyAccountService transferService;
 
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
-
-		Lotto lotto1 = new Lotto(Money.of(10,"EUR"), Money.of(10000,"EUR"),"lotto1", LocalDateTime.now().plusDays(7));
-		betService.createLotto(lotto1);
-		model.addAttribute("bets", lotto1);
+		List<Lotto> lottos = lottoService.getLottoList();
+		Lotto lotto = lottos.getLast();
+		lottos.remove(lotto);
+		model.addAttribute("bets", lotto);
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
+		model.addAttribute("currentTime", currentTime);
 
 
 		return LOTTO_VIEW;
 	}
-
+	
 	@PostMapping("/submit")
 	public String submitLotto(
 		@RequestParam("superNumber") int superNumber,
 		@RequestParam("weeks") Integer weeks,
 		@ModelAttribute Lotto bets,
+		Principal principal,
 		@RequestParam(name="selectedNumbers", required = false) List<Integer> selectedNumbers,
  		Model model) {
 
 		bets= (Lotto) betRepository.findAll().filter(b -> b instanceof Lotto).toList().getLast();
 
-		System.out.println(bets);
 
 		if (selectedNumbers == null || selectedNumbers.isEmpty()) {
 			model.addAttribute("error", "Du musst Zahlen auswählen.");
@@ -67,9 +71,16 @@ public class LottoController {
 		}
 
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
-		ULotto ulotto = new ULotto(bets, selectedNumbersArray,"123");
+		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()));
 		ulottoService.save(ulotto);
+		transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10);
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
+		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
+		model.addAttribute("currentTime", currentTime);
+		List<Lotto> lottos = lottoService.getLottoList();
+		Lotto lotto = lottos.getLast();
+		lottos.remove(lotto);
+		model.addAttribute("bets", lotto);
 		return LOTTO_VIEW;
 	}
 	}

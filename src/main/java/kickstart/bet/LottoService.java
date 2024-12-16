@@ -1,0 +1,73 @@
+package kickstart.bet;
+
+import kickstart.bet.ULottoService;
+import kickstart.bet.repository.BetRepository;
+import lombok.RequiredArgsConstructor;
+import org.javamoney.moneta.Money;
+import org.springframework.stereotype.Service;
+
+import java.time.DayOfWeek;
+import java.time.LocalDateTime;
+import java.time.temporal.TemporalAdjusters;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+@RequiredArgsConstructor
+@Service
+public class LottoService {
+
+	private final BetRepository betRepository;
+
+	private final BetService betService;
+
+	private final ULottoService ulottoService;
+
+	public List<Lotto> getLottoList() {
+		return betRepository.findAll().stream()
+			.filter(lotto -> lotto instanceof Lotto)
+			.map(lotto -> (Lotto) lotto)
+			.collect(Collectors.toList());
+	}
+
+	public void initLotto() {
+		List<Lotto> lottoList = getLottoList();
+		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime(); // Manipulierte Zeit nutzen
+
+		if (lottoList.isEmpty() || currentTime.isAfter(lottoList.getLast().getEndDate())) {
+			LocalDateTime lastMondayAtMidnight = currentTime
+				.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
+				.withHour(0)
+				.withMinute(0)
+				.withSecond(0)
+				.withNano(0);
+
+			if (!lottoList.isEmpty()) {
+				Random random = new Random();
+				Set<Integer> uniqueNumbers = new HashSet<>();
+
+				while (uniqueNumbers.size() < 6) {
+					int number = random.nextInt(49) + 1;
+					uniqueNumbers.add(number);
+				}
+				int specialNumber = random.nextInt(9) + 1;
+
+				int[] result = new int[7];
+				int index = 0;
+
+				for (int number : uniqueNumbers) {
+					result[index++] = number;
+				}
+
+				result[6] = specialNumber;
+				lottoList.getLast().setWinningNumbers(result);
+				ulottoService.ended(result, lottoList.getLast());
+				lottoList.removeLast();
+			}
+			Lotto lotto = new Lotto(Money.of(10, "EUR"), Money.of(10000, "EUR"), "lotto1", lastMondayAtMidnight.plusDays(7));
+			betService.createLotto(lotto);
+		}
+	}
+}

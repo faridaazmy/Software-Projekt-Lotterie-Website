@@ -15,7 +15,6 @@
             const drawPriceButton = row.querySelector("label[name='label2']");
             const awayPriceButton = row.querySelector("label[name='label3']");
             const outputElement = row.querySelector(".column[style*='font-weight: bold']");
-
             const calculateMaxWinning = (input, homePrice, drawPrice, awayPrice, outputElement) => {
                 const inputAmount = parseFloat(input.value) || 0;
                 const clickedButtonValue = row.querySelector("input[type='radio']:checked")?.value || "0";
@@ -54,7 +53,7 @@
 
 </script>
 <body>
-<div th:insert="navbar :: navbar"></div>
+<div th:insert="~{navbar :: navbar}"></div>
 <div class="content">
     <div class="date-selection">
         <a class="date-box"
@@ -78,46 +77,45 @@
            th:classappend="${selectedDate == #temporals.format(time.plusDays(4), 'dd.MM') ? 'selected' : ''}"
            th:text="${#temporals.format(time.plusDays(4), 'dd.MM')}"></a>
     </div>
-
     <h1 class="league-title" th:text="${title}">Welche Liga/Sportart</h1>
-
     <div class="table">
-        <form th:action="@{./bet/}" th:object="${soccer_bet}" method="post" class="table-row" th:each="bet : ${bets}">
+        <form th:action="@{./bet/}" th:object="${soccer_bet}" method="post" class="table-row" th:each="bet : ${bets}" th:style="${lockBet} ? 'background: linear-gradient(135deg, #7c2af9 1%, #a163ff 10%, #7c2af9 10%, #2e2a3b 11%); font-size: 18px; padding: 5px' : ''">
+            <div th:if="${lockBet}">Spielt bald</div>
             <div class="column" th:text="${bet.getHomeTeam} + ' vs. ' + ${bet.getAwayTeam}">
                 Team vs TEAM 2<br><span>Spielzeit</span>
             </div>
             <label>
-                <input class="button pretty" name="inputAmount" type="number" step="0.01" required/>
+                <input class="button pretty" name="inputAmount" type="number" step="0.01" required th:if="${!lockBet}"/>
             </label>
-            <div class="column" style="padding-left:100px; display: inline;">
+            <div class="column" style="padding-left:100px; display: inline;" th:if="${!lockBet}">
                 <input type="radio"
                        th:name="buttonValue"
                        th:id="'1_' + ${bet.id}"
-                       th:value="1">
+                       th:value="1" >
                 <label th:for="'1_' + ${bet.id}" th:text="${bet.getHomeTeamPrice}" th:name="label1"></label>
 
                 <input type="radio"
                        th:name="buttonValue"
                        th:id="'2_' + ${bet.id}"
-                       th:value="2">
+                       th:value="2" >
                 <label th:for="'2_' + ${bet.id}" th:text="${bet.getDrawPrice}" th:name="label2"></label>
 
                 <input type="radio"
                        th:name="buttonValue"
                        th:id="'3_' + ${bet.id}"
-                       th:value="3">
+                       th:value="3" >
                 <label th:for="'3_' + ${bet.id}" th:text="${bet.getAwayTeamPrice}" th:name="label3"></label>
             </div>
-            <div class="column" style="font-weight: bold" th:text="${possibleWinning}">
+            <div class="column" style="font-weight: bold" th:text="${lockpossibleWinning}" th:if="${!lockBet}">
                 mögl. Gewinn
             </div>
-            <div class="column">
+            <div class="column" th:if="${!lockBet}">
                 <button type="submit"
                         class="button pretty"
                         style="width: 50px; height: 50px; padding-right: 0;"
                         name="id"
                         th:text="'kaufen'"
-                        th:value="${bet.id}">
+                        th:value="${bet.id}" >
                 </button>
             </div>
         </form>

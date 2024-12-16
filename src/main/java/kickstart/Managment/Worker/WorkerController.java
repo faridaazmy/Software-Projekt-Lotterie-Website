@@ -1,19 +1,16 @@
 package kickstart.Managment.Worker;
 
-import java.text.NumberFormat;
-import java.util.Locale;
 import java.util.Optional;
-import java.util.concurrent.CountDownLatch;
 
+import kickstart.bank.CompanyAccountService;
+import kickstart.bank.TransferService;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -22,20 +19,9 @@ import org.springframework.ui.Model;
 import lombok.AllArgsConstructor;
 
 
-import org.salespointframework.core.SalespointRepository;
-import org.salespointframework.useraccount.Password;
-import org.salespointframework.useraccount.Role;
-
-import org.springframework.stereotype.Service;
-
-
 import kickstart.user.service.UserService;
-import kickstart.user.data.UserForm;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
-
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.TransferService;
 
 /**
  * Controller zur Handhabung der Arbeitsfunktionen für Mitarbeiter.

@@ -1,27 +1,15 @@
-package kickstart.bet;
+package kickstart.bet.repository;
 
-import org.javamoney.moneta.Money;
+import kickstart.bet.Bet;
+import kickstart.bet.SoccerBet;
 import org.jmolecules.ddd.annotation.Repository;
-import org.json.*;
 
 import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.util.Streamable;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.URL;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.io.FileReader;
 
 /**
  * Das `BetRepository` ist ein Repository-Interface zur Verwaltung und Abfrage von `Bet`-Objekten.
@@ -40,7 +28,7 @@ public interface BetRepository extends Catalog<Bet> {
 	/**
 	 * Standard-Sortierreihenfolge für die Wetten: absteigend nach der ID.
 	 */
-	static final Sort DEFAULT_SORT = Sort.sort(Bet.class).by(Bet::getId).descending();
+	Sort DEFAULT_SORT = Sort.sort(Bet.class).by(Bet::getId).descending();
 	/**
 	 * Ruft eine Liste von Wetten basierend auf den angegebenen Kategorien ab.
 	 *
@@ -62,9 +50,5 @@ public interface BetRepository extends Catalog<Bet> {
 	 * @return Die gefundene `SoccerBet`, falls vorhanden.
 	 */
 	SoccerBet findBetById(Product.ProductIdentifier id);
-
-	//List<Bet> findByObject(Bet bet);
-
-	//Streamable<Bet> findByType(Bet bet, Sort sort);
 
 }

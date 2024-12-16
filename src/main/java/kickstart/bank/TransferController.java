@@ -12,10 +12,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.text.NumberFormat;
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 
 @Controller
@@ -99,13 +95,13 @@ public class TransferController {
 
 			// Initialize customer if not already set
 
-				// Use the useraccount to find customer
-				Optional<Customer> optionalCustomer = Optional.ofNullable(customerRepository.findByUserAccount(userAccount));
+			// Use the useraccount to find customer
+			Optional<Customer> optionalCustomer = Optional.ofNullable(customerRepository.findByUserAccount(userAccount));
 
-				// If customer not found, simulate customer initialization
+			// If customer not found, simulate customer initialization
 			customer = optionalCustomer.orElseGet(() -> new Customer(userAccount));
 
-				// For simulation: Create new customer and initialize balance
+			// For simulation: Create new customer and initialize balance
 				/*if ( companyAccountService.balanceOfSender(sender) == 0 ) {
 					double initialDeposit = 4150.0;
 					// customer.deposit(initialDeposit);

@@ -6,8 +6,8 @@ import org.javamoney.moneta.Money;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
+
 
 /**
  * Repräsentiert eine Fußballwette (SoccerBet), bei der Benutzer auf das Ergebnis eines Fußballspiels wetten können.
@@ -17,28 +17,21 @@ import java.util.Map;
 @Setter
 @Getter
 @Entity
-public final class SoccerBet extends Bet {
+public class SoccerBet extends Bet {
 
 	/**
 	 * Map, die die Benutzerwetten (USoccerBet) für diese Fußballwette speichert.
 	 * Key: UserID (String)
 	 * Value: USoccerBet-Objekt
 	 */
-	@OneToMany(mappedBy = "soccerbet")
-	@MapKey(name = "UserID")
-	private Map<String, USoccerBet> USoccerMap = new HashMap<>();
-
+	@OneToMany
+	private List<USoccerBet> uSoccerBetListSoccerList;
 
 	private String jsonId;
-
 	private String homeTeam;
-
 	private String awayTeam;
-
 	private double homeTeamPrice;
-
 	private double awayTeamPrice;
-
 	private double drawPrice;
 
 	/**
@@ -62,13 +55,8 @@ public final class SoccerBet extends Bet {
 	 */
 	private int result;
 
-	/**
-	 * Array der Quoten in der Reihenfolge: [Heimteam, Unentschieden, Auswärtsteam].
-	 */
-	private double[] quotas;
-
 	public SoccerBet(String id, String homeTeam, String awayTeam, double homeTeamPrice, double awayTeamPrice, double drawPrice, String commenceTime, String sportKey) {
-		super(id, Money.of(1.5, "EUR"), null);
+		super(id, Money.of(1.5, "EUR"), LocalDateTime.parse(commenceTime, DateTimeFormatter.ISO_DATE_TIME));
 		this.jsonId = id;
 		this.homeTeam = homeTeam;
 		this.awayTeam = awayTeam;
@@ -78,7 +66,6 @@ public final class SoccerBet extends Bet {
 		this.commenceTime = commenceTime;
 		this.localCommenceTime = LocalDateTime.parse(commenceTime, DateTimeFormatter.ISO_DATE_TIME);
 		this.sportKey = sportKey;
-		this.quotas = new double[]{homeTeamPrice, drawPrice, awayTeamPrice};
 	}
 
 	/**
@@ -86,15 +73,15 @@ public final class SoccerBet extends Bet {
 	 *
 	 * @param lotteryDrawing Nicht verwendet in dieser Implementierung, aber erforderlich durch die Vererbung.
 	 */
-	public void ended(int[] lotteryDrawing) {
+	/*public void ended(int[] lotteryDrawing) {
 		setActive(false);
 
-		for (String UserID : USoccerMap.keySet()) {
-			USoccerBet soccerbet = USoccerMap.get(UserID);
+		for (Consumer consumer : USoccerMap.keySet()) {
+			USoccerBet soccerbet = USoccerMap.get(consumer);
 
 			if (soccerbet.getBet() == result) {
 				soccerbet.win(soccerbet.getMoneyBet().multiply(quotas[soccerbet.getBet()]));
 			}
 		}
-	}
+	}*/
 }

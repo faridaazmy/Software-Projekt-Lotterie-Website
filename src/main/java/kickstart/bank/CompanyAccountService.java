@@ -48,12 +48,12 @@ public class CompanyAccountService {
 	}
 
 	public Transfer withdrawal(Consumer sender, double amount, LocalDateTime date) {
-		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, date, -amount);
+		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, date, amount * -1);
 		return save(transfer);
 	}
 
 	public Transfer withdrawal(Consumer sender, double amount) {
-		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), -amount);
+		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), amount * -1);
 		return save(transfer);
 	}
 

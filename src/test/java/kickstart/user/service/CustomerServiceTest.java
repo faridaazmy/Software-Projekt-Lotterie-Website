@@ -23,6 +23,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -72,8 +73,8 @@ class CustomerServiceTest {
 		bettingGroup = new BettingGroup(groupUserAccount);
 		customer = new Customer(customerUserAccount);
 
-		when(bettingGroupRepository.findAll()).thenReturn(Arrays.asList(bettingGroup).stream().map(i -> (BettingGroup) i).toList());
-		when(customerRepository.findAll()).thenReturn(Arrays.asList(customer).stream().map(i -> (Customer) i).toList());
+		when(bettingGroupRepository.findAll()).thenReturn(Collections.singletonList(bettingGroup).stream().map(i -> i).toList());
+		when(customerRepository.findAll()).thenReturn(Collections.singletonList(customer).stream().map(i -> i).toList());
 
 		when(customerRepository.findByUserAccount(customerUserAccount)).thenReturn(customer);
 		when(bettingGroupRepository.findByUserAccount(customerUserAccount)).thenReturn(bettingGroup);
