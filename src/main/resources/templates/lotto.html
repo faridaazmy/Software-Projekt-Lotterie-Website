@@ -74,7 +74,6 @@
 <body>
 <div th:insert="~{navbar :: navbar}">  </div>
 <div class="content">
-    <h1 style="text-align: center">LOTTO</h1>
     <div style="padding-inline: 25%;background: #7c2af9"></div>
 </div>
 <div class="content">
@@ -106,12 +105,16 @@
             <input type="radio" th:name="weeks" th:value="5" id="week5"><label for="week5">5</label>
             <input type="radio" th:name="weeks" th:value="6" id="abo"><label for="abo">Abo</label>
         </div>
+        <br>
         <div class="actions">
             <button type="submit">Tipp abgeben</button>
         </div>
         <p class="error" th:text="${error}"></p>
         <p class="success" th:text="${message}"></p>
     </form>
+    <br>
+    <div class="center" th:text="${currentTime}"></div>
+    <div class="center" th:text="'Ziehungsdatum: ' + ${bets.getEndDate().getDayOfMonth() +' '+ bets.getEndDate().getMonth() + ' ' + bets.getEndDate().getYear()}"></div>
 </div>
 </body>
 </html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<div th:insert="navbar :: navbar">  </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeit Vorspulen</title>
+</head>
+<body>
+<h1>Zeit Manipulation</h1>
+<p th:text="${currentTime}">Aktuelle Zeit:</p>
+
+<!-- Button zum Vorspulen -->
+<form action="/advance-day" method="post">
+    <button type="submit">1 Tag Vorspulen</button>
+</form>
+</body>
+</html>

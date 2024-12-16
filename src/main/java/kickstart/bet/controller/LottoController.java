@@ -23,23 +23,23 @@ public class LottoController {
 	private final ULottoService ulottoService;
 	private final BetRepository betRepository;
 	private final ConsumerService consumerService;
+	private final LottoService lottoService;
 
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
-		List<Lotto> lottos = betRepository.findAll().stream()
-				.filter(lotto -> lotto instanceof Lotto)
-				.map(lotto -> (Lotto) lotto)
-				.collect(Collectors.toList());
-		Lotto lotto = lottos.stream().filter(Lotto :: isActive).findFirst().orElse(null);
+		List<Lotto> lottos = lottoService.getLottoList();
+		Lotto lotto = lottos.getLast();
 		lottos.remove(lotto);
 		model.addAttribute("bets", lotto);
 		model.addAttribute("title", "Lotto");
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
+		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
+		model.addAttribute("currentTime", currentTime);
 
 
 		return LOTTO_VIEW;
 	}
-
+	
 	@PostMapping("/submit")
 	public String submitLotto(
 		@RequestParam("superNumber") int superNumber,
@@ -71,6 +71,12 @@ public class LottoController {
 		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()));
 		ulottoService.save(ulotto);
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
+		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
+		model.addAttribute("currentTime", currentTime);
+		List<Lotto> lottos = lottoService.getLottoList();
+		Lotto lotto = lottos.getLast();
+		lottos.remove(lotto);
+		model.addAttribute("bets", lotto);
 		return LOTTO_VIEW;
 	}
 	}
