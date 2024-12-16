@@ -269,7 +269,6 @@ public class BetService {
 								if (tip == winning) {
 									//HomeTeam won
 									transferService.deposit(unit.getConsumer(), unit.getWin().getNumber().doubleValue());
-									unit.setPayed(true);
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString() + " You Won with " + soccerBet.getHomeTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
 								}
 							}
@@ -278,12 +277,12 @@ public class BetService {
 								if (tip == winning) {
 									//AwayTeam won
 									transferService.deposit(unit.getConsumer(), unit.getWin().getNumber().doubleValue());
-									unit.setPayed(true);
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet().toString()
 										+ " You Won with " + soccerBet.getAwayTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin().toString());
 									System.out.println(unit.getTitle());
 								}
 							}
+							unit.setPayed(true);
 							uSoccerBetRepository.save(unit);
 						}
 					}

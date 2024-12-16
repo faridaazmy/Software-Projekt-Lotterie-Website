@@ -1,0 +1,281 @@
+[
+  {
+    "scores": [
+      {
+        "score": "1",
+        "name": "Hertha Berlin"
+      },
+      {
+        "score": "2",
+        "name": "SC Preußen Münster"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "3c7272a1fa050d7914fb4a3b50cc505b",
+    "completed": true,
+    "home_team": "Hertha Berlin",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-13T17:30:00Z",
+    "away_team": "SC Preußen Münster"
+  },
+  {
+    "scores": [
+      {
+        "score": "4",
+        "name": "Karlsruher SC"
+      },
+      {
+        "score": "2",
+        "name": "Jahn Regensburg"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "6f86a9c6c116b3dd04d7952d68312f16",
+    "completed": true,
+    "home_team": "Karlsruher SC",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-13T17:30:00Z",
+    "away_team": "Jahn Regensburg"
+  },
+  {
+    "scores": [
+      {
+        "score": "1",
+        "name": "1. FC Magdeburg"
+      },
+      {
+        "score": "1",
+        "name": "SC Paderborn"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "d02be83bb4c7b6c7141641dcbf3a91f6",
+    "completed": true,
+    "home_team": "1. FC Magdeburg",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-14T12:00:00Z",
+    "away_team": "SC Paderborn"
+  },
+  {
+    "scores": [
+      {
+        "score": "1",
+        "name": "FC Schalke 04"
+      },
+      {
+        "score": "1",
+        "name": "Fortuna Düsseldorf"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "ef57fa0d4a1d6113b3d743874b94aa93",
+    "completed": true,
+    "home_team": "FC Schalke 04",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-14T12:00:00Z",
+    "away_team": "Fortuna Düsseldorf"
+  },
+  {
+    "scores": [
+      {
+        "score": "1",
+        "name": "SSV Ulm 1846"
+      },
+      {
+        "score": "1",
+        "name": "Hamburger SV"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "0cf4d0ab82b448108d5c137c5b7cbdf9",
+    "completed": true,
+    "home_team": "SSV Ulm 1846",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-14T12:00:00Z",
+    "away_team": "Hamburger SV"
+  },
+  {
+    "scores": [
+      {
+        "score": "5",
+        "name": "SV Darmstadt 98"
+      },
+      {
+        "score": "1",
+        "name": "1. FC Kaiserslautern"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "de6c542003c4a3c82bb9f9ac3de3db76",
+    "completed": true,
+    "home_team": "SV Darmstadt 98",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-14T19:30:00Z",
+    "away_team": "1. FC Kaiserslautern"
+  },
+  {
+    "scores": [
+      {
+        "score": "3",
+        "name": "1. FC Köln"
+      },
+      {
+        "score": "1",
+        "name": "1. FC Nürnberg"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "5cd323ae359e5bcdaa3b730d6e4faf22",
+    "completed": true,
+    "home_team": "1. FC Köln",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-15T12:30:00Z",
+    "away_team": "1. FC Nürnberg"
+  },
+  {
+    "scores": [
+      {
+        "score": "1",
+        "name": "Greuther Fürth"
+      },
+      {
+        "score": "0",
+        "name": "Hannover 96"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "a2ad12114556284c6dc35b82567d4a1b",
+    "completed": true,
+    "home_team": "Greuther Fürth",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-15T12:30:00Z",
+    "away_team": "Hannover 96"
+  },
+  {
+    "scores": [
+      {
+        "score": "0",
+        "name": "Eintracht Braunschweig"
+      },
+      {
+        "score": "3",
+        "name": "Elversberg"
+      }
+    ],
+    "last_update": "2024-12-15T19:51:53Z",
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "a539abbbbbc55a8427f2728c8f48bb68",
+    "completed": true,
+    "home_team": "Eintracht Braunschweig",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-15T12:31:00Z",
+    "away_team": "Elversberg"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "97a00eb3e6ee5fb031f2062566304191",
+    "completed": false,
+    "home_team": "Fortuna Düsseldorf",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-20T17:30:00Z",
+    "away_team": "1. FC Magdeburg"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "ff79f93fcf535c9d52a9512e45e07600",
+    "completed": false,
+    "home_team": "Elversberg",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-20T17:30:00Z",
+    "away_team": "FC Schalke 04"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "6a06aa1768ad91ede48ea36750e10d7b",
+    "completed": false,
+    "home_team": "Hamburger SV",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-21T12:00:00Z",
+    "away_team": "Greuther Fürth"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "90969d28dbcfbcd1b4d63c59c257659f",
+    "completed": false,
+    "home_team": "SC Paderborn",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-21T12:00:00Z",
+    "away_team": "Karlsruher SC"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "d2637051f2e42c90e5442ee976bda8fe",
+    "completed": false,
+    "home_team": "SC Preußen Münster",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-21T12:00:00Z",
+    "away_team": "SSV Ulm 1846"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "f2855abb8fc773631f7a94553130c115",
+    "completed": false,
+    "home_team": "1. FC Nürnberg",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-21T19:30:00Z",
+    "away_team": "Eintracht Braunschweig"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "9661f5fda774f165c408c1a471a087f2",
+    "completed": false,
+    "home_team": "1. FC Kaiserslautern",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-22T12:30:00Z",
+    "away_team": "1. FC Köln"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "d6d4b945ebdf1770cd60b6b72573db80",
+    "completed": false,
+    "home_team": "Hannover 96",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-22T12:30:00Z",
+    "away_team": "Hertha Berlin"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "5c2f3a7db3726b63b3a19e7b5ad29447",
+    "completed": false,
+    "home_team": "Jahn Regensburg",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2024-12-22T12:30:00Z",
+    "away_team": "SV Darmstadt 98"
+  }
+]
