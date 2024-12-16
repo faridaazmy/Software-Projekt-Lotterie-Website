@@ -23,6 +23,17 @@ public class BettingGroupController {
 	private final BettingGroupService bettingGroupService;
 	private final ConsumerService consumerService;
 
+	//generate
+	@PostMapping("/group/members/password")
+	public String generateMemberPassword(Model model, Principal principal, @RequestParam("ID") String ID, @ModelAttribute("member") Customer member){
+
+		String memberPassword = bettingGroupService.distributeMemberPassword(principal.getName(), Long.parseLong(ID));
+		
+		model.addAttribute("memberPassword", memberPassword);
+
+		return "redirect:/group/members";
+	}
+
 	@GetMapping("/group/members")
 	public String getMembers(Model model){
 		//if Role == BettingGroup

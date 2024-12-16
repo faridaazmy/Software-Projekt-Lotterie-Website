@@ -2,6 +2,7 @@ package kickstart.user.data;
 
 import jakarta.persistence.*;
 import kickstart.bank.Transfer;
+import kickstart.bet.USoccerBet;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -42,6 +43,9 @@ public abstract class Consumer {
 	@Setter
 	@OneToOne
 	private UserAccount userAccount;
+
+	// @OneToMany
+	// private List<USoccerBet> bets;
 
 	/**
 	 * Constructor. Erstellt einen konkreten Consumer

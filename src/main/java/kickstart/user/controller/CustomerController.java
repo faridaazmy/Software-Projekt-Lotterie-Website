@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.security.Principal;
 import java.util.List;
 import java.util.Set;
 
@@ -30,6 +31,16 @@ public class CustomerController {
 	private final BettingGroupService bettingGroupService;
 	private final CustomerService customerService;
 	private final ConsumerService consumerService;
+
+	//TODO
+	@PostMapping("/bettingGroup/leverage")
+	public String leverageGroupBet(@RequestParam("ID") String ID, Principal principal, @ModelAttribute("bet") Long bet_id, @ModelAttribute("memberPassword") String memberPassword, @ModelAttribute("leverage") String leverage){
+		String customer_username = principal.getName();
+
+		// customerService.leverageGroupBet(customer_username, Long.parseLong(ID), bet_id, memberPassword, Integer.parseInt(leverage));
+
+		return "";
+	}
 
 	@PostMapping("/joinGroup")
 	public String joinBettingGroup(@RequestParam("ID") String ID, @ModelAttribute("bettingGroup") BettingGroup b){
