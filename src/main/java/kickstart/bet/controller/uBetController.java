@@ -1,25 +1,25 @@
 package kickstart.bet.controller;
 
-import kickstart.bet.*;
+import kickstart.bet.UBet;
+import kickstart.bet.UBetService;
 import kickstart.bet.repository.BetRepository;
-import kickstart.bet.repository.USoccerBetRepo;
 import kickstart.user.data.Customer;
 import kickstart.user.data.CustomerToBettingGroup;
+import kickstart.user.data.Role;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
-import org.javamoney.moneta.Money;
-import org.salespointframework.catalog.Product;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import javax.management.relation.InvalidRoleValueException;
 import java.io.IOException;
 import java.security.Principal;
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/history")
