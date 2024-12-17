@@ -1,5 +1,6 @@
 package kickstart.bet.controller;
 
+import jakarta.servlet.http.HttpSession;
 import kickstart.bet.*;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.USoccerBetRepo;
@@ -25,6 +26,7 @@ public class uBetController {
 	private final ConsumerService consumerService;
 	private final UBetService ubetService;
 	private static final String HISTORY_VIEW = "ubets";
+	private static final String LOTTOEDIT_VIEW = "editbet";
 	private final BetRepository betRepository;
 
 
@@ -38,11 +40,29 @@ public class uBetController {
 
 	@PostMapping("/revert/")
 	public String buy(
-		@RequestParam("id") Long id,
+		@RequestParam("action") String action,
 		Principal principal,
-		Model model) throws IOException {
-		ubetService.removeUBetById(id);
+		Model model, HttpSession session) throws IOException {
+		Long id = extractId(action);
+		if (action.startsWith("bearbeiten-")) {
+			session.setAttribute("editBetId", id);
+			return "redirect:/editbet/";
+		} else if (action.startsWith("stornieren-")) {
+			ubetService.removeUBetById(id);
+		}
 		return "redirect:/history/";
+	}
+
+	private Long extractId(String action) {
+		String[] parts = action.split("-");
+		if (parts.length > 1) {
+			try {
+				return Long.parseLong(parts[1]);
+			} catch (NumberFormatException e) {
+				throw new IllegalArgumentException("Ungültige ID: " + action);
+			}
+		}
+		throw new IllegalArgumentException("Ungültiges Action-Format: " + action);
 	}
 
 

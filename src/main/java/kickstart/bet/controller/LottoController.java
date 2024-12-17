@@ -21,6 +21,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class LottoController {
 	private static final String LOTTO_VIEW = "lotto";
+
 	private static final String ATTRIBUTE_TIME = "time";
 	private final ULottoService ulottoService;
 	private final BetRepository betRepository;
