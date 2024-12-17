@@ -10,5 +10,22 @@
 <section layout:fragment="content">
     <h2>Wettgemeinschaft: <span th:text="${bettingGroup.userAccount.username}"></span></h2>
 </section>
+
+
+<section layout:fragment="content" th:object="${bettingGroup}">
+    <div name="group" th:each="singleBet : ${bets}">
+        <span class="button pretty"
+              th:text="${singleBet.title}">
+        </span>
+        <form method="post" role="form" class="ui form" th:action="@{/groupBetDetails/leverage}">
+            <input type="hidden" name="ID" th:value="${singleBet.ID}"/>
+            <input type="number" name="leverage" />
+            <input type="password" name="memberPassword"/>
+            <input type="hidden" name="groupID" th:value="${bettingGroup.ID}"/>
+            <button type="submit" class="ui button">Wette setzen</button>
+        </form>
+    </div>
+</section>
+
 </body>
 </html>

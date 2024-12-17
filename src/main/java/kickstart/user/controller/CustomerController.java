@@ -1,5 +1,6 @@
 package kickstart.user.controller;
 
+import kickstart.bet.UBetService;
 import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
 import kickstart.user.data.CustomerToBettingGroup;
@@ -31,6 +32,7 @@ public class CustomerController {
 	private final BettingGroupService bettingGroupService;
 	private final CustomerService customerService;
 	private final ConsumerService consumerService;
+	private final UBetService uBetService;
 
 	//TODO
 	@PostMapping("/bettingGroup/leverage")
@@ -99,19 +101,24 @@ public class CustomerController {
 			return "groupBets";
 		}
 
-	@PostMapping("/groupBetDetails")
-	public String betForBettingGroupps(@RequestParam("ID") String ID, @ModelAttribute("bettingGroup") BettingGroup b){
-		System.out.println(ID);
-		String customer_username = ((UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUsername();
-		return "redirect:/groupBetDetails";
-	}
+
 
 	@GetMapping("/groupBetDetails")
 	public String groupDetails(@RequestParam String groupID, Model model) {
 		BettingGroup bettingGroup = bettingGroupService.findByID(groupID);
+		System.out.println(uBetService.getUBetsbyConsumer(bettingGroup));
 		model.addAttribute("bettingGroup", bettingGroup);
+		model.addAttribute("bets", uBetService.getUBetsbyConsumer(bettingGroup));
 		return "groupBetDetails";
 	}
+
+	@PostMapping("/groupBetDetails/leverage")
+	public String betForBettingGroupps( Principal principal, @RequestParam("ID") String ID, @RequestParam("bettingGroupID") String bettingGroupID, @RequestParam("memberPassword") String password, @RequestParam("leverage") String leverage){
+		System.out.println(ID);
+		String customer_username = principal.getName(); //TODO Finish it
+		return "redirect:/groupBetDetails";
+	}
+
 	}
 
 
