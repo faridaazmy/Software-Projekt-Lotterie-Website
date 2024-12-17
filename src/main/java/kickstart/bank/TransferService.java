@@ -95,7 +95,7 @@ public class TransferService {
 	 * @param sender der Verbraucher, der die Überweisung tätigt
 	 * @param model  das Modell zur Übergabe von Attributen an die Ansicht
 	 */
-	public void TransferPage(Customer sender, Model model) {
+	public void TransferPage(Consumer sender, Model model) {
 		// Format the balance and add to model
 		NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 		String formattedBalance = currencyFormatter.format(companyAccountService.balanceOfSender(sender));

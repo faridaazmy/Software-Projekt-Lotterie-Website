@@ -8,12 +8,11 @@ import lombok.Setter;
 import org.salespointframework.catalog.Product;
 import org.springframework.boot.autoconfigure.web.WebProperties;
 
-@Inheritance(strategy= InheritanceType.TABLE_PER_CLASS)
+@Inheritance(strategy= InheritanceType.JOINED)
 @Getter
 @Setter
 @Entity
 @NoArgsConstructor
-
 public abstract class UBet {
 	/**
 	 * Eindeutige ID für den UBet-Eintrag.

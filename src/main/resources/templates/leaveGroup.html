@@ -15,7 +15,8 @@
             <span th:text="${group.userAccount.username}"></span>
 
             <!-- Detailinformationen -->
-            <span th:text="${details[it.index].memberPassword}"></span>
+            <p> Mitgliederpasswort </p>
+            <span th:text="${memberPassword[it.index]}"></span>
 
             <button type="submit" class="ui button">Leave Group</button>
 

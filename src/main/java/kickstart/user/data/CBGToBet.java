@@ -19,6 +19,7 @@ public class CBGToBet {
     @ManyToOne
     private CustomerToBettingGroup customerToBettingGroup;
     @ManyToOne
+	@JoinColumn(name="UBet")
     private UBet uBet;
     private int leverage = 1;
 
