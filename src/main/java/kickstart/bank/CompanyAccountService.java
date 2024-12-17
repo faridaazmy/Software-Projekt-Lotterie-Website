@@ -14,8 +14,18 @@ public class CompanyAccountService {
 		this.companyAccountRepository = companyAccountRepository;
 	}
 
-	public Transfer save(Transfer transfer) {
-		return companyAccountRepository.save(transfer);
+
+	//return boolean is if the balance of the sender + the new transfer is bigger than zero
+	public boolean save(Transfer transfer) {
+
+		 double potentialBalance = transfer.getAmount() + balanceOfSender(transfer.getSender());
+
+		 if (potentialBalance < 0){
+			 return false;
+		 }
+
+		companyAccountRepository.save(transfer);
+		 return true;
 	}
 
 	public List<Transfer> findAll() {
@@ -47,22 +57,30 @@ public class CompanyAccountService {
 		return balance;
 	}
 
-	public Transfer withdrawal(Consumer sender, double amount, LocalDateTime date) {
+	public boolean withdrawal(Consumer sender, double amount, LocalDateTime date) {
+		if(sender == null || amount <= 0 || date == null ) throw new IllegalArgumentException();
+
 		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, date, amount * -1);
 		return save(transfer);
 	}
 
-	public Transfer withdrawal(Consumer sender, double amount) {
+	public boolean withdrawal(Consumer sender, double amount) {
+		if(sender == null || amount <= 0) throw new IllegalArgumentException();
+
 		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), amount * -1);
 		return save(transfer);
 	}
 
-	public Transfer deposit(Consumer sender, double amount, LocalDateTime date) {
+	public boolean deposit(Consumer sender, double amount, LocalDateTime date) {
+		if(sender == null || amount <= 0 || date == null ) throw new IllegalArgumentException();
+
 		Transfer transfer = new Transfer(sender, Type.DEPOSIT, date, amount);
 		return save(transfer);
 	}
 
-	public Transfer deposit(Consumer sender, double amount) {
+	public boolean deposit(Consumer sender, double amount) {
+		if(sender == null || amount <= 0) throw new IllegalArgumentException();
+
 		Transfer transfer = new Transfer(sender, Type.DEPOSIT, LocalDateTime.now(), amount);
 		return save(transfer);
 	}
