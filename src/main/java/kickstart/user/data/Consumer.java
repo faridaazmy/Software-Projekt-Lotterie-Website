@@ -2,6 +2,7 @@ package kickstart.user.data;
 
 import jakarta.persistence.*;
 import kickstart.bank.Transfer;
+import kickstart.bet.UBet;
 import kickstart.bet.USoccerBet;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -32,6 +33,9 @@ public abstract class Consumer {
 
 	@OneToMany
 	private List<Transfer> transfers;
+
+	@OneToMany(cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
+	private List<UBet> bets;
 
 	@Id
 	@GeneratedValue

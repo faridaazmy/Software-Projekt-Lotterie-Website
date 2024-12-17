@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor
@@ -38,6 +39,9 @@ public class CustomerToBettingGroup {
 	 * Prüft ob der Customer bereits aus der Gruppe entfernt wurde. Falls true, kann er der Gruppe nicht erneut beitreten
 	 */
 	private boolean wasKicked;
+
+	@OneToMany
+	private List<CBGToBet> bets;
 
 
 	public CustomerToBettingGroup(Customer customer, BettingGroup bettingGroup) {

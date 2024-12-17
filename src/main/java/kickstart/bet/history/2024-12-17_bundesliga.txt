@@ -16,10 +16,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -47,10 +47,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -78,10 +78,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -109,10 +109,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -140,10 +140,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -171,10 +171,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -202,10 +202,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -233,10 +233,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -264,10 +264,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -295,10 +295,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -326,10 +326,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -345,22 +345,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 2.16,
+            "price": 2.15,
             "name": "Eintracht Frankfurt"
           },
           {
-            "price": 3.46,
+            "price": 3.48,
             "name": "FC St. Pauli"
           },
           {
-            "price": 3.79,
+            "price": 3.81,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -388,10 +388,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -419,10 +419,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -450,10 +450,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -481,10 +481,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -512,10 +512,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -543,10 +543,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-16T23:56:39Z",
+        "last_update": "2024-12-16T23:07:54Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-16T23:56:39Z",
+      "last_update": "2024-12-16T23:07:54Z",
       "title": "1xBet",
       "key": "onexbet"
     }],

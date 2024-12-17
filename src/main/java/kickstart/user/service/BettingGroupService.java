@@ -3,10 +3,10 @@ package kickstart.user.service;
 import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.Transfer;
 import kickstart.bank.Type;
-import kickstart.user.data.BettingGroup;
-import kickstart.user.data.Customer;
-import kickstart.user.data.CustomerToBettingGroup;
+import kickstart.bet.USoccerBet;
+import kickstart.user.data.*;
 import kickstart.user.repository.BettingGroupRepository;
+import kickstart.user.repository.CBGToBetRepository;
 import kickstart.user.repository.CustomerRepository;
 import kickstart.user.repository.CustomerToBettingGroupRepository;
 import lombok.AllArgsConstructor;
@@ -32,6 +32,8 @@ public class BettingGroupService {
 	private final UserAccountManagement userAccountManagement;
 	private final CustomerToBettingGroupRepository cbgRepository;
 	private final CompanyAccountRepository companyAccountRepository;
+	private final CBGToBetRepository cbgToBetRepo;
+	private final CustomerToBettingGroupRepository customerToBettingGroupRepository;
 
 	public String distributeMemberPassword(String bettingGroupEmail, Long ID){
 		BettingGroup group = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(bettingGroupEmail).get());
@@ -112,6 +114,10 @@ public class BettingGroupService {
 		bettingGroup.removeMember(customerRepository.findById(id).get());
 
 		bettingGroupRepository.save(bettingGroup).getMembers().stream().forEach(cb -> System.out.println(cb.isWasKicked()));
+	}
+
+	public void registerBetByCustomer(USoccerBet userBet, BettingGroup bettingGroup, Customer customer, int leverage) {
+		cbgToBetRepo.save(new CBGToBet(customerToBettingGroupRepository.findByBettingGroupAndCustomer(bettingGroup, customer), userBet, leverage));
 	}
 }
 

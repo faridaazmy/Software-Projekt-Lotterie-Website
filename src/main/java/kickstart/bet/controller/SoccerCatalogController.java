@@ -4,6 +4,10 @@ import kickstart.bank.CompanyAccountService;
 import kickstart.bet.*;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.USoccerBetRepo;
+import kickstart.user.data.BettingGroup;
+import kickstart.user.data.Consumer;
+import kickstart.user.data.Customer;
+import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
@@ -32,6 +36,7 @@ public class SoccerCatalogController{
 	private final USoccerBetRepo uSoccerBetRepo;
 	private final ConsumerService consumerService;
 	private final CompanyAccountService transferService;
+	private final BettingGroupService bettingGroupService;
 
 	@GetMapping("all/")
 	public String soccerCatalog(@RequestParam(value = "selectedDate", defaultValue = "today") String selectedDate,Model model) throws IOException {
@@ -111,9 +116,15 @@ public class SoccerCatalogController{
 		Principal principal,
 		Model model) throws IOException {
 		SoccerBet bet = betRepository.findBetById(id);
-		USoccerBet userBet = new USoccerBet(Money.of(amount, "EUR"), bet, button, consumerService.getConsumer(principal.getName()));
+		Consumer consumer = consumerService.getConsumer(principal.getName());
+		USoccerBet userBet = new USoccerBet(Money.of(amount, "EUR"), bet, button, consumer);
 		transferService.withdrawal(consumerService.getConsumer(principal.getName()), amount);
 		uSoccerBetRepo.save(userBet);
+
+
+
+
+
 		return "redirect:/soccer/" + league + "/";
 	}
 
