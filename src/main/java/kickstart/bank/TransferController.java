@@ -1,7 +1,10 @@
 package kickstart.bank;
 
+import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
+import kickstart.user.service.ConsumerService;
+import lombok.RequiredArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -14,20 +17,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Optional;
 
+@RequiredArgsConstructor
 @Controller
 public class TransferController {
 	private final UserAccountManagement userAccountManagement;
 	private final TransferService transferService;
 	private final CustomerRepository customerRepository;
+	private final ConsumerService consumerService;
 	private final CompanyAccountService companyAccountService;
 
-
-	public TransferController(UserAccountManagement userAccountManagement, TransferService transferService, CustomerRepository customerRepository, CompanyAccountService companyAccountService) {
-		this.userAccountManagement = userAccountManagement;
-		this.transferService = transferService;
-		this.customerRepository = customerRepository;
-		this.companyAccountService = companyAccountService;
-	}
 
 	@PostMapping(path = "/customerTransferWithdrawal")
 	public String makeWithdrawal(@RequestParam double amount, Model model) {
@@ -83,7 +81,7 @@ public class TransferController {
 		String userFullName = SecurityContextHolder.getContext().getAuthentication().getName();
 		model.addAttribute("userName", userFullName);
 
-		Customer customer;
+		Consumer consumer;
 
 		// Fetch user account by username
 		Optional<UserAccount> userAccountOpt = userAccountManagement.findByUsername(customerUsername);
@@ -95,11 +93,8 @@ public class TransferController {
 
 			// Initialize customer if not already set
 
-			// Use the useraccount to find customer
-			Optional<Customer> optionalCustomer = Optional.ofNullable(customerRepository.findByUserAccount(userAccount));
-
 			// If customer not found, simulate customer initialization
-			customer = optionalCustomer.orElseGet(() -> new Customer(userAccount));
+			consumer = consumerService.getConsumer(customerUsername);
 
 			// For simulation: Create new customer and initialize balance
 				/*if ( companyAccountService.balanceOfSender(sender) == 0 ) {
@@ -118,7 +113,7 @@ public class TransferController {
 		}
 
 		// Populate balance and transfer history
-		transferService.TransferPage(customer, model);
+		transferService.TransferPage(consumer, model);
 		transferService.transferHistoryTable(model, customerUsername);
 
 		return "customerTransfer";

@@ -76,50 +76,7 @@
 </head>
 <div th:insert="~{navbar :: navbar}">  </div>
 <body>
-<div class="content">
-    <h1 style="text-align: center">Gewinngemeinschaft</h1>
 
-    <div class="container" style="box-shadow: 0px 8px 10px 0px black">
-
-        <div class="tip-section">
-            <p>Abgegebener Tipp:</p>
-            <p>Borussia Dortmund : RB Leipzig</p>
-            <p>Heim : Gast</p>
-            <p>Heim Gewinnt</p>
-        </div>
-
-        <div class="container" style="background: #2e2a3b; width: 95%">
-
-            <div>
-                <div>
-                    <div class="table-row">
-                        <div class="column">
-                            <p>Gesetzte Wette:</p>
-                            <p class="amount" th:text="${betAmount != null ? betAmount : 0} + '€'">0€</p>
-                        </div>
-                        <div class="column">
-                            <p>Wetteinsatz × 1,70</p>
-                        </div>
-                        <div class="column">
-                            <p>Möglicher Gewinn:</p>
-                            <p class="amount" th:text="${possibleWin != null ? possibleWin : 0} + '€'">0€</p>
-                        </div>
-                    </div>
-                    <div class="table-row" style="background: #2e2a3b">
-                        <div class="column">Neue Wette:</div>
-                        <div class="column">
-                            <form action="/gewinngemeinschaft" method="post">
-                                <input class="button pretty" type="text" name="betAmount" placeholder="Wetteinsatz (€)">
-                                <br>
-                                <button class="button" type="submit">Bestätigen</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
 </div>
 
 <!-- Button Container -->
@@ -128,10 +85,10 @@
         <button class="button pretty"><strong>Gruppe Beitreten</strong></button>
     </a>
     <a href="leaveGroup">
-        <button class="button pretty"><strong>Gruppe Verlassen</strong></button>
+        <button class="button pretty"><strong>Gruppen Informationen</strong></button>
     </a>
     <a href="groupBets">
-        <button class="button pretty"><strong>Wtte für Gruppen abgeben</strong></button>
+        <button class="button pretty"><strong>Wette für Gruppen abgeben</strong></button>
     </a>
     <div class="manage-group-container">
         <a href="group/members">
