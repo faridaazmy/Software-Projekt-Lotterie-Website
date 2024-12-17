@@ -18,10 +18,10 @@
               th:text="${singleBet.title}">
         </span>
         <form method="post" role="form" class="ui form" th:action="@{/groupBetDetails/leverage}">
-            <input type="hidden" name="ID" th:value="${singleBet.ID}"/>
-            <input type="number" name="leverage" />
+            <input type="hidden" name="bet_id" th:value="${singleBet.ID}"/>
+            <input type="number" name="leverage" min="1" />
             <input type="password" name="memberPassword"/>
-            <input type="hidden" name="groupID" th:value="${bettingGroup.ID}"/>
+            <input type="hidden" name="bettingGroupID" th:value="${bettingGroup.ID}"/>
             <button type="submit" class="ui button">Wette setzen</button>
         </form>
     </div>

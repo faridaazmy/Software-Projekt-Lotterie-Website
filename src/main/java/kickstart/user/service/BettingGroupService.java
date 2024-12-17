@@ -3,6 +3,7 @@ package kickstart.user.service;
 import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.Transfer;
 import kickstart.bank.Type;
+import kickstart.bet.UBet;
 import kickstart.bet.USoccerBet;
 import kickstart.user.data.*;
 import kickstart.user.repository.BettingGroupRepository;
@@ -34,6 +35,8 @@ public class BettingGroupService {
 	private final CompanyAccountRepository companyAccountRepository;
 	private final CBGToBetRepository cbgToBetRepo;
 	private final CustomerToBettingGroupRepository customerToBettingGroupRepository;
+	private final CustomerService customerService;
+	private final ConsumerService consumerService;
 
 	public String distributeMemberPassword(String bettingGroupEmail, Long ID){
 		BettingGroup group = bettingGroupRepository.findByUserAccount(userAccountManagement.findByUsername(bettingGroupEmail).get());
@@ -81,11 +84,18 @@ public class BettingGroupService {
 		return bettingGroupRepository.findAll();
 	}
 
-	//LOL COULD BE DUMB HERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
 	public BettingGroup findByID(String id){
 		long LID = Long.parseLong(id);
 		return bettingGroupRepository.findById(LID).orElse(null);
 	}
+
+	public String getMemberpassword(BettingGroup bettingGroup, Customer customer){
+		return cbgRepository.findByBettingGroupAndCustomer(bettingGroup, customer).getMemberPassword();
+
+	}
+
+
 
 	/**
 	 * Warnt einen Customer in einer BettingGroup.
@@ -118,6 +128,14 @@ public class BettingGroupService {
 
 	public void registerBetByCustomer(USoccerBet userBet, BettingGroup bettingGroup, Customer customer, int leverage) {
 		cbgToBetRepo.save(new CBGToBet(customerToBettingGroupRepository.findByBettingGroupAndCustomer(bettingGroup, customer), userBet, leverage));
+	}
+
+	public List<UBet> getBetsByCustomerPerBettingGroup(String customer_name, Long bettingGroupID){
+		Customer customer = (Customer) consumerService.getConsumer(customer_name);
+		BettingGroup bettingGroup = bettingGroupRepository.findById(bettingGroupID).get();
+
+		return cbgToBetRepo.findByCustomerToBettingGroup(customerToBettingGroupRepository.findByBettingGroupAndCustomer(bettingGroup, customer)).stream().map(CBGToBet::getUBet).toList();
+
 	}
 }
 

@@ -1,11 +1,15 @@
 package kickstart.user.service;
 
 import kickstart.bet.Bet;
+import kickstart.bet.UBet;
+import kickstart.bet.UBetService;
 import kickstart.bet.USoccerBet;
 import kickstart.user.data.BettingGroup;
+import kickstart.user.data.CBGToBet;
 import kickstart.user.data.Customer;
 import kickstart.user.data.CustomerToBettingGroup;
 import kickstart.user.repository.BettingGroupRepository;
+import kickstart.user.repository.CBGToBetRepository;
 import kickstart.user.repository.CustomerRepository;
 import kickstart.user.repository.CustomerToBettingGroupRepository;
 import lombok.AllArgsConstructor;
@@ -28,7 +32,8 @@ public class CustomerService {
 	private final BettingGroupRepository bettingGroupRepository;
 	private final UserAccountManagement userAccountManagement;
 	private final CustomerToBettingGroupRepository cbgRepository;
-	// private final CBGToBetRepository cbgToBetRepository;
+	private final CBGToBetRepository cbgToBetRepository;
+	private final UBetService ubetService;
 
 	/**
 	 * Fügt eine BettinGroup zu einem Customer hinzu.
@@ -77,20 +82,18 @@ public class CustomerService {
 
 	}
 
-	// //TODO need to wait for the implementation of the Bet class connected with Consumer.class
-	// public void leverageGroupBet(String customer_username, long long1, ProductIdentifier bet_id, String memberPassword, int leverage) {
-	// 	Customer customer = customerRepository.findByUserAccount(userAccountManagement.findByUsername(customer_username).get());
-	// 	BettingGroup bettingGroup = bettingGroupRepository.findById(long1).get();
-	// 	//TODO: Check how to obtain bets per betting Group
-	// 	USoccerBet bet = bettingGroup.getBets().stream().filter(b -> b.getSoccerbet().getId().equals(bet_id)).findFirst().get();
-	// 	CustomerToBettingGroup cbg = customer.getGroups().stream().filter(c -> c.getBettingGroup().getID() == long1).findFirst().get();
+	 //TODO need to wait for the implementation of the Bet class connected with Consumer.class
+	 public void leverageGroupBet(String customer_username, long long1, Long bet_id, String memberPassword, int leverage) {
+	 	Customer customer = customerRepository.findByUserAccount(userAccountManagement.findByUsername(customer_username).get());
+	 	BettingGroup bettingGroup = bettingGroupRepository.findById(long1).get();
+	 	UBet bet = ubetService.getUBetsbyConsumer(bettingGroup).stream().filter(b -> b.getID().equals(bet_id)).findFirst().get();
+	 	CustomerToBettingGroup cbg = customer.getGroups().stream().filter(c -> c.getBettingGroup().getID() == long1).findFirst().get();
 
-	// 	CBGToBet cbgToBet = cbgToBetRepository.findByCBGAndBet(cbg, bet).get();
-	// 	if (cbg.getMemberPassword().equals(memberPassword)) {
-	// 		cbgToBet.setLeverage(leverage);
-	// 		cbgToBetRepository.save(cbgToBet);
-	// 	} else {
-	// 		throw new IllegalArgumentException("Wrong password");
-	// 	}
-    // }
+	 	CBGToBet cbgToBet = new CBGToBet(cbg, bet, 1);
+		if (cbg.getMemberPassword().equals(memberPassword)) {
+	 		cbgToBet.setLeverage(leverage);
+			System.out.println("SET LEVERAGE TO " + leverage);
+	 	}
+		cbgToBetRepository.save(cbgToBet);
+     }
 }
