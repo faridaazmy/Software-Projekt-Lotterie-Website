@@ -80,9 +80,12 @@ public class LottoController {
 
 
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
-		ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
-		ulottoService.save(ulotto);
-		transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10);
+
+
+		if(transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10)){
+			ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
+			ulottoService.save(ulotto);
+		}
 
 		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 
