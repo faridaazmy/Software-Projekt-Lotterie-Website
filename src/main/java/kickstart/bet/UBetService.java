@@ -43,12 +43,22 @@ public class UBetService {
 		return result;
 	}
 
+	public ULotto getULottoById(long id) {
+		List<ULotto> uLottos = uLottoRepository.findAll();
+		for (ULotto uLotto : uLottos) {
+			if (uLotto.getID() == id) {
+				return uLotto;
+			}
+		}
+		return null; // Kein passendes ULotto-Objekt gefunden
+	}
+
 	public boolean removeUBetById(long id) {
 		UBet ubet = getUBetById(id);
 		if (ubet instanceof USoccerBet) {
 			if (localDateTime.isBefore(ubet.getOriginal().getEndDate().minusMinutes(5))) {
 				uSoccerBetRepo.delete((USoccerBet) ubet);
-				companyAccountService.deposit(ubet.getConsumer(), ((USoccerBet) ubet).getMoneyBet().getNumber().doubleValue());
+				companyAccountService.deposit(ubet.getConsumer(), ((USoccerBet) ubet).getMoneyBet());
 				return true;
 			} else {
 				System.out.println("Soccer game starts in 5min -> its to late");

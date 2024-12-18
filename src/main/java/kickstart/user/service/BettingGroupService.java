@@ -13,6 +13,7 @@ import kickstart.user.repository.CustomerToBettingGroupRepository;
 import lombok.AllArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 import org.yaml.snakeyaml.events.Event;
@@ -35,7 +36,6 @@ public class BettingGroupService {
 	private final CompanyAccountRepository companyAccountRepository;
 	private final CBGToBetRepository cbgToBetRepo;
 	private final CustomerToBettingGroupRepository customerToBettingGroupRepository;
-	private final CustomerService customerService;
 	private final ConsumerService consumerService;
 
 	public String distributeMemberPassword(String bettingGroupEmail, Long ID){

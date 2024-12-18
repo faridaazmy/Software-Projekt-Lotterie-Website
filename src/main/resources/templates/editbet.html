@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<style>
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr); /* 7 Spalten */
+        gap: 10px; /* Abstand zwischen den Checkboxen */
+        max-width: 400px;
+        margin: 20px auto;
+    }
+    .styled-checkbox {
+        display: none; /* Versteckt die ursprüngliche Checkbox */
+    }
+    .styled-label {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background-color: #f0f0f0;
+        text-align: center;
+        line-height: 40px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .styled-checkbox:checked + .styled-label {
+        background-color: #7c2af9;
+        color: white;
+    }
+
+    .additional-numbers {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .additional-numbers .grid {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr); /* 7 Spalten */
+        gap: 10px; /* Abstand zwischen den Checkboxen */
+        max-width: 400px;
+        margin: 20px auto;
+    }
+
+    /* Wochen-Auswahl und submit Button */
+    .weeks {
+        text-align: center;
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .actions {
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        background-color: #7c2af9;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #5e1db3;
+    }
+</style>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title th:text="@{title}">Sport Betting</title>
+</head>
+<body>
+<div th:insert="~{navbar :: navbar}">  </div>
+<div class="content">
+    <h1 class="center">Wetten Bearbeiten</h1>
+    <h2 class="center">Deine Zahlen bearbeiten:</h2>
+    <form th:action="@{/editbet/submit}" th:object="${bets}" method="post">
+        <div class="grid">
+            <!-- Hauptzahlen 1-49 -->
+            <div th:each="i : ${#numbers.sequence(1, 49)}">
+                <input class="styled-checkbox" type="checkbox" th:id="'num' + ${i}" th:name="selectedNumbers" th:value="${i}">
+                <label class="styled-label" th:for="'num' + ${i}" th:text="${i}"></label>
+            </div>
+        </div>
+        <div class="additional-numbers">
+            <!-- Zusatzzahl 1-9 -->
+            <label>Zusatzzahl 1 aus 9:</label>
+            <div class="grid" style="grid-template-columns: repeat(9, 1fr);">
+                <div th:each="i : ${#numbers.sequence(1, 9)}">
+                    <input class="styled-checkbox" type="radio" th:id="'supernum' + ${i}" th:name="superNumber" th:value="${i}" required>
+                    <label class="styled-label" th:for="'supernum' + ${i}" th:text="${i}"></label>
+                </div>
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit">Speichern</button>
+        </div>
+        <p class="error" th:text="${error}"></p>
+        <p class="success" th:text="${message}"></p>
+    </form>
+    <br>
+    <div class="center" th:text="${currentTime}"></div>
+    <div class="center" th:text="'Ziehungsdatum: ' + ${bets.getEndDate().getDayOfMonth() + ' ' + bets.getEndDate().getMonth() + ' ' + bets.getEndDate().getYear()}"></div>
+</div>
+</body>
+</html>

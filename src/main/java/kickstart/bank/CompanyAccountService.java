@@ -58,28 +58,34 @@ public class CompanyAccountService {
 	}
 
 	public boolean withdrawal(Consumer sender, double amount, LocalDateTime date) {
-		if(sender == null || amount <= 0 || date == null ) throw new IllegalArgumentException();
+		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
+		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
+		if(date == null) throw new IllegalArgumentException("date can't be empty");
 
 		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, date, amount * -1);
 		return save(transfer);
 	}
 
 	public boolean withdrawal(Consumer sender, double amount) {
-		if(sender == null || amount <= 0) throw new IllegalArgumentException();
+		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
+		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
 
 		Transfer transfer = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), amount * -1);
 		return save(transfer);
 	}
 
 	public boolean deposit(Consumer sender, double amount, LocalDateTime date) {
-		if(sender == null || amount <= 0 || date == null ) throw new IllegalArgumentException();
+		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
+		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
+		if(date == null) throw new IllegalArgumentException("date can't be empty");
 
 		Transfer transfer = new Transfer(sender, Type.DEPOSIT, date, amount);
 		return save(transfer);
 	}
 
 	public boolean deposit(Consumer sender, double amount) {
-		if(sender == null || amount <= 0) throw new IllegalArgumentException();
+		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
+		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
 
 		Transfer transfer = new Transfer(sender, Type.DEPOSIT, LocalDateTime.now(), amount);
 		return save(transfer);

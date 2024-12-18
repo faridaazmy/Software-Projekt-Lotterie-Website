@@ -1,9 +1,11 @@
 package kickstart.bank;
 
 import jakarta.transaction.Transactional;
-import kickstart.user.data.Consumer;
-import kickstart.user.data.Customer;
+import kickstart.bet.UBet;
+import kickstart.user.data.*;
 //import kickstart.user.repository.CustomerRepository;
+import kickstart.user.repository.CBGToBetRepository;
+import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -11,9 +13,7 @@ import org.springframework.ui.Model;
 
 import java.text.NumberFormat;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 /**
  * Dienst zur Abwicklung von Überweisungen wie Abhebungen, Einzahlungen und Überweisungshistorie
@@ -23,6 +23,8 @@ import java.util.Locale;
 public class TransferService {
 	private final CompanyAccountService companyAccountService;
 	private final ConsumerService consumerService;
+	private final CBGToBetRepository cBGToBetRepository;
+	private final CompanyAccountRepository companyAccountRepository;
 	//private Consumer sender;
 	//private Customer customer;
 
@@ -122,5 +124,22 @@ public class TransferService {
 
 		// iii. Iterate on the Transfer[] and use it to build the table (HTML implementation)
 		model.addAttribute("transferArray", transfers);
+	}
+
+	public void payOutBettingGroups() {
+		List<CBGToBet> cbgToBets = cBGToBetRepository.findAll();
+		Map<UBet, Integer> combinedLeverage = new HashMap<>();
+		cbgToBets.forEach(cbg -> {
+			if(cbg.getUBet().getWin() != 0){ //hat gewonnen
+				combinedLeverage.compute(cbg.getUBet(), (k, cLev) -> cLev == null ? cbg.getLeverage() : cLev + cbg.getLeverage());
+			}
+		});
+
+		cbgToBets.forEach(cbg -> {
+			if(cbg.getUBet().getWin() != 0){
+				double amount = Math.floor(cbg.getUBet().getWin() * 100 * combinedLeverage.get(cbg.getUBet()) / cbg.getLeverage()) / 100;
+				companyAccountRepository.save(new Transfer(cbg.getCustomerToBettingGroup().getCustomer(), Type.BETTING_GROUP, LocalDateTime.now(), amount));
+			}
+		});
 	}
 }
