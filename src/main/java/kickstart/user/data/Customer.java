@@ -34,10 +34,13 @@ public class Customer extends Consumer {
 
 	}
 
+
 	/**
 	 * Methode zum beitreten einer Wettgemeinscahft
 	 * @param cbg Wettgemeinschaft, der beigetreten werden soll
 	 */
+
+
 	public void addBettingGroup(CustomerToBettingGroup cbg) {
 			if(this.groups == null) {
 				this.groups = new HashSet<>();}
@@ -54,7 +57,10 @@ public class Customer extends Consumer {
 			this.groups = new HashSet<>();}
 		groups.remove(cbg);
 		if(cbg.isWasKicked()) {
-			groupsKickedFrom.add(cbg);}
+			groupsKickedFrom.add(cbg);
+		groupsKickedFrom.addAll(groups);
+		groups.clear();
+		}
 	}
 
 	/**

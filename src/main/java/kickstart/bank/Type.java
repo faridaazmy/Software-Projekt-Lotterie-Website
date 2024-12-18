@@ -4,5 +4,5 @@ public enum Type {
 	WITHDRAWAL,
 	DEPOSIT,
 	BET,
-	WARNING
+    BETTING_GROUP, WARNING
 }

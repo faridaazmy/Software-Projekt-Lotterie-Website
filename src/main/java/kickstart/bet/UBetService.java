@@ -58,7 +58,7 @@ public class UBetService {
 		if (ubet instanceof USoccerBet) {
 			if (localDateTime.isBefore(ubet.getOriginal().getEndDate().minusMinutes(5))) {
 				uSoccerBetRepo.delete((USoccerBet) ubet);
-				companyAccountService.deposit(ubet.getConsumer(), ((USoccerBet) ubet).getMoneyBet().getNumber().doubleValue());
+				companyAccountService.deposit(ubet.getConsumer(), ((USoccerBet) ubet).getMoneyBet());
 				return true;
 			} else {
 				System.out.println("Soccer game starts in 5min -> its to late");

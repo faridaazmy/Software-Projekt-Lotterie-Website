@@ -6,6 +6,7 @@ import kickstart.bet.repository.BetRepository;
 import kickstart.user.service.ConsumerService;
 import kickstart.user.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -29,6 +30,7 @@ public class LottoController {
 	private final LottoService lottoService;
 	private final CompanyAccountService transferService;
 
+	@PreAuthorize("hasRole('ROLE_CUSTOMER')")
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
 		List<Lotto> lottos = lottoService.getLottoList();
@@ -43,7 +45,7 @@ public class LottoController {
 
 		return LOTTO_VIEW;
 	}
-	
+	@PreAuthorize("hasRole('ROLE_CUSTOMER')")
 	@PostMapping("/submit")
 	public String submitLotto(
 		@RequestParam("superNumber") int superNumber,

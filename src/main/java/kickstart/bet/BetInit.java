@@ -1,6 +1,7 @@
 package kickstart.bet;
 
 import jakarta.annotation.PostConstruct;
+import kickstart.bank.TransferService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -19,6 +20,7 @@ public class BetInit {
 	private final ULottoService ulottoService;
 
 	private final LottoService lottoService;
+	private final TransferService transferService;
 
 	private static final SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
 
@@ -27,6 +29,7 @@ public class BetInit {
 		betService.initSoccerBets();
 		betService.initSoccerBetsResult();
 		betService.payOutSoccerBets();
+		transferService.payOutBettingGroups();
 	}
 
 	@PostConstruct

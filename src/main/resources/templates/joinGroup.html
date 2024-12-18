@@ -8,6 +8,7 @@
 <body>
 <div th:insert="~{navbar :: navbar}">  </div>
 <div class="content">
+    <p>Wenn du der ausgwählten Gruppe nicht beitreten kannst, wurdest du aus der Gruppe entfernt.</p>
     <form method="post" role="form" class="ui form" id="form" th:action="@{/joinGroup}" th:object="${bettingGroup}">
         <select name="group" th:field="*{ID}">
             <option th:each="group : ${bettingGroups}"
