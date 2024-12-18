@@ -274,14 +274,14 @@ public class BetService {
 							unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Loss " + team1Score + " | " + team2Score + " Verlust: - " + unit.getMoneyBet());
 							int bet = unit.getBet();
 							if (bet == winning && bet == 2) {
-								transferService.deposit(unit.getConsumer(), unit.getWin());
+								transferService.pay(unit.getConsumer(), unit.getWin());
 								unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Won with Draw " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
 							}
 							if ((bet == 1 && fetch) || (bet == 3 && !fetch)) {
 								int tip = 1;
 								if (tip == winning) {
 									//HomeTeam won
-									transferService.deposit(unit.getConsumer(), unit.getWin());
+									transferService.pay(unit.getConsumer(), unit.getWin());
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Won with " + soccerBet.getHomeTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
 								}
 							}
@@ -289,7 +289,7 @@ public class BetService {
 								int tip = 3;
 								if (tip == winning) {
 									//AwayTeam won
-									transferService.deposit(unit.getConsumer(), unit.getWin());
+									transferService.pay(unit.getConsumer(), unit.getWin());
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet()
 										+ " You Won with " + soccerBet.getAwayTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
 									System.out.println(unit.getTitle());

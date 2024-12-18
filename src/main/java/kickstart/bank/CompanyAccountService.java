@@ -91,5 +91,21 @@ public class CompanyAccountService {
 		return save(transfer);
 	}
 
+	public boolean pay(Consumer sender, double amount) {
+		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
+		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
+
+		Transfer transfer = new Transfer(sender, Type.BETDEPOSIT, LocalDateTime.now(), amount * -1);
+		return save(transfer);
+	}
+
+	public boolean payOut(Consumer sender, double amount) {
+		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
+		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
+
+		Transfer transfer = new Transfer(sender, Type.BETWITHDRAWAL, LocalDateTime.now(), amount * -1);
+		return save(transfer);
+	}
+
 
 }
