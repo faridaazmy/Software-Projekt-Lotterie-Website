@@ -32,6 +32,6 @@ public class ErrorController implements org.springframework.boot.web.servlet.err
 		model.addAttribute("status", status);
 		model.addAttribute("message", message);
 
-		return "error/custom-error"; // Resolves to "src/main/resources/templates/error/custom-error.html"
+		return "custom-error"; // Resolves to "src/main/resources/templates/error/custom-error.html"
 	}
 }

@@ -6,23 +6,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Error</title>
     <style>
-        body {
-            font-family: "Noto Kufi Arabic";
-            text-align: center;
-            padding: 50px;
-        }
         h1 {
-            color: #FF6347;
+            color: #a163ff;
         }
+
         p {
             font-size: 18px;
+        }
+
+        #error-details {
+            display: none; /* Initially hide the details */
+            text-align: left;
+            background-color: #2e2a3b;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            overflow-x: auto;
         }
     </style>
 </head>
 <body>
-<div th:insert="~{navbar :: navbar}">  </div>
-<h1>An Error Occurred</h1>
-<p>Status Code: <span th:text="${status}"></span></p>
-<p>Error Message: <span th:text="${message}"></span></p>
+<div th:insert="~{navbar :: navbar}"></div>
+<div class="content" style="text-align: center">
+    <h1>An Error Occurred</h1>
+    <p>Status Code: <span th:text="${status}"></span></p>
+    <p>Error Message: <span th:text="${message}"></span></p>
+</div>
 </body>
 </html>
