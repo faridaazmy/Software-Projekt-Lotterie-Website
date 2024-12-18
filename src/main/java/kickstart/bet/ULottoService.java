@@ -86,8 +86,8 @@ public class ULottoService {
 					.toList().getLast(), bet.getDetails(), bet.getConsumer(),bet.getWeeks());
 
 
-				if(companyAccountService.withdrawal(bet.getConsumer(), 10)){
-					uLottoRepo.pay(newulotto);
+				if(companyAccountService.pay(bet.getConsumer(), 10)){
+					uLottoRepo.save(newulotto);
 				}
 
 			}
