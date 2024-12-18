@@ -144,7 +144,7 @@ public class SoccerCatalogController{
 	@GetMapping("/**")
 	public String handleUnknownPath(Model model) {
 		populateModel(model, "soccerBet.error.title");
-		return "errorPage"; // Assuming you have an error view template
+		return "custom-error"; // Assuming you have an error view template
 	}
 
 }

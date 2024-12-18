@@ -92,14 +92,7 @@ public class BetService {
 			}
 			File file_bl = new File(historyDir, currentDate + "_bundesliga.txt");
 			File file_bl2 = new File(historyDir, currentDate + "_bundesliga2.txt");
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
-				writer.write(bl1Data.toString(2)); // Pretty print with indentation
-			}
-
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl2, StandardCharsets.UTF_8))) {
-				writer.write(bl2Data.toString(2)); // Pretty print with indentation
-			}
-			System.out.println("Data successfully written to " + file.getAbsolutePath());
+			writeFile(file, bl1Data, bl2Data, file_bl, file_bl2);
 		} else {
 			System.out.println("Soccerbet-Files already exist. No new data written.");
 		}
@@ -110,6 +103,17 @@ public class BetService {
 		JSONArray bl2Data = readFile(bl2DataPath);
 		createSoccerBets(bl1Data);
 		createSoccerBets(bl2Data);
+	}
+
+	private void writeFile(File file, JSONArray bl1Data, JSONArray bl2Data, File file_bl, File file_bl2) throws IOException {
+		try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
+			writer.write(bl1Data.toString(2)); // Pretty print with indentation
+		}
+
+		try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl2, StandardCharsets.UTF_8))) {
+			writer.write(bl2Data.toString(2)); // Pretty print with indentation
+		}
+		System.out.println("Data successfully written to " + file.getAbsolutePath());
 	}
 
 	public void createLotto(Lotto lotto) {
@@ -206,14 +210,7 @@ public class BetService {
 			}
 			File file_bl = new File(historyDir, currentDate + "_bundesliga_result.txt");
 			File file_bl2 = new File(historyDir, currentDate + "_bundesliga2_result.txt");
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
-				writer.write(bl1Data.toString(2)); // Pretty print with indentation
-			}
-
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl2, StandardCharsets.UTF_8))) {
-				writer.write(bl2Data.toString(2)); // Pretty print with indentation
-			}
-			System.out.println("Data successfully written to " + file.getAbsolutePath());
+			writeFile(file, bl1Data, bl2Data, file_bl, file_bl2);
 		} else {
 			System.out.println("SoccerbetResult-Files already exist. No new data written.");
 		}

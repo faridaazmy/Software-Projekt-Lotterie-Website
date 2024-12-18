@@ -1,53 +1,21 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+lang="de">
 <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gewinngemeinschaft</title>
     <style>
-        .container {
-            width: 60%;
-            background: repeating-conic-gradient(rgba(60,53,77,100% ) 30%, rgba(79,72,102, 10%) 40%);
-            padding-top: 20px;
-            margin-top: 20px;
-        }
-        .bet-section {
-            margin-bottom: 20px;
-        }
-        .bet-info {
-            padding: 20px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
         .bet-info p {
             margin: 5px 0;
             font-size: 18px;
-        }
-        .bet-info p.amount {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .tip-section {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            padding: 10px 0;
-            border-bottom: 2px solid #000;
         }
         .tip-section p {
             margin: 0;
             font-size: 18px;
         }
-        .tip-section .team-name {
-            flex: 1;
-            text-align: center;
-        }
-        .tip-section .match-info {
-            flex: 1;
-            text-align: center;
-        }
+
 
         .button-container {
             margin-top: 20px;
@@ -76,8 +44,6 @@
 </head>
 <div th:insert="~{navbar :: navbar}">  </div>
 <body>
-
-</div>
 
 <!-- Button Container -->
 <div class="button-container">
