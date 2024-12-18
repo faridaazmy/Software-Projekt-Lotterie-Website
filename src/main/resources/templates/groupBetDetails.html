@@ -11,6 +11,7 @@
 
 
 <section class="content" th:object="${bettingGroup}">
+    <p>Multiplikator und Mitgliederpasswort eingeben</p>
     <div name="group" th:each="singleBet : ${bets}">
         <span class="button pretty"
               th:text="${singleBet.title}">
