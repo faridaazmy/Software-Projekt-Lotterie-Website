@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <style>
+        h1 {
+            color: #a163ff;
+        }
+
+        p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+<div th:insert="~{navbar :: navbar}"></div>
+<div class="content" style="text-align: center">
+    <h1>An Error Occurred</h1>
+    <p>Status Code: <span th:text="${status}"></span></p>
+    <p>Error Message: <span th:text="${message}"></span></p>
+</div>
+</body>
+</html>

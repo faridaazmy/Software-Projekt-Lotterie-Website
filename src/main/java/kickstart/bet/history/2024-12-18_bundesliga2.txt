@@ -4,22 +4,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 3.17,
+            "price": 3.69,
             "name": "1. FC Magdeburg"
           },
           {
-            "price": 2.17,
+            "price": 1.94,
             "name": "Fortuna Düsseldorf"
           },
           {
-            "price": 3.62,
+            "price": 3.76,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -35,22 +35,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 2.16,
+            "price": 2.13,
             "name": "Elversberg"
           },
           {
-            "price": 3.06,
+            "price": 3.14,
             "name": "FC Schalke 04"
           },
           {
-            "price": 3.8,
+            "price": 3.78,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -66,7 +66,7 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 4.92,
+            "price": 4.87,
             "name": "Greuther Fürth"
           },
           {
@@ -74,14 +74,14 @@
             "name": "Hamburger SV"
           },
           {
-            "price": 4.55,
+            "price": 4.6,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -97,22 +97,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 3.13,
+            "price": 3.12,
             "name": "Karlsruher SC"
           },
           {
-            "price": 2.12,
+            "price": 2.11,
             "name": "SC Paderborn"
           },
           {
-            "price": 3.82,
+            "price": 3.88,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -128,22 +128,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 2.17,
+            "price": 2.12,
             "name": "SC Preußen Münster"
           },
           {
-            "price": 3.38,
+            "price": 3.36,
             "name": "SSV Ulm 1846"
           },
           {
-            "price": 3.38,
+            "price": 3.54,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -159,22 +159,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 1.86,
+            "price": 1.91,
             "name": "1. FC Nürnberg"
           },
           {
-            "price": 3.87,
+            "price": 3.78,
             "name": "Eintracht Braunschweig"
           },
           {
-            "price": 3.92,
+            "price": 3.78,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -190,22 +190,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 3.83,
+            "price": 3.87,
             "name": "1. FC Kaiserslautern"
           },
           {
-            "price": 1.86,
+            "price": 1.85,
             "name": "1. FC Köln"
           },
           {
-            "price": 3.95,
+            "price": 3.96,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -221,22 +221,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 2.09,
+            "price": 2.17,
             "name": "Hannover 96"
           },
           {
-            "price": 3.24,
+            "price": 3.11,
             "name": "Hertha Berlin"
           },
           {
-            "price": 3.78,
+            "price": 3.7,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -252,22 +252,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 4.33,
+            "price": 4.14,
             "name": "Jahn Regensburg"
           },
           {
-            "price": 1.75,
+            "price": 1.8,
             "name": "SV Darmstadt 98"
           },
           {
-            "price": 4,
+            "price": 3.92,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:45Z",
+        "last_update": "2024-12-15T23:03:43Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:45Z",
+      "last_update": "2024-12-15T23:03:43Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -277,284 +277,5 @@
     "sport_title": "Bundesliga 2 - Germany",
     "commence_time": "2024-12-22T12:30:00Z",
     "away_team": "SV Darmstadt 98"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 2.3,
-            "name": "Fortuna Düsseldorf"
-          },
-          {
-            "price": 2.81,
-            "name": "SV Darmstadt 98"
-          },
-          {
-            "price": 3.82,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "d0ab3175ae0bf11a37bdf620e3985df6",
-    "home_team": "Fortuna Düsseldorf",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-17T17:30:00Z",
-    "away_team": "SV Darmstadt 98"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 1.36,
-            "name": "Hannover 96"
-          },
-          {
-            "price": 8.2,
-            "name": "Jahn Regensburg"
-          },
-          {
-            "price": 5.1,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "abf546e40d7239d646dc57b4bd2751f9",
-    "home_team": "Jahn Regensburg",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-17T17:30:00Z",
-    "away_team": "Hannover 96"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 1.64,
-            "name": "1. FC Kaiserslautern"
-          },
-          {
-            "price": 4.93,
-            "name": "SSV Ulm 1846"
-          },
-          {
-            "price": 4.2,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "690c8895671ba4dad9d6ecc1ae698742",
-    "home_team": "1. FC Kaiserslautern",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-18T12:00:00Z",
-    "away_team": "SSV Ulm 1846"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 3.11,
-            "name": "Eintracht Braunschweig"
-          },
-          {
-            "price": 2.12,
-            "name": "FC Schalke 04"
-          },
-          {
-            "price": 3.85,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "ff244d72e08b3b7a654d0bfaa3645173",
-    "home_team": "Eintracht Braunschweig",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-18T12:00:00Z",
-    "away_team": "FC Schalke 04"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 2.63,
-            "name": "Greuther Fürth"
-          },
-          {
-            "price": 2.46,
-            "name": "SC Preußen Münster"
-          },
-          {
-            "price": 3.72,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "588a651119821693e315c6da7c4daee6",
-    "home_team": "SC Preußen Münster",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-18T12:00:00Z",
-    "away_team": "Greuther Fürth"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 2.95,
-            "name": "1. FC Köln"
-          },
-          {
-            "price": 2.2,
-            "name": "Hamburger SV"
-          },
-          {
-            "price": 3.86,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "cb91f157ce2ca8c6fadd6b90603a0214",
-    "home_team": "Hamburger SV",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-18T19:30:00Z",
-    "away_team": "1. FC Köln"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 3.95,
-            "name": "1. FC Magdeburg"
-          },
-          {
-            "price": 1.82,
-            "name": "Elversberg"
-          },
-          {
-            "price": 4,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "f89caf1e33aa6695c58dd23452913064",
-    "home_team": "Elversberg",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-19T12:30:00Z",
-    "away_team": "1. FC Magdeburg"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 2.56,
-            "name": "1. FC Nürnberg"
-          },
-          {
-            "price": 2.46,
-            "name": "Karlsruher SC"
-          },
-          {
-            "price": 3.88,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "9a877b7c1acab0dd4f2302a0728c3957",
-    "home_team": "1. FC Nürnberg",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-19T12:30:00Z",
-    "away_team": "Karlsruher SC"
-  },
-  {
-    "bookmakers": [{
-      "markets": [{
-        "outcomes": [
-          {
-            "price": 4.14,
-            "name": "Hertha Berlin"
-          },
-          {
-            "price": 1.75,
-            "name": "SC Paderborn"
-          },
-          {
-            "price": 4.2,
-            "name": "Draw"
-          }
-        ],
-        "last_update": "2024-12-18T11:54:45Z",
-        "key": "h2h"
-      }],
-      "last_update": "2024-12-18T11:54:45Z",
-      "title": "1xBet",
-      "key": "onexbet"
-    }],
-    "sport_key": "soccer_germany_bundesliga2",
-    "id": "284016cb5f4a9bb036faffefde84e9d6",
-    "home_team": "SC Paderborn",
-    "sport_title": "Bundesliga 2 - Germany",
-    "commence_time": "2025-01-19T12:30:00Z",
-    "away_team": "Hertha Berlin"
   }
 ]

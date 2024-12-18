@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="de">
 <head>
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <title th:text="#{register.title}"></title>
 </head>
 <body>
 <div th:insert="~{navbar :: navbar}">  </div>
@@ -36,18 +36,17 @@
             <label th:text="#{register.email}" for="email">Email</label>
             <input id="email" name="email" th:field="*{email}" th:errorclass="fieldError" type="text"
                    required="required"/><br/>
-            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Die email darf
+            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Die E-Mail darf
                 nicht leer sein.</p>
         </div>
 
 
-        <select th:field="*{role}">
-            <option th:value="'CUSTOMER'" th:text="Kunde"></option>
-            <option th:value="'BETTING_GROUP'" th:text="Wettgemeinschaft"></option>
-        </select>
-
-
-
+        <label>
+            <select th:field="*{role}">
+                <option th:value="'CUSTOMER'" th:text="Kunde"></option>
+                <option th:value="'BETTING_GROUP'" th:text="Wettgemeinschaft"></option>
+            </select>
+        </label>
 
 
         <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>

@@ -1,18 +1,16 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html(title=#{register.title})}">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 </head>
 <body>
-<div th:insert="navbar :: navbar"></div>
-<section layout:fragment="content">
+<div th:insert="~{navbar :: navbar}"></div>
+<section class="content">
     <h2>Wettgemeinschaft: <span th:text="${bettingGroup.userAccount.username}"></span></h2>
 </section>
 
 
-<section layout:fragment="content" th:object="${bettingGroup}">
+<section class="content" th:object="${bettingGroup}">
     <div name="group" th:each="singleBet : ${bets}">
         <span class="button pretty"
               th:text="${singleBet.title}">

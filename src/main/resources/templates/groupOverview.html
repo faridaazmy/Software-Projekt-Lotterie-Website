@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout.html(title=#{register.title})}">
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Gruppen Übersicht</title>
 </head>
 <body>
 <h1>Gruppen Übersicht</h1>
 <div th:insert="navbar :: navbar">  </div>
-<section layout:fragment="content" th:object="${member}">
+<section class="content" th:object="${member}">
     <div name="group" th:each="user : ${members}">
         <span class="button pretty"
                 th:text="${user.userAccount.username}">

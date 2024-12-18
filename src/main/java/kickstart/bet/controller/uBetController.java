@@ -2,21 +2,28 @@ package kickstart.bet.controller;
 
 import jakarta.servlet.http.HttpSession;
 import kickstart.bet.*;
+import kickstart.bet.UBet;
+import kickstart.bet.UBetService;
 import kickstart.bet.repository.BetRepository;
-import kickstart.bet.repository.USoccerBetRepo;
+import kickstart.user.data.Consumer;
+import kickstart.user.data.Customer;
+import kickstart.user.data.CustomerToBettingGroup;
+import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
-import org.javamoney.moneta.Money;
-import org.salespointframework.catalog.Product;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.IOException;
 import java.security.Principal;
-import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/history")
@@ -28,13 +35,24 @@ public class uBetController {
 	private static final String HISTORY_VIEW = "ubets";
 	private static final String LOTTOEDIT_VIEW = "editbet";
 	private final BetRepository betRepository;
+	private final BettingGroupService bettingGroupService;
 
 
 	@GetMapping("/")
 	public String historyOverview(Model model, Principal principal) throws IOException {
-		List<UBet> uBets = ubetService.getUBetsbyConsumer(consumerService.getConsumer(principal.getName()));
+		Consumer consumer = consumerService.getConsumer(principal.getName());
+		List<UBet> uBets = ubetService.getUBetsbyConsumer(consumer);
+		if (consumer instanceof Customer) {
+			List<CustomerToBettingGroup> groups = ((Customer) consumer).getGroups().stream().toList();
+			for(CustomerToBettingGroup group : groups){
+				List<UBet> gubets = ubetService.getUBetsbyConsumer(consumerService.getConsumer(group.getBettingGroup().getUserAccount().getUsername()));
+				group.getBettingGroup().updateBets(gubets);
+				System.out.println(consumerService.getConsumer(group.getBettingGroup().getUserAccount().getUsername()));
+			}
+			model.addAttribute("groups", groups);
+		}
 		model.addAttribute("ubets", uBets);
-		model.addAttribute("title", "Hello " + principal.getName());
+		model.addAttribute("title", principal.getName() + "'s Wettverlauf");
 		return HISTORY_VIEW;
 	}
 
@@ -64,7 +82,6 @@ public class uBetController {
 		}
 		throw new IllegalArgumentException("Ungültiges Action-Format: " + action);
 	}
-
 
 
 }

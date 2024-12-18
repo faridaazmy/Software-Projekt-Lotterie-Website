@@ -3,6 +3,7 @@ package kickstart.user.data;
 import jakarta.persistence.*;
 import kickstart.bank.Transfer;
 import kickstart.bet.UBet;
+import kickstart.bet.UBetService;
 import kickstart.bet.USoccerBet;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -74,6 +75,13 @@ public abstract class Consumer {
 	public void withdraw(double balance) {
 		//payoutAmount = balance;
 		this.balance -=balance;
+	}
+
+	public void updateBets(List<UBet> bets) {
+		for (UBet bet : bets) {
+			System.out.println(bet.getTitle());
+		}
+		this.bets = bets;
 	}
 }
 

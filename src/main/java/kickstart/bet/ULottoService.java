@@ -87,11 +87,11 @@ public class ULottoService {
 
 
 				if(companyAccountService.withdrawal(bet.getConsumer(), 10)){
-					uLottoRepo.save(newulotto);
+					uLottoRepo.pay(newulotto);
 				}
 
 			}
-			companyAccountService.deposit(bet.getConsumer(), win.getNumber().doubleValue());
+			companyAccountService.payOut(bet.getConsumer(), win.getNumber().doubleValue());
 			bet.setTitle("LOTTO: "+ lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | " + details[6] + " GEWINNZAHL: " + lotto.getWinningNumbers().get(0) + " | " + lotto.getWinningNumbers().get(1) + " | " + lotto.getWinningNumbers().get(2) + " | " + lotto.getWinningNumbers().get(3) + " | " + lotto.getWinningNumbers().get(4) + " | " + lotto.getWinningNumbers().get(5) + " | " + lotto.getWinningNumbers().get(6) + "  GEWINN: " + win);
 			save(bet);
 		}

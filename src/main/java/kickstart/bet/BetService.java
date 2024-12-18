@@ -92,14 +92,7 @@ public class BetService {
 			}
 			File file_bl = new File(historyDir, currentDate + "_bundesliga.txt");
 			File file_bl2 = new File(historyDir, currentDate + "_bundesliga2.txt");
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
-				writer.write(bl1Data.toString(2)); // Pretty print with indentation
-			}
-
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl2, StandardCharsets.UTF_8))) {
-				writer.write(bl2Data.toString(2)); // Pretty print with indentation
-			}
-			System.out.println("Data successfully written to " + file.getAbsolutePath());
+			writeFile(file, bl1Data, bl2Data, file_bl, file_bl2);
 		} else {
 			System.out.println("Soccerbet-Files already exist. No new data written.");
 		}
@@ -110,6 +103,17 @@ public class BetService {
 		JSONArray bl2Data = readFile(bl2DataPath);
 		createSoccerBets(bl1Data);
 		createSoccerBets(bl2Data);
+	}
+
+	private void writeFile(File file, JSONArray bl1Data, JSONArray bl2Data, File file_bl, File file_bl2) throws IOException {
+		try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
+			writer.write(bl1Data.toString(2)); // Pretty print with indentation
+		}
+
+		try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl2, StandardCharsets.UTF_8))) {
+			writer.write(bl2Data.toString(2)); // Pretty print with indentation
+		}
+		System.out.println("Data successfully written to " + file.getAbsolutePath());
 	}
 
 	public void createLotto(Lotto lotto) {
@@ -138,13 +142,22 @@ public class BetService {
 				JSONArray markets = bookmaker.getJSONArray("markets");
 				for (int j = 0; j < markets.length(); j++) {
 					JSONObject market = markets.getJSONObject(j);
-
 					JSONArray outcomes = market.getJSONArray("outcomes");
-					double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
-					double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
-					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
-					SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
-					this.betRepository.save(new_element);
+					if(outcomes.getJSONObject(0).getString("name").equals(homeTeam)) {
+						double homeTeamPrice = outcomes.getJSONObject(0).getDouble("price");
+						double awayTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+						double drawPrice = outcomes.getJSONObject(2).getDouble("price");
+						SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
+						this.betRepository.save(new_element);
+					}else{
+						double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+						double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
+						double drawPrice = outcomes.getJSONObject(2).getDouble("price");
+						SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
+						this.betRepository.save(new_element);
+
+					}
+
 				}
 			}
 		}
@@ -197,14 +210,7 @@ public class BetService {
 			}
 			File file_bl = new File(historyDir, currentDate + "_bundesliga_result.txt");
 			File file_bl2 = new File(historyDir, currentDate + "_bundesliga2_result.txt");
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl, StandardCharsets.UTF_8))) {
-				writer.write(bl1Data.toString(2)); // Pretty print with indentation
-			}
-
-			try (BufferedWriter writer = new BufferedWriter(new FileWriter(file_bl2, StandardCharsets.UTF_8))) {
-				writer.write(bl2Data.toString(2)); // Pretty print with indentation
-			}
-			System.out.println("Data successfully written to " + file.getAbsolutePath());
+			writeFile(file, bl1Data, bl2Data, file_bl, file_bl2);
 		} else {
 			System.out.println("SoccerbetResult-Files already exist. No new data written.");
 		}
@@ -265,14 +271,14 @@ public class BetService {
 							unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Loss " + team1Score + " | " + team2Score + " Verlust: - " + unit.getMoneyBet());
 							int bet = unit.getBet();
 							if (bet == winning && bet == 2) {
-								transferService.deposit(unit.getConsumer(), unit.getWin());
+								transferService.pay(unit.getConsumer(), unit.getWin());
 								unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Won with Draw " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
 							}
 							if ((bet == 1 && fetch) || (bet == 3 && !fetch)) {
 								int tip = 1;
 								if (tip == winning) {
 									//HomeTeam won
-									transferService.deposit(unit.getConsumer(), unit.getWin());
+									transferService.pay(unit.getConsumer(), unit.getWin());
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Won with " + soccerBet.getHomeTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
 								}
 							}
@@ -280,7 +286,7 @@ public class BetService {
 								int tip = 3;
 								if (tip == winning) {
 									//AwayTeam won
-									transferService.deposit(unit.getConsumer(), unit.getWin());
+									transferService.pay(unit.getConsumer(), unit.getWin());
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet()
 										+ " You Won with " + soccerBet.getAwayTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
 									System.out.println(unit.getTitle());
