@@ -34,6 +34,11 @@ public abstract class UBet {
 
 	private String title;
 
+	/**
+	 * Der Gewinn, den der Benutzer aus dieser Wette erzielt hat (Standard ist 0).
+	 */
+	private double win;
+
 	public UBet(Bet original, Consumer consumer ,String title) {
 		this.title = title;
 		this.original = original;

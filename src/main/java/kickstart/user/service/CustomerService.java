@@ -1,5 +1,7 @@
 package kickstart.user.service;
 
+import kickstart.bank.CompanyAccountService;
+import kickstart.bank.TransferService;
 import kickstart.bet.Bet;
 import kickstart.bet.UBet;
 import kickstart.bet.UBetService;
@@ -34,6 +36,8 @@ public class CustomerService {
 	private final CustomerToBettingGroupRepository cbgRepository;
 	private final CBGToBetRepository cbgToBetRepository;
 	private final UBetService ubetService;
+	private final CompanyAccountService companyAccountService;
+	private final BettingGroupService bettingGroupService;
 
 	/**
 	 * Fügt eine BettinGroup zu einem Customer hinzu.
@@ -83,11 +87,16 @@ public class CustomerService {
 	}
 
 	 //TODO need to wait for the implementation of the Bet class connected with Consumer.class
-	 public void leverageGroupBet(String customer_username, long long1, Long bet_id, String memberPassword, int leverage) {
+	 public void leverageGroupBet(String customer_username, long groupId, Long bet_id, String memberPassword, int leverage) {
 	 	Customer customer = customerRepository.findByUserAccount(userAccountManagement.findByUsername(customer_username).get());
-	 	BettingGroup bettingGroup = bettingGroupRepository.findById(long1).get();
+	 	BettingGroup bettingGroup = bettingGroupRepository.findById(groupId).get();
 	 	UBet bet = ubetService.getUBetsbyConsumer(bettingGroup).stream().filter(b -> b.getID().equals(bet_id)).findFirst().get();
-	 	CustomerToBettingGroup cbg = customer.getGroups().stream().filter(c -> c.getBettingGroup().getID() == long1).findFirst().get();
+	 	CustomerToBettingGroup cbg = customer.getGroups().stream().filter(c -> c.getBettingGroup().getID() == groupId).findFirst().get();
+		System.out.println(leverage);
+		System.out.println(bet.getOriginal().getPrice().getNumber().doubleValue());
+		 if(leverage*bet.getOriginal().getPrice().getNumber().doubleValue()> companyAccountService.balanceOfSender(customer)){
+			 bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());;
+		 }
 
 	 	CBGToBet cbgToBet = new CBGToBet(cbg, bet, 1);
 		if (cbg.getMemberPassword().equals(memberPassword)) {
