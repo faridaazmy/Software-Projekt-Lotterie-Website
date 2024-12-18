@@ -5,7 +5,6 @@ import kickstart.bet.UBetService;
 import kickstart.bet.repository.BetRepository;
 import kickstart.user.data.Customer;
 import kickstart.user.data.CustomerToBettingGroup;
-import kickstart.user.data.Role;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +15,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.management.relation.InvalidRoleValueException;
 import java.io.IOException;
 import java.security.Principal;
 import java.util.List;
