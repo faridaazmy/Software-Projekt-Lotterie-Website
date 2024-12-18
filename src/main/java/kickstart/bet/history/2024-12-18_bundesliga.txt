@@ -16,10 +16,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -35,22 +35,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 2.38,
+            "price": 2.39,
             "name": "Augsburg"
           },
           {
-            "price": 3.17,
+            "price": 3.13,
             "name": "Holstein Kiel"
           },
           {
-            "price": 3.58,
+            "price": 3.6,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -78,10 +78,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -109,10 +109,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -140,10 +140,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -171,10 +171,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -202,10 +202,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -225,18 +225,18 @@
             "name": "1. FC Heidenheim"
           },
           {
-            "price": 2.37,
+            "price": 2.38,
             "name": "VfL Bochum"
           },
           {
-            "price": 3.77,
+            "price": 3.76,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -252,7 +252,7 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 2.26,
+            "price": 2.27,
             "name": "Borussia Dortmund"
           },
           {
@@ -260,14 +260,14 @@
             "name": "VfL Wolfsburg"
           },
           {
-            "price": 3.96,
+            "price": 3.93,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -283,11 +283,11 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 2.55,
+            "price": 2.56,
             "name": "Bayer Leverkusen"
           },
           {
-            "price": 2.73,
+            "price": 2.72,
             "name": "Borussia Dortmund"
           },
           {
@@ -295,10 +295,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -326,10 +326,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -357,10 +357,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -388,10 +388,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -419,10 +419,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -438,11 +438,11 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 2.38,
+            "price": 2.37,
             "name": "TSG Hoffenheim"
           },
           {
-            "price": 2.96,
+            "price": 2.98,
             "name": "VfL Wolfsburg"
           },
           {
@@ -450,10 +450,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -473,18 +473,18 @@
             "name": "Bayern Munich"
           },
           {
-            "price": 6.28,
+            "price": 6.33,
             "name": "Borussia Monchengladbach"
           },
           {
-            "price": 5.35,
+            "price": 5.4,
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -512,10 +512,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -543,10 +543,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2024-12-18T11:54:58Z",
+        "last_update": "2024-12-17T23:00:23Z",
         "key": "h2h"
       }],
-      "last_update": "2024-12-18T11:54:58Z",
+      "last_update": "2024-12-17T23:00:23Z",
       "title": "1xBet",
       "key": "onexbet"
     }],

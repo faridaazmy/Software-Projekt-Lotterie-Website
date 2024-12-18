@@ -5,6 +5,7 @@ import kickstart.bet.*;
 import kickstart.bet.UBet;
 import kickstart.bet.UBetService;
 import kickstart.bet.repository.BetRepository;
+import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
 import kickstart.user.data.CustomerToBettingGroup;
 import kickstart.user.service.BettingGroupService;
@@ -19,7 +20,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.IOException;
 import java.security.Principal;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/history")
@@ -36,9 +40,12 @@ public class uBetController {
 
 	@GetMapping("/")
 	public String historyOverview(Model model, Principal principal) throws IOException {
-		List<UBet> uBets = ubetService.getUBetsbyConsumer(consumerService.getConsumer(principal.getName()));
-		List<CustomerToBettingGroup> groups = ((Customer) consumerService.getConsumer(principal.getName())).getGroups().stream().toList();
-		model.addAttribute("groups", groups);
+		Consumer consumer = consumerService.getConsumer(principal.getName());
+		List<UBet> uBets = ubetService.getUBetsbyConsumer(consumer);
+		if (consumer instanceof Customer) {
+			List<CustomerToBettingGroup> groups = ((Customer) consumer).getGroups().stream().toList();
+			model.addAttribute("groups", groups);
+		}
 		model.addAttribute("ubets", uBets);
 		model.addAttribute("title", principal.getName() + "'s Wettverlauf");
 		return HISTORY_VIEW;
@@ -70,7 +77,6 @@ public class uBetController {
 		}
 		throw new IllegalArgumentException("Ungültiges Action-Format: " + action);
 	}
-
 
 
 }

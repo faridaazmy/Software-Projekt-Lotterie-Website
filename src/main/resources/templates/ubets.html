@@ -41,22 +41,11 @@
     <div th:each="group : ${groups}" style="padding-top: 10vh">
         <h1 th:text="${ 'Wettverlauf von Wettgruppe: ' + group.getBettingGroup().getUserAccount().getUsername()}"></h1>
         <div class="table">
-            <form th:action="@{./revert/}" th:object="${ubet}" method="post" class="table-row"
+            <form th:action="@{./revert/}" th:object="${group}" method="post" class="table-row"
                   th:each="ubet : ${group.getBettingGroup().getBets()}">
                 <div class="column" th:text="${ubet.getTitle()}"
                      th:style="${ubet.getOriginal().isActive()} ? 'background: linear-gradient(135deg, #7c2af9 1%, #a163ff 10%, #7c2af9 10%, transparent 11%), repeating-conic-gradient(rgba(60,53,77,0% ) 30%, rgba(79,72,102, 0%) 40%); font-weight: bold;'">
                     Team vs TEAM 2<br><span>Spielzeit</span>
-                </div>
-                <div>
-                    <button type="submit"
-                            class="button pretty"
-                            style="width: 50px; height: 50px; padding-right: 0;"
-                            name="id"
-                            th:text="'stornieren'"
-                            th:value="${ubet.getID()}"
-                            th:if="${ubet.getOriginal().isActive()}"
-                    >
-                    </button>
                 </div>
             </form>
         </div>
