@@ -77,7 +77,8 @@ public class BetService {
 	 * @throws IOException Falls ein Problem beim Lesen der Dateien auftritt.
 	 */
 	public void initSoccerBets() throws IOException, JSONException {
-		File historyDir = new File("src/main/java/kickstart/bet/history");
+		
+		File historyDir = new File("./src/main/resources/history");
 		String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
 		String fileName = currentDate + "_bundesliga.txt";
 		File file = new File(historyDir, fileName);
@@ -97,9 +98,9 @@ public class BetService {
 			System.out.println("Soccerbet-Files already exist. No new data written.");
 		}
 		System.out.println("Soccerbet-Files read");
-		String bl1DataPath = "src/main/java/kickstart/bet/history/" + currentDate + "_bundesliga.txt";
+		String bl1DataPath = "./src/main/resources/history/" + currentDate + "_bundesliga.txt";
 		JSONArray bl1Data = readFile(bl1DataPath);
-		String bl2DataPath = "src/main/java/kickstart/bet/history/" + currentDate + "_bundesliga2.txt";
+		String bl2DataPath = "./src/main/resources/history/" + currentDate + "_bundesliga2.txt";
 		JSONArray bl2Data = readFile(bl2DataPath);
 		createSoccerBets(bl1Data);
 		createSoccerBets(bl2Data);
@@ -195,7 +196,7 @@ public class BetService {
 	}
 
 	public void initSoccerBetsResult() throws IOException {
-		File historyDir = new File("src/main/java/kickstart/bet/history");
+		File historyDir = new File("./src/main/resources/history");
 		String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
 		String fileName = currentDate + "_bundesliga_result.txt";
 		File file = new File(historyDir, fileName);
@@ -215,9 +216,9 @@ public class BetService {
 			System.out.println("SoccerbetResult-Files already exist. No new data written.");
 		}
 		System.out.println("SoccerbetResult-Files read");
-		String bl1DataPath = "src/main/java/kickstart/bet/history/" + currentDate + "_bundesliga_result.txt";
+		String bl1DataPath = "./src/main/resources/history/" + currentDate + "_bundesliga_result.txt";
 		JSONArray bl1Data = readFile(bl1DataPath);
-		String bl2DataPath = "src/main/java/kickstart/bet/history/" + currentDate + "_bundesliga2_result.txt";
+		String bl2DataPath = "./src/main/resources/history/" + currentDate + "_bundesliga2_result.txt";
 		JSONArray bl2Data = readFile(bl2DataPath);
 		createSoccerBetsResults(bl1Data);
 		createSoccerBetsResults(bl2Data);

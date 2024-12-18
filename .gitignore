@@ -1,6 +1,6 @@
 # Java and Maven
 *.class
-*.jar
+# *.jar
 target/
 
 # Un-ignore maven wrapper jar
