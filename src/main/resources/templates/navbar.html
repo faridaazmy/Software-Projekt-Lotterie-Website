@@ -13,6 +13,7 @@
     <ul>
         <li class="left-item"><a th:href="@{/}">MachDeinGlück</a></li>
         <li sec:authorize="!isAuthenticated()"><a th:href="@{/login}">Anmelden</a></li>
+        <li sec:authorize="!isAuthenticated()"><a th:href="@{/register}">Registrieren</a></li>
         <li class="dropdown" sec:authorize="isAuthenticated()">
             <a href="javascript:void(0)" class="dropbtn" style="padding-right: 4vh">Konto</a>
             <div class="dropdown-content" sec:authorize="isAuthenticated()">
