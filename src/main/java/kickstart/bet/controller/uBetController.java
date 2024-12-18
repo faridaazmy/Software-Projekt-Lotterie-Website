@@ -44,6 +44,11 @@ public class uBetController {
 		List<UBet> uBets = ubetService.getUBetsbyConsumer(consumer);
 		if (consumer instanceof Customer) {
 			List<CustomerToBettingGroup> groups = ((Customer) consumer).getGroups().stream().toList();
+			for(CustomerToBettingGroup group : groups){
+				List<UBet> gubets = ubetService.getUBetsbyConsumer(consumerService.getConsumer(group.getBettingGroup().getUserAccount().getUsername()));
+				group.getBettingGroup().updateBets(gubets);
+				System.out.println(consumerService.getConsumer(group.getBettingGroup().getUserAccount().getUsername()));
+			}
 			model.addAttribute("groups", groups);
 		}
 		model.addAttribute("ubets", uBets);

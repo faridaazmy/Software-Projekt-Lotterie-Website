@@ -138,13 +138,22 @@ public class BetService {
 				JSONArray markets = bookmaker.getJSONArray("markets");
 				for (int j = 0; j < markets.length(); j++) {
 					JSONObject market = markets.getJSONObject(j);
-
 					JSONArray outcomes = market.getJSONArray("outcomes");
-					double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
-					double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
-					double drawPrice = outcomes.getJSONObject(2).getDouble("price");
-					SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
-					this.betRepository.save(new_element);
+					if(outcomes.getJSONObject(0).getString("name").equals(homeTeam)) {
+						double homeTeamPrice = outcomes.getJSONObject(0).getDouble("price");
+						double awayTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+						double drawPrice = outcomes.getJSONObject(2).getDouble("price");
+						SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
+						this.betRepository.save(new_element);
+					}else{
+						double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+						double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
+						double drawPrice = outcomes.getJSONObject(2).getDouble("price");
+						SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
+						this.betRepository.save(new_element);
+
+					}
+
 				}
 			}
 		}
