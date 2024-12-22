@@ -5,7 +5,7 @@ __Anwendung von Gruppe:__ 23
 
 == Getestetes System
 
-Diese Webseite stellt einer online Lotterie nach.
+Die Online Lotterie Webseite der Gruppe 23
 
 == Fehler-Report
 // See http://asciidoctor.org/docs/user-manual/#tables
@@ -20,8 +20,7 @@ Diese Webseite stellt einer online Lotterie nach.
 |===
 
 == Sonstiges
-* Optik der Anwendung:
-    **
+
 * Fehlende Features:
     ** <<F0300>> +
         Mitglieder kann nur anstehende Wette sehen aber kein Gewinne sehen
@@ -44,8 +43,4 @@ Diese Webseite stellt einer online Lotterie nach.
 
     ** Es gibt für keine der Felder, in die man nur Zahlen eintragen kann, ein unteres Limit, ein Limit für Stellen nach einem Komma oder ein oberes Limit
     ** Man kann in alle Text Felder Emojis eintragen, also für Benutzer Namen und Passwörter
-
-
-== Verbesserungsvorschläge
-* Was kann noch weiter verbessert werden?
 
