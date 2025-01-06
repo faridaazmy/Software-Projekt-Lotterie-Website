@@ -8,4 +8,5 @@ public enum Type {
     BETTING_GROUP,
 	BET_FOR_BETTING_GROUP,
 	WARNING,
+	GIFT_CARD
 }
