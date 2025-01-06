@@ -1,6 +1,8 @@
 package kickstart.user.service;
 
+import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.CompanyAccountService;
+import kickstart.bank.Transfer;
 import kickstart.bank.TransferService;
 import kickstart.bet.Bet;
 import kickstart.bet.UBet;
@@ -22,6 +24,11 @@ import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
+import static kickstart.bank.Type.BET_FOR_BETTING_GROUP;
+
+
 @Service
 @RequiredArgsConstructor
 
@@ -38,6 +45,7 @@ public class CustomerService {
 	private final UBetService ubetService;
 	private final CompanyAccountService companyAccountService;
 	private final BettingGroupService bettingGroupService;
+	private final CompanyAccountRepository companyAccountRepository;
 
 	/**
 	 * Fügt eine BettinGroup zu einem Customer hinzu.
@@ -95,9 +103,11 @@ public class CustomerService {
 		System.out.println(leverage);
 		System.out.println(bet.getOriginal().getPrice().getNumber().doubleValue());
 		 if(leverage*bet.getOriginal().getPrice().getNumber().doubleValue()> companyAccountService.balanceOfSender(customer)){
-			 bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());;
+			 bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());
+			 return;
 		 }
-
+		 Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*leverage*bet.getOriginal().getPrice().getNumber().doubleValue());
+		 companyAccountRepository.save(transfer);
 	 	CBGToBet cbgToBet = new CBGToBet(cbg, bet, 1);
 		if (cbg.getMemberPassword().equals(memberPassword)) {
 	 		cbgToBet.setLeverage(leverage);
