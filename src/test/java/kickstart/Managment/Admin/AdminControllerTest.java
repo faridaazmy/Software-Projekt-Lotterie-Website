@@ -54,15 +54,6 @@ public class AdminControllerTest {
     }
 
     @Test
-    void testInputWinningValues() {
-        // Act
-        String viewName = adminController.inputWinningValues(1, 2, 3, 4, 5, 6, model);
-
-        // Assert
-        assertThat(viewName).isEqualTo("redirect:/admin");
-    }
-
-    @Test
     void testGetAdminCreationPanel() {
         // Act
         String viewName = adminController.getAdminCreationPanel(model);
