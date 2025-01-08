@@ -13,9 +13,9 @@ public class SoccerStatsTest {
         SoccerStats stats = new SoccerStats();
 
         assertEquals(0, stats.getMemberCount());
-        assertEquals(0, stats.getContributionCount());
+        assertEquals(null, stats.getContributionCount());
         assertEquals(0, stats.getWinningTicketCount());
-        assertEquals(0.0, stats.getWinnings());
+        assertEquals(null, stats.getWinnings());
     }
 
     @Test
@@ -23,9 +23,9 @@ public class SoccerStatsTest {
         SoccerStats stats = new SoccerStats(50, "100", 20, "500.5");
 
         assertEquals(50, stats.getMemberCount());
-        assertEquals(100, stats.getContributionCount());
+        assertEquals("100", stats.getContributionCount());
         assertEquals(20, stats.getWinningTicketCount());
-        assertEquals(500.5, stats.getWinnings());
+        assertEquals("500.5", stats.getWinnings());
     }
 
     @Test
@@ -37,9 +37,9 @@ public class SoccerStatsTest {
         stats.setWinnings("1000.75");
 
         assertEquals(60, stats.getMemberCount());
-        assertEquals(120, stats.getContributionCount());
+        assertEquals("120", stats.getContributionCount());
         assertEquals(30, stats.getWinningTicketCount());
-        assertEquals(1000.75, stats.getWinnings());
+        assertEquals("1000.75", stats.getWinnings());
     }
 
     @Test
