@@ -12,6 +12,7 @@ import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +29,7 @@ import java.util.stream.Collectors;
 @Controller
 @RequestMapping("/soccer/") // Base URL for all mappings in this controller
 public class SoccerCatalogController{
+	@Autowired
 	private static final String SOCCER_CATALOG_VIEW = "soccerCatalog";
 	private static final String ATTRIBUTE_TIME = "time";
 	private static final String ATTRIBUTE_TITLE = "title";

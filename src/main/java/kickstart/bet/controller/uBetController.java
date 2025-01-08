@@ -11,6 +11,7 @@ import kickstart.user.data.CustomerToBettingGroup;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,6 +31,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 
 public class uBetController {
+	@Autowired
 	private final ConsumerService consumerService;
 	private final UBetService ubetService;
 	private static final String HISTORY_VIEW = "ubets";

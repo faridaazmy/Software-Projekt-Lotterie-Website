@@ -6,6 +6,7 @@ import kickstart.bet.repository.ULottoRepo;
 import kickstart.bet.repository.USoccerBetRepo;
 import kickstart.user.data.Consumer;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -15,6 +16,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class UBetService {
+	@Autowired
 	private final USoccerBetRepo uSoccerBetRepo;
 	private final ULottoRepo uLottoRepository;
 	private final LocalDateTime localDateTime = TimeManager.getInstance().getCurrentTime();
