@@ -17,7 +17,6 @@ import java.util.stream.Collectors;
 @RequestMapping("/results")
 @RequiredArgsConstructor
 public class ShowResultsController {
-	@Autowired
 
 	private final BetRepository betRepository;
 	private static final String RESULTS_VIEW = "results";

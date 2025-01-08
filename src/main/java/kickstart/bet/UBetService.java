@@ -16,7 +16,6 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class UBetService {
-	@Autowired
 	private final USoccerBetRepo uSoccerBetRepo;
 	private final ULottoRepo uLottoRepository;
 	private final LocalDateTime localDateTime = TimeManager.getInstance().getCurrentTime();

@@ -31,7 +31,6 @@ import java.util.Map;
 @RequiredArgsConstructor
 
 public class uBetController {
-	@Autowired
 	private final ConsumerService consumerService;
 	private final UBetService ubetService;
 	private static final String HISTORY_VIEW = "ubets";
