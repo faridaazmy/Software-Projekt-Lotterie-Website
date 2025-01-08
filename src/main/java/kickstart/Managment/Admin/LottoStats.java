@@ -16,7 +16,7 @@ public class LottoStats {
     private int ticketCount;
     
     /** Die Anzahl der Beiträge. */
-    private int contributionCount;
+    private double contributionCount;
     
     /** Die Anzahl der Gewinn-Tickets. */
     private int winningTicketCount;
@@ -39,7 +39,7 @@ public class LottoStats {
      * @param winningTicketCount die Anzahl der Gewinn-Tickets
      * @param winnings die Gesamtgewinne
      */
-    public LottoStats(int ticketCount, int contributionCount, int winningTicketCount, double winnings) {
+    public LottoStats(int ticketCount, double contributionCount, int winningTicketCount, double winnings) {
         this.ticketCount = ticketCount;
         this.contributionCount = contributionCount;
         this.winningTicketCount = winningTicketCount;
@@ -69,7 +69,7 @@ public class LottoStats {
      * 
      * @return die Anzahl der Beiträge
      */
-    public int getContributionCount() {
+    public double getContributionCount() {
         return contributionCount;
     }
 
@@ -78,7 +78,7 @@ public class LottoStats {
      * 
      * @param contributionCount die Anzahl der Beiträge
      */
-    public void setContributionCount(int contributionCount) {
+    public void setContributionCount(double contributionCount) {
         this.contributionCount = contributionCount;
     }
 

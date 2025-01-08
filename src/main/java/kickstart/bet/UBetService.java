@@ -79,4 +79,41 @@ public class UBetService {
 		}
 		return false;
 	}
+
+
+	//For statistic in admin panel
+	public int countLottoTickets() {
+	  int countLottoTickets = (int) uLottoRepository.count();
+	  
+	  return countLottoTickets;
+	}
+
+	public int countSoccerTickets() {
+		int countSoccerTickets = (int) uSoccerBetRepo.count();
+		
+		return countSoccerTickets;
+	  }
+	
+	
+	public double getSoccerBetsCost() {
+		
+		double soccerBetCost = uSoccerBetRepo.findAll().stream()
+			.mapToDouble(USoccerBet::getMoneyBet)
+			.sum();
+		return soccerBetCost;
+	}
+
+	public int countWinningSoccerBets() {
+		return (int) uSoccerBetRepo.findAll().stream()
+			.filter(uSoccerBet -> uSoccerBet.getWin() > 0) 
+			.count();
+	}
+
+	public double getTotalSoccerBetsWins() {
+		return uSoccerBetRepo.findAll().stream()
+			.mapToDouble(USoccerBet::getWin)	
+			.sum();
+	}
+	
+	
 }

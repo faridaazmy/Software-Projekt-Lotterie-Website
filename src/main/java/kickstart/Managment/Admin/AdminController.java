@@ -1,5 +1,8 @@
 package kickstart.Managment.Admin;
 
+import java.text.NumberFormat;
+import java.util.Locale;
+
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -18,6 +21,7 @@ import lombok.AllArgsConstructor;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
 import kickstart.bank.TransferService;
+import kickstart.bet.UBetService;
 
 import org.springframework.ui.Model;
 
@@ -41,6 +45,9 @@ public class AdminController {
     private final UserService userService;
     private final CustomerService customerService;
     private final TransferService transferService;
+    private final UBetService uBetService;
+    
+    private final NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 
 
     /**
@@ -68,14 +75,24 @@ public class AdminController {
      * Hier können Funktionen zum Abrufen von Lotto- und Fußball-Statistiken eingebaut werden.
      * 
      * @param model das Model-Objekt, das an die View übergeben wird
-     * @return der Name der View "admin_panel"
+     * @return der Name der View "admin_panel" 
      */
     @GetMapping("")
     public String getAdminPanel(Model model) {
         // Platz für eine Funktion zum Abrufen von Lotto- und Fußball-Infos
         
-        LottoStats lottoStats = new LottoStats(1, 1, 1, 1);
-        SoccerStats soccerStats = new SoccerStats(1, 1, 1, 1);
+        int lottoTicketsCount = uBetService.countLottoTickets();
+
+        int soccerTicketsCount = uBetService.countSoccerTickets();
+        double soccerBetCost = uBetService.getSoccerBetsCost();
+        String formattedsoccerBetCost = currencyFormatter.format(soccerBetCost);
+        int soccerWinnersCount = uBetService.countWinningSoccerBets();
+        double totalSoccerBetsWins = uBetService.getTotalSoccerBetsWins();
+        String formattedtotalSoccerBetsWins= currencyFormatter.format(totalSoccerBetsWins);
+
+
+        LottoStats lottoStats = new LottoStats(lottoTicketsCount, 0, 0, 0);
+        SoccerStats soccerStats = new SoccerStats(soccerTicketsCount, formattedsoccerBetCost, soccerWinnersCount, formattedtotalSoccerBetsWins);
 
         model.addAttribute("lottoStats", lottoStats);
         model.addAttribute("soccerStats", soccerStats);
@@ -84,34 +101,6 @@ public class AdminController {
         return "admin_panel"; 
     }
 
-    /**
-     * Verarbeitet das Posten der Gewinnzahlen für Lotto und Fußball.
-     * Diese Funktion speichert die Gewinnzahlen und leitet den Benutzer zurück zum Admin-Panel.
-     * 
-     * @param number1 die erste Gewinnzahl
-     * @param number2 die zweite Gewinnzahl
-     * @param number3 die dritte Gewinnzahl
-     * @param number4 die vierte Gewinnzahl
-     * @param number5 die fünfte Gewinnzahl
-     * @param number6 die sechste Gewinnzahl
-     * @param model das Model-Objekt
-     * @return eine Umleitung zum Admin-Panel
-     */
-    @PostMapping("/input_values")
-    public String inputWinningValues(
-        @RequestParam("number1") int number1,
-        @RequestParam("number2") int number2,
-        @RequestParam("number3") int number3,
-        @RequestParam("number4") int number4,
-        @RequestParam("number5") int number5,
-        @RequestParam("number6") int number6,
-        Model model) {
-            
-            // Platz für eine Funktion zum Speichern der Gewinnzahlen in der Datenbank
-            
-            
-            return "redirect:/admin";
-    }
 
     /**
      * Zeigt das Formular zur Erstellung eines neuen Admins an.

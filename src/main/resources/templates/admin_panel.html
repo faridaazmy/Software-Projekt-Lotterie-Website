@@ -44,28 +44,6 @@
                 </div>
             </div>
             <div class="section">
-                <label th:text="#{admin.lotto.values}" style="margin-right: 10px; font-weight: bold;"></label>
-                <div class="field" style="display: flex; align-items: center;">
-                    <form role ="form" method="post" th:action="@{admin/input_values}">
-                        <input type="number" id="number1" name="number1" required style="width: 100px; height: 20px;">
-                    
-                        <input type="number" id="number2" name="number2" required style="width: 100px; height: 20px;">
-                    
-                        <input type="number" id="number3" name="number3" required style="width: 100px; height: 20px;">
-                    
-                        <input type="number" id="number4" name="number4" required style="width: 100px; height: 20px;">
-                    
-                        <input type="number" id="number5" name="number5" required style="width: 100px; height: 20px;">
-                    
-                        <input type="number" id="number6" name="number6" required style="width: 100px; height: 20px;">
-                    
-                        <button type="submit" th:text="#{admin.enter}" class="ui button">Enter</button>
-                    </form>
-                    
-                </div>
-
-            </div>
-            <div class="section">
                 <label th:text="#{admin.soccer}" style="margin-right: 10px; font-weight: bold;"></label>
                 <div class="field" style="display: flex; align-items: center;">
                     <label th:text="#{admin.soccer.members}" style="margin-right: 10px;">Lotto statistics:</label>
@@ -84,6 +62,15 @@
                     <span th:text="${soccerStats.winnings}" style="font-weight: bold;"></span>
                 </div>
             </div>
+
+            <div class="section">
+                <label th:text="#{admin.tranfers.find_user}" style="margin-right: 10px; font-weight: bold;"></label>
+                <form role="form" method="get" th:action="@{admin/transfers}" style="margin-right: 10px;">
+                    <input type="text" th:placeholder="#{admin.create.username}" id="username" name="username" required style="width: 200px; height: 20px;">
+                    <button type="submit" th:text="#{admin.enter}" class="ui button"></button>
+                </form>
+            </div>
+
             <div class="section">
                 <label th:text="#{admin.create_account}" style="margin-right: 10px; font-weight: bold;"></label>
                 <form role="form" method="post" th:action="@{admin/create/employer}" style="display: inline-block; margin-right: 10px;">
@@ -91,14 +78,6 @@
                 </form>
                 <form role="form" method="post" th:action="@{admin/create/worker}" style="display: inline-block;">
                     <button type="submit" th:text="#{admin.create.worker}" class="ui button"></button>
-                </form>
-            </div>
-
-            <div class="section">
-                <label th:text="#{admin.tranfers.find_user}" style="margin-right: 10px; font-weight: bold;"></label>
-                <form role="form" method="get" th:action="@{admin/transfers}" style="margin-right: 10px;">
-                    <input type="text" th:placeholder="#{admin.create.username}" id="username" name="username" required style="width: 200px; height: 20px;">
-                    <button type="submit" th:text="#{admin.enter}" class="ui button"></button>
                 </form>
             </div>
             
