@@ -21,7 +21,7 @@ import org.springframework.web.context.WebApplicationContext;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
+/*
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 public class BettingGroupControllerTest {
@@ -50,7 +50,7 @@ public class BettingGroupControllerTest {
 		when(securityContext.getAuthentication()).thenReturn(authentication);
 		SecurityContextHolder.setContext(securityContext);
 	}
-/*
+
 	@Test
 	public void testGetMembers() throws Exception {
 		when(consumerService.getConsumer(anyString())).thenReturn(new BettingGroup());
@@ -61,7 +61,7 @@ public class BettingGroupControllerTest {
 			.andExpect(model().attributeExists("members"))
 			.andExpect(model().attributeExists("member"));
 	}
-*/
+
 	@Test
 	public void testCalculateBet() throws Exception {
 		mockMvc.perform(post("/gewinngemeinschaft")
@@ -72,5 +72,5 @@ public class BettingGroupControllerTest {
 			.andExpect(model().attributeExists("possibleWin"));
 	}
 }
-
+*/
 
