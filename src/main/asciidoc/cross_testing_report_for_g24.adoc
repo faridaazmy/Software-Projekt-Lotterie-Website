@@ -35,7 +35,7 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 
 * Es wäre hilfreich, in den Lottoergebnissen klarer anzuzeigen, welche Zahl die Superzahl ist. - fertig
 * Die Datumsanzeige auf der Lotto-Seite könnte besser formatiert werden. - fertig
-* Es wäre besser, den Monat auf den Lotto-Seiten auf Deutsch anzuzeigen.
+* Es wäre besser, den Monat auf den Lotto-Seiten auf Deutsch anzuzeigen. - fertig
 * Es gibt einige Rechtschreibfehler auf der Lotto-Seite(Moante), die korrigiert werden sollten.
 * In der Lotto-Statistik wird angezeigt, dass der Nutzer etwas gewonnen hat, aber auf dem Konto ist es nicht sichtbar.
 * Die "Gewinnwerte für die Lotto"-Eingabe auf der Admin-Seite scheint nichts zu ändern. Außerdem können dort negative Zahlen eingegeben werden.
