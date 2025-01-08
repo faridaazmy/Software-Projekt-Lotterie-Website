@@ -33,7 +33,7 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 
 *Optik der Anwendung*
 
-* Es wäre hilfreich, in den Lottoergebnissen klarer anzuzeigen, welche Zahl die Superzahl ist.
+* Es wäre hilfreich, in den Lottoergebnissen klarer anzuzeigen, welche Zahl die Superzahl ist. - fertig
 * Die Datumsanzeige auf der Lotto-Seite könnte besser formatiert werden.
 * Es wäre besser, den Monat auf den Lotto-Seiten auf Deutsch anzuzeigen.
 * Es gibt einige Rechtschreibfehler auf der Lotto-Seite(Moante), die korrigiert werden sollten.
