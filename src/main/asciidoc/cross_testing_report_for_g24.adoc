@@ -1,0 +1,60 @@
+= Cross-Testing Feedback
+
+__Durchführende Gruppe: 23__
+__Anwendung von Gruppe: 24__
+
+== Getestetes System
+Lotterie für Lotto-, Fußball- und Gemeinschaftswetten. 
+
+== Fehler-Report
+// See http://asciidoctor.org/docs/user-manual/#tables
+[options="header"]
+|===
+|Pfad |Parameter |Beschreibung |Rückgabe
+| /konto bzw. /customerTransfer | / | Gemeinschaftsaccounts besitzen ein Guthaben - unklar was mit diesem Geld passiert bzw wofuer es nuetzlich ist, ausser zur Erstellung von Wetten | / 
+| /joinGroup bzw /gewinngemeinschaft Button "Gruppe Beitreten" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
+| /leaveGroup bzw /gewinngemeinschaft Button "Gruppen Informationen" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
+| /Groupbets bzw /gewinngemeinschaft Button "Wette fuer Gruppen abgeben" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
+| /lotto bzw / und Lotto : Spielen | / | wenn man als Gemeinschaftsaccount angemeldet ist und diesen Button anklickt fuehrt es zu 403 forbidden request - Lotto ist nicht spielbar als Gemeinschaft | 403 forbidden request 
+| /soccer/all bzw. /soccer/bundesliga bzw. /soccer/bundesliga_2 | / | anzeigen leerer Spieltage ohne moeglichen Tipp - keine Fussballwetten moeglich| / 
+| /group/members bzw. Konto : Gewinngemeinschaft Button "Gruppe Verwalten"| / | wenn man als user angemeldet ist und den Button Gruppe Verwalten klickt, fuehrt es zu 403 forbidden request - Button sollte bei User nicht angezeigt werden | 403 forbidden request 
+| /joinGroup | / | man kann Gemeinschaften ohne Passwort beitreten als User | / 
+| /joinGroup | / | wenn man in jeder Gemeinschaft ist, kann man trotzdem das Formular ausfuellen und es fuehrt zu 403 forbidden request | 403 forbidden request 
+| /lotto/submit | / | Wenn man versucht, einen Lotto-Tipp abzugeben, ohne die Dauer auszuwählen. | Status Code: 400 Error Message: Bad Request - fertig
+| /lotto/ | / | Wenn man versucht, auf 'Spielen' zu klicken, während man als Admin oder Mitarbeiter angemeldet ist. | Status Code: 403 Error Message: Forbidden 
+|/admin | / | ??admin.tranfers.find_user_de_DE?? fehlt in message.properties | /
+|/lotto | / | Fehler wenn Admin oder Mitarbeiter Lotto spielen auswählen, ggf Button ganz entfernen für diese Rollen | /
+
+
+
+|===
+
+== Sonstiges
+
+*Optik der Anwendung*
+
+* Es wäre hilfreich, in den Lottoergebnissen klarer anzuzeigen, welche Zahl die Superzahl ist.
+* Die Datumsanzeige auf der Lotto-Seite könnte besser formatiert werden.
+* Es wäre besser, den Monat auf den Lotto-Seiten auf Deutsch anzuzeigen.
+* Es gibt einige Rechtschreibfehler auf der Lotto-Seite(Moante), die korrigiert werden sollten.
+* In der Lotto-Statistik wird angezeigt, dass der Nutzer etwas gewonnen hat, aber auf dem Konto ist es nicht sichtbar.
+* Die "Gewinnwerte für die Lotto"-Eingabe auf der Admin-Seite scheint nichts zu ändern. Außerdem können dort negative Zahlen eingegeben werden.
+
+
+*Fehlende Features*
+
+*Interaktion mit der Anwendung (Usability)*
+
+* da man werder Gemeinschaftswetten fuer Lotto noch fuer Fussball erstellen kann, kann dies nicht getestet werden
+* abgeschnittene Optik, wenn man ueber Konto hovert
+* unter /leaveGroup sind Gruppen sowie Informationen ohne unterteilung Untereinander gelistet, schlechte Uebersicht
+* unter /groupBets sind Informationen ebenfalls ohne Unterteilung gelistet, schlechte Uebersicht
+* unter /joinGroup wird der selbe Text geladen, auch wenn man schon Teil aller Gruppen ist
+* Auf der Seite wird häufig zwischen Deutsch und Englisch gewechselt (z.B Konto), was alles etwas unübersichtlicher wirken lässt
+
+== Verbesserungsvorschläge
+(* Was kann noch weiter verbessert werden? )
+
+* Buttons die nur fuer Gewisse Rollen vorgesehen sind, auch nur fuer diese Rollen sichtbar machen -> Vermeiden von 403 forbidden request
+* Ihr könntet um das Design eurer Anwendung nicht zu unterbrechen noch eine eigene Login-Seite schreiben, weil die vorgefertigte Seite sehr im Kontrast zu eurer eher dunklen Seite.
+

@@ -1,23 +1,46 @@
 = Cross-Testing Feedback
 
-__Durchführende Gruppe:__
-__Anwendung von Gruppe:__
+__Durchführende Gruppe:__ 24 +
+__Anwendung von Gruppe:__ 23
 
 == Getestetes System
-Welche Aufgabe/Problemstellung löst die Anwendung.
+
+Die Online Lotterie Webseite der Gruppe 23
 
 == Fehler-Report
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 |===
 |Pfad |Parameter |Beschreibung |Rückgabe
-| … | … | … | … |
+| /konto | Zahlen größer als 1.0E323 | Es gibt keine Ober- oder Untergrenze der Überweisung| Status: 500
+|/bundesliga2/submit | wenn man auf den Abschließen-Knopf drückt | Diese Seite funktioniert nicht | ERROR 405
+|/konto/transfer | negative Zahlen beim Einzahlen/Auszahlen | Diese Seite funktioniert nicht | ERROR 405
+|/bundesliga1/submit | 0 oder negative Zahlen als Einsatz und dann den Abschließen-Knopf drücken | Diese Seite funktioniert nicht | ERROR 405
+
 |===
 
 == Sonstiges
-* Optik der Anwendung
-* Fehlende Features
+
+* Fehlende Features:
+    ** <<F0300>> +
+        Mitglieder kann nur anstehende Wette sehen aber kein Gewinne sehen
+
+    ** <<F0321>> +
+        der Benutzer, der die Gruppe erstellt hat, gibt ein Passwort seiner Wahl ein, aber andere neue Benutzer erhalten kein Passwort, um der verfügbaren Gruppe beizutreten
+
+    ** <<F0330>> +
+        Eine neue benutzer kann die verfügbaren Gewinngemeinschaften nicht sehen und beitreten
+
+    ** <<F0340>> +
+     sehe keine Möglichkeit, nach dem Anlegen einer Gewinngemeinschaft ein Mitglied hinzuzufügen
+
+    ** <<F0341>> +
+        Funktioniert nicht, wenn <<F0340>> nicht funktioniert
+    ** Keine Transaktionshistorie für abgeschlossene Wetten und Lottoscheine
+
+
 * Interaktion mit der Anwendung (Usability)
 
-== Verbesserungsvorschläge
-* Was kann noch weiter verbessert werden?
+    ** Es gibt für keine der Felder, in die man nur Zahlen eintragen kann, ein unteres Limit, ein Limit für Stellen nach einem Komma oder ein oberes Limit
+    ** Man kann in alle Text Felder Emojis eintragen, also für Benutzer Namen und Passwörter
+

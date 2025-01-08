@@ -2,11 +2,10 @@ package kickstart.bet.repository;
 
 import kickstart.bet.Bet;
 import kickstart.bet.SoccerBet;
-import org.jmolecules.ddd.annotation.Repository;
-
 import org.salespointframework.catalog.Catalog;
 import org.salespointframework.catalog.Product;
 import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Set;
