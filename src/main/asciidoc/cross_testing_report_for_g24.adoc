@@ -23,7 +23,7 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 | /lotto/submit | / | Wenn man versucht, einen Lotto-Tipp abzugeben, ohne die Dauer auszuwählen. | Status Code: 400 Error Message: Bad Request - fertig
 | /lotto/ | / | Wenn man versucht, auf 'Spielen' zu klicken, während man als Admin oder Mitarbeiter angemeldet ist. | Status Code: 403 Error Message: Forbidden - fertig
 |/admin | / | ??admin.tranfers.find_user_de_DE?? fehlt in message.properties | /
-|/lotto | / | Fehler wenn Admin oder Mitarbeiter Lotto spielen auswählen, ggf Button ganz entfernen für diese Rollen | /
+
 
 
 
