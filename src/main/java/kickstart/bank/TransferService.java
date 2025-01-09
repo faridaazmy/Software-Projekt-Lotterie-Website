@@ -16,6 +16,7 @@ import org.springframework.ui.Model;
 import java.text.NumberFormat;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Dienst zur Abwicklung von Überweisungen wie Abhebungen, Einzahlungen und Überweisungshistorie
@@ -149,14 +150,20 @@ public class TransferService {
 
 	public void payOutLottoGroup() {
 		uLottoRepo.findAll().stream().filter(l -> l.getConsumer() instanceof BettingGroup && l.getOriginal().isActive()).forEach(l -> {
-			int amount = ((BettingGroup)l.getConsumer()).getMembers().size();
-			((BettingGroup)l.getConsumer()).getMembers().forEach(m -> {
-				if(companyAccountService.balanceOfSender(m.getCustomer())<l.getOriginal().getPrice().getNumber().doubleValue()){
-					bettingGroupService.warnMember(m.getBettingGroup().getUserAccount().getUsername(), m.getCustomer().getID());
-				} //TODO MEMBER DAS EINE WARNUNG ERHàLT SPIELT NICHT MEHR MIT
-				companyAccountRepository.save(new Transfer(m.getCustomer(), Type.LOTTO_FOR_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), -l.getOriginal().getPrice().getNumber().doubleValue()/ amount));
-				companyAccountRepository.save(new Transfer(m.getCustomer(), Type.LOTTO_WIN_FROM_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), l.getWin() / (double) amount));
+				AtomicInteger amount = new AtomicInteger(((BettingGroup) l.getConsumer()).getMembers().size());
+				((BettingGroup) l.getConsumer()).getMembers().forEach(m -> {
+					if (companyAccountService.balanceOfSender(m.getCustomer()) < l.getOriginal().getPrice().getNumber().doubleValue()) {
+						bettingGroupService.warnMember(m.getBettingGroup().getUserAccount().getUsername(), m.getCustomer().getID());
+						amount.decrementAndGet();
+						return;
+					}
+				});
+				((BettingGroup) l.getConsumer()).getMembers().forEach(m -> {
+					if (companyAccountService.balanceOfSender(m.getCustomer()) >= l.getOriginal().getPrice().getNumber().doubleValue()) {
+						companyAccountRepository.save(new Transfer(m.getCustomer(), Type.LOTTO_FOR_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), -l.getOriginal().getPrice().getNumber().doubleValue() / amount.get()));
+						companyAccountRepository.save(new Transfer(m.getCustomer(), Type.LOTTO_WIN_FROM_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), l.getWin() / (double) amount.get()));
+					}
+				});
 			});
-		});
 	}
 }
