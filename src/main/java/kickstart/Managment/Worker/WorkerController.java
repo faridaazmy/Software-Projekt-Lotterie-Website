@@ -83,9 +83,7 @@ public class WorkerController {
                 customerInfo.setBalance(balance);
 
             } else {
-                customerInfo.setUsername("USER WITH USERNAME: " + username);
-                customerInfo.setEmail("NOT FOUNDED");
-                customerInfo.setBalance(80085);
+                customerInfo.setUsername("");
             }
         }
 

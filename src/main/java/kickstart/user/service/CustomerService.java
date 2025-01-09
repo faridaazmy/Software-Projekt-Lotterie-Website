@@ -118,4 +118,8 @@ public class CustomerService {
 	 	}
 		cbgToBetRepository.save(cbgToBet);
      }
+
+	 public Customer findByUsername(String customer_username) {
+		return customerRepository.findByUserAccount(userAccountManagement.findByUsername(customer_username).get());
+	}
 }

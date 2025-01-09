@@ -18,13 +18,13 @@ public class SoccerStats {
     private int memberCount;
 
     /** Die Anzahl der Beiträge (Wettbeträge) in den Wetten. */
-    private int contributionCount;
+    private String contributionCount;
 
     /** Die Anzahl der Gewinnscheine in den Wetten. */
     private int winningTicketCount;
 
     /** Die Gesamtsumme der Gewinne aus den Wetten. */
-    private double winnings;
+    private String winnings;
 
     /**
      * Standardkonstruktor. Erstellt eine leere Instanz der Klasse {@code SoccerStats}.
@@ -41,7 +41,7 @@ public class SoccerStats {
      * @param winningTicketCount die Anzahl der Gewinnscheine
      * @param winnings die gesamten Gewinne
      */
-    public SoccerStats(int memberCount, int contributionCount, int winningTicketCount, double winnings) {
+    public SoccerStats(int memberCount, String contributionCount, int winningTicketCount, String winnings) {
         this.memberCount = memberCount;
         this.contributionCount = contributionCount;
         this.winningTicketCount = winningTicketCount;
@@ -71,7 +71,7 @@ public class SoccerStats {
      * 
      * @return die Anzahl der Beiträge
      */
-    public int getContributionCount() {
+    public String getContributionCount() {
         return contributionCount;
     }
 
@@ -80,7 +80,7 @@ public class SoccerStats {
      * 
      * @param contributionCount die neue Anzahl der Beiträge
      */
-    public void setContributionCount(int contributionCount) {
+    public void setContributionCount(String contributionCount) {
         this.contributionCount = contributionCount;
     }
 
@@ -107,7 +107,7 @@ public class SoccerStats {
      * 
      * @return die gesamten Gewinne
      */
-    public double getWinnings() {
+    public String getWinnings() {
         return winnings;
     }
 
@@ -116,7 +116,7 @@ public class SoccerStats {
      * 
      * @param winnings die neuen gesamten Gewinne
      */
-    public void setWinnings(double winnings) {
+    public void setWinnings(String winnings) {
         this.winnings = winnings;
     }
 

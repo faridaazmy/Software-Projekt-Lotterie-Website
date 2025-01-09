@@ -116,7 +116,7 @@ public class UserControllerTest {
 //		userForm.setRole(Role.BETTING_GROUP);
 //		when(userService.createUser(userForm)).then(mock(BettingGroup.class));
 
-        String result = userController.register(userForm, errors);
+        String result = userController.register(userForm, errors, null);
         assertEquals("redirect:/login", result);
     }
 
@@ -127,7 +127,7 @@ public class UserControllerTest {
 
         when(errors.hasErrors()).thenReturn(true);
 
-        String result = userController.register(userForm, errors);
+        String result = userController.register(userForm, errors, null);
         assertEquals("register", result);
     }
 

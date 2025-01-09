@@ -16,10 +16,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
 
@@ -57,14 +54,14 @@ public class UserController {
 	}
 
 	@PostMapping("/register")
-	public String register(@Valid @ModelAttribute("userForm") UserForm userForm, Errors result) {
+	public String register(@Valid @ModelAttribute("userForm") UserForm userForm, Errors result, @RequestParam String referralName) {
 
 		UserAccount userAccount = userService.createUser(userForm);
-
+		Customer customer = new Customer();
 
 		switch (userForm.getRole()){
 			case Role.CUSTOMER:
-				Customer customer = customerService.createCustomer(userAccount);
+				customer = customerService.createCustomer(userAccount);
 
 				break;
 			case Role.BETTING_GROUP:
@@ -74,8 +71,14 @@ public class UserController {
 				return "register";
 		}
 
+
 		if (result.hasErrors()) {
 			return "register";
+		}
+
+		if(customerService.findByUsername(referralName) != null && userForm.getRole() == Role.CUSTOMER){
+			companyAccountService.deposit(customerService.findByUsername(referralName), 20);
+			companyAccountService.deposit(customer, 10);
 		}
 
 		return "redirect:/login";

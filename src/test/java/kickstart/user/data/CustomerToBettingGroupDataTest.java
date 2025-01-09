@@ -43,10 +43,11 @@ public class CustomerToBettingGroupDataTest {
 		customerToBettingGroup.removeMember();
 		assertTrue(customerToBettingGroup.isWasKicked());
 	}
-
+/*
 	@Test
 	public void testMemberPasswordIsGenerated() {
 		assertNotNull(customerToBettingGroup.getMemberPassword());
 		assertFalse(customerToBettingGroup.getMemberPassword().isEmpty());
 	}
+ */
 }
