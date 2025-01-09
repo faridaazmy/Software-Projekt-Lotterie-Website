@@ -2,8 +2,10 @@ package kickstart.Managment.Admin;
 
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.util.Optional;
 
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -22,6 +24,8 @@ import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
 import kickstart.bank.TransferService;
 import kickstart.bet.UBetService;
+import org.salespointframework.useraccount.UserAccountManagement;
+
 
 import org.springframework.ui.Model;
 
@@ -46,6 +50,7 @@ public class AdminController {
     private final CustomerService customerService;
     private final TransferService transferService;
     private final UBetService uBetService;
+    private final UserAccountManagement userAccountManagement;
     
     private final NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 
@@ -191,7 +196,12 @@ public class AdminController {
     ){
         model.addAttribute("title", "Transfer history");
 
-        transferService.transferHistoryTable(model, username);
+        Optional<UserAccount> optionalUser = userAccountManagement.findByUsername(username);
+        if (optionalUser.isPresent()) {
+            transferService.transferHistoryTable(model, username);   
+        } else {
+            model.addAttribute("error", "User not found");
+        }
         return "admin_transfers";
     }
 
