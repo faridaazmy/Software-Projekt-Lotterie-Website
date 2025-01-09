@@ -47,9 +47,9 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 
 * da man werder Gemeinschaftswetten fuer Lotto noch fuer Fussball erstellen kann, kann dies nicht getestet werden
 * abgeschnittene Optik, wenn man ueber Konto hovert
-* unter /leaveGroup sind Gruppen sowie Informationen ohne unterteilung Untereinander gelistet, schlechte Uebersicht
-* unter /groupBets sind Informationen ebenfalls ohne Unterteilung gelistet, schlechte Uebersicht
-* unter /joinGroup wird der selbe Text geladen, auch wenn man schon Teil aller Gruppen ist
+* unter /leaveGroup sind Gruppen sowie Informationen ohne unterteilung Untereinander gelistet, schlechte Uebersicht- fertig
+* unter /groupBets sind Informationen ebenfalls ohne Unterteilung gelistet, schlechte Uebersicht -fertig
+* unter /joinGroup wird der selbe Text geladen, auch wenn man schon Teil aller Gruppen ist -fertig
 * Auf der Seite wird häufig zwischen Deutsch und Englisch gewechselt (z.B Konto), was alles etwas unübersichtlicher wirken lässt
 
 == Verbesserungsvorschläge
