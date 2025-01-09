@@ -20,10 +20,10 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 | /group/members bzw. Konto : Gewinngemeinschaft Button "Gruppe Verwalten"| / | wenn man als user angemeldet ist und den Button Gruppe Verwalten klickt, fuehrt es zu 403 forbidden request - Button sollte bei User nicht angezeigt werden | 403 forbidden request 
 | /joinGroup | / | man kann Gemeinschaften ohne Passwort beitreten als User | / 
 | /joinGroup | / | wenn man in jeder Gemeinschaft ist, kann man trotzdem das Formular ausfuellen und es fuehrt zu 403 forbidden request | 403 forbidden request 
-| /lotto/submit | / | Wenn man versucht, einen Lotto-Tipp abzugeben, ohne die Dauer auszuwählen. | Status Code: 400 Error Message: Bad Request 
-| /lotto/ | / | Wenn man versucht, auf 'Spielen' zu klicken, während man als Admin oder Mitarbeiter angemeldet ist. | Status Code: 403 Error Message: Forbidden 
+| /lotto/submit | / | Wenn man versucht, einen Lotto-Tipp abzugeben, ohne die Dauer auszuwählen. | Status Code: 400 Error Message: Bad Request - fertig
+| /lotto/ | / | Wenn man versucht, auf 'Spielen' zu klicken, während man als Admin oder Mitarbeiter angemeldet ist. | Status Code: 403 Error Message: Forbidden - fertig
 |/admin | / | ??admin.tranfers.find_user_de_DE?? fehlt in message.properties | /
-|/lotto | / | Fehler wenn Admin oder Mitarbeiter Lotto spielen auswählen, ggf Button ganz entfernen für diese Rollen | /
+
 
 
 
@@ -33,12 +33,12 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 
 *Optik der Anwendung*
 
-* Es wäre hilfreich, in den Lottoergebnissen klarer anzuzeigen, welche Zahl die Superzahl ist.
-* Die Datumsanzeige auf der Lotto-Seite könnte besser formatiert werden.
-* Es wäre besser, den Monat auf den Lotto-Seiten auf Deutsch anzuzeigen.
-* Es gibt einige Rechtschreibfehler auf der Lotto-Seite(Moante), die korrigiert werden sollten.
+* Es wäre hilfreich, in den Lottoergebnissen klarer anzuzeigen, welche Zahl die Superzahl ist. - fertig
+* Die Datumsanzeige auf der Lotto-Seite könnte besser formatiert werden. - fertig
+* Es wäre besser, den Monat auf den Lotto-Seiten auf Deutsch anzuzeigen. - fertig
+* Es gibt einige Rechtschreibfehler auf der Lotto-Seite(Moante), die korrigiert werden sollten. - fertig
 * In der Lotto-Statistik wird angezeigt, dass der Nutzer etwas gewonnen hat, aber auf dem Konto ist es nicht sichtbar.
-* Die "Gewinnwerte für die Lotto"-Eingabe auf der Admin-Seite scheint nichts zu ändern. Außerdem können dort negative Zahlen eingegeben werden.
+* Die "Gewinnwerte für die Lotto"-Eingabe auf der Admin-Seite scheint nichts zu ändern. Außerdem können dort negative Zahlen eingegeben werden. - fertig
 
 
 *Fehlende Features*

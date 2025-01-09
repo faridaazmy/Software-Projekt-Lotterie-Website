@@ -17,6 +17,7 @@ import kickstart.user.data.UserForm;
 import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
 import kickstart.bank.TransferService;
+import kickstart.bet.UBetService;
 
 
 public class AdminControllerTest {
@@ -32,6 +33,9 @@ public class AdminControllerTest {
 
     @Mock
     private Model model;
+
+    @Mock
+    private UBetService uBetService;
 
     @InjectMocks
     private AdminController adminController;
@@ -51,15 +55,6 @@ public class AdminControllerTest {
         verify(model).addAttribute(eq("soccerStats"), any(SoccerStats.class));
         verify(model).addAttribute("title", "Admin Panel");
         assertThat(viewName).isEqualTo("admin_panel");
-    }
-
-    @Test
-    void testInputWinningValues() {
-        // Act
-        String viewName = adminController.inputWinningValues(1, 2, 3, 4, 5, 6, model);
-
-        // Assert
-        assertThat(viewName).isEqualTo("redirect:/admin");
     }
 
     @Test

@@ -2,21 +2,15 @@ package kickstart.bet;
 
 import kickstart.bank.CompanyAccountRepository;
 import kickstart.bank.CompanyAccountService;
-import kickstart.bank.Transfer;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.ULottoRepo;
-import kickstart.user.data.Consumer;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.javamoney.moneta.Money;
 import org.springframework.stereotype.Service;
 
-import javax.money.MonetaryAmount;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Collection;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
@@ -32,7 +26,7 @@ public class ULottoService {
 
 	private final ConsumerService consumerService;
 
-	public void save(ULotto uLotto){
+	public void save(ULotto uLotto) {
 		uLottoRepo.save(uLotto);
 	}
 
@@ -46,7 +40,7 @@ public class ULottoService {
 
 		lotto.setActive(false); // Markiert das Lotto als inaktiv
 
-		List<ULotto> uLottos = uLottoRepo.findAll().stream().filter(ULotto->ULotto.getOriginal().equals(lotto)).toList();
+		List<ULotto> uLottos = uLottoRepo.findAll().stream().filter(ULotto -> ULotto.getOriginal().equals(lotto)).toList();
 
 		for (ULotto bet : uLottos) {
 			int[] details = bet.getDetails();
@@ -75,24 +69,24 @@ public class ULottoService {
 			};
 
 			if (superCorrect) {
-				win =win.multiply(2);
+				win = win.multiply(2);
 			}
 			bet.setWin(win.getNumber().doubleValue());
-			bet.setWeeks(bet.getWeeks()-1);
-			if(bet.getWeeks()!=0){
+			bet.setWeeks(bet.getWeeks() - 1);
+			if (bet.getWeeks() != 0) {
 				ULotto newulotto = new ULotto(betRepository.findAll().stream()
 					.filter(lottos -> lottos instanceof Lotto)
 					.map(lottos -> (Lotto) lottos)
-					.toList().getLast(), bet.getDetails(), bet.getConsumer(),bet.getWeeks());
+					.toList().getLast(), bet.getDetails(), bet.getConsumer(), bet.getWeeks());
 
 
-				if(companyAccountService.pay(bet.getConsumer(), 10)){
+				if (companyAccountService.pay(bet.getConsumer(), 10)) {
 					uLottoRepo.save(newulotto);
 				}
 
 			}
 			companyAccountService.payOut(bet.getConsumer(), win.getNumber().doubleValue());
-			bet.setTitle("LOTTO: "+ lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | " + details[6] + " GEWINNZAHL: " + lotto.getWinningNumbers().get(0) + " | " + lotto.getWinningNumbers().get(1) + " | " + lotto.getWinningNumbers().get(2) + " | " + lotto.getWinningNumbers().get(3) + " | " + lotto.getWinningNumbers().get(4) + " | " + lotto.getWinningNumbers().get(5) + " | " + lotto.getWinningNumbers().get(6) + "  GEWINN: " + win);
+			bet.setTitle("LOTTO: " + lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | " + details[6] + " GEWINNZAHL: " + lotto.getWinningNumbers().get(0) + " | " + lotto.getWinningNumbers().get(1) + " | " + lotto.getWinningNumbers().get(2) + " | " + lotto.getWinningNumbers().get(3) + " | " + lotto.getWinningNumbers().get(4) + " | " + lotto.getWinningNumbers().get(5) + " | " + lotto.getWinningNumbers().get(6) + "  GEWINN: " + win);
 			save(bet);
 		}
 	}
