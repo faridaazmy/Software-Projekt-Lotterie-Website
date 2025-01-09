@@ -73,7 +73,7 @@ public class TransferService {
 	@Transactional
 	public String processDeposit(double amount, Model model, String consumerUsername) {
 		if (amount <= 0) {
-			model.addAttribute("error", "Amount can't be negative");
+			model.addAttribute("error", "Betrag kann nicht negativ sein");
 			return "error";
 		}
 

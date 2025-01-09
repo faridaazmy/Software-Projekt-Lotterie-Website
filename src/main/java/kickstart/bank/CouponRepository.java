@@ -9,8 +9,7 @@ import java.util.Optional;
 // Annotation
 @Repository
 // Interface extending CrudRepository
-public interface VoucherRepository extends JpaRepository<Voucher, Integer> {
+public interface CouponRepository extends JpaRepository<Coupon, Integer> {
 
-	public Optional<Voucher> findByName(final String name);
-
+	public Optional<Coupon> findByCode(String code);
 }

@@ -1,7 +1,6 @@
 package kickstart.bank;
 
 import kickstart.user.data.Consumer;
-import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
 import java.util.Optional;
 
 @RequiredArgsConstructor
@@ -25,6 +25,8 @@ public class TransferController {
 	private final CustomerRepository customerRepository;
 	private final ConsumerService consumerService;
 	private final CompanyAccountService companyAccountService;
+	private final CouponService couponService;
+
 
 
 	@PostMapping(path = "/customerTransferWithdrawal")
@@ -118,4 +120,52 @@ public class TransferController {
 
 		return "customerTransfer";
 	}
+
+
+	@PostMapping(path = "/customerTransferCoupon")
+	public String redeemCoupon(@RequestParam String couponCode, Model model) {
+
+		String consumerUsername = SecurityContextHolder.getContext().getAuthentication().getName();
+		Optional<Coupon> coupon = couponService.getCoupon(couponCode);
+
+		if (coupon.isEmpty() || coupon.get().isRedeemed()) {
+			model.addAttribute("error", "Ungültiger Gutscheincode.");
+			showTransferPage(model);
+			return "redirect:/customerTransfer"; // Redirect to the transfer page with error message
+		}
+
+
+
+		//transferService.processDeposit((coupon.getValue()), model ,consumerUsername);
+		String result = couponService.oneTimeCode(consumerUsername, model, couponCode);
+
+		if ("error".equals(result)) {
+			showTransferPage(model);
+			model.addAttribute("error", "Ungültiger oder bereits eingelöster Gutscheincode.");
+			return "redirect:/customerTransfer";
+		}
+
+//		boolean result = couponService.oneTimeCode(sender, couponCode);
+//		if (!result) {
+//			model.addAttribute("error", "Ungültiger oder bereits eingelöster Gutscheincode.");
+//			return "redirect:/customerTransfer"; // Redirect to the transfer page with error message
+//		}
+		return "redirect:/customerTransfer";
+	}
+
+//	@GetMapping(path = "/customerTransferCouponDisplay")
+//	public String showCoupon(Model model) {
+//		Optional<Coupon> welcomeCoupon = couponService.getCoupon("WELCOME10");
+//
+//		model.addAttribute("welcomeCoupon", welcomeCoupon);
+//		return "customerTransfer";
+//	}
+
+	@GetMapping(path = "/customerTransferCoupon")
+	public String showCoupons(Model model) {
+		List<Coupon> coupons = couponService.getAllCoupons();
+		model.addAttribute("couponsArray", coupons); // Add coupons to the model
+		return "customerTransfer"; // Return the view name (Thymeleaf template)
+	}
+
 }

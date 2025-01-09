@@ -90,5 +90,40 @@
             </tbody>
         </table>
 
+
+    <form action="/customerTransferCoupon" method="post">
+        <label for="coupon">Gutschein eingeben</label>
+        <input type="text" id="coupon" name="couponCode" step="0.01" required><br><br>
+        <button type="submit">Gutschein einlösen</button>
+    </form>
+
+    <h3> Gültige Gutscheine </h3>
+
+
+    <table class="ui celled table">
+        <thead>
+        <tr>
+            <th>Gutschein</th>
+            <th>Wert des Gutscheins</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="coupon, iterStat : ${couponsArray}">
+            <td th:text="${coupon.code}"></td>
+            <td th:text="${coupon.value}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <input type="hidden" id="welcomeCoupon" value="[[${welcomeCouponCode}]]">
+
+<!--    <script>-->
+<!--        // Get the coupon code from the hidden input-->
+<!--        var welcomeCoupon = document.getElementById("welcomeCoupon").value;-->
+<!--        if (welcomeCoupon && welcomeCoupon !== 'null') {-->
+<!--            alert("Congratulations! Use coupon code " + welcomeCoupon + " to get a discount!");-->
+<!--        }-->
+<!--    </script>-->
     </body>
+
 </html>
