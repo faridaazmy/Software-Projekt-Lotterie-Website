@@ -1,5 +1,7 @@
 package kickstart.Managment.Worker;
 
+import java.text.NumberFormat;
+import java.util.Locale;
 import java.util.Optional;
 
 import kickstart.bank.CompanyAccountService;
@@ -44,6 +46,7 @@ public class WorkerController {
     private final CustomerRepository customerRepository;
     private final TransferService transferService;
 
+    private final NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 
 
     /**
@@ -80,12 +83,12 @@ public class WorkerController {
                 customerInfo.setUsername(username);
                 customerInfo.setEmail(user.getEmail());
 		        double balance = companyAccountService.balanceOfSender(customer);
-                customerInfo.setBalance(balance);
+                String formattedBalance= currencyFormatter.format(balance);
+
+                customerInfo.setBalance(formattedBalance);
 
             } else {
-                customerInfo.setUsername("USER WITH USERNAME: " + username);
-                customerInfo.setEmail("NOT FOUNDED");
-                customerInfo.setBalance(80085);
+                customerInfo.setUsername("");
             }
         }
 
@@ -135,7 +138,12 @@ public class WorkerController {
     @PostMapping("/removeMoney")
     public String removeMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
             
-        transferService.processWithdrawal(value, username, model);
+        String result = transferService.processWithdrawal(value, username, model);
+
+        if ("error".equals(result)) {
+			getWorkerMenu(username, model);
+            return "worker_menu";
+		}
 
         model.addAttribute("message", "Deducted " + value + " from balance");
         model.addAttribute("customer", username);

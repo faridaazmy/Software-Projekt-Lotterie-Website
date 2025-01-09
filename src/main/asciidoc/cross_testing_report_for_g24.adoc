@@ -12,14 +12,14 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 |===
 |Pfad |Parameter |Beschreibung |Rückgabe
 | /konto bzw. /customerTransfer | / | Gemeinschaftsaccounts besitzen ein Guthaben - unklar was mit diesem Geld passiert bzw wofuer es nuetzlich ist, ausser zur Erstellung von Wetten | / 
-| /joinGroup bzw /gewinngemeinschaft Button "Gruppe Beitreten" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
-| /leaveGroup bzw /gewinngemeinschaft Button "Gruppen Informationen" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
-| /Groupbets bzw /gewinngemeinschaft Button "Wette fuer Gruppen abgeben" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
+| /joinGroup bzw /gewinngemeinschaft Button "Gruppe Beitreten" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request - fertig
+| /leaveGroup bzw /gewinngemeinschaft Button "Gruppen Informationen" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request - fertig
+| /Groupbets bzw /gewinngemeinschaft Button "Wette fuer Gruppen abgeben" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request -fertig
 | /lotto bzw / und Lotto : Spielen | / | wenn man als Gemeinschaftsaccount angemeldet ist und diesen Button anklickt fuehrt es zu 403 forbidden request - Lotto ist nicht spielbar als Gemeinschaft | 403 forbidden request 
 | /soccer/all bzw. /soccer/bundesliga bzw. /soccer/bundesliga_2 | / | anzeigen leerer Spieltage ohne moeglichen Tipp - keine Fussballwetten moeglich| / 
-| /group/members bzw. Konto : Gewinngemeinschaft Button "Gruppe Verwalten"| / | wenn man als user angemeldet ist und den Button Gruppe Verwalten klickt, fuehrt es zu 403 forbidden request - Button sollte bei User nicht angezeigt werden | 403 forbidden request 
+| /group/members bzw. Konto : Gewinngemeinschaft Button "Gruppe Verwalten"| / | wenn man als user angemeldet ist und den Button Gruppe Verwalten klickt, fuehrt es zu 403 forbidden request - Button sollte bei User nicht angezeigt werden | 403 forbidden request - fertig
 | /joinGroup | / | man kann Gemeinschaften ohne Passwort beitreten als User | / 
-| /joinGroup | / | wenn man in jeder Gemeinschaft ist, kann man trotzdem das Formular ausfuellen und es fuehrt zu 403 forbidden request | 403 forbidden request 
+| /joinGroup | / | wenn man in jeder Gemeinschaft ist, kann man trotzdem das Formular ausfuellen und es fuehrt zu 403 forbidden request | 403 forbidden request - fertig
 | /lotto/submit | / | Wenn man versucht, einen Lotto-Tipp abzugeben, ohne die Dauer auszuwählen. | Status Code: 400 Error Message: Bad Request - fertig
 | /lotto/ | / | Wenn man versucht, auf 'Spielen' zu klicken, während man als Admin oder Mitarbeiter angemeldet ist. | Status Code: 403 Error Message: Forbidden - fertig
 |/admin | / | ??admin.tranfers.find_user_de_DE?? fehlt in message.properties | /
@@ -47,9 +47,9 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 
 * da man werder Gemeinschaftswetten fuer Lotto noch fuer Fussball erstellen kann, kann dies nicht getestet werden
 * abgeschnittene Optik, wenn man ueber Konto hovert
-* unter /leaveGroup sind Gruppen sowie Informationen ohne unterteilung Untereinander gelistet, schlechte Uebersicht
-* unter /groupBets sind Informationen ebenfalls ohne Unterteilung gelistet, schlechte Uebersicht
-* unter /joinGroup wird der selbe Text geladen, auch wenn man schon Teil aller Gruppen ist
+* unter /leaveGroup sind Gruppen sowie Informationen ohne unterteilung Untereinander gelistet, schlechte Uebersicht- fertig
+* unter /groupBets sind Informationen ebenfalls ohne Unterteilung gelistet, schlechte Uebersicht -fertig
+* unter /joinGroup wird der selbe Text geladen, auch wenn man schon Teil aller Gruppen ist -fertig
 * Auf der Seite wird häufig zwischen Deutsch und Englisch gewechselt (z.B Konto), was alles etwas unübersichtlicher wirken lässt
 
 == Verbesserungsvorschläge

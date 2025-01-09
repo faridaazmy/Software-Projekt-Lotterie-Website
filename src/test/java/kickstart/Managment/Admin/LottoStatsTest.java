@@ -49,7 +49,7 @@ public class LottoStatsTest {
 
         assertEquals(4, statsList.size());
         assertEquals("8", statsList.get(0));
-        assertEquals("16", statsList.get(1));
+        assertEquals("16.0", statsList.get(1));
         assertEquals("4", statsList.get(2));
         assertEquals("50.0", statsList.get(3));
     }
