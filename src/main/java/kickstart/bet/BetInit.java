@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.sql.Date;
 import java.text.SimpleDateFormat;
+import java.time.DayOfWeek;
 
 @RequiredArgsConstructor
 @Component
@@ -32,6 +33,7 @@ public class BetInit {
 		transferService.payOutBettingGroups();
 	}
 
+
 	@PostConstruct
 	public void runOnStartup() throws IOException {
 		updateLotto();
@@ -41,6 +43,8 @@ public class BetInit {
 	@Scheduled(cron = "0 0 12 * * SUN", zone = "Europe/Berlin")
 	public void updateLotto() throws IOException {
 		lottoService.initLotto();
+		if(TimeManager.getInstance().getCurrentTime().getDayOfWeek()== DayOfWeek.SUNDAY)
+			transferService.payOutLottoGroup();
 	}
 
 }
