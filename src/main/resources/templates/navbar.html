@@ -22,7 +22,7 @@
                 <a th:href="@{/logout}">Abmelden</a>
             </div>
         </li>
-        <li class="dropdown">
+        <li class="dropdown" sec:authorize="hasAnyRole('CUSTOMER','BETTING_GROUP')">
             <a href="javascript:void(0)" class="dropbtn">Sportwetten</a>
             <div class="dropdown-content">
                 <a th:href="@{/soccer/all/}">Fußball</a>
@@ -30,7 +30,7 @@
                 <a th:href="@{/soccer/bundesliga_2/}">2. Bundesliga</a>
             </div>
         </li>
-        <li class="dropdown">
+        <li class="dropdown" sec:authorize="hasAnyRole('CUSTOMER','BETTING_GROUP')">
             <a href="javascript:void(0)" class="dropbtn">Lotto</a>
             <div class="dropdown-content">
                 <a th:href="@{/lotto/}">Spielen</a>

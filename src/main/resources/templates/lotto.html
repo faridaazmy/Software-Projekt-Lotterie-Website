@@ -99,7 +99,7 @@
         <div class="weeks">
             <input type="radio" th:name="time" th:value="1" id="1week" required><label style="width: 100px; height: 100px;" for="1week">1 Woche</label>
             <input type="radio" th:name="time" th:value="2" id="4week" required><label style="width: 100px; height: 100px;" for="4week">4 Wochen</label>
-            <input type="radio" th:name="time" th:value="3" id="6month" required><label style="width: 100px; height: 100px;" for="6month">6 Moante</label>
+            <input type="radio" th:name="time" th:value="3" id="6month" required><label style="width: 100px; height: 100px;" for="6month">6 Monate</label>
             <input type="radio" th:name="time" th:value="4" id="1year" required><label style="width: 100px; height: 100px;" for="1year">1 Jahr</label>
         </div>
         <br>
@@ -110,8 +110,7 @@
         <p class="success" th:text="${message}"></p>
     </form>
     <br>
-    <div class="center" th:text="${currentTime}"></div>
-    <div class="center" th:text="'Ziehungsdatum: ' + ${bets.getEndDate().getDayOfMonth() +' '+ bets.getEndDate().getMonth() + ' ' + bets.getEndDate().getYear()}"></div>
+    <div class="center" th:text="'Ziehungsdatum: ' + ${bets.getEndDate().getDayOfMonth() +'.'+ bets.getEndDate().getMonthValue() + '.' + bets.getEndDate().getYear()}"></div>
 </div>
 </body>
 </html>
