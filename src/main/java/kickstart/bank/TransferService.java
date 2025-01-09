@@ -128,16 +128,15 @@ public class TransferService {
 
 	public void payOutBettingGroups() {
 		List<CBGToBet> cbgToBets = cBGToBetRepository.findAll();
-		Map<UBet, Integer> combinedLeverage = new HashMap<>();
-		cbgToBets.forEach(cbg -> {
-			if(cbg.getUBet().getWin() != 0){ //hat gewonnen
-				combinedLeverage.compute(cbg.getUBet(), (k, cLev) -> cLev == null ? cbg.getLeverage() : cLev + cbg.getLeverage());
-			}
-		});
 
 		cbgToBets.forEach(cbg -> {
+			System.out.println(cbg.getCustomerToBettingGroup().getCustomer());
+			System.out.println(cbg.getLeverage());
+			System.out.println(cbg.getUBet().getWin());
+			System.out.println(cbg.getUBet().getOriginal().getPrice());
+
 			if(cbg.getUBet().getWin() != 0){
-				double amount = Math.floor(cbg.getUBet().getWin() * 100 * combinedLeverage.get(cbg.getUBet()) / cbg.getLeverage()) / 100;
+				double amount = Math.floor(cbg.getUBet().getWin() * 100 * cbg.getLeverage()) / 100.0;
 				companyAccountRepository.save(new Transfer(cbg.getCustomerToBettingGroup().getCustomer(), Type.BETTING_GROUP, LocalDateTime.now(), amount));
 			}
 		});
