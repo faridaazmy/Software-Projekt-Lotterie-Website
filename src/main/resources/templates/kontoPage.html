@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml" lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -67,9 +67,14 @@
         <label>
             <h1 th:text="${user.userAccount.email}"></h1>
         </label>
-        <a href="gewinngemeinschaft">
+        <a href="gewinngemeinschaft" sec:authorize="hasAnyRole('CUSTOMER')">
             <button class="button pretty"><strong>Gewinngemeinschaft</strong></button>
         </a>
+        <div class="manage-group-container" sec:authorize="hasAnyRole('BETTING_GROUP')">
+            <a href="group/members">
+                <button class="button pretty"><strong>Gruppe Verwalten</strong></button>
+            </a>
+        </div>
     </div>
 </div>
 

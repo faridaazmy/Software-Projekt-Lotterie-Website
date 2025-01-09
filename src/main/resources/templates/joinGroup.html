@@ -1,26 +1,50 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+      lang="de">
 <head>
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <style>
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .group-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: #000;
+        }
+        .form-container {
+            margin: 20px 0;
+        }
+    </style>
+    <title>Join Groupe</title>
 </head>
 <body>
-<div th:insert="~{navbar :: navbar}">  </div>
+<div th:insert="~{navbar :: navbar}"></div>
 <div class="content">
-    <p>Wenn du der ausgwählten Gruppe nicht beitreten kannst, wurdest du aus der Gruppe entfernt.</p>
-    <form method="post" role="form" class="ui form" id="form" th:action="@{/joinGroup}" th:object="${bettingGroup}">
-        <select name="group" th:field="*{ID}">
-            <option th:each="group : ${bettingGroups}"
-                    th:value="${group.ID}"
-                    th:text="${group.userAccount.username}">
-            </option>
-        </select>
-
-        <button type="submit" class="ui button" >Join Group</button>
-
-    </form>
+    <div th:if="${#lists.isEmpty(bettingGroups)}" class="group-container">
+        <p>Es gibt keine weiteren Gruppen, denen du beitreten kannst.</p>
+    </div>
+    <div th:if="${!#lists.isEmpty(bettingGroups)}" class="group-container">
+        <p>Wenn du der ausgewählten Gruppe nicht beitreten kannst, wurdest du aus der Gruppe entfernt.</p>
+        <div class="form-container">
+            <form method="post" role="form" class="ui form" id="form" th:action="@{/joinGroup}" th:object="${bettingGroup}">
+                <select name="group" th:field="*{ID}" class="ui dropdown">
+                    <option th:each="group : ${bettingGroups}"
+                            th:value="${group.ID}"
+                            th:text="${group.userAccount.username}">
+                    </option>
+                </select>
+                <button type="submit" class="ui button">Join Group</button>
+            </form>
+        </div>
+    </div>
 </div>
-
 </body>
 </html>
