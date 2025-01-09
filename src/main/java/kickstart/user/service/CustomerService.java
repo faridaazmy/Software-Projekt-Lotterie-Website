@@ -25,6 +25,7 @@ import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 
 import static kickstart.bank.Type.BET_FOR_BETTING_GROUP;
 
@@ -46,7 +47,6 @@ public class CustomerService {
 	private final CompanyAccountService companyAccountService;
 	private final BettingGroupService bettingGroupService;
 	private final CompanyAccountRepository companyAccountRepository;
-
 	/**
 	 * Fügt eine BettinGroup zu einem Customer hinzu.
 	 *
