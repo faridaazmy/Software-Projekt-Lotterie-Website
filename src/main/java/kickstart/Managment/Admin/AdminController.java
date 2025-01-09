@@ -87,6 +87,12 @@ public class AdminController {
         // Platz für eine Funktion zum Abrufen von Lotto- und Fußball-Infos
         
         int lottoTicketsCount = uBetService.countLottoTickets();
+        double lottoBetCost = uBetService.getLottoBetsCost();
+        String formattedLottoBetCost = currencyFormatter.format(lottoBetCost);
+        int countWinningLottoBets = uBetService.countWinningLottoBets();
+        double totalLottoBetsWins = uBetService.getTotalLottoBetsWins();
+        String formattedTotalLottoBetsWins = currencyFormatter.format(totalLottoBetsWins);
+
 
         int soccerTicketsCount = uBetService.countSoccerTickets();
         double soccerBetCost = uBetService.getSoccerBetsCost();
@@ -96,7 +102,7 @@ public class AdminController {
         String formattedtotalSoccerBetsWins= currencyFormatter.format(totalSoccerBetsWins);
 
 
-        LottoStats lottoStats = new LottoStats(lottoTicketsCount, 0, 0, 0);
+        LottoStats lottoStats = new LottoStats(lottoTicketsCount, formattedLottoBetCost, countWinningLottoBets, formattedTotalLottoBetsWins);
         SoccerStats soccerStats = new SoccerStats(soccerTicketsCount, formattedsoccerBetCost, soccerWinnersCount, formattedtotalSoccerBetsWins);
 
         model.addAttribute("lottoStats", lottoStats);
