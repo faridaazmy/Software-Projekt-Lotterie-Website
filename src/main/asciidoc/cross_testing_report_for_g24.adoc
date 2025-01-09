@@ -19,7 +19,7 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 | /soccer/all bzw. /soccer/bundesliga bzw. /soccer/bundesliga_2 | / | anzeigen leerer Spieltage ohne moeglichen Tipp - keine Fussballwetten moeglich| / 
 | /group/members bzw. Konto : Gewinngemeinschaft Button "Gruppe Verwalten"| / | wenn man als user angemeldet ist und den Button Gruppe Verwalten klickt, fuehrt es zu 403 forbidden request - Button sollte bei User nicht angezeigt werden | 403 forbidden request - fertig
 | /joinGroup | / | man kann Gemeinschaften ohne Passwort beitreten als User | / 
-| /joinGroup | / | wenn man in jeder Gemeinschaft ist, kann man trotzdem das Formular ausfuellen und es fuehrt zu 403 forbidden request | 403 forbidden request 
+| /joinGroup | / | wenn man in jeder Gemeinschaft ist, kann man trotzdem das Formular ausfuellen und es fuehrt zu 403 forbidden request | 403 forbidden request - fertig
 | /lotto/submit | / | Wenn man versucht, einen Lotto-Tipp abzugeben, ohne die Dauer auszuwählen. | Status Code: 400 Error Message: Bad Request - fertig
 | /lotto/ | / | Wenn man versucht, auf 'Spielen' zu klicken, während man als Admin oder Mitarbeiter angemeldet ist. | Status Code: 403 Error Message: Forbidden - fertig
 |/admin | / | ??admin.tranfers.find_user_de_DE?? fehlt in message.properties | /
