@@ -4,6 +4,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,6 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.MockitoAnnotations;
 import org.springframework.ui.Model;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccountManagement;
 
 import kickstart.user.data.UserForm;
 import kickstart.user.service.CustomerService;
@@ -36,6 +38,9 @@ public class AdminControllerTest {
 
     @Mock
     private UBetService uBetService;
+
+    @Mock
+    private UserAccountManagement userAccountManagement;
 
     @InjectMocks
     private AdminController adminController;
@@ -90,14 +95,19 @@ public class AdminControllerTest {
 
     @Test
     void testGetTransferHistory() {
-        // Arrange
+        // Подготовка
         String username = "user123";
+        UserAccount mockUserAccount = mock(UserAccount.class); // Мокаем объект UserAccount
 
-        // Act
+        // Мокаем поведение метода userAccountManagement.findByUsername
+        when(userAccountManagement.findByUsername(username)).thenReturn(Optional.of(mockUserAccount));
+
+        // Действия
         String viewName = adminController.getTransferHistory(model, username);
 
-        // Assert
-        verify(transferService).transferHistoryTable(model, username);
+        // Проверка
+        verify(transferService).transferHistoryTable(model, username); // Проверяем, что этот метод был вызван
         assertThat(viewName).isEqualTo("admin_transfers");
     }
+
 }
