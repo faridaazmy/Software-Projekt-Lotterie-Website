@@ -87,6 +87,27 @@ public class UBetService {
 	  return countLottoTickets;
 	}
 
+	public double getLottoBetsCost() {
+		return uLottoRepository.findAll().stream()
+			.mapToDouble(uLotto -> 10)
+			.sum();
+	}
+	
+
+	public int countWinningLottoBets() {
+		return (int) uLottoRepository.findAll().stream()
+			.filter(uLotto -> uLotto.getWin() > 0)
+			.count();
+	}
+
+	public double getTotalLottoBetsWins() {
+		return uLottoRepository.findAll().stream()
+			.mapToDouble(ULotto::getWin)
+			.sum();
+	}
+	
+	
+
 	public int countSoccerTickets() {
 		int countSoccerTickets = (int) uSoccerBetRepo.count();
 		
