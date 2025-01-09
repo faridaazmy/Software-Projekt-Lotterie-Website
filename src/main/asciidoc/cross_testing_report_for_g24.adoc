@@ -12,7 +12,7 @@ Lotterie für Lotto-, Fußball- und Gemeinschaftswetten.
 |===
 |Pfad |Parameter |Beschreibung |Rückgabe
 | /konto bzw. /customerTransfer | / | Gemeinschaftsaccounts besitzen ein Guthaben - unklar was mit diesem Geld passiert bzw wofuer es nuetzlich ist, ausser zur Erstellung von Wetten | / 
-| /joinGroup bzw /gewinngemeinschaft Button "Gruppe Beitreten" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
+| /joinGroup bzw /gewinngemeinschaft Button "Gruppe Beitreten" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request - fertig
 | /leaveGroup bzw /gewinngemeinschaft Button "Gruppen Informationen" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
 | /Groupbets bzw /gewinngemeinschaft Button "Wette fuer Gruppen abgeben" | / | wenn man als Gemeinschaftsaccount angemeldet ist dieser Button klickbar, fuehrt jedoch zu 403 forbidden request - Button sollte nicht angezeig werden | 403 forbidden request 
 | /lotto bzw / und Lotto : Spielen | / | wenn man als Gemeinschaftsaccount angemeldet ist und diesen Button anklickt fuehrt es zu 403 forbidden request - Lotto ist nicht spielbar als Gemeinschaft | 403 forbidden request 
