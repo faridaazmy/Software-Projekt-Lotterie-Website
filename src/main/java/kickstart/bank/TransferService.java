@@ -135,9 +135,12 @@ public class TransferService {
 			}
 		});
 
+		combinedLeverage.forEach((e, v) -> System.out.println(e.getConsumer().getUserAccount().getUsername() + " " + v));
+
 		cbgToBets.forEach(cbg -> {
 			if(cbg.getUBet().getWin() != 0){
 				double amount = Math.floor(cbg.getUBet().getWin() * 100 * combinedLeverage.get(cbg.getUBet()) / cbg.getLeverage()) / 100;
+
 				companyAccountRepository.save(new Transfer(cbg.getCustomerToBettingGroup().getCustomer(), Type.BETTING_GROUP, LocalDateTime.now(), amount));
 			}
 		});
