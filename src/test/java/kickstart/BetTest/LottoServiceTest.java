@@ -37,7 +37,7 @@ class LottoServiceTest {
         MockitoAnnotations.openMocks(this);
     }
 
-/*     @Test
+    @Test
     void testGetLottoList() {
         // Arrange
         Lotto lotto1 = new Lotto(Money.of(10, "EUR"), Money.of(1000, "EUR"), "Lotto1", LocalDateTime.now().plusDays(5));
@@ -69,5 +69,5 @@ class LottoServiceTest {
         Set<Integer> winningNumbers = new HashSet<>(existingLotto.getWinningNumbers()); // Ensure that the winning numbers are not null
         assertEquals(7, winningNumbers.size(), "Winning numbers should be exactly 7");
         verify(ulottoService, times(1)).ended(anyList(), eq(existingLotto));
-    } */
+    }
 }
