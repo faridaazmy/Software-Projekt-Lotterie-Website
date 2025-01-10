@@ -30,7 +30,7 @@ public class LottoController {
 	private final LottoService lottoService;
 	private final CompanyAccountService transferService;
 
-	@PreAuthorize("hasRole('ROLE_CUSTOMER')")
+	@PreAuthorize("hasAnyRole('ROLE_CUSTOMER', 'ROLE_BETTING_GROUP')")
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
 		List<Lotto> lottos = lottoService.getLottoList();
@@ -45,7 +45,7 @@ public class LottoController {
 
 		return LOTTO_VIEW;
 	}
-	@PreAuthorize("hasRole('ROLE_CUSTOMER')")
+	@PreAuthorize("hasAnyRole('ROLE_CUSTOMER', 'ROLE_BETTING_GROUP')")
 	@PostMapping("/submit")
 	public String submitLotto(
 		@RequestParam("superNumber") int superNumber,
