@@ -8,18 +8,18 @@
             "name": "Bayer Leverkusen"
           },
           {
-            "price": 3,
+            "price": 2.99,
             "name": "Borussia Dortmund"
           },
           {
-            "price": 3.6,
+            "price": 3.62,
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -47,10 +47,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -78,10 +78,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -109,10 +109,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -140,10 +140,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -171,10 +171,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -202,10 +202,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -233,10 +233,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -264,10 +264,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -295,10 +295,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -326,10 +326,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -357,10 +357,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -388,10 +388,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -419,10 +419,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -450,10 +450,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -481,10 +481,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -512,10 +512,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -543,10 +543,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T23:00:24Z",
+        "last_update": "2025-01-09T23:12:49Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T23:00:24Z",
+      "last_update": "2025-01-09T23:12:49Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
