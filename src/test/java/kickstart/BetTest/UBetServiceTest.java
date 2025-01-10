@@ -1,0 +1,81 @@
+package kickstart.BetTest;
+
+import kickstart.bank.CompanyAccountService;
+import kickstart.bet.UBetService;
+import kickstart.bet.repository.USoccerBetRepo;
+import kickstart.bet.repository.ULottoRepo;
+import kickstart.user.data.Consumer;
+import kickstart.bet.Bet;
+import kickstart.bet.UBet;
+import kickstart.bet.USoccerBet;
+import kickstart.bet.ULotto;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class UBetServiceTest {
+
+    @Test
+    void testGetUBetsbyConsumer() {
+        
+        USoccerBetRepo mockUSoccerBetRepo = mock(USoccerBetRepo.class);
+        ULottoRepo mockULottoRepo = mock(ULottoRepo.class);
+        CompanyAccountService mockCompanyAccountService = mock(CompanyAccountService.class);
+        Consumer mockConsumer = mock(Consumer.class);
+
+        USoccerBet mockSoccerBet = mock(USoccerBet.class);
+
+        when(mockUSoccerBetRepo.findByConsumer(mockConsumer)).thenReturn(Arrays.asList(mockSoccerBet));
+
+        UBetService uBetService = new UBetService(mockUSoccerBetRepo, mockULottoRepo, mockCompanyAccountService);
+
+        List<UBet> uBets = uBetService.getUBetsbyConsumer(mockConsumer);
+
+        assertEquals(1, uBets.size());
+        verify(mockUSoccerBetRepo).findByConsumer(mockConsumer);
+        verify(mockULottoRepo).findByConsumer(mockConsumer);
+    }
+    
+
+/*     @Test
+    void testRemoveUBetById() {
+
+        USoccerBetRepo mockUSoccerBetRepo = mock(USoccerBetRepo.class);
+        ULottoRepo mockULottoRepo = mock(ULottoRepo.class);
+        CompanyAccountService mockCompanyAccountService = mock(CompanyAccountService.class);
+        Consumer mockConsumer = mock(Consumer.class);
+        
+        USoccerBet mockSoccerBet = mock(USoccerBet.class);
+        when(mockSoccerBet.getID()).thenReturn(1L);
+        when(mockSoccerBet.getConsumer()).thenReturn(mockConsumer);
+    
+
+        Bet mockBet = mock(Bet.class);
+        when(mockBet.getEndDate()).thenReturn(LocalDateTime.now().plusMinutes(10)); // Настройка даты окончания
+        
+        UBet mockUBet = mock(UBet.class);
+        when(mockUBet.getID()).thenReturn(1L);
+        when(mockUBet.getConsumer()).thenReturn(mockConsumer);
+        when(mockUBet.getOriginal()).thenReturn(mockBet); // Устанавливаем поведение для getOriginal
+        
+        when(mockUSoccerBetRepo.findAll()).thenReturn(Arrays.asList(mockSoccerBet));
+        
+
+        UBetService uBetService = new UBetService(mockUSoccerBetRepo, mockULottoRepo, mockCompanyAccountService);
+    
+
+        boolean result = uBetService.removeUBetById(1L);
+
+        assertTrue(result);
+        verify(mockUSoccerBetRepo).delete(mockSoccerBet);
+        verify(mockCompanyAccountService).deposit(mockConsumer, 10.0);
+    } */
+    
+
+}

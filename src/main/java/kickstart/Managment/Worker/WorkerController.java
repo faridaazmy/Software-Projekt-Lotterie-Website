@@ -20,8 +20,6 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.ui.Model;
 import lombok.AllArgsConstructor;
 
-
-import kickstart.user.service.UserService;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 
@@ -39,7 +37,6 @@ import kickstart.user.repository.CustomerRepository;
 @RequestMapping("/worker")
 public class WorkerController {
 
-    private final UserService userService;
     @Autowired
     private final UserAccountManagement userAccountManagement;
     private final CompanyAccountService companyAccountService;
