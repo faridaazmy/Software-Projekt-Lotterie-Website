@@ -1,4 +1,4 @@
-package kickstart.welcome.BetTest;
+package kickstart.BetTest;
 
 import kickstart.bet.USoccerBet;
 import kickstart.bet.repository.USoccerBetRepo;

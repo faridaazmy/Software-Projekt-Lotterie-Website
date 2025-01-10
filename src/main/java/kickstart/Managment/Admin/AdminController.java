@@ -6,7 +6,6 @@ import java.util.Optional;
 
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
-import kickstart.Managment.Worker.CustomerInfo;
 import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
@@ -24,7 +22,7 @@ import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
 import kickstart.bank.TransferService;
 import kickstart.bet.UBetService;
-import org.salespointframework.useraccount.UserAccountManagement;
+
 
 
 import org.springframework.ui.Model;
