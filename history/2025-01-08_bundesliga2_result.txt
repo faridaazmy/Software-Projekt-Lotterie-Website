@@ -1,0 +1,101 @@
+[
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "d0ab3175ae0bf11a37bdf620e3985df6",
+    "completed": false,
+    "home_team": "Fortuna Düsseldorf",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-17T17:30:00Z",
+    "away_team": "SV Darmstadt 98"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "abf546e40d7239d646dc57b4bd2751f9",
+    "completed": false,
+    "home_team": "Jahn Regensburg",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-17T17:30:00Z",
+    "away_team": "Hannover 96"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "690c8895671ba4dad9d6ecc1ae698742",
+    "completed": false,
+    "home_team": "1. FC Kaiserslautern",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-18T12:00:00Z",
+    "away_team": "SSV Ulm 1846"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "ff244d72e08b3b7a654d0bfaa3645173",
+    "completed": false,
+    "home_team": "Eintracht Braunschweig",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-18T12:00:00Z",
+    "away_team": "FC Schalke 04"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "588a651119821693e315c6da7c4daee6",
+    "completed": false,
+    "home_team": "SC Preußen Münster",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-18T12:00:00Z",
+    "away_team": "Greuther Fürth"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "cb91f157ce2ca8c6fadd6b90603a0214",
+    "completed": false,
+    "home_team": "Hamburger SV",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-18T19:30:00Z",
+    "away_team": "1. FC Köln"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "f89caf1e33aa6695c58dd23452913064",
+    "completed": false,
+    "home_team": "Elversberg",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-19T12:30:00Z",
+    "away_team": "1. FC Magdeburg"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "9a877b7c1acab0dd4f2302a0728c3957",
+    "completed": false,
+    "home_team": "1. FC Nürnberg",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-19T12:30:00Z",
+    "away_team": "Karlsruher SC"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga2",
+    "id": "284016cb5f4a9bb036faffefde84e9d6",
+    "completed": false,
+    "home_team": "SC Paderborn",
+    "sport_title": "Bundesliga 2 - Germany",
+    "commence_time": "2025-01-19T12:30:00Z",
+    "away_team": "Hertha Berlin"
+  }
+]
