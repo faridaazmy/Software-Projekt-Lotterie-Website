@@ -1,4 +1,4 @@
-package kickstart.welcome.BetTest;
+package kickstart.BetTest;
 
 import kickstart.bet.ULotto;
 import kickstart.bet.repository.ULottoRepo;
