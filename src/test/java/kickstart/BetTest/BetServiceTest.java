@@ -60,6 +60,22 @@ public class BetServiceTest {
         verify(betRepository, atLeastOnce()).save(any(SoccerBet.class));
     }
 
+	@Test
+	void testCreateLotto() {
+		// Arrange
+		Lotto lotto = new Lotto();
+		
+		// Act
+		betService.createLotto(lotto);
+		
+		// Assert
+		verify(betRepository, times(1)).save(lotto);
+	}
+
+	
+
+	
+
 /*     @Test
 	void testStream() throws IOException {
 		// Arrange
