@@ -160,6 +160,74 @@ class UBetServiceTest {
         assertEquals(5, result, "Lotto tickets count should be 5");
     }
 
+    @Test
+    void testRemoveUBetByIdULottoBeforeDraw() {
+        ULottoRepo mockULottoRepo = mock(ULottoRepo.class);
+        CompanyAccountService mockCompanyAccountService = mock(CompanyAccountService.class);
+        Consumer mockConsumer = mock(Consumer.class);
+
+        ULotto mockULotto = mock(ULotto.class);
+        Bet mockBet = mock(Bet.class);
+
+        when(mockULotto.getID()).thenReturn(1L);
+        when(mockULotto.getConsumer()).thenReturn(mockConsumer);
+        when(mockULotto.getOriginal()).thenReturn(mockBet);
+        when(mockBet.getEndDate()).thenReturn(LocalDateTime.now().plusMinutes(10)); // Время окончания через 10 минут
+
+        when(mockULottoRepo.findAll()).thenReturn(Arrays.asList(mockULotto));
+
+        UBetService uBetService = new UBetService(mock(USoccerBetRepo.class), mockULottoRepo, mockCompanyAccountService);
+
+        boolean result = uBetService.removeUBetById(1L);
+
+        assertTrue(result, "Lotto bet should be removed successfully");
+        verify(mockULottoRepo).delete(mockULotto);
+        verify(mockCompanyAccountService).deposit(mockConsumer, 10.0);
+    }
+
+    @Test
+    void testRemoveUBetByIdULottoTooLate() {
+        ULottoRepo mockULottoRepo = mock(ULottoRepo.class);
+        CompanyAccountService mockCompanyAccountService = mock(CompanyAccountService.class);
+        Consumer mockConsumer = mock(Consumer.class);
+
+        ULotto mockULotto = mock(ULotto.class);
+        Bet mockBet = mock(Bet.class);
+
+        when(mockULotto.getID()).thenReturn(1L);
+        when(mockULotto.getConsumer()).thenReturn(mockConsumer);
+        when(mockULotto.getOriginal()).thenReturn(mockBet);
+        when(mockBet.getEndDate()).thenReturn(LocalDateTime.now().plusMinutes(4)); // Время окончания через 4 минуты (слишком поздно)
+
+        when(mockULottoRepo.findAll()).thenReturn(Arrays.asList(mockULotto));
+
+        UBetService uBetService = new UBetService(mock(USoccerBetRepo.class), mockULottoRepo, mockCompanyAccountService);
+
+        boolean result = uBetService.removeUBetById(1L);
+
+        assertFalse(result, "Lotto bet removal should be blocked because the draw is in less than 5 minutes");
+        verify(mockULottoRepo, never()).delete(mockULotto);
+        verify(mockCompanyAccountService, never()).deposit(mockConsumer, 10.0);
+    }
+
+    @Test
+    void testRemoveUBetByIdInvalidType() {
+        USoccerBetRepo mockUSoccerBetRepo = mock(USoccerBetRepo.class);
+        ULottoRepo mockULottoRepo = mock(ULottoRepo.class);
+        CompanyAccountService mockCompanyAccountService = mock(CompanyAccountService.class);
+        Consumer mockConsumer = mock(Consumer.class);
+
+        UBet mockUBet = mock(UBet.class);
+        when(mockUBet.getID()).thenReturn(999L);
+
+        UBetService uBetService = new UBetService(mockUSoccerBetRepo, mockULottoRepo, mockCompanyAccountService);
+
+        boolean result = uBetService.removeUBetById(999L);
+
+        assertFalse(result, "Bet should not be removed if it's not a valid type");
+    }
+
+
 /*     @Test
     void testRemoveUBetById() {
 
