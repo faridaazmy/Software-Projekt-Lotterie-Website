@@ -5,9 +5,9 @@ import java.util.List;
 
 /**
  * Klasse zur Speicherung von Informationen über Fußballwetten für die Anzeige
- * in der Admin-Panel-Seite.
- * Diese Klasse speichert Details wie die Anzahl der Mitglieder, Beiträge, 
- * Gewinnscheine und die gesamten Gewinne.
+ * im Admin-Panel.
+ * Diese Klasse speichert Details wie die Anzahl der Mitglieder, Wettbeträge, 
+ * Gewinnscheine und die Gesamtsumme der Gewinne.
  * 
  * @author DENIS
  * @version 1.0
@@ -17,7 +17,7 @@ public class SoccerStats {
     /** Die Anzahl der Mitglieder, die an den Wetten teilnehmen. */
     private int memberCount;
 
-    /** Die Anzahl der Beiträge (Wettbeträge) in den Wetten. */
+    /** Die Gesamtsumme der Beiträge (Wettbeträge) in den Wetten. */
     private String contributionCount;
 
     /** Die Anzahl der Gewinnscheine in den Wetten. */
@@ -37,9 +37,9 @@ public class SoccerStats {
      * Erstellt eine Instanz der Klasse {@code SoccerStats} mit den angegebenen Werten.
      * 
      * @param memberCount die Anzahl der Mitglieder
-     * @param contributionCount die Anzahl der Beiträge
+     * @param contributionCount die Gesamtsumme der Beiträge
      * @param winningTicketCount die Anzahl der Gewinnscheine
-     * @param winnings die gesamten Gewinne
+     * @param winnings die Gesamtsumme der Gewinne
      */
     public SoccerStats(int memberCount, String contributionCount, int winningTicketCount, String winnings) {
         this.memberCount = memberCount;
@@ -67,18 +67,18 @@ public class SoccerStats {
     }
 
     /**
-     * Gibt die Anzahl der Beiträge zurück.
+     * Gibt die Gesamtsumme der Beiträge zurück.
      * 
-     * @return die Anzahl der Beiträge
+     * @return die Gesamtsumme der Beiträge
      */
     public String getContributionCount() {
         return contributionCount;
     }
 
     /**
-     * Setzt die Anzahl der Beiträge.
+     * Setzt die Gesamtsumme der Beiträge.
      * 
-     * @param contributionCount die neue Anzahl der Beiträge
+     * @param contributionCount die neue Gesamtsumme der Beiträge
      */
     public void setContributionCount(String contributionCount) {
         this.contributionCount = contributionCount;
@@ -103,18 +103,18 @@ public class SoccerStats {
     }
 
     /**
-     * Gibt die gesamten Gewinne zurück.
+     * Gibt die Gesamtsumme der Gewinne zurück.
      * 
-     * @return die gesamten Gewinne
+     * @return die Gesamtsumme der Gewinne
      */
     public String getWinnings() {
         return winnings;
     }
 
     /**
-     * Setzt die gesamten Gewinne.
+     * Setzt die Gesamtsumme der Gewinne.
      * 
-     * @param winnings die neuen gesamten Gewinne
+     * @param winnings die neue Gesamtsumme der Gewinne
      */
     public void setWinnings(String winnings) {
         this.winnings = winnings;

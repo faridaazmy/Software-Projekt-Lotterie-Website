@@ -23,19 +23,18 @@ import kickstart.user.data.UserForm;
 import kickstart.bank.TransferService;
 import kickstart.bet.UBetService;
 
-
-
 import org.springframework.ui.Model;
 
 /**
  * Der Controller für das Admin-Panel, das die Verwaltung von Lotto- und Fußballstatistiken ermöglicht.
- * Diese Klasse verwaltet die Anzeige von Statistiken und das Eingeben von Gewinnzahlen.
+ * Diese Klasse enthält Funktionen zur Verwaltung von Nutzern, der Transferhistorie 
+ * sowie zur Erstellung neuer Administratoren und Mitarbeiter.
  * <p>
- * Version 0.3: Verbesserung der Funktionen zur Verwaltung von Nutzern und Transferhistorie.
+ * Version 1.0: Umfasst alle grundlegenden Funktionen für die Verwaltung und Statistikanzeige.
  * </p>
  * 
  * @author DENIS
- * @version 0.3
+ * @version 1.0
  */
 @Controller
 @AllArgsConstructor
@@ -49,9 +48,8 @@ public class AdminController {
     private final TransferService transferService;
     private final UBetService uBetService;
     private final UserAccountManagement userAccountManagement;
-    
-    private final NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 
+    private final NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 
     /**
      * Initialisiert ein {@code LottoStats}-Objekt, das die Lotto-Statistiken speichert.
@@ -66,7 +64,7 @@ public class AdminController {
     /**
      * Initialisiert ein {@code SoccerStats}-Objekt für Fußball-Statistiken.
      * 
-     * @return ein neues {@code SoccerStats}-Objekt für Fußball
+     * @return ein neues {@code SoccerStats}-Objekt
      */
     @ModelAttribute("soccerStats")
     SoccerStats initializeSoccerStats() {
@@ -75,15 +73,13 @@ public class AdminController {
 
     /**
      * Zeigt das Admin-Panel an, das Lotto- und Fußball-Statistiken enthält.
-     * Hier können Funktionen zum Abrufen von Lotto- und Fußball-Statistiken eingebaut werden.
+     * Hier können Funktionen zum Abrufen von Lotto- und Fußball-Infos eingebaut werden.
      * 
      * @param model das Model-Objekt, das an die View übergeben wird
      * @return der Name der View "admin_panel" 
      */
     @GetMapping("")
     public String getAdminPanel(Model model) {
-        // Platz für eine Funktion zum Abrufen von Lotto- und Fußball-Infos
-        
         int lottoTicketsCount = uBetService.countLottoTickets();
         double lottoBetCost = uBetService.getLottoBetsCost();
         String formattedLottoBetCost = currencyFormatter.format(lottoBetCost);
@@ -91,14 +87,12 @@ public class AdminController {
         double totalLottoBetsWins = uBetService.getTotalLottoBetsWins();
         String formattedTotalLottoBetsWins = currencyFormatter.format(totalLottoBetsWins);
 
-
         int soccerTicketsCount = uBetService.countSoccerTickets();
         double soccerBetCost = uBetService.getSoccerBetsCost();
         String formattedsoccerBetCost = currencyFormatter.format(soccerBetCost);
         int soccerWinnersCount = uBetService.countWinningSoccerBets();
         double totalSoccerBetsWins = uBetService.getTotalSoccerBetsWins();
-        String formattedtotalSoccerBetsWins= currencyFormatter.format(totalSoccerBetsWins);
-
+        String formattedtotalSoccerBetsWins = currencyFormatter.format(totalSoccerBetsWins);
 
         LottoStats lottoStats = new LottoStats(lottoTicketsCount, formattedLottoBetCost, countWinningLottoBets, formattedTotalLottoBetsWins);
         SoccerStats soccerStats = new SoccerStats(soccerTicketsCount, formattedsoccerBetCost, soccerWinnersCount, formattedtotalSoccerBetsWins);
@@ -110,7 +104,6 @@ public class AdminController {
         return "admin_panel"; 
     }
 
-
     /**
      * Zeigt das Formular zur Erstellung eines neuen Admins an.
      * 
@@ -118,9 +111,7 @@ public class AdminController {
      * @return der Name der View "admin_create"
      */
     @PostMapping("/create/employer")
-    public String getAdminCreationPanel(
-        Model model
-    ) {
+    public String getAdminCreationPanel(Model model) {
         model.addAttribute("title", "Create new Admin");
         return "admin_create";
     }
@@ -132,11 +123,8 @@ public class AdminController {
      * @return der Name der View "worker_create"
      */
     @PostMapping("/create/worker")
-    public String getWorkerCreationPanel(
-        Model model
-    ) {
-        model.addAttribute("title", "Create new Mittarbeiter");
-
+    public String getWorkerCreationPanel(Model model) {
+        model.addAttribute("title", "Create new Mitarbeiter");
         return "worker_create";
     }
 
@@ -150,14 +138,11 @@ public class AdminController {
      * @return eine Umleitung zum Admin-Panel
      */
     @PostMapping("/create/employer/submit")
-    public String createNewAdmin(
-        Model model,
-        @RequestParam("username") String username,
-        @RequestParam("password") String password,
-        @RequestParam("email") String email
-    ){
+    public String createNewAdmin(Model model, @RequestParam("username") String username,
+                                 @RequestParam("password") String password,
+                                 @RequestParam("email") String email) {
         UserForm userForm = new UserForm(username, password, email, Role.ADMIN);
-		UserAccount userAccount = userService.createUser(userForm);
+        UserAccount userAccount = userService.createUser(userForm);
         customerService.createCustomer(userAccount);
 
         return "redirect:/admin";
@@ -173,14 +158,11 @@ public class AdminController {
      * @return eine Umleitung zum Admin-Panel
      */
     @PostMapping("/create/worker/submit")
-    public String createNewWorker(
-        Model model,
-        @RequestParam("username") String username,
-        @RequestParam("password") String password,
-        @RequestParam("email") String email
-    ){
+    public String createNewWorker(Model model, @RequestParam("username") String username,
+                                  @RequestParam("password") String password,
+                                  @RequestParam("email") String email) {
         UserForm userForm = new UserForm(username, password, email, Role.EMPLOYEE);
-		UserAccount userAccount = userService.createUser(userForm);
+        UserAccount userAccount = userService.createUser(userForm);
         customerService.createCustomer(userAccount);
 
         return "redirect:/admin";
@@ -194,10 +176,7 @@ public class AdminController {
      * @return der Name der View "admin_transfers"
      */
     @GetMapping("/transfers")
-    public String getTransferHistory(
-        Model model,
-        @RequestParam("username") String username
-    ){
+    public String getTransferHistory(Model model, @RequestParam("username") String username) {
         model.addAttribute("title", "Transfer history");
 
         Optional<UserAccount> optionalUser = userAccountManagement.findByUsername(username);
@@ -208,5 +187,4 @@ public class AdminController {
         }
         return "admin_transfers";
     }
-
 }
