@@ -6,7 +6,6 @@ import java.util.Optional;
 
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 
-import kickstart.Managment.Worker.CustomerInfo;
 import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
@@ -24,7 +22,7 @@ import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
 import kickstart.bank.TransferService;
 import kickstart.bet.UBetService;
-import org.salespointframework.useraccount.UserAccountManagement;
+
 
 
 import org.springframework.ui.Model;
@@ -87,6 +85,12 @@ public class AdminController {
         // Platz für eine Funktion zum Abrufen von Lotto- und Fußball-Infos
         
         int lottoTicketsCount = uBetService.countLottoTickets();
+        double lottoBetCost = uBetService.getLottoBetsCost();
+        String formattedLottoBetCost = currencyFormatter.format(lottoBetCost);
+        int countWinningLottoBets = uBetService.countWinningLottoBets();
+        double totalLottoBetsWins = uBetService.getTotalLottoBetsWins();
+        String formattedTotalLottoBetsWins = currencyFormatter.format(totalLottoBetsWins);
+
 
         int soccerTicketsCount = uBetService.countSoccerTickets();
         double soccerBetCost = uBetService.getSoccerBetsCost();
@@ -96,7 +100,7 @@ public class AdminController {
         String formattedtotalSoccerBetsWins= currencyFormatter.format(totalSoccerBetsWins);
 
 
-        LottoStats lottoStats = new LottoStats(lottoTicketsCount, 0, 0, 0);
+        LottoStats lottoStats = new LottoStats(lottoTicketsCount, formattedLottoBetCost, countWinningLottoBets, formattedTotalLottoBetsWins);
         SoccerStats soccerStats = new SoccerStats(soccerTicketsCount, formattedsoccerBetCost, soccerWinnersCount, formattedtotalSoccerBetsWins);
 
         model.addAttribute("lottoStats", lottoStats);

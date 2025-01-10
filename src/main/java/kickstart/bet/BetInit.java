@@ -42,5 +42,4 @@ public class BetInit {
 	public void updateLotto() throws IOException {
 		lottoService.initLotto();
 	}
-
 }
