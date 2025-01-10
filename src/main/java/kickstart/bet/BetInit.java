@@ -46,5 +46,4 @@ public class BetInit {
 		if(TimeManager.getInstance().getCurrentTime().getDayOfWeek()== DayOfWeek.SUNDAY)
 			transferService.payOutLottoGroup();
 	}
-
 }

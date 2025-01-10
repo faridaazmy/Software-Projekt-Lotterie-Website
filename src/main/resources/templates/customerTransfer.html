@@ -84,7 +84,7 @@
             <tbody>
             <tr th:each="transferItem, iterStat : ${transferArray}">
                 <td th:text="${transferItem.formattedDate}"></td>
-                <td th:text="${transferItem.type.toString.toLowerCase()}"></td>
+                <td th:text="${transferItem.type.toString.toLowerCase().replace('_', ' ')}"></td>
                 <td th:text="${transferItem.formattedAmount}"></td>
             </tr>
             </tbody>
