@@ -29,8 +29,6 @@ import org.springframework.security.config.annotation.web.configurers.HeadersCon
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.SecurityFilterChain;
 
-import java.io.IOException;
-
 /**
  * The main application class.
  */
@@ -62,7 +60,7 @@ public class Application {
 			return http
 					.headers(headers -> headers.frameOptions(FrameOptionsConfig::sameOrigin))
 					.csrf(AbstractHttpConfigurer::disable)
-					.formLogin(login -> login.loginProcessingUrl("/login").defaultSuccessUrl("/konto"))
+					.formLogin(login -> login.loginPage("/login").loginProcessingUrl("/login").defaultSuccessUrl("/konto"))
 					.userDetailsService(userDetailsService)
 					.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
 					.build();

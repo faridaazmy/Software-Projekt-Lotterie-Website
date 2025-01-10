@@ -25,8 +25,10 @@ import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 
 import static kickstart.bank.Type.BET_FOR_BETTING_GROUP;
+
 
 @Service
 @RequiredArgsConstructor
@@ -45,7 +47,6 @@ public class CustomerService {
 	private final CompanyAccountService companyAccountService;
 	private final BettingGroupService bettingGroupService;
 	private final CompanyAccountRepository companyAccountRepository;
-
 	/**
 	 * Fügt eine BettinGroup zu einem Customer hinzu.
 	 *
@@ -97,15 +98,18 @@ public class CustomerService {
 	 public void leverageGroupBet(String customer_username, long groupId, Long bet_id, String memberPassword, int leverage) {
 	 	Customer customer = customerRepository.findByUserAccount(userAccountManagement.findByUsername(customer_username).get());
 	 	BettingGroup bettingGroup = bettingGroupRepository.findById(groupId).get();
-	 	UBet bet = ubetService.getUBetsbyConsumer(bettingGroup).stream().filter(b -> b.getID().equals(bet_id)).findFirst().get();
+	 	//UBet bet = ubetService.getUBetsbyConsumer(bettingGroup).stream().filter(b -> b.getID().equals(bet_id)).findFirst().get();
+		 UBet bet = ubetService.getUBetById(bet_id);
 	 	CustomerToBettingGroup cbg = customer.getGroups().stream().filter(c -> c.getBettingGroup().getID() == groupId).findFirst().get();
 		System.out.println(leverage);
 		System.out.println(bet.getOriginal().getPrice().getNumber().doubleValue());
-		 if(leverage*bet.getOriginal().getPrice().getNumber().doubleValue()> companyAccountService.balanceOfSender(customer)){
-			 bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());
-			 return;
-		 }
-		 Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*leverage*bet.getOriginal().getPrice().getNumber().doubleValue());
+		 ((USoccerBet) bet).getMoneyBet();
+			if ((leverage * ((USoccerBet) bet).getMoneyBet())  > companyAccountService.balanceOfSender(customer)) {
+				bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());
+				return;
+			}
+
+		 Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*leverage*((USoccerBet) bet).getMoneyBet());
 		 companyAccountRepository.save(transfer);
 	 	CBGToBet cbgToBet = new CBGToBet(cbg, bet, 1);
 		if (cbg.getMemberPassword().equals(memberPassword)) {
@@ -114,4 +118,8 @@ public class CustomerService {
 	 	}
 		cbgToBetRepository.save(cbgToBet);
      }
+
+	 public Customer findByUsername(String customer_username) {
+		return customerRepository.findByUserAccount(userAccountManagement.findByUsername(customer_username).get());
+	}
 }

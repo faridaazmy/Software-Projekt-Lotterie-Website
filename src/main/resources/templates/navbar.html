@@ -15,14 +15,14 @@
         <li sec:authorize="!isAuthenticated()"><a th:href="@{/login}">Anmelden</a></li>
         <li sec:authorize="!isAuthenticated()"><a th:href="@{/register}">Registrieren</a></li>
         <li class="dropdown" sec:authorize="isAuthenticated()">
-            <a href="javascript:void(0)" class="dropbtn" style="padding-right: 4vh">Konto</a>
-            <div class="dropdown-content" sec:authorize="isAuthenticated()">
-                <a th:href="@{/konto}">Konto</a>
+            <a href="javascript:void(0)" class="dropbtn" style="padding-right: 4vh;" th:href="@{/konto}">Konto</a>
+            <div class="dropdown-content" sec:authorize="isAuthenticated()" style="transform: translateX(-35px);">
+                <a th:href="@{/konto}">Kontodetails</a>
                 <a th:href="@{/history/}">Wettverlauf</a>
                 <a th:href="@{/logout}">Abmelden</a>
             </div>
         </li>
-        <li class="dropdown">
+        <li class="dropdown" sec:authorize="hasAnyRole('CUSTOMER','BETTING_GROUP')">
             <a href="javascript:void(0)" class="dropbtn">Sportwetten</a>
             <div class="dropdown-content">
                 <a th:href="@{/soccer/all/}">Fußball</a>
@@ -30,7 +30,7 @@
                 <a th:href="@{/soccer/bundesliga_2/}">2. Bundesliga</a>
             </div>
         </li>
-        <li class="dropdown">
+        <li class="dropdown" sec:authorize="hasAnyRole('CUSTOMER','BETTING_GROUP')">
             <a href="javascript:void(0)" class="dropbtn">Lotto</a>
             <div class="dropdown-content">
                 <a th:href="@{/lotto/}">Spielen</a>

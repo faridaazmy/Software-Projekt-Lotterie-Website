@@ -10,11 +10,11 @@ import org.springframework.web.context.request.WebRequest;
 import java.util.Map;
 
 @Controller
-public class ErrorController implements org.springframework.boot.web.servlet.error.ErrorController {
+public class CustomErrorController implements org.springframework.boot.web.servlet.error.ErrorController {
 
 	private final ErrorAttributes errorAttributes;
 
-	public ErrorController(ErrorAttributes errorAttributes) {
+	public CustomErrorController(ErrorAttributes errorAttributes) {
 		this.errorAttributes = errorAttributes;
 	}
 

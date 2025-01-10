@@ -1,7 +1,9 @@
 package kickstart.bank;
 
 import jakarta.transaction.Transactional;
+import kickstart.bet.TimeManager;
 import kickstart.bet.UBet;
+import kickstart.bet.repository.ULottoRepo;
 import kickstart.user.data.*;
 //import kickstart.user.repository.CustomerRepository;
 import kickstart.user.repository.CBGToBetRepository;
@@ -14,6 +16,7 @@ import org.springframework.ui.Model;
 import java.text.NumberFormat;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Dienst zur Abwicklung von Überweisungen wie Abhebungen, Einzahlungen und Überweisungshistorie
@@ -25,6 +28,9 @@ public class TransferService {
 	private final ConsumerService consumerService;
 	private final CBGToBetRepository cBGToBetRepository;
 	private final CompanyAccountRepository companyAccountRepository;
+	private final ULottoRepo uLottoRepo;
+	private final BettingGroupService bettingGroupService;
+
 	//private Consumer sender;
 	//private Customer customer;
 
@@ -128,18 +134,36 @@ public class TransferService {
 
 	public void payOutBettingGroups() {
 		List<CBGToBet> cbgToBets = cBGToBetRepository.findAll();
-		Map<UBet, Integer> combinedLeverage = new HashMap<>();
-		cbgToBets.forEach(cbg -> {
-			if(cbg.getUBet().getWin() != 0){ //hat gewonnen
-				combinedLeverage.compute(cbg.getUBet(), (k, cLev) -> cLev == null ? cbg.getLeverage() : cLev + cbg.getLeverage());
-			}
-		});
 
 		cbgToBets.forEach(cbg -> {
+			System.out.println(cbg.getCustomerToBettingGroup().getCustomer());
+			System.out.println(cbg.getLeverage());
+			System.out.println(cbg.getUBet().getWin());
+			System.out.println(cbg.getUBet().getOriginal().getPrice());
+
 			if(cbg.getUBet().getWin() != 0){
-				double amount = Math.floor(cbg.getUBet().getWin() * 100 * combinedLeverage.get(cbg.getUBet()) / cbg.getLeverage()) / 100;
+				double amount = Math.floor(cbg.getUBet().getWin() * 100 * cbg.getLeverage()) / 100.0;
 				companyAccountRepository.save(new Transfer(cbg.getCustomerToBettingGroup().getCustomer(), Type.BETTING_GROUP, LocalDateTime.now(), amount));
 			}
 		});
+	}
+
+	public void payOutLottoGroup() {
+		uLottoRepo.findAll().stream().filter(l -> l.getConsumer() instanceof BettingGroup && l.getOriginal().isActive()).forEach(l -> {
+				AtomicInteger amount = new AtomicInteger(((BettingGroup) l.getConsumer()).getMembers().size());
+				((BettingGroup) l.getConsumer()).getMembers().forEach(m -> {
+					if (companyAccountService.balanceOfSender(m.getCustomer()) < l.getOriginal().getPrice().getNumber().doubleValue()) {
+						bettingGroupService.warnMember(m.getBettingGroup().getUserAccount().getUsername(), m.getCustomer().getID());
+						amount.decrementAndGet();
+						return;
+					}
+				});
+				((BettingGroup) l.getConsumer()).getMembers().forEach(m -> {
+					if (companyAccountService.balanceOfSender(m.getCustomer()) >= l.getOriginal().getPrice().getNumber().doubleValue()) {
+						companyAccountRepository.save(new Transfer(m.getCustomer(), Type.LOTTO_FOR_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), -l.getOriginal().getPrice().getNumber().doubleValue() / amount.get()));
+						companyAccountRepository.save(new Transfer(m.getCustomer(), Type.LOTTO_WIN_FROM_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), l.getWin() / (double) amount.get()));
+					}
+				});
+			});
 	}
 }

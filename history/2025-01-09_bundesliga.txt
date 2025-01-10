@@ -16,10 +16,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -47,10 +47,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -78,10 +78,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -109,10 +109,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -140,10 +140,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -171,10 +171,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -202,10 +202,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -233,10 +233,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -252,22 +252,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 3.73,
+            "price": 3.79,
             "name": "Augsburg"
           },
           {
-            "price": 2.04,
+            "price": 2.02,
             "name": "VfB Stuttgart"
           },
           {
-            "price": 3.89,
+            "price": 3.91,
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -295,10 +295,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -326,10 +326,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -345,22 +345,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 3.62,
+            "price": 3.65,
             "name": "Borussia Monchengladbach"
           },
           {
-            "price": 2.03,
+            "price": 2.02,
             "name": "VfL Wolfsburg"
           },
           {
-            "price": 4.05,
+            "price": 4.07,
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -376,22 +376,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 1.78,
+            "price": 1.79,
             "name": "Eintracht Frankfurt"
           },
           {
-            "price": 4.58,
+            "price": 4.48,
             "name": "SC Freiburg"
           },
           {
-            "price": 4.26,
+            "price": 4.27,
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -419,10 +419,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -438,22 +438,22 @@
       "markets": [{
         "outcomes": [
           {
-            "price": 5.4,
+            "price": 5.34,
             "name": "1. FC Heidenheim"
           },
           {
-            "price": 1.65,
+            "price": 1.66,
             "name": "Werder Bremen"
           },
           {
-            "price": 4.47,
+            "price": 4.46,
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -481,10 +481,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -512,10 +512,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -543,10 +543,10 @@
             "name": "Draw"
           }
         ],
-        "last_update": "2025-01-09T10:57:35Z",
+        "last_update": "2025-01-09T12:12:13Z",
         "key": "h2h"
       }],
-      "last_update": "2025-01-09T10:57:35Z",
+      "last_update": "2025-01-09T12:12:13Z",
       "title": "1xBet",
       "key": "onexbet"
     }],
