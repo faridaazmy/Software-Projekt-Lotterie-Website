@@ -1,12 +1,12 @@
-package kickstart.Bank;
+package kickstart.bank;
 
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.Transfer;
-import kickstart.bank.TransferService;
-import kickstart.bank.Type;
+import kickstart.bet.Bet;
+import kickstart.bet.UBet;
+import kickstart.user.data.CBGToBet;
 import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;
-import kickstart.user.repository.CustomerRepository;
+import kickstart.user.data.CustomerToBettingGroup;
+import kickstart.user.repository.CBGToBetRepository;
 import kickstart.user.service.ConsumerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,10 +27,24 @@ public class TransferServiceTests {
 	private ConsumerService consumerService;
 	@Mock
 	private CompanyAccountService companyAccountService;
+	@Mock
+	private CompanyAccountRepository companyAccountRepository;
 	@InjectMocks
 	private TransferService transferService;
 	@Mock
 	private Model model;
+	@Mock
+	private UBet uBet;
+	@Mock
+	private Bet bet;
+	@Mock
+	private Customer customer;
+	@Mock
+	private CustomerToBettingGroup customerToBettingGroup;
+	@Mock
+	private CBGToBet cbgToBets;
+	@Mock
+	private CBGToBetRepository cBGToBetRepository;
 
 
 	@BeforeEach
@@ -139,6 +153,25 @@ public class TransferServiceTests {
 
 	}
 
-
+//	@Test
+//	public void payOutBettingGroups_ShouldSaveTransfer_WhenWinIsNonZero() {
+//		when(cbgToBets.getUBet()).thenReturn(uBet);
+//		when(cbgToBets.getLeverage()).thenReturn((int) 2.0);
+//		when(uBet.getWin()).thenReturn(50.0);  // Non-zero win
+//		when(customerToBettingGroup.getCustomer()).thenReturn(customer);
+//		when(cbgToBets.getCustomerToBettingGroup()).thenReturn(customerToBettingGroup);
+////		when(uBet.getOriginal()).thenReturn(bet);
+////		when(bet.getPrice()).thenReturn(100.0);
+//
+//		// Mock the repository to return the list
+//		when(cBGToBetRepository.findAll()).thenReturn(List.of(cbgToBets));
+//		transferService.payOutBettingGroups();
+//		double expectedAmount = Math.floor(50.0 * 100 * 2.0) / 100.0;  // Expected amount calculation
+//		verify(companyAccountRepository).save(argThat(transfer ->
+//				transfer.getAmount() == expectedAmount &&
+//						transfer.getType() == Type.BETTING_GROUP &&
+//						transfer.getSender() == customer
+//		));
+//	}
 }
 
