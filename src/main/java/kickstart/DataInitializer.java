@@ -1,5 +1,6 @@
 package kickstart;
 
+import kickstart.bank.CouponService;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
 import kickstart.user.service.BettingGroupService;
@@ -22,6 +23,7 @@ public class DataInitializer implements ApplicationRunner {
 	private final ConsumerService consumerService;
 	private final BettingGroupService bettingGroupService;
 	private final CustomerService customerService;
+	private final CouponService couponService;
 
 	public void run(ApplicationArguments args){
 		UserAccount a = userService.createUser(new UserForm("a", "a", "a", Role.CUSTOMER));
@@ -36,6 +38,10 @@ public class DataInitializer implements ApplicationRunner {
 		customerService.createCustomer(e);
 		UserAccount f = userService.createUser(new UserForm("f", "f", "f", Role.EMPLOYEE));
 		customerService.createCustomer(f);
+
+		couponService.createCoupon("WELCOME10",10.0, false);
+		couponService.createCoupon("WELCOME20",20.0, false);
+		couponService.createCoupon("FREE30",30.0, false);
 	}
 }
 

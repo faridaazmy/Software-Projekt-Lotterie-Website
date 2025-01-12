@@ -90,5 +90,65 @@
             </tbody>
         </table>
 
+    <style>
+        .right-align-form {
+            display: flex;
+            justify-content: flex-end;
+        }
+    </style>
+
+    <div class="right-align-form">
+    <form action="/customerTransferCoupon" method="post">
+        <label for="coupon">Gutschein eingeben</label>
+        <input type="text" id="coupon" name="couponCode" step="0.01" required><br><br>
+        <button type="submit">Gutschein einlösen</button>
+    </form>
+    </div>
+
+
+    <script>
+        window.onload = function () {
+            var userName = "[[${userName}]]";
+            var afterCouponRedeemedLoginCount = 'couponLoginCount' + userName;
+            var popupShown = 'couponPopupShown' + userName;
+            var lastLoggedInUserKey = 'lastLoggedInUser';
+            var requiredLogins = 2;
+
+            var lastLoggedInUser = localStorage.getItem(lastLoggedInUserKey);
+            if (lastLoggedInUser !== userName) {
+                // New user logged in, clear session flag for the new user
+                sessionStorage.removeItem(popupShown);
+                localStorage.setItem(lastLoggedInUserKey, userName); // Updates last logged-in user
+            }
+
+            if (sessionStorage.getItem(popupShown) === 'true') {
+                return; // clears pop up message after showing up once
+            }
+
+            var loginCount = localStorage.getItem(afterCouponRedeemedLoginCount);
+            if (loginCount){
+                loginCount = parseInt(loginCount);
+            }
+            else {
+                loginCount = 1;
+            }
+
+
+            if(loginCount === 1 || loginCount >= requiredLogins) {
+                var unredeemedCoupon = "[[${unredeemedCoupon}]]";
+
+                if (unredeemedCoupon && unredeemedCoupon !== 'null') {
+                    alert("Herzlichen Glückwunsch! Verwenden Sie den Gutscheincode" + unredeemedCoupon + "um einen Rabatt zu erhalten!");
+                    sessionStorage.setItem(popupShown, 'true');
+                    localStorage.setItem(afterCouponRedeemedLoginCount, 1);
+                }
+            }
+            else {
+                localStorage.setItem(afterCouponRedeemedLoginCount, loginCount + 1); //increment login count
+            }
+        };
+    </script>
+
     </body>
+
 </html>

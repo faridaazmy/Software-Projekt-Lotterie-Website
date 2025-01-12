@@ -1,7 +1,6 @@
 package kickstart.bank;
 
 import kickstart.user.data.Consumer;
-import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +14,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+
+import java.util.List;
 import java.util.Optional;
 
 @RequiredArgsConstructor
@@ -22,9 +23,9 @@ import java.util.Optional;
 public class TransferController {
 	private final UserAccountManagement userAccountManagement;
 	private final TransferService transferService;
-	private final CustomerRepository customerRepository;
 	private final ConsumerService consumerService;
-	private final CompanyAccountService companyAccountService;
+	private final CouponService couponService;
+
 
 
 	@PostMapping(path = "/customerTransferWithdrawal")
@@ -96,16 +97,6 @@ public class TransferController {
 			// If customer not found, simulate customer initialization
 			consumer = consumerService.getConsumer(customerUsername);
 
-			// For simulation: Create new customer and initialize balance
-				/*if ( companyAccountService.balanceOfSender(sender) == 0 ) {
-					double initialDeposit = 4150.0;
-					// customer.deposit(initialDeposit);
-
-					// Add transaction for the initial deposit
-					Transfer initDeposit = new Transfer((Customer) sender, "Deposit", LocalDateTime.now(), initialDeposit);
-					companyAccountService.save(initDeposit);
-				}*/
-
 		} else {
 			// Handle user account not found
 			model.addAttribute("error", "User account not found");
@@ -115,7 +106,34 @@ public class TransferController {
 		// Populate balance and transfer history
 		transferService.TransferPage(consumer, model);
 		transferService.transferHistoryTable(model, customerUsername);
+		couponService.showCoupon(model);
 
 		return "customerTransfer";
 	}
+
+
+	@PostMapping(path = "/customerTransferCoupon")
+	public String redeemCoupon(@RequestParam String couponCode, Model model) {
+
+		String consumerUsername = SecurityContextHolder.getContext().getAuthentication().getName();
+		List<Coupon> coupon = couponService.getCoupon(couponCode);
+
+		if (coupon.isEmpty() || coupon.get(0).isRedeemed()) {
+			model.addAttribute("error", "Ungültiger Gutscheincode.");
+			showTransferPage(model);
+			return "redirect:/customerTransfer";
+		}
+
+		String redeemCoupon = couponService.oneTimeCode(consumerUsername, model, couponCode);
+
+		if ("error".equals(redeemCoupon)) {
+			showTransferPage(model);
+			model.addAttribute("error", "Ungültiger oder bereits eingelöster Gutscheincode.");
+			return "redirect:/customerTransfer";
+		}
+
+		return "redirect:/customerTransfer";
+	}
+
+
 }
