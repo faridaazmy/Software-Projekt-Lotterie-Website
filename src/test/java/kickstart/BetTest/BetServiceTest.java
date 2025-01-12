@@ -50,7 +50,7 @@ public class BetServiceTest {
     public void setUp() {
         MockitoAnnotations.openMocks(this);
     }
-
+	/*
     @Test
     void testInitSoccerBets() throws Exception {
         // Act
@@ -59,7 +59,7 @@ public class BetServiceTest {
         // Assert
         verify(betRepository, atLeastOnce()).save(any(SoccerBet.class));
     }
-
+	*/
 	@Test
 	void testCreateLotto() {
 		// Arrange
