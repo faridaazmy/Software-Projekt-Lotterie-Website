@@ -1,7 +1,6 @@
 package kickstart.bank;
 
 import kickstart.user.data.Consumer;
-import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.ConsumerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,6 +15,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.ui.Model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -32,8 +33,6 @@ public class TransferControllerTests {
 	private SecurityContext securityContext;
 	@Mock
 	private Model model;
-	@Mock
-	private CustomerRepository customerRepository;
 	@Mock
 	private ConsumerService consumerService;
 	@Mock
@@ -86,5 +85,19 @@ public class TransferControllerTests {
 		String result = transferController.showTransferPage(model);
 
 		assertEquals("customerTransfer", result);
+	}
+
+	@Test
+	public void redeemCoupon(){
+		when(authentication.getName()).thenReturn("testUser");
+		List<Coupon> coupons = new ArrayList<>();
+		Coupon validCoupon = new Coupon();
+		validCoupon.setRedeemed(false);
+		coupons.add(validCoupon);
+		when(couponService.getCoupon("validCouponCode")).thenReturn(coupons);
+
+		String redeemCoupon = transferController.redeemCoupon("validCouponCode", model);
+
+		assertEquals("redirect:/customerTransfer", redeemCoupon);
 	}
 }
