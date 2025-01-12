@@ -40,6 +40,8 @@ public class TransferControllerTests {
 	private UserAccountManagement userAccountManagement;
 	@Mock
 	private UserDetails userDetails;
+	@Mock
+	private CouponService couponService;
 
 	@BeforeEach
 	void setup() {
