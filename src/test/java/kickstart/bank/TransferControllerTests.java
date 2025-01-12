@@ -62,15 +62,6 @@ public class TransferControllerTests {
 		assertEquals("redirect:/customerTransfer", withdrawal);
 	}
 
-//	@Test
-//	public void testMakeWithdrawal_error() {
-//		when(authentication.getName()).thenReturn("testUser");
-//		when(transferService.processWithdrawal(100.0, "testUser", model)).thenReturn("error");
-//
-//		String withdraw = transferController.makeWithdrawal(100.0, model);
-//
-//		assertEquals("redirect:/customerTransfer", withdraw);
-//	}
 
 
 	@Test
