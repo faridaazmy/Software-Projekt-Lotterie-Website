@@ -119,7 +119,7 @@ public class SoccerCatalogController{
 		SoccerBet bet = betRepository.findBetById(id);
 		Consumer consumer = consumerService.getConsumer(principal.getName());
 		USoccerBet userBet = new USoccerBet(amount, bet, button, consumer);
-		if(transferService.withdrawal(consumerService.getConsumer(principal.getName()), amount)){
+		if(transferService.pay(consumerService.getConsumer(principal.getName()), amount)){
 			uSoccerBetRepo.save(userBet);
 		}
 

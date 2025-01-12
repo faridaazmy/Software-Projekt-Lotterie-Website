@@ -103,7 +103,7 @@ public class CompanyAccountService {
 		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
 		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
 
-		Transfer transfer = new Transfer(sender, Type.BETWITHDRAWAL, LocalDateTime.now(), amount * -1);
+		Transfer transfer = new Transfer(sender, Type.BETWITHDRAWAL,LocalDateTime.now(), amount);
 		return save(transfer);
 	}
 
