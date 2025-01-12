@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+
 import java.util.List;
 import java.util.Optional;
 
@@ -22,9 +23,7 @@ import java.util.Optional;
 public class TransferController {
 	private final UserAccountManagement userAccountManagement;
 	private final TransferService transferService;
-	private final CustomerRepository customerRepository;
 	private final ConsumerService consumerService;
-	private final CompanyAccountService companyAccountService;
 	private final CouponService couponService;
 
 
@@ -98,16 +97,6 @@ public class TransferController {
 			// If customer not found, simulate customer initialization
 			consumer = consumerService.getConsumer(customerUsername);
 
-			// For simulation: Create new customer and initialize balance
-				/*if ( companyAccountService.balanceOfSender(sender) == 0 ) {
-					double initialDeposit = 4150.0;
-					// customer.deposit(initialDeposit);
-
-					// Add transaction for the initial deposit
-					Transfer initDeposit = new Transfer((Customer) sender, "Deposit", LocalDateTime.now(), initialDeposit);
-					companyAccountService.save(initDeposit);
-				}*/
-
 		} else {
 			// Handle user account not found
 			model.addAttribute("error", "User account not found");
@@ -117,6 +106,7 @@ public class TransferController {
 		// Populate balance and transfer history
 		transferService.TransferPage(consumer, model);
 		transferService.transferHistoryTable(model, customerUsername);
+		couponService.showCoupon(model);
 
 		return "customerTransfer";
 	}
@@ -126,46 +116,24 @@ public class TransferController {
 	public String redeemCoupon(@RequestParam String couponCode, Model model) {
 
 		String consumerUsername = SecurityContextHolder.getContext().getAuthentication().getName();
-		Optional<Coupon> coupon = couponService.getCoupon(couponCode);
+		List<Coupon> coupon = couponService.getCoupon(couponCode);
 
-		if (coupon.isEmpty() || coupon.get().isRedeemed()) {
+		if (coupon.isEmpty() || coupon.get(0).isRedeemed()) {
 			model.addAttribute("error", "Ungültiger Gutscheincode.");
 			showTransferPage(model);
-			return "redirect:/customerTransfer"; // Redirect to the transfer page with error message
+			return "redirect:/customerTransfer";
 		}
 
+		String redeemCoupon = couponService.oneTimeCode(consumerUsername, model, couponCode);
 
-
-		//transferService.processDeposit((coupon.getValue()), model ,consumerUsername);
-		String result = couponService.oneTimeCode(consumerUsername, model, couponCode);
-
-		if ("error".equals(result)) {
+		if ("error".equals(redeemCoupon)) {
 			showTransferPage(model);
 			model.addAttribute("error", "Ungültiger oder bereits eingelöster Gutscheincode.");
 			return "redirect:/customerTransfer";
 		}
 
-//		boolean result = couponService.oneTimeCode(sender, couponCode);
-//		if (!result) {
-//			model.addAttribute("error", "Ungültiger oder bereits eingelöster Gutscheincode.");
-//			return "redirect:/customerTransfer"; // Redirect to the transfer page with error message
-//		}
 		return "redirect:/customerTransfer";
 	}
 
-//	@GetMapping(path = "/customerTransferCouponDisplay")
-//	public String showCoupon(Model model) {
-//		Optional<Coupon> welcomeCoupon = couponService.getCoupon("WELCOME10");
-//
-//		model.addAttribute("welcomeCoupon", welcomeCoupon);
-//		return "customerTransfer";
-//	}
-
-	@GetMapping(path = "/customerTransferCoupon")
-	public String showCoupons(Model model) {
-		List<Coupon> coupons = couponService.getAllCoupons();
-		model.addAttribute("couponsArray", coupons); // Add coupons to the model
-		return "customerTransfer"; // Return the view name (Thymeleaf template)
-	}
 
 }

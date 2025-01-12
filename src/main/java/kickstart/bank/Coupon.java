@@ -9,7 +9,6 @@ import jakarta.persistence.Id;
 import lombok.Setter;
 
 import java.text.NumberFormat;
-import java.time.LocalDate;
 import java.util.Locale;
 
 @Getter
@@ -28,10 +27,10 @@ public class Coupon {
 	private boolean redeemed;
 	public String formattedValue;
 
-	public Coupon(String code, double value) {
+	public Coupon(String code, double value, boolean redeemed) {
 		this.code = code;
 		this.value = value;
-
+		this.redeemed = redeemed;
 		NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 		formattedValue = currencyFormatter.format(value);
 	}

@@ -39,9 +39,9 @@ public class DataInitializer implements ApplicationRunner {
 		UserAccount f = userService.createUser(new UserForm("f", "f", "f", Role.EMPLOYEE));
 		customerService.createCustomer(f);
 
-		couponService.createCoupon("WELCOME10",10.0);
-		couponService.createCoupon("WELCOME20",20.0);
-		couponService.createCoupon("WELCOME30",30.0);
+		couponService.createCoupon("WELCOME10",10.0, false);
+		couponService.createCoupon("WELCOME20",20.0, false);
+		couponService.createCoupon("FREE30",30.0, false);
 	}
 }
 

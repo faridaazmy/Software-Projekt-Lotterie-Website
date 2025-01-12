@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,10 +22,31 @@ public class CouponService {
 		this.consumerService = consumerService;
 	}
 
-	public void createCoupon(String code, double value) {
-		Coupon coupon = new Coupon(code, value);
+	@Transactional
+	public void createCoupon(String code, double value, boolean redeemed) {
+		Coupon coupon = new Coupon(code, value, redeemed);
 		couponRepository.save(coupon);
 	}
+
+	public Optional<Coupon> getUnredeemedCoupons(){
+		List<Coupon> coupons = couponRepository.findAll();
+			return coupons.stream().filter(coupon -> !coupon.isRedeemed()).findFirst();
+
+	}
+
+	public void showCoupon(Model model){
+		Optional<Coupon> unredeemedCoupons = getUnredeemedCoupons();
+		if(unredeemedCoupons.isPresent()){
+			String couponCode = unredeemedCoupons.get().getCode();
+			System.out.println("Coupon code: " + couponCode);
+			model.addAttribute("unredeemedCoupon", couponCode);
+		}
+		else{
+			model.addAttribute("unredeemedCoupon", null);
+		}
+	}
+
+
 	//return boolean is if the balance of the sender + the new transfer is bigger than zero
 	public boolean save(Coupon coupon) {
 
@@ -38,33 +58,21 @@ public class CouponService {
 		return true;
 	}
 
-	public Optional<Coupon> getCoupon(String code) {
+	public List<Coupon> getCoupon(String code) {
 		return couponRepository.findByCode(code);
 	}
 
 
-
-	//this is for one time use vouchers
-	public boolean oneTimeCode(Consumer sender, int id){
-		boolean result = multipleUseCode(sender, id);
-		if (result) {
-			Coupon coupon = couponRepository.findById(id).get();
-			couponRepository.delete(coupon);
-			return true;
-		}
-		return false;
-	}
-
 	@Transactional
 	public String oneTimeCode(String consumerUsername, Model model, String code){
-		Optional<Coupon> optionalCoupon = couponRepository.findByCode(code);
+		List<Coupon> coupons = couponRepository.findByCode(code);
 
-		if (optionalCoupon.isEmpty()) {
+		if (coupons.isEmpty()) {
 			model.addAttribute("error", "Invalid coupon code.");
 			return "error";
 		}
 
-		Coupon coupon = optionalCoupon.get();
+		Coupon coupon = coupons.get(0);
 		if (coupon.isRedeemed()) {
 			model.addAttribute("error", "This coupon has already been redeemed.");
 			return "error";
@@ -77,45 +85,6 @@ public class CouponService {
 		couponRepository.save(coupon);
 		consumerService.saveConsumer(sender);
 		return "redirect:/customerTransfer";
-	}
-
-	//this is for multiple use vouchers
-	public boolean multipleUseCode(Consumer sender, int id ){
-
-		if(couponRepository.findById(id).isEmpty()){
-			return false;
-		}
-
-		Coupon voucher = couponRepository.findById(id).get();
-
-		Transfer transfer = new Transfer(sender, Type.GIFT_CARD, LocalDateTime.now(), voucher.getValue());
-
-		return companyAccountService.save(transfer);
-
-	}
-
-	public boolean multipleUseCode(String code, String consumerUsername){
-
-		if(couponRepository.findByCode(code).isEmpty()){
-			return false;
-		}
-
-		Coupon coupon = couponRepository.findByCode(code).get();
-		Consumer sender = consumerService.getConsumer(consumerUsername);
-		Transfer transfer = new Transfer(sender, Type.GIFT_CARD, LocalDateTime.now(), coupon.getValue());
-
-		return companyAccountService.save(transfer);
-
-	}
-
-//	public void CouponsTable(Model model, String code) {
-//		// c. Coupons Table Display:
-//		List<Coupon> coupons = couponRepository.findAll();
-//		model.addAttribute("couponsArray", coupons);
-//	}
-
-	public List<Coupon> getAllCoupons() {
-		return couponRepository.findAll(); // Retrieve all coupons from the database
 	}
 
 }
