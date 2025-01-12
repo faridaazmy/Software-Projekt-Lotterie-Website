@@ -3,9 +3,7 @@ package kickstart.bank;
 import jakarta.transaction.Transactional;
 import kickstart.bet.UBet;
 import kickstart.user.data.*;
-//import kickstart.user.repository.CustomerRepository;
 import kickstart.user.repository.CBGToBetRepository;
-import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -41,22 +39,20 @@ public class TransferService {
 
 		Consumer sender = consumerService.getConsumer(consumerUsername);
 
-		// a. Validation: check if required amount is greater than consumer balance (return error)
+		// Validation: check if required amount is greater than consumer balance (return error)
 		if (amount <= 0) {
-			model.addAttribute("error", "Amount can't be negative");
+			model.addAttribute("error", "Betrag kann nicht negativ sein");
 			return "error";
 		}
 		if (amount > companyAccountService.balanceOfSender(sender)) {
-			model.addAttribute("error", "Amount can't be greater than balance");
+			model.addAttribute("error", "Betrag kann nicht größer als der Saldo sein");
 			return "error";
 		}
 
-		// b. Call consumer.withdraw(amount): i. Reduce consumer balance
 
-		// ii. Add in accountancy transaction with amount
 		Transfer withdrawal = new Transfer(sender, Type.WITHDRAWAL, LocalDateTime.now(), -amount);
 
-		// c. Call companyAccount.save(Transfer): Pass transfer class with amount, current date and details
+		// Call companyAccount.save(Transfer)
 		companyAccountService.save(withdrawal);
 		return "success";
 	}
@@ -78,13 +74,10 @@ public class TransferService {
 		}
 
 		Consumer sender = consumerService.getConsumer(consumerUsername);
-		// ii.	Add in accountancy transaction with amount
+		// Add in accountancy transaction with amount
 		Transfer deposit = new Transfer(sender, Type.DEPOSIT, LocalDateTime.now(), amount);
-		//c. Call companyAccount.save(Transfer):
-		//i. Pass transfer class with amount, current date and details
+
 		sender.getTransfers().add(deposit);
-
-
 		companyAccountService.save(deposit);
 		consumerService.saveConsumer(sender);
 
