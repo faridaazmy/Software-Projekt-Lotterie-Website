@@ -90,6 +90,7 @@ public class TransferControllerTests {
 		when(authentication.getName()).thenReturn("Test User");
 		when(userAccountManagement.findByUsername("testUser")).thenReturn(Optional.of(mock(UserAccount.class)));
 		when(consumerService.getConsumer("testUser")).thenReturn(mock(Consumer.class));
+		doNothing().when(couponService).showCoupon(model);
 
 		String result = transferController.showTransferPage(model);
 
