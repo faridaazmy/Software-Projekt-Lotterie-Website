@@ -112,11 +112,7 @@ public class UserControllerTest {
         when(userService.createUser(any(UserForm.class))).thenReturn(mock(UserAccount.class));
         when(customerService.createCustomer(any(UserAccount.class))).thenReturn(mock(Customer.class));
 
-//		when(userService.createUser(userForm)).thenReturn(mock(Customer.class));
-//		userForm.setRole(Role.BETTING_GROUP);
-//		when(userService.createUser(userForm)).then(mock(BettingGroup.class));
-
-        String result = userController.register(userForm, errors, null);
+ String result = userController.register(userForm, errors, null);
         assertEquals("redirect:/login", result);
     }
 

@@ -26,14 +26,14 @@
         "name": "Union Berlin"
       },
       {
-        "score": "2",
+        "score": "1",
         "name": "1. FC Heidenheim"
       }
     ],
-    "last_update": "2025-01-11T17:11:10Z",
+    "last_update": "2025-01-11T15:12:09Z",
     "sport_key": "soccer_germany_bundesliga",
     "id": "be8466c3a1f8d89e9edf952c2048b8b5",
-    "completed": true,
+    "completed": false,
     "home_team": "1. FC Heidenheim",
     "sport_title": "Bundesliga - Germany",
     "commence_time": "2025-01-11T14:30:00Z",
@@ -50,10 +50,10 @@
         "name": "FC St. Pauli"
       }
     ],
-    "last_update": "2025-01-11T17:11:10Z",
+    "last_update": "2025-01-11T15:12:09Z",
     "sport_key": "soccer_germany_bundesliga",
     "id": "7a57db4a458137b69f7665fa84636ef9",
-    "completed": true,
+    "completed": false,
     "home_team": "FC St. Pauli",
     "sport_title": "Bundesliga - Germany",
     "commence_time": "2025-01-11T14:30:00Z",
@@ -66,14 +66,14 @@
         "name": "VfL Bochum"
       },
       {
-        "score": "2",
+        "score": "1",
         "name": "FSV Mainz 05"
       }
     ],
-    "last_update": "2025-01-11T17:11:10Z",
+    "last_update": "2025-01-11T15:12:09Z",
     "sport_key": "soccer_germany_bundesliga",
     "id": "27b5c47428444e0992819fd260e9775e",
-    "completed": true,
+    "completed": false,
     "home_team": "FSV Mainz 05",
     "sport_title": "Bundesliga - Germany",
     "commence_time": "2025-01-11T14:30:00Z",
@@ -82,18 +82,18 @@
   {
     "scores": [
       {
-        "score": "2",
+        "score": "0",
         "name": "Holstein Kiel"
       },
       {
-        "score": "3",
+        "score": "2",
         "name": "SC Freiburg"
       }
     ],
-    "last_update": "2025-01-11T17:11:10Z",
+    "last_update": "2025-01-11T15:12:09Z",
     "sport_key": "soccer_germany_bundesliga",
     "id": "1240446e0e07c775be5305fe9e9945bd",
-    "completed": true,
+    "completed": false,
     "home_team": "SC Freiburg",
     "sport_title": "Bundesliga - Germany",
     "commence_time": "2025-01-11T14:30:00Z",
@@ -110,10 +110,10 @@
         "name": "TSG Hoffenheim"
       }
     ],
-    "last_update": "2025-01-11T17:11:10Z",
+    "last_update": "2025-01-11T15:12:09Z",
     "sport_key": "soccer_germany_bundesliga",
     "id": "10886371a4e3c6454236f0f2f864dfba",
-    "completed": true,
+    "completed": false,
     "home_team": "TSG Hoffenheim",
     "sport_title": "Bundesliga - Germany",
     "commence_time": "2025-01-11T14:30:00Z",

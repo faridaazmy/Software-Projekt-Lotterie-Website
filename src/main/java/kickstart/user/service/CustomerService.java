@@ -104,18 +104,33 @@ public class CustomerService {
 		System.out.println(leverage);
 		System.out.println(bet.getOriginal().getPrice().getNumber().doubleValue());
 		 ((USoccerBet) bet).getMoneyBet();
-			if ((leverage * ((USoccerBet) bet).getMoneyBet())  > companyAccountService.balanceOfSender(customer)) {
+
+
+	 	CBGToBet cbgToBet = new CBGToBet(cbg, bet, 1);
+		 if(cbg.getMemberPassword()!=null){
+			if (cbg.getMemberPassword().equals(memberPassword)) {
+				if ((leverage * ((USoccerBet) bet).getMoneyBet()) > companyAccountService.balanceOfSender(customer)) {
 				bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());
 				return;
 			}
-
-		 Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*leverage*((USoccerBet) bet).getMoneyBet());
-		 companyAccountRepository.save(transfer);
-	 	CBGToBet cbgToBet = new CBGToBet(cbg, bet, 1);
-		if (cbg.getMemberPassword().equals(memberPassword)) {
-	 		cbgToBet.setLeverage(leverage);
-			System.out.println("SET LEVERAGE TO " + leverage);
+				Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*leverage*((USoccerBet) bet).getMoneyBet());
+				companyAccountRepository.save(transfer);
+				cbgToBet.setLeverage(leverage);
+				System.out.println("SET LEVERAGE TO " + leverage);
+			}
+			else{
+				Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*((USoccerBet) bet).getMoneyBet());
+				companyAccountRepository.save(transfer);
+			}
 	 	}
+		 else  {
+			if (( ((USoccerBet) bet).getMoneyBet())  > companyAccountService.balanceOfSender(customer)) {
+				bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());
+				return;
+			}
+			Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*((USoccerBet) bet).getMoneyBet());
+			companyAccountRepository.save(transfer);
+			}
 		cbgToBetRepository.save(cbgToBet);
      }
 

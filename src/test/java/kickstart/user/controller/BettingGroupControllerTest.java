@@ -1,76 +1,106 @@
 package kickstart.user.controller;
 
+import kickstart.user.data.BettingGroup;
+import kickstart.user.data.Customer;
+import kickstart.user.data.CustomerToBettingGroup;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
-import kickstart.user.data.BettingGroup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import org.springframework.ui.Model;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.Authentication;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
 
+import java.security.Principal;
+import java.util.Collections;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-/*
-@ExtendWith(SpringExtension.class)
-@SpringBootTest
-public class BettingGroupControllerTest {
 
-	@Autowired
-	private WebApplicationContext webApplicationContext;
+class BettingGroupControllerTest {
 
-	private MockMvc mockMvc;
-
-	@MockBean
+	@Mock
 	private BettingGroupService bettingGroupService;
 
-	@MockBean
+	@Mock
 	private ConsumerService consumerService;
+
+	@Mock
+	private Model model;
+
+	@Mock
+	private Principal principal;
 
 	@InjectMocks
 	private BettingGroupController bettingGroupController;
 
 	@BeforeEach
-	public void setup() {
-		mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-
-		SecurityContext securityContext = mock(SecurityContext.class);
-		Authentication authentication = mock(Authentication.class);
-		when(authentication.getName()).thenReturn("testUser");
-		when(securityContext.getAuthentication()).thenReturn(authentication);
-		SecurityContextHolder.setContext(securityContext);
+	void setUp() {
+		MockitoAnnotations.openMocks(this);
 	}
 
 	@Test
-	public void testGetMembers() throws Exception {
-		when(consumerService.getConsumer(anyString())).thenReturn(new BettingGroup());
+	void generateMemberPasswordTest() {
+		String ID = "1";
+		String memberPassword = "password123";
+		when(principal.getName()).thenReturn("user1");
+		when(bettingGroupService.distributeMemberPassword("user1", Long.parseLong(ID))).thenReturn(memberPassword);
 
-		mockMvc.perform(get("/group/members"))
-			.andExpect(status().isOk())
-			.andExpect(view().name("groupOverview"))
-			.andExpect(model().attributeExists("members"))
-			.andExpect(model().attributeExists("member"));
+		String result = bettingGroupController.generateMemberPassword(model, principal, ID, new Customer());
+
+		verify(model).addAttribute("memberPassword", memberPassword);
+		assertEquals("redirect:/group/members", result);
 	}
 
 	@Test
-	public void testCalculateBet() throws Exception {
-		mockMvc.perform(post("/gewinngemeinschaft")
-				.param("betAmount", "100"))
-			.andExpect(status().isOk())
-			.andExpect(view().name("gewinngemeinschaft"))
-			.andExpect(model().attributeExists("betAmount"))
-			.andExpect(model().attributeExists("possibleWin"));
+	void warnMemberTest() {
+		String ID = "1";
+		when(principal.getName()).thenReturn("user1");
+
+		String result = bettingGroupController.warnMember(principal, ID, new Customer());
+
+		verify(bettingGroupService).warnMember("user1", Long.parseLong(ID));
+		assertEquals("redirect:/group/members", result);
+	}
+
+	@Test
+	void kickMemberTest() {
+		String ID = "1";
+		when(principal.getName()).thenReturn("user1");
+
+		String result = bettingGroupController.kickMember(principal, ID, new Customer());
+
+		verify(bettingGroupService).kickMember("user1", Long.parseLong(ID));
+		assertEquals("redirect:/group/members", result);
+	}
+
+	@Test
+	void calculateBetTest() {
+		String betAmountStr = "100";
+		double betAmount = 100.0;
+		double expectedWin = betAmount * 1.70;
+
+		String result = bettingGroupController.calculateBet(betAmountStr, model);
+
+		verify(model).addAttribute("betAmount", String.format("%.2f", betAmount));
+		verify(model).addAttribute("possibleWin", String.format("%.2f", expectedWin));
+		assertEquals("gewinngemeinschaft", result);
+	}
+
+	@Test
+	void calculateBet_HandleInvalidBetAmountTest() {
+		String betAmountStr = "invalid";
+
+		String result = bettingGroupController.calculateBet(betAmountStr, model);
+
+		verify(model).addAttribute("error", "Ungültiger Betrag. Bitte geben Sie eine Zahl ein.");
+		assertEquals("gewinngemeinschaft", result);
 	}
 }
-*/
+
 
