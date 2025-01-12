@@ -17,7 +17,7 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 |8      |520       |…         |…       |…      |…        |…      |30    |
 |9      |400     |…         |…       |…      |…        |…      |800      |
 |10     |300      |…         |…       |…      |…        |…      |…       |
-|11     |320       |…         |…       |…      |…        |…      |…       |
+|11     |530       |…         |…       |…      |…        |…      |…       |
 |12     |…       |…         |…       |…      |…        |…      |…       |
 |===
 
