@@ -28,7 +28,6 @@ public class TransferService {
 	private final CompanyAccountService companyAccountService;
 	private final ConsumerService consumerService;
 	private final CBGToBetRepository cBGToBetRepository;
-	private final CompanyAccountRepository companyAccountRepository;
 	private final ULottoRepo uLottoRepo;
 	private final BettingGroupService bettingGroupService;
 
@@ -139,7 +138,7 @@ public class TransferService {
 
 			if(cbg.getUBet().getWin() != 0){
 				double amount = Math.floor(cbg.getUBet().getWin() * 100 * cbg.getLeverage()) / 100.0;
-				companyAccountRepository.save(new Transfer(cbg.getCustomerToBettingGroup().getCustomer(), Type.BETTING_GROUP, LocalDateTime.now(), amount));
+				companyAccountService.save(new Transfer(cbg.getCustomerToBettingGroup().getCustomer(), Type.BETTING_GROUP, LocalDateTime.now(), amount));
 			}
 		});
 	}
@@ -156,8 +155,8 @@ public class TransferService {
 				});
 				((BettingGroup) l.getConsumer()).getMembers().forEach(m -> {
 					if (companyAccountService.balanceOfSender(m.getCustomer()) >= l.getOriginal().getPrice().getNumber().doubleValue()) {
-						companyAccountRepository.save(new Transfer(m.getCustomer(), Type.LOTTO_FOR_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), -l.getOriginal().getPrice().getNumber().doubleValue() / amount.get()));
-						companyAccountRepository.save(new Transfer(m.getCustomer(), Type.LOTTO_WIN_FROM_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), l.getWin() / (double) amount.get()));
+						companyAccountService.save(new Transfer(m.getCustomer(), Type.LOTTO_FOR_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), -l.getOriginal().getPrice().getNumber().doubleValue() / amount.get()));
+						companyAccountService.save(new Transfer(m.getCustomer(), Type.LOTTO_WIN_FROM_BETTING_GROUP, TimeManager.getInstance().getCurrentTime(), l.getWin() / (double) amount.get()));
 					}
 				});
 			});
