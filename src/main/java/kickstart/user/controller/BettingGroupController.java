@@ -24,7 +24,6 @@ public class BettingGroupController {
 
 	private final BettingGroupService bettingGroupService;
 	private final ConsumerService consumerService;
-	private final CustomerToBettingGroupRepository customerToBettingGroupRepository;
 	//generate
 	@PreAuthorize("hasRole('ROLE_BETTING_GROUP')")
 	@PostMapping("/group/members/password")

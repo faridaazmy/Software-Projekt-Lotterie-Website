@@ -2,9 +2,12 @@ package kickstart.user.controller;
 
 import jakarta.validation.Valid;
 import kickstart.bank.service.CompanyAccountService;
+import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
+import kickstart.user.repository.BettingGroupRepository;
+import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import kickstart.user.service.CustomerService;
@@ -32,6 +35,8 @@ public class UserController {
 	private final UserAccountManagement userAccountManagement;
 	private final ConsumerService consumerService;
 	private final CompanyAccountService companyAccountService;
+	private final CustomerRepository customerRepository;
+	private final BettingGroupRepository bettingGroupRepository;
 
 	@GetMapping(path="/test")
 	public String getIndex() {
@@ -57,7 +62,18 @@ public class UserController {
 
 	@PostMapping("/register")
 	public String register(@Valid @ModelAttribute("userForm") UserForm userForm, Errors result, @RequestParam String referralName) {
-
+		 for(Customer customer : customerRepository.findAll()) {
+			 if(customer.getUserAccount().getUsername().equals(userForm.getName())){
+				 result.rejectValue("name", "error.userForm", "Name bereits vergeben");
+				 return "register";
+			 }
+		 }
+		for(BettingGroup bettingGroup: bettingGroupRepository.findAll()) {
+			if(bettingGroup.getUserAccount().getUsername().equals(userForm.getName())){
+				result.rejectValue("name", "error.userForm", "Name bereits vergeben");
+				return "register";
+			}
+		}
 		UserAccount userAccount = userService.createUser(userForm);
 		Customer customer = new Customer();
 
