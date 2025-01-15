@@ -53,8 +53,8 @@
 
 </script>
 <body>
-<div th:if="${money_alert}" class="alert" >Nicht genügend Guthaben</div>
 <div th:insert="~{navbar :: navbar}"></div>
+<div th:if="${money_alert}" class="alert" th:text="${message}"></div>
 <div class="content">
     <div class="date-selection">
         <a class="date-box"
@@ -119,6 +119,7 @@
                         th:value="${bet.id}" >
                 </button>
             </div>
+            <input type="hidden" name="selectedDate" th:value="${selectedDate}">
         </form>
     </div>
 
