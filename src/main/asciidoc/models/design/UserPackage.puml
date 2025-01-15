@@ -1,0 +1,277 @@
+@startuml
+skinparam linetype ortho
+
+package "user" {
+
+     package "controller" {
+           class BettingGroupController {
+              + generateMemberPassword(model: Model, principal: Principal, ID: String, member: Customer): String
+              + getMembers(model: Model): String
+              + warnMember(principal: Principal, ID: String, member: Customer): String
+              + kickMember(principal: Principal, ID: String, member: Customer): String
+              + calculateBet(betAmountStr: String, model: Model): String
+           }
+
+           class CustomerController {
+              + joinBettingGroup(ID: String, bettingGroup: BettingGroup): String
+                  + leverageGroupBet(ID: String, principal: Principal, bet_id: Long, memberPassword: String, leverage: String): String
+                  + bettingGroupSelection(model: Model): String
+                  + leaveBettingGroup(ID: String, bettingGroup: BettingGroup): String
+                  + bettingGroupToRemoveSelection(principal: Principal, model: Model): String
+                  + redirectToDetails(groupID: String, bettingGroup: BettingGroup): String
+                  + betForBettingGroupSelection(model: Model): String
+                  + groupDetails(groupID: String, model: Model): String
+                  + betForBettingGroups(redirectAttributes: RedirectAttributes, principal: Principal, bet_id: String, bettingGroupID: String, memberPassword: String, leverage: String): String
+           }
+
+           class UserController {
+               + getIndex(): String
+               + loginPage(): String
+               + registerPage(model: Model): String
+               + register(userForm: UserForm, result: Errors): String
+               + kontoPage(model: Model): String
+               + gewinngemeinschaft(): String
+               + updateUser(form: UserForm, result: Errors): String
+           }
+       }
+
+    package "data" {
+      class BettingGroup {
+                  +BettingGroup(userAccount: UserAccount)
+                  + getMembers() : Set<CustomerToBettingGroup>
+                  +addMember(member: CustomerToBettingGroup): void
+                  + warnMember(customerToWarn: Customer): void
+                  + removeMember(customerToRemove: Customer): void
+              }
+
+         class Customer {
+                    +Customer((userAccount: UserAccount)
+                    +addBettingGroup(groups: BettingGroup ): void
+                    +removeBettingGroup(cbg: CustomerToBettingGroup): void
+                }
+        enum Role {
+                   + EMPLOYEE
+                   + ADMIN
+                   + CUSTOMER
+                   + BETTING_GROUP
+                   - role: String
+                   + Role(role: String)
+               }
+
+
+
+         class CustomerToBettingGroup {
+                   -warnings: int
+                   -wasKicked: boolean
+                   -memberPassword: String
+                   +CustomerToBettingGroup(customer: Customer, bettingGroup: BettingGroup)
+                   + warnMember(): void
+                   +generateMemberPassword(): void
+               }
+
+          class CBGToBet {
+                         -ID: Long
+                         -leverage: int
+                         +CBGToBet(cbg: CustomerToBettingGroup, uBet: UBet, leverage: int)
+                              }
+
+          class CustomerBettingGroupID {
+                    -customer: Long
+                    -bettingGroup: Long
+                }
+
+          class CompanyProfile {
+                    -role: Role
+                    + CompanyProfile(username: String,password: String, email: String, role: Role)
+                }
+
+         abstract class Consumer {
+                   - balance: double
+                   - payoutAmount: double
+                   - ID: Long
+                   + Consumer(userAccount: UserAccount)
+                   + deposit(balance: double): void
+                   + withdraw(balance: double): void
+                   + updateBets(bets: List<UBet>): void
+               }
+        class UserForm {
+                   - name: String
+                   - password: String
+                   - email: String
+                   - role: Role
+                   --
+                   + UserForm(name: String, password: String, email: String)
+               }
+    }
+
+    package "repository" {
+        interface BettingGroupRepository {
+            +  findByUserAccount(userAccount: UserAccount): BettingGroup
+        }
+
+        interface CustomerRepository {
+            + findByUserAccount(userAccount: UserAccount): Customer
+        }
+
+        interface CustomerToBettingGroupRepository {
+        +findByBettingGroupAndCustomer(bettingGroup: BettingGroup, customer: Customer): CustomerToBettingGroup
+        }
+         interface CBGToBetRepository {
+                +findByCustomerToBettingGroup(customerToBettingGroup: CustomerToBettingGroup): List<CBGToBet>
+                }
+    }
+
+    package "service" {
+        class ConsumerService {
+        + getConsumer(username: String): Consumer
+        + saveConsumer(consumer: Consumer): Consumer
+        }
+         class CustomerService {
+                   + addBettingGroup(userAccount: UserAccount , bettingGroupEmail: String)
+                   + removeBettingGroup((userAccount: UserAccount), bettingGroupID: Long): void
+                   + createCustomer(userAccount: UserAccount)
+                   +leverageGroupBet(customer_username: String, groupID: long, bet_id: long, memberPassword: String, leverage: int): void
+                   +findByUserName(customer_username: String): Customer
+
+
+               }
+        class BettingGroupService {
+                     + distributeMemberPassword(bettingGroupEmail: String, ID: Long): String
+                        + removeMembers(bettingGroupEmail: String, userAccount: UserAccount): void
+                        + createBettingGroup(userAccount: UserAccount): BettingGroup
+                        + findAll(): List<BettingGroup>
+                        + findByID(id: String): BettingGroup
+                        + getMemberpassword(bettingGroup: BettingGroup, customer: Customer): String
+                        + warnMember(name: String, id: Long): void
+                        + kickMember(name: String, id: Long): void
+                        + registerBetByCustomer(userBet: USoccerBet, bettingGroup: BettingGroup, customer: Customer, leverage: int): void
+                        + getBetsByCustomerPerBettingGroup(customer_name: String, bettingGroupID: Long): List<UBet>
+                }
+          class UserService {
+                   + createUser(user: UserForm)
+    }
+}
+}
+
+package bet{
+    class UBet{
+    }
+}
+
+package "bank" {
+
+}
+
+package "salespoint" {
+    class UserAccount {
+    }
+    class UserAccountManagement{
+    }
+}
+
+package "spring" {
+    interface JpaRepository {
+    }
+    interface Model {
+    }
+    interface Controller {
+    }
+    interface Errors {
+    }
+    interface SecurityContextHolder{
+    }
+    interface JakartaPersistence{
+        }
+
+
+
+}
+
+package "java_io" {
+    interface Serializable{
+    }
+
+' Verbindungen der Repositories mit den Frameworks
+user.repository.BettingGroupRepository  --|> spring.JpaRepository
+user.repository.BettingGroupRepository ..> salespoint.UserAccount
+user.repository.CustomerRepository  --|> spring.JpaRepository
+user.repository.CustomerRepository ..> salespoint.UserAccount
+user.repository.CustomerToBettingGroupRepository  --|> spring.JpaRepository
+
+
+    user.controller.BettingGroupController ..> spring.Model
+    user.controller.BettingGroupController ..> spring.Controller
+    user.controller.BettingGroupController --> user.service.BettingGroupService: "bettingGroupService 1""
+    user.controller.BettingGroupController --> user.service.ConsumerService: "consumerService 1""
+
+
+    user.controller.CustomerController --> salespoint.UserAccountManagement : "-userService 1"
+    user.controller.CustomerController --> user.service.CustomerService : "-customerService 1"
+    user.controller.CustomerController --> user.service.BettingGroupService: "bettingGroupService 1"
+    user.controller.CustomerController --> user.service.CustomerService: "consumerService 1"
+    user.controller.CustomerController --> bet.service.uBetService: "uBetService 1"
+    user.controller.CustomerController ..> spring.Controller
+
+    user.controller.UserController ..> user.service.UserService : "-userService 1"
+    user.controller.UserController --> user.service.BettingGroupService : -bettingGroupService 1
+    user.controller.UserController --> user.service.CustomerService : "-customerService 1"
+    user.controller.UserController --> user.service.ConsumerService: "consumerService 1"
+    user.controller.UserController --> user.service.ConsumerService: "consumerService 1"
+    user.controller.UserController ..> spring.Model
+    user.controller.UserController ..> spring.Errors
+    user.controller.UserController ..> spring.Controller
+    user.controller.UserController ..> user.data.UserForm
+    user.controller.UserController ..> salespoint.UserAccount
+    user.controller.UserController ..> spring.SecurityContextHolder
+    user.controller.UserController ..> spring.Principal
+
+    user.service.UserService --> salespoint.UserAccountManagement : "-userAccountManagement 1"
+    user.service.UserService ..> salespoint.UserAccount
+
+    user.service.ConsumerService --> user.repository.BettingGroupRepository: "-bettingGroupRepository 1"
+    user.service.ConsumerService --> user.repository.CustomerRepository: "-customerRepository 1"
+    user.service.ConsumerService --> bank.service.CompanyAccountService: "companyAccountService 1"
+     user.service.ConsumerService --> salespoint.UserAccountManagement: "-userAccountManagement 1"
+
+    user.service.BettingGroupService --> user.repository.BettingGroupRepository : "-bettingGroupRepository 1"
+    user.service.BettingGroupService --> user.repository.CustomerRepository : "-customerRepository 1"
+    user.service.BettingGroupService --> salespoint.UserAccountManagement: "-userAccountManagement 1"
+    user.service.BettingGroupService --> bank.repository.CompanyAccountRepository: "-companyAccountRepository 1"
+    user.service.BettingGroupService --> user.repository.CustomerToBettingGroupRepository: "cbgRepository 1"
+    user.service.BettingGroupService --> user.repository.CBGToBetRepository: "cbgToBetRepo"
+    user.service.BettingGroupService --> user.service.ConsumerService: "consumerService 1"
+
+
+    user.service.CustomerService --> salespoint.UserAccountManagement: "-userAccountManagement 1"
+    user.service.CustomerService --> user.repository.CustomerRepository: "-customerRepository 1"
+    user.service.CustomerService --> user.repository.BettingGroupRepository: "-bettingGroupRepository 1"
+    user.service.CustomerService --> user.repository.CustomerToBettingGroupRepository: "cbgRepository 1"
+    user.service.CustomerService --> user.repository.CBGToBetRepository: "cbgToBetRepository"
+    user.service.CustomerService --> bet.service.uBetService: "uBetService 1"
+    user.service.CustomerService --> bank.service.CompanyAccountService: "companyAccountService 1"
+    user.service.CustomerService --> user.service.BettingGroupService: "bettingGroupService 1"
+    user.service.CustomerService --> bank.repository.CompanyAccountRepository: "companyAccountRepository"
+
+    user.data.Consumer --> salespoint.UserAccount: "-userAccount 1"
+    user.data.Consumer ..> spring.JakartaPersistence
+
+    user.data.BettingGroup ..> spring.JakartaPersistence
+    user.data.BettingGroup --> user.data.CustomerToBettingGroup: "-members..."
+    user.data.Customer --> user.data.CustomerToBettingGroup: "-groups..."
+      user.data.Customer --> user.data.CustomerToBettingGroup: "-groupsKickedFrom..."
+    user.data.Customer --|> user.data.Consumer
+    user.data.Customer ..> spring.JakartaPersistence
+     user.data.Consumer --> bank.data.Transfer: "transfers..."
+     user.data.Consumer --> bet.UBet: "bets"
+    user.data.CompanyProfile --|> user.data.UserForm
+    user.data.CompanyProfile --> user.data.Role: "-role 1"
+    user.data.CustomerBettingGroupID ..|> java_io.Serializable
+    user.data.CustomerToBettingGroup --> user.data.Customer: "-customer 1"
+    user.data.CustomerToBettingGroup --> user.data.BettingGroup: "-bettingGroup 1"
+    user.data.CustomerToBettingGroup ..> spring.JakartaPersistence
+    user.data.CBGToBet --> bet.UBet: "uBet"
+     user.data.CBGToBet --> user.data.CustomerToBettingGroup: "customerToBettingGroup"
+
+}
+@enduml
+
