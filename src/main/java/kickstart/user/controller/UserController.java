@@ -19,6 +19,7 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 
 @AllArgsConstructor
@@ -79,7 +80,11 @@ public class UserController {
 
 
 		if(!referralName.isEmpty()) {
-			if (customerService.findByUsername(referralName) != null && userForm.getRole() == Role.CUSTOMER) {
+			try{
+				customerService.findByUsername(referralName);
+			}catch (NoSuchElementException e){return "redirect:/login";}
+
+			if (userForm.getRole() == Role.CUSTOMER) {
 				companyAccountService.deposit(customerService.findByUsername(referralName), 20);
 				companyAccountService.deposit(customer, 10);
 			}
