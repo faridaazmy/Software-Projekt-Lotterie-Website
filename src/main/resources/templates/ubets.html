@@ -23,8 +23,8 @@
                         name="action"
                         th:text="'bearbeiten'"
                         th:value="'bearbeiten-' + ${ubet.getID()}"
-                        th:if="${ubet.getOriginal().isActive()}"
-                >
+                        th:if="${ubet.getOriginal()?.isActive() && !ubet.getTitle().contains('Vs.')}">
+
                 </button>
                 <button type="submit"
                         class="button pretty"

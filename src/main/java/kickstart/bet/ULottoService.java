@@ -1,7 +1,7 @@
 package kickstart.bet;
 
-import kickstart.bank.CompanyAccountRepository;
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.ULottoRepo;
 import kickstart.user.service.ConsumerService;

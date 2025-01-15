@@ -2,10 +2,13 @@ package kickstart.Managment.Worker;
 
 /**
  * Eine Klasse zur Speicherung von Informationen über einen Kunden, 
- * den ein Mitarbeiter sucht, zur Anzeige auf der Webseite.
+ * der von einem Mitarbeiter gesucht wird, zur Anzeige auf der Webseite.
+ * 
+ * Diese Klasse enthält den Benutzernamen, die E-Mail-Adresse und das 
+ * Guthaben des Kunden.
  * 
  * @author DENIS
- * @version 0.2
+ * @version 1.0
  */
 public class CustomerInfo {
 

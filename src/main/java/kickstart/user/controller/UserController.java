@@ -1,7 +1,7 @@
 package kickstart.user.controller;
 
 import jakarta.validation.Valid;
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.user.data.Customer;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
@@ -19,6 +19,7 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.Objects;
 
 @AllArgsConstructor
 @Controller
@@ -76,10 +77,14 @@ public class UserController {
 			return "register";
 		}
 
-		if(customerService.findByUsername(referralName) != null && userForm.getRole() == Role.CUSTOMER){
-			companyAccountService.deposit(customerService.findByUsername(referralName), 20);
-			companyAccountService.deposit(customer, 10);
+
+		if(!referralName.isEmpty()) {
+			if (customerService.findByUsername(referralName) != null && userForm.getRole() == Role.CUSTOMER) {
+				companyAccountService.deposit(customerService.findByUsername(referralName), 20);
+				companyAccountService.deposit(customer, 10);
+			}
 		}
+
 
 		return "redirect:/login";
 	}

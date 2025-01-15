@@ -1,12 +1,10 @@
 package kickstart.bet;
 
 import jakarta.persistence.Entity;
-import kickstart.bank.TransferService;
 import kickstart.user.data.Consumer;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.javamoney.moneta.Money;
 
 /**
  * Repräsentiert eine spezifische Wette (USoccerBet) eines Benutzers auf ein Fußballspiel.

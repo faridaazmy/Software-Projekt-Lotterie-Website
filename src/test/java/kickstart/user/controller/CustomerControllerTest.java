@@ -17,6 +17,9 @@ import java.security.Principal;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 class CustomerControllerTest {
@@ -121,12 +124,69 @@ class CustomerControllerTest {
 		BettingGroup bettingGroup = new BettingGroup();
 		when(ctb.getBettingGroup()).thenReturn(bettingGroup);
 
-//		String result = customerController.bettingGroupToRemoveSelection(model);
-//
-//		verify(model).addAttribute(eq("bettingGroups"), any());
-//		verify(model).addAttribute(eq("bettingGroup"), any(BettingGroup.class));
-//		verify(model).addAttribute(eq("details"), any());
-//		assertEquals("leaveGroup", result);
+
+	}
+
+	@Test
+	void testBettingGroupToRemoveSelectionNoGroups() {
+		// Mocking a customer with no betting groups
+		Customer customer = mock(Customer.class);
+		when(consumerService.getConsumer("testUser")).thenReturn(customer);
+		when(customer.getGroups()).thenReturn(Collections.emptySet()); // No betting groups
+
+		// Mocking model to verify attributes
+		String result = customerController.bettingGroupToRemoveSelection(mock(Principal.class), model);
+
+		verify(model).addAttribute(eq("bettingGroups"), any());
+		verify(model).addAttribute(eq("bettingGroup"), any(BettingGroup.class));
+		verify(model).addAttribute(eq("details"), any());
+		assertEquals("leaveGroup", result);
+	}
+
+	@Test
+	void testBettingGroupSelectionNoGroups() {
+		List<BettingGroup> allGroups = new ArrayList<>();
+		when(bettingGroupService.findAll()).thenReturn(allGroups); // No betting groups available
+
+		Customer customer = mock(Customer.class);
+		when(consumerService.getConsumer("testUser")).thenReturn(customer);
+		when(customer.getGroups()).thenReturn(Set.of());
+
+		String result = customerController.bettingGroupSelection(model);
+
+		verify(model).addAttribute(eq("bettingGroups"), any());
+		verify(model).addAttribute(eq("bettingGroup"), any(BettingGroup.class));
+		assertEquals("joinGroup", result);
+	}
+
+	@Test
+	void testBettingGroupSelectionAlreadyInGroup() {
+		BettingGroup bettingGroup = new BettingGroup();
+		List<BettingGroup> allGroups = new ArrayList<>(List.of(bettingGroup));
+		when(bettingGroupService.findAll()).thenReturn(allGroups);
+
+		// Mocking customer and their groups
+		Customer customer = mock(Customer.class);
+		Set<CustomerToBettingGroup> groups = Set.of(mock(CustomerToBettingGroup.class)); // User already in a group
+		when(consumerService.getConsumer("testUser")).thenReturn(customer);
+		when(customer.getGroups()).thenReturn(groups);
+
+		String result = customerController.bettingGroupSelection(model);
+
+		verify(model).addAttribute(eq("bettingGroups"), any());
+		assertEquals("joinGroup", result);
+	}
+
+	@Test
+	void testBettingGroupToRemoveSelectionNoBettingGroups() {
+		Customer customer = mock(Customer.class);
+		when(consumerService.getConsumer("testUser")).thenReturn(customer);
+		when(customer.getGroups()).thenReturn(Collections.emptySet()); // No groups
+
+		String result = customerController.bettingGroupToRemoveSelection(mock(Principal.class), model);
+
+		verify(model).addAttribute(eq("bettingGroups"), any());
+		assertEquals("leaveGroup", result);
 	}
 }
 

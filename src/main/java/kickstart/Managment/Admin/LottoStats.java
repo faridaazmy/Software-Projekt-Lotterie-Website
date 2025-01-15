@@ -5,24 +5,24 @@ import java.util.List;
 
 /**
  * Eine Klasse zur Speicherung von Lotto-Statistiken, die für die Anzeige in der Admin-Oberfläche verwendet wird.
- * Diese Klasse enthält Informationen zu den Ticketanzahlen, Beiträgen und Gewinnen.
+ * Diese Klasse enthält Informationen zu Ticketanzahl, Beitragssummen, Gewinn-Tickets und Gesamtgewinnen.
  * 
  * @author DENIS
- * @version 0.2
+ * @version 1.0
  */
 public class LottoStats {
     
     /** Die Anzahl der Tickets. */
     private int ticketCount;
     
-    /** Die Anzahl der Beiträge. */
-    private double contributionCount;
+    /** Die Gesamtsumme der Beiträge. */
+    private String contributionCount;
     
     /** Die Anzahl der Gewinn-Tickets. */
     private int winningTicketCount;
     
-    /** Die Gesamtgewinne. */
-    private double winnings;
+    /** Die Gesamtsumme der Gewinne. */
+    private String winnings;
 
     /**
      * Standardkonstruktor, der eine leere Instanz der Klasse erstellt.
@@ -35,11 +35,11 @@ public class LottoStats {
      * Konstruktor, der eine Instanz der Klasse mit den angegebenen Werten erstellt.
      * 
      * @param ticketCount die Anzahl der Tickets
-     * @param contributionCount die Anzahl der Beiträge
+     * @param contributionCount die Gesamtsumme der Beiträge
      * @param winningTicketCount die Anzahl der Gewinn-Tickets
-     * @param winnings die Gesamtgewinne
+     * @param winnings die Gesamtsumme der Gewinne
      */
-    public LottoStats(int ticketCount, double contributionCount, int winningTicketCount, double winnings) {
+    public LottoStats(int ticketCount, String contributionCount, int winningTicketCount, String winnings) {
         this.ticketCount = ticketCount;
         this.contributionCount = contributionCount;
         this.winningTicketCount = winningTicketCount;
@@ -65,20 +65,20 @@ public class LottoStats {
     }
 
     /**
-     * Gibt die Anzahl der Beiträge zurück.
+     * Gibt die Gesamtsumme der Beiträge zurück.
      * 
-     * @return die Anzahl der Beiträge
+     * @return die Gesamtsumme der Beiträge
      */
-    public double getContributionCount() {
+    public String getContributionCount() {
         return contributionCount;
     }
 
     /**
-     * Setzt die Anzahl der Beiträge.
+     * Setzt die Gesamtsumme der Beiträge.
      * 
-     * @param contributionCount die Anzahl der Beiträge
+     * @param contributionCount die Gesamtsumme der Beiträge
      */
-    public void setContributionCount(double contributionCount) {
+    public void setContributionCount(String contributionCount) {
         this.contributionCount = contributionCount;
     }
 
@@ -101,20 +101,20 @@ public class LottoStats {
     }
 
     /**
-     * Gibt die Gesamtgewinne zurück.
+     * Gibt die Gesamtsumme der Gewinne zurück.
      * 
-     * @return die Gesamtgewinne
+     * @return die Gesamtsumme der Gewinne
      */
-    public double getWinnings() {
+    public String getWinnings() {
         return winnings;
     }
 
     /**
-     * Setzt die Gesamtgewinne.
+     * Setzt die Gesamtsumme der Gewinne.
      * 
-     * @param winnings die Gesamtgewinne
+     * @param winnings die Gesamtsumme der Gewinne
      */
-    public void setWinnings(double winnings) {
+    public void setWinnings(String winnings) {
         this.winnings = winnings;
     }
 

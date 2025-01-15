@@ -1,0 +1,52 @@
+= Protokoll Gruppe 24
+
+Treffen am 13.01.2025
+
+Ort:      Vor Raum 1066 APB
+Beginn:   10:00 Uhr
+Ende:     10:30 Uhr
+
+__Schriftführer:__ Marlon Prochnow
+
+*Nächstes Treffen:* +
+13.01.2025, 09:50 Uhr, Vor Raum 1066 APB
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Elias Glausch
+- Arthur Nitsche (Kunde)
+- Denis JakoVlev
+- Matthias Mardak
+- Marlon Prochnow
+
+== Bemerkungen
+Soccerbets bearbeiten raus nehmen
+Quality-Gate von Sonarcube muss funktionieren
+Präsi vorbereiten bis 03.02.2025 (MONTAG: 14:50UHR)
+Time-Recording lückenhaft
+
+== Retrospektive des letzten Sprints
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+
+Coverage von aktuell 60% passt
+keine gute Testfunktion -> keine Manuelle Lösung eintragbar
+
+== Planung des nächsten Sprints
+
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |…     |…            |…                |…
+|===

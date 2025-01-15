@@ -11,9 +11,9 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.salespointframework.useraccount.UserAccountManagement;
 
-import kickstart.bank.CompanyAccountRepository;
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.TransferService;
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.service.CompanyAccountService;
+import kickstart.bank.service.TransferService;
 import org.salespointframework.useraccount.UserAccount;
 import static org.mockito.Mockito.mock;
 import static org.mockito.ArgumentMatchers.any;

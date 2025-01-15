@@ -1,10 +1,9 @@
 package kickstart.bet.controller;
 
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.bet.*;
 import kickstart.bet.repository.BetRepository;
 import kickstart.user.service.ConsumerService;
-import kickstart.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -15,7 +14,6 @@ import java.io.IOException;
 import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/lotto")
@@ -30,7 +28,7 @@ public class LottoController {
 	private final LottoService lottoService;
 	private final CompanyAccountService transferService;
 
-	@PreAuthorize("hasRole('ROLE_CUSTOMER')")
+	@PreAuthorize("hasAnyRole('ROLE_CUSTOMER', 'ROLE_BETTING_GROUP')")
 	@GetMapping("/")
 	public String LottoCatalog(Model model) throws IOException {
 		List<Lotto> lottos = lottoService.getLottoList();
@@ -46,7 +44,7 @@ public class LottoController {
 
 		return LOTTO_VIEW;
 	}
-	@PreAuthorize("hasRole('ROLE_CUSTOMER')")
+	@PreAuthorize("hasAnyRole('ROLE_CUSTOMER', 'ROLE_BETTING_GROUP')")
 	@PostMapping("/submit")
 	public String submitLotto(
 		@RequestParam("superNumber") int superNumber,
