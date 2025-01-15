@@ -138,7 +138,7 @@ public class SoccerCatalogController {
 			return "redirect:/soccer/" + league + "/?a=true&selectedDate=" + selectedDate + "&at=1";
 		}
 		if (consumer.getUserAccount().hasRole(Role.of("ROLE_BETTING_GROUP"))) {
-			uSoccerBetRepo.save(new USoccerBet(0, bet, button, consumer));
+			uSoccerBetRepo.save(userBet);
 			return "redirect:/soccer/" + league + "/?a=true&at=2&selectedDate=" + selectedDate;
 		}
 		if (transferService.pay(consumer, amount)) {
