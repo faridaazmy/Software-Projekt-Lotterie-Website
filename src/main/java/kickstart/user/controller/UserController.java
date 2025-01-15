@@ -19,6 +19,8 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.NoSuchElementException;
+import java.util.Objects;
 
 @AllArgsConstructor
 @Controller
@@ -76,10 +78,18 @@ public class UserController {
 			return "register";
 		}
 
-		if(customerService.findByUsername(referralName) != null && userForm.getRole() == Role.CUSTOMER){
-			companyAccountService.deposit(customerService.findByUsername(referralName), 20);
-			companyAccountService.deposit(customer, 10);
+
+		if(!Objects.equals(referralName, "")) {
+			try{
+				customerService.findByUsername(referralName);
+			}catch (NoSuchElementException e){return "redirect:/login";}
+
+			if (userForm.getRole() == Role.CUSTOMER) {
+				companyAccountService.deposit(customerService.findByUsername(referralName), 20);
+				companyAccountService.deposit(customer, 10);
+			}
 		}
+
 
 		return "redirect:/login";
 	}

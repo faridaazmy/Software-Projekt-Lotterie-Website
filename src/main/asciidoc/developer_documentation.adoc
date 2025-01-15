@@ -183,7 +183,7 @@ image::./models/design/UserPackage.png[]
 
 === Bet
 
-image::./models/analysis/packageBet.png[]
+image::./models/analysis/packageBet2.png[]
 
 === Bank
 

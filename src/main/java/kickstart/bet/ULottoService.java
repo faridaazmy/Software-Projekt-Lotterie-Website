@@ -10,6 +10,7 @@ import org.javamoney.moneta.Money;
 import org.springframework.stereotype.Service;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -44,17 +45,16 @@ public class ULottoService {
 
 		for (ULotto bet : uLottos) {
 			int[] details = bet.getDetails();
+			int[] detailsnum = Arrays.copyOfRange(details, 0,6);
 			int correct = 0;
 			boolean superCorrect = false;
 
-			for (int i = 0; i < 6; i++) {
-				for (int j = 0; j < 6; j++) {
-					if (details[i] == lotteryDrawing.get(j)) {
-						correct++;
-					}
+			for (int number : detailsnum) {
+				if (lotteryDrawing.subList(0, 6).contains(number)) {
+					correct++;
 				}
-
 			}
+
 			if (details[6] == lotteryDrawing.get(6)) {
 				superCorrect = true;
 			}

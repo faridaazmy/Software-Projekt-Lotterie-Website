@@ -9,10 +9,7 @@ import org.springframework.stereotype.Service;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.time.temporal.TemporalAdjusters;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -44,6 +41,7 @@ public class LottoService {
 				.withSecond(0)
 				.withNano(0);
 
+
 			Lotto lotto = new Lotto(Money.of(10, "EUR"), Money.of(10000, "EUR"), "lotto1", lastMondayAtMidnight.plusDays(7));
 			betService.createLotto(lotto);
 
@@ -56,9 +54,20 @@ public class LottoService {
 					uniqueNumbers.add(number);
 				}
 				int specialNumber = random.nextInt(9) + 1;
-				uniqueNumbers.add(specialNumber);
-				lottoList.getLast().setWinningNumbers(uniqueNumbers.stream().toList());
-				ulottoService.ended(uniqueNumbers.stream().toList(), lottoList.getLast());
+
+				List<Integer> uniqueNumbersList = new ArrayList<>(uniqueNumbers);
+				uniqueNumbersList.add(specialNumber);
+
+				if(lottoList.getLast().isTesting()){
+					uniqueNumbersList = new ArrayList<>(Arrays.asList(1, 2, 3, 4, 5, 6, 6));
+					lottoList.getLast().setWinningNumbers(uniqueNumbersList);
+					ulottoService.ended(uniqueNumbersList, lottoList.getLast());
+				}
+				else{
+					lottoList.getLast().setWinningNumbers(uniqueNumbersList);
+					ulottoService.ended(uniqueNumbersList, lottoList.getLast());
+				}
+
 				lottoList.removeLast();
 			}
 		}

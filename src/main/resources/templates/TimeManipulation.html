@@ -10,9 +10,13 @@
 <h1>Zeit Manipulation</h1>
 <p th:text="${currentTime}">Aktuelle Zeit:</p>
 
-<!-- Button zum Vorspulen -->
+<!-- Radio-Button Auswahl -->
 <form action="/advance-day" method="post">
-    <button type="submit">1 Tag Vorspulen</button>
+    <label>
+        <input type="checkbox" name="test" value="true">
+        Gewinnzahlen auf: 1,2,3,4,5,6,6
+    </label><br>
+    <button type="submit">1 Tag vorspulen</button>
 </form>
 </body>
 </html>

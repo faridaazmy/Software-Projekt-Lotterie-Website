@@ -42,6 +42,7 @@ public class LottoController {
 		model.addAttribute("currentTime", currentTime);
 
 
+
 		return LOTTO_VIEW;
 	}
 	@PreAuthorize("hasAnyRole('ROLE_CUSTOMER', 'ROLE_BETTING_GROUP')")
@@ -88,17 +89,16 @@ public class LottoController {
 		} else if(transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10)){
 			ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
 			ulottoService.save(ulotto);
+			model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		}
-
-		model.addAttribute("message", "Tipp erfolgreich übermittelt!");
+		else{
+			model.addAttribute("error", "Du hast keine 10€ auf deinem Konto.");
+		}
 
 		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();
 		model.addAttribute("currentTime", currentTime);
 
-		List<Lotto> lottos = lottoService.getLottoList();
-		Lotto lotto = lottos.getLast();
-		lottos.remove(lotto);
-		model.addAttribute("bets", lotto);
+		model.addAttribute("bets", lottoService.getLottoList().getLast());
 
 		return LOTTO_VIEW;
 	}

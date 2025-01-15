@@ -30,6 +30,8 @@ import org.springframework.validation.Errors;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.security.Principal;
+import java.util.NoSuchElementException;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -111,8 +113,9 @@ public class UserControllerTest {
 
         when(userService.createUser(any(UserForm.class))).thenReturn(mock(UserAccount.class));
         when(customerService.createCustomer(any(UserAccount.class))).thenReturn(mock(Customer.class));
+		when(customerService.findByUsername(anyString())).thenThrow(NoSuchElementException.class);
 
- String result = userController.register(userForm, errors, null);
+ 		String result = userController.register(userForm, errors, "testName");
         assertEquals("redirect:/login", result);
     }
 
