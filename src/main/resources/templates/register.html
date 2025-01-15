@@ -80,7 +80,7 @@
 
         <div class="field">
             <label th:text="#{register.email}" for="email">Email</label>
-            <input id="email" name="email" th:field="*{email}" th:errorclass="fieldError" type="text" required="required" placeholder="E-Mail Adresse eingeben"/><br/>
+            <input id="email" name="email" th:field="*{email}" th:errorclass="fieldError" type="email" required="required" placeholder="E-Mail Adresse eingeben"/><br/>
             <p class="negative message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Die E-Mail darf nicht leer sein.</p>
         </div>
 

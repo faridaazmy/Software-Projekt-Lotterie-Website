@@ -10,7 +10,11 @@
         "name": "Bayer Leverkusen"
       }
     ],
+<<<<<<< HEAD
+    "last_update": "2025-01-12T14:41:40Z",
+=======
     "last_update": "2025-01-11T14:42:14Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "sport_key": "soccer_germany_bundesliga",
     "id": "c4819a5f68e6e9983be72d75d42d6f5f",
     "completed": true,
@@ -22,6 +26,17 @@
   {
     "scores": [
       {
+<<<<<<< HEAD
+        "score": "2",
+        "name": "1. FC Heidenheim"
+      },
+      {
+        "score": "0",
+        "name": "Union Berlin"
+      }
+    ],
+    "last_update": "2025-01-12T14:41:40Z",
+=======
         "score": "0",
         "name": "Union Berlin"
       },
@@ -31,6 +46,7 @@
       }
     ],
     "last_update": "2025-01-12T00:12:07Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "sport_key": "soccer_germany_bundesliga",
     "id": "be8466c3a1f8d89e9edf952c2048b8b5",
     "completed": true,
@@ -42,6 +58,17 @@
   {
     "scores": [
       {
+<<<<<<< HEAD
+        "score": "0",
+        "name": "FC St. Pauli"
+      },
+      {
+        "score": "1",
+        "name": "Eintracht Frankfurt"
+      }
+    ],
+    "last_update": "2025-01-12T14:41:40Z",
+=======
         "score": "1",
         "name": "Eintracht Frankfurt"
       },
@@ -51,6 +78,7 @@
       }
     ],
     "last_update": "2025-01-12T00:12:07Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "sport_key": "soccer_germany_bundesliga",
     "id": "7a57db4a458137b69f7665fa84636ef9",
     "completed": true,
@@ -62,6 +90,17 @@
   {
     "scores": [
       {
+<<<<<<< HEAD
+        "score": "2",
+        "name": "FSV Mainz 05"
+      },
+      {
+        "score": "0",
+        "name": "VfL Bochum"
+      }
+    ],
+    "last_update": "2025-01-12T14:41:40Z",
+=======
         "score": "0",
         "name": "VfL Bochum"
       },
@@ -71,6 +110,7 @@
       }
     ],
     "last_update": "2025-01-12T00:12:07Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "sport_key": "soccer_germany_bundesliga",
     "id": "27b5c47428444e0992819fd260e9775e",
     "completed": true,
@@ -90,7 +130,11 @@
         "name": "SC Freiburg"
       }
     ],
+<<<<<<< HEAD
+    "last_update": "2025-01-12T14:25:33Z",
+=======
     "last_update": "2025-01-12T00:12:07Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "sport_key": "soccer_germany_bundesliga",
     "id": "1240446e0e07c775be5305fe9e9945bd",
     "completed": true,
@@ -102,6 +146,17 @@
   {
     "scores": [
       {
+<<<<<<< HEAD
+        "score": "0",
+        "name": "TSG Hoffenheim"
+      },
+      {
+        "score": "1",
+        "name": "VfL Wolfsburg"
+      }
+    ],
+    "last_update": "2025-01-12T14:41:40Z",
+=======
         "score": "1",
         "name": "VfL Wolfsburg"
       },
@@ -111,6 +166,7 @@
       }
     ],
     "last_update": "2025-01-12T00:12:07Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "sport_key": "soccer_germany_bundesliga",
     "id": "10886371a4e3c6454236f0f2f864dfba",
     "completed": true,
@@ -122,6 +178,17 @@
   {
     "scores": [
       {
+<<<<<<< HEAD
+        "score": "0",
+        "name": "Borussia Monchengladbach"
+      },
+      {
+        "score": "1",
+        "name": "Bayern Munich"
+      }
+    ],
+    "last_update": "2025-01-12T14:41:40Z",
+=======
         "score": "1",
         "name": "Bayern Munich"
       },
@@ -131,6 +198,7 @@
       }
     ],
     "last_update": "2025-01-12T00:12:07Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "sport_key": "soccer_germany_bundesliga",
     "id": "0fc5fb04c369468512e3d34508cdc078",
     "completed": true,
@@ -140,22 +208,56 @@
     "away_team": "Bayern Munich"
   },
   {
+<<<<<<< HEAD
+    "scores": [
+      {
+        "score": "2",
+        "name": "Werder Bremen"
+      },
+      {
+        "score": "4",
+        "name": "RB Leipzig"
+      }
+    ],
+    "last_update": "2025-01-12T19:26:10Z",
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "ae45704ba984b1beab26706ea7b1cbf6",
+    "completed": true,
+=======
     "scores": null,
     "last_update": null,
     "sport_key": "soccer_germany_bundesliga",
     "id": "ae45704ba984b1beab26706ea7b1cbf6",
     "completed": false,
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "home_team": "RB Leipzig",
     "sport_title": "Bundesliga - Germany",
     "commence_time": "2025-01-12T14:30:00Z",
     "away_team": "Werder Bremen"
   },
   {
+<<<<<<< HEAD
+    "scores": [
+      {
+        "score": "1",
+        "name": "VfB Stuttgart"
+      },
+      {
+        "score": "0",
+        "name": "Augsburg"
+      }
+    ],
+    "last_update": "2025-01-12T19:26:10Z",
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "405d0b7ab0afbdea14eaf79353c9d15f",
+    "completed": true,
+=======
     "scores": null,
     "last_update": null,
     "sport_key": "soccer_germany_bundesliga",
     "id": "405d0b7ab0afbdea14eaf79353c9d15f",
     "completed": false,
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
     "home_team": "Augsburg",
     "sport_title": "Bundesliga - Germany",
     "commence_time": "2025-01-12T16:30:00Z",
@@ -259,5 +361,107 @@
     "sport_title": "Bundesliga - Germany",
     "commence_time": "2025-01-15T19:30:00Z",
     "away_team": "RB Leipzig"
+<<<<<<< HEAD
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "e0869ae78fbbd80ac1c521cda3741210",
+    "completed": false,
+    "home_team": "Eintracht Frankfurt",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-17T19:30:00Z",
+    "away_team": "Borussia Dortmund"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "dbd0ef15f25e63b3014d9a45afb25644",
+    "completed": false,
+    "home_team": "1. FC Heidenheim",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "FC St. Pauli"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "dd27a53693a36959d4adfef474143f45",
+    "completed": false,
+    "home_team": "Bayern Munich",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "VfL Wolfsburg"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "0fcc6d1415c69f20f791e3bbcf73a304",
+    "completed": false,
+    "home_team": "Holstein Kiel",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "TSG Hoffenheim"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "947e80e00468d248b1411b9b21ffeef5",
+    "completed": false,
+    "home_team": "VfL Bochum",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "RB Leipzig"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "d23a8702b0f2a25f39029832d8248ff7",
+    "completed": false,
+    "home_team": "VfB Stuttgart",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "SC Freiburg"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "878130c26160353b2a6930bdd0cd7c73",
+    "completed": false,
+    "home_team": "Bayer Leverkusen",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T17:30:00Z",
+    "away_team": "Borussia Monchengladbach"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "9f6d22412804d6cc55ffb37164c689b1",
+    "completed": false,
+    "home_team": "Union Berlin",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-19T14:30:00Z",
+    "away_team": "FSV Mainz 05"
+  },
+  {
+    "scores": null,
+    "last_update": null,
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "5d87e064b887d4fe4699d47846331b99",
+    "completed": false,
+    "home_team": "Werder Bremen",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-19T16:30:00Z",
+    "away_team": "Augsburg"
+=======
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
   }
 ]

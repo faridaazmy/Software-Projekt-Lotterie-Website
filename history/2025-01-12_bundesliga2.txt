@@ -8,6 +8,20 @@
             "name": "Fortuna Düsseldorf"
           },
           {
+<<<<<<< HEAD
+            "price": 2.81,
+            "name": "SV Darmstadt 98"
+          },
+          {
+            "price": 3.78,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
             "price": 2.8,
             "name": "SV Darmstadt 98"
           },
@@ -20,6 +34,7 @@
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -47,10 +62,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
         "last_update": "2025-01-12T00:11:39Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -66,6 +88,24 @@
       "markets": [{
         "outcomes": [
           {
+<<<<<<< HEAD
+            "price": 1.92,
+            "name": "1. FC Kaiserslautern"
+          },
+          {
+            "price": 3.78,
+            "name": "SSV Ulm 1846"
+          },
+          {
+            "price": 3.74,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
             "price": 1.93,
             "name": "1. FC Kaiserslautern"
           },
@@ -82,6 +122,7 @@
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -109,10 +150,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
         "last_update": "2025-01-12T00:11:39Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -132,6 +180,20 @@
             "name": "Greuther Fürth"
           },
           {
+<<<<<<< HEAD
+            "price": 2.42,
+            "name": "SC Preußen Münster"
+          },
+          {
+            "price": 3.58,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
             "price": 2.43,
             "name": "SC Preußen Münster"
           },
@@ -144,6 +206,7 @@
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -171,10 +234,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
         "last_update": "2025-01-12T00:11:39Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -190,6 +260,24 @@
       "markets": [{
         "outcomes": [
           {
+<<<<<<< HEAD
+            "price": 2.9,
+            "name": "1. FC Magdeburg"
+          },
+          {
+            "price": 2.25,
+            "name": "Elversberg"
+          },
+          {
+            "price": 3.8,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
             "price": 2.89,
             "name": "1. FC Magdeburg"
           },
@@ -206,6 +294,7 @@
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -233,10 +322,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
         "last_update": "2025-01-12T00:11:39Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -252,11 +348,19 @@
       "markets": [{
         "outcomes": [
           {
+<<<<<<< HEAD
+            "price": 2.95,
+            "name": "Hertha Berlin"
+          },
+          {
+            "price": 2.22,
+=======
             "price": 3,
             "name": "Hertha Berlin"
           },
           {
             "price": 2.19,
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
             "name": "SC Paderborn"
           },
           {
@@ -264,10 +368,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
+        "last_update": "2025-01-12T19:25:51Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-12T19:25:51Z",
+=======
         "last_update": "2025-01-12T00:11:39Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-12T00:11:39Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
