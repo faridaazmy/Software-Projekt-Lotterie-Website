@@ -1,13 +1,10 @@
-package kickstart.bank;
+package kickstart.bank.data;
 
 import jakarta.persistence.*;
 import kickstart.user.data.Consumer;
-import kickstart.user.data.Customer;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
-import org.salespointframework.useraccount.UserAccount;
 
 import java.text.NumberFormat;
 import java.time.LocalDateTime;

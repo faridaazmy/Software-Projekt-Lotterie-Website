@@ -1,5 +1,10 @@
 package kickstart.bank;
 
+import kickstart.bank.data.Coupon;
+import kickstart.bank.data.Transfer;
+import kickstart.bank.repository.CouponRepository;
+import kickstart.bank.service.CompanyAccountService;
+import kickstart.bank.service.CouponService;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

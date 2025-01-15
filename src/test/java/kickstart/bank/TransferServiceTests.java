@@ -1,5 +1,10 @@
 package kickstart.bank;
 
+import kickstart.bank.data.Transfer;
+import kickstart.bank.data.Type;
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.service.CompanyAccountService;
+import kickstart.bank.service.TransferService;
 import kickstart.bet.Bet;
 import kickstart.bet.UBet;
 import kickstart.user.data.CBGToBet;

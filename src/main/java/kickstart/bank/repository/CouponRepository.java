@@ -1,5 +1,6 @@
-package kickstart.bank;
+package kickstart.bank.repository;
 
+import kickstart.bank.data.Coupon;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

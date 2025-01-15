@@ -2,7 +2,7 @@ package kickstart.BetTest;
 
 import kickstart.bet.BetInit;
 import kickstart.bet.BetService;
-import kickstart.bank.TransferService;
+import kickstart.bank.service.TransferService;
 import kickstart.bet.LottoService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

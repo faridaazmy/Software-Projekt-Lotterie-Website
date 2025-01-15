@@ -4,8 +4,8 @@ import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Optional;
 
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.TransferService;
+import kickstart.bank.service.CompanyAccountService;
+import kickstart.bank.service.TransferService;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;

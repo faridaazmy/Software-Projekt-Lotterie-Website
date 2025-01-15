@@ -1,8 +1,8 @@
-package kickstart.bank;
+package kickstart.bank.repository;
 
 
+import kickstart.bank.data.Transfer;
 import kickstart.user.data.Consumer;
-import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

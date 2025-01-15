@@ -4,25 +4,18 @@ import kickstart.bet.*;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.SoccerBetResultRepo;
 import kickstart.bet.repository.USoccerBetRepo;
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.user.service.ConsumerService;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.IOException;
-import java.net.URL;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 import org.springframework.data.util.Streamable;
 

@@ -1,7 +1,7 @@
 package kickstart.user.controller;
 
 import jakarta.validation.Valid;
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.user.data.Customer;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;

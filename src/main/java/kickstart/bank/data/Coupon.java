@@ -1,4 +1,4 @@
-package kickstart.bank;
+package kickstart.bank.data;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

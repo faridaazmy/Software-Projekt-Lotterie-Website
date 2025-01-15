@@ -1,5 +1,9 @@
 package kickstart.bank;
 
+import kickstart.bank.controller.TransferController;
+import kickstart.bank.data.Coupon;
+import kickstart.bank.service.CouponService;
+import kickstart.bank.service.TransferService;
 import kickstart.user.data.Consumer;
 import kickstart.user.service.ConsumerService;
 import org.junit.jupiter.api.BeforeEach;

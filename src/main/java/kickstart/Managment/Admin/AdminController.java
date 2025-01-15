@@ -20,7 +20,7 @@ import kickstart.user.service.UserService;
 import lombok.AllArgsConstructor;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
-import kickstart.bank.TransferService;
+import kickstart.bank.service.TransferService;
 import kickstart.bet.UBetService;
 
 import org.springframework.ui.Model;

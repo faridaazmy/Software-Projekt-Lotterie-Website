@@ -1,8 +1,8 @@
 package kickstart.user.service;
 
-import kickstart.bank.CompanyAccountRepository;
-import kickstart.bank.Transfer;
-import kickstart.bank.Type;
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.data.Transfer;
+import kickstart.bank.data.Type;
 import kickstart.bet.UBet;
 import kickstart.bet.USoccerBet;
 import kickstart.user.data.*;
@@ -13,10 +13,7 @@ import kickstart.user.repository.CustomerToBettingGroupRepository;
 import lombok.AllArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
-import org.springframework.context.annotation.Lazy;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
-import org.yaml.snakeyaml.events.Event;
 
 import java.time.LocalDateTime;
 import java.util.List;

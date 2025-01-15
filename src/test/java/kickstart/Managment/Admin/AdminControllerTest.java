@@ -18,7 +18,7 @@ import org.salespointframework.useraccount.UserAccountManagement;
 import kickstart.user.data.UserForm;
 import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
-import kickstart.bank.TransferService;
+import kickstart.bank.service.TransferService;
 import kickstart.bet.UBetService;
 
 

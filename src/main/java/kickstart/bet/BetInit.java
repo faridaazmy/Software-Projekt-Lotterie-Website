@@ -1,14 +1,13 @@
 package kickstart.bet;
 
 import jakarta.annotation.PostConstruct;
-import kickstart.bank.TransferService;
+import kickstart.bank.service.TransferService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 
 import java.io.IOException;
-import java.sql.Date;
 import java.text.SimpleDateFormat;
 import java.time.DayOfWeek;
 

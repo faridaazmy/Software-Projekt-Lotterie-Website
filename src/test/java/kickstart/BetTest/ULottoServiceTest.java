@@ -5,14 +5,13 @@ import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.CompanyAccountRepository;
+import kickstart.bank.service.CompanyAccountService;
+import kickstart.bank.repository.CompanyAccountRepository;
 import kickstart.bet.repository.ULottoRepo;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.*;
 import kickstart.user.service.ConsumerService;
 import kickstart.user.data.*;
-import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.*;

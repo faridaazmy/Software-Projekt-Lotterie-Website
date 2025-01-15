@@ -2,6 +2,10 @@ package kickstart.bank;
 
 
 
+import kickstart.bank.data.Transfer;
+import kickstart.bank.data.Type;
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.user.data.Consumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

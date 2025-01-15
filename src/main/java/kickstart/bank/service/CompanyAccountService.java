@@ -1,5 +1,8 @@
-package kickstart.bank;
+package kickstart.bank.service;
 
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.data.Transfer;
+import kickstart.bank.data.Type;
 import kickstart.user.data.Consumer;
 import org.springframework.stereotype.Service;
 
@@ -95,7 +98,7 @@ public class CompanyAccountService {
 		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
 		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
 
-		Transfer transfer = new Transfer(sender, Type.BETDEPOSIT, LocalDateTime.now(), amount * -1);
+		Transfer transfer = new Transfer(sender, Type.BET_DEPOSIT, LocalDateTime.now(), amount * -1);
 		return save(transfer);
 	}
 
@@ -103,7 +106,7 @@ public class CompanyAccountService {
 		if(sender == null) throw new IllegalArgumentException("sender can't be empty");
 		if(amount < 0) throw new IllegalArgumentException("amount can't be negative");
 
-		Transfer transfer = new Transfer(sender, Type.BETWITHDRAWAL,LocalDateTime.now(), amount);
+		Transfer transfer = new Transfer(sender, Type.BET_WITHDRAWAL, LocalDateTime.now(), amount * -1);
 		return save(transfer);
 	}
 

@@ -1,15 +1,12 @@
 package kickstart.bet;
 
-import kickstart.bank.CompanyAccountService;
-import kickstart.bet.repository.BetRepository;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.bet.repository.ULottoRepo;
 import kickstart.bet.repository.USoccerBetRepo;
 import kickstart.user.data.Consumer;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 

@@ -1,18 +1,14 @@
 package kickstart.bet.controller;
 
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.bet.*;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.USoccerBetRepo;
-import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Consumer;
-import kickstart.user.data.Customer;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
-import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;

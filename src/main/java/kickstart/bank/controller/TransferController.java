@@ -1,7 +1,9 @@
-package kickstart.bank;
+package kickstart.bank.controller;
 
+import kickstart.bank.data.Coupon;
+import kickstart.bank.service.CouponService;
+import kickstart.bank.service.TransferService;
 import kickstart.user.data.Consumer;
-import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;

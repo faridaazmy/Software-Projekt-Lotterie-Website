@@ -1,9 +1,6 @@
 package kickstart.user.data;
 
 import jakarta.persistence.*;
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.Transfer;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

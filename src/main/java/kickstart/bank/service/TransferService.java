@@ -1,8 +1,10 @@
-package kickstart.bank;
+package kickstart.bank.service;
 
 import jakarta.transaction.Transactional;
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.data.Transfer;
+import kickstart.bank.data.Type;
 import kickstart.bet.TimeManager;
-import kickstart.bet.UBet;
 import kickstart.bet.repository.ULottoRepo;
 import kickstart.user.data.*;
 import kickstart.user.repository.CBGToBetRepository;

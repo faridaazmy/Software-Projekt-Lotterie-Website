@@ -1,6 +1,6 @@
 package kickstart;
 
-import kickstart.bank.CouponService;
+import kickstart.bank.service.CouponService;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
 import kickstart.user.service.BettingGroupService;
@@ -9,11 +9,9 @@ import kickstart.user.service.CustomerService;
 import kickstart.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.salespointframework.useraccount.UserAccount;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 @RequiredArgsConstructor
 @Component

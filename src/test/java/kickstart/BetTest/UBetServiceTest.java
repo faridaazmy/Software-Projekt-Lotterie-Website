@@ -1,6 +1,6 @@
 package kickstart.BetTest;
 
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.bet.UBetService;
 import kickstart.bet.repository.USoccerBetRepo;
 import kickstart.bet.repository.ULottoRepo;
@@ -10,13 +10,10 @@ import kickstart.bet.UBet;
 import kickstart.bet.USoccerBet;
 import kickstart.bet.ULotto;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.jupiter.api.BeforeEach; 
-import org.mockito.MockitoAnnotations; 
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

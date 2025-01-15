@@ -1,10 +1,10 @@
-package kickstart.bank;
+package kickstart.bank.data;
 
 public enum Type {
 	WITHDRAWAL,
 	DEPOSIT,
-	BETDEPOSIT,
-	BETWITHDRAWAL,
+	BET_DEPOSIT,
+	BET_WITHDRAWAL,
     BETTING_GROUP,
 	WARNING,
 	GIFT_CARD,

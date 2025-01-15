@@ -1,6 +1,10 @@
-package kickstart.bank;
+package kickstart.bank.service;
 
 import jakarta.transaction.Transactional;
+import kickstart.bank.data.Coupon;
+import kickstart.bank.repository.CouponRepository;
+import kickstart.bank.data.Transfer;
+import kickstart.bank.data.Type;
 import kickstart.user.data.Consumer;
 import kickstart.user.service.ConsumerService;
 import org.springframework.stereotype.Service;
