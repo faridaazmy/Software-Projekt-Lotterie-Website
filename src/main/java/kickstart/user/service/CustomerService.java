@@ -1,10 +1,8 @@
 package kickstart.user.service;
 
-import kickstart.bank.CompanyAccountRepository;
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.Transfer;
-import kickstart.bank.TransferService;
-import kickstart.bet.Bet;
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.service.CompanyAccountService;
+import kickstart.bank.data.Transfer;
 import kickstart.bet.UBet;
 import kickstart.bet.UBetService;
 import kickstart.bet.USoccerBet;
@@ -16,17 +14,16 @@ import kickstart.user.repository.BettingGroupRepository;
 import kickstart.user.repository.CBGToBetRepository;
 import kickstart.user.repository.CustomerRepository;
 import kickstart.user.repository.CustomerToBettingGroupRepository;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 
-import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
-import static kickstart.bank.Type.BET_FOR_BETTING_GROUP;
+import static kickstart.bank.data.Type.BET_FOR_BETTING_GROUP;
 
 
 @Service
@@ -46,7 +43,6 @@ public class CustomerService {
 	private final CompanyAccountService companyAccountService;
 	private final BettingGroupService bettingGroupService;
 	private final CompanyAccountRepository companyAccountRepository;
-
 	/**
 	 * Fügt eine BettinGroup zu einem Customer hinzu.
 	 *
@@ -104,18 +100,40 @@ public class CustomerService {
 		System.out.println(leverage);
 		System.out.println(bet.getOriginal().getPrice().getNumber().doubleValue());
 		 ((USoccerBet) bet).getMoneyBet();
-			if ((leverage * ((USoccerBet) bet).getMoneyBet())  > companyAccountService.balanceOfSender(customer)) {
+
+
+	 	CBGToBet cbgToBet = new CBGToBet(cbg, bet, 1);
+		 if(cbg.getMemberPassword()!=null){
+			if (cbg.getMemberPassword().equals(memberPassword)) {
+				if ((leverage * ((USoccerBet) bet).getMoneyBet()) > companyAccountService.balanceOfSender(customer)) {
 				bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());
 				return;
 			}
-
-		 Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*leverage*((USoccerBet) bet).getMoneyBet());
-		 companyAccountRepository.save(transfer);
-	 	CBGToBet cbgToBet = new CBGToBet(cbg, bet, 1);
-		if (cbg.getMemberPassword().equals(memberPassword)) {
-	 		cbgToBet.setLeverage(leverage);
-			System.out.println("SET LEVERAGE TO " + leverage);
+				Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*leverage*((USoccerBet) bet).getMoneyBet());
+				companyAccountRepository.save(transfer);
+				cbgToBet.setLeverage(leverage);
+				System.out.println("SET LEVERAGE TO " + leverage);
+			}
+			else{
+				Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*((USoccerBet) bet).getMoneyBet());
+				companyAccountRepository.save(transfer);
+			}
 	 	}
+		 else  {
+			if (( ((USoccerBet) bet).getMoneyBet())  > companyAccountService.balanceOfSender(customer)) {
+				bettingGroupService.warnMember(bettingGroup.getUserAccount().getUsername(), customer.getID());
+				return;
+			}
+			Transfer transfer = new Transfer(customer, BET_FOR_BETTING_GROUP, LocalDateTime.now(), (-1)*((USoccerBet) bet).getMoneyBet());
+			companyAccountRepository.save(transfer);
+			}
 		cbgToBetRepository.save(cbgToBet);
      }
+
+	 public Customer findByUsername(String customer_username) {
+		return customerRepository.findByUserAccount(userAccountManagement.findByUsername(customer_username).get());
+	}
+	public List<Customer> findAll(){
+		return customerRepository.findAll();
+	}
 }

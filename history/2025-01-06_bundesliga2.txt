@@ -4,11 +4,19 @@
       "markets": [{
         "outcomes": [
           {
+<<<<<<< HEAD
             "price": 2.39,
             "name": "Fortuna Düsseldorf"
           },
           {
             "price": 2.69,
+=======
+            "price": 2.38,
+            "name": "Fortuna Düsseldorf"
+          },
+          {
+            "price": 2.71,
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
             "name": "SV Darmstadt 98"
           },
           {
@@ -16,10 +24,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
         "last_update": "2025-01-06T09:25:22Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -47,10 +62,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
         "last_update": "2025-01-06T09:25:22Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -78,10 +100,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
         "last_update": "2025-01-06T09:25:22Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -109,10 +138,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
         "last_update": "2025-01-06T09:25:22Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -128,6 +164,7 @@
       "markets": [{
         "outcomes": [
           {
+<<<<<<< HEAD
             "price": 2.68,
             "name": "Greuther Fürth"
           },
@@ -144,6 +181,24 @@
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+            "price": 2.67,
+            "name": "Greuther Fürth"
+          },
+          {
+            "price": 2.46,
+            "name": "SC Preußen Münster"
+          },
+          {
+            "price": 3.64,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -171,10 +226,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
         "last_update": "2025-01-06T09:25:22Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -202,10 +264,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
         "last_update": "2025-01-06T09:25:22Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -221,7 +290,11 @@
       "markets": [{
         "outcomes": [
           {
+<<<<<<< HEAD
             "price": 2.16,
+=======
+            "price": 2.15,
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
             "name": "1. FC Nürnberg"
           },
           {
@@ -229,6 +302,7 @@
             "name": "Karlsruher SC"
           },
           {
+<<<<<<< HEAD
             "price": 3.84,
             "name": "Draw"
           }
@@ -237,6 +311,16 @@
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+            "price": 3.86,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],
@@ -264,10 +348,17 @@
             "name": "Draw"
           }
         ],
+<<<<<<< HEAD
         "last_update": "2025-01-06T09:25:22Z",
         "key": "h2h"
       }],
       "last_update": "2025-01-06T09:25:22Z",
+=======
+        "last_update": "2025-01-06T15:15:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-06T15:15:33Z",
+>>>>>>> a5fb44c0ac56a5986eb76b6729684716a6421439
       "title": "1xBet",
       "key": "onexbet"
     }],

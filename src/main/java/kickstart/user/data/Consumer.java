@@ -1,10 +1,8 @@
 package kickstart.user.data;
 
 import jakarta.persistence.*;
-import kickstart.bank.Transfer;
+import kickstart.bank.data.Transfer;
 import kickstart.bet.UBet;
-import kickstart.bet.UBetService;
-import kickstart.bet.USoccerBet;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

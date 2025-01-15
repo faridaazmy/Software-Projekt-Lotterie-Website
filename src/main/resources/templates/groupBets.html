@@ -1,24 +1,50 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+      lang="de">
 <head>
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <style>
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .group-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .group-header {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .button-container {
+            text-align: right;
+        }
+    </style>
+    <title>Wettgemeinschaften</title>
 </head>
 <body>
-<div th:insert="navbar :: navbar">  </div>
-<section class="content">
-    <div th:each="group, it : ${bettingGroups}">
-        <form method="post" role="form" class="ui form" id="form" th:action="@{/groupBets}">
-            <!-- Wettgruppeninformationen -->
-            <input type="hidden" th:value="${group.ID}" th:name="groupID"/>
-            <span th:text="${group.userAccount.username}"></span>
+<div th:insert="~{navbar :: navbar}"></div>
+<br/>
+<div th:if="${#lists.isEmpty(bettingGroups)}">Du bist in keiner Wettgemeinschaft!</div>
+<div class="content">
+    <div th:each="group, it : ${bettingGroups}" class="group-container">
+        <div class="group-header" th:text="${group.userAccount.username}"></div>
 
-
-            <button type="submit" class="ui button">Wetten ansehen</button>
-
-        </form>
+        <div class="button-container">
+            <form method="post" role="form" class="ui form" id="form" th:action="@{/groupBets}">
+                <input type="hidden" th:value="${group.ID}" th:name="groupID"/>
+                <button type="submit" class="ui button">Wetten ansehen</button>
+            </form>
+        </div>
     </div>
-</section>
-
+</div>
 </body>
 </html>

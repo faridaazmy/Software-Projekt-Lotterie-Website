@@ -3,6 +3,7 @@ package kickstart.user.controller;
 import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
 import kickstart.user.data.CustomerToBettingGroup;
+import kickstart.user.repository.CustomerToBettingGroupRepository;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
@@ -23,14 +24,12 @@ public class BettingGroupController {
 
 	private final BettingGroupService bettingGroupService;
 	private final ConsumerService consumerService;
-
 	//generate
 	@PreAuthorize("hasRole('ROLE_BETTING_GROUP')")
 	@PostMapping("/group/members/password")
 	public String generateMemberPassword(Model model, Principal principal, @RequestParam("ID") String ID, @ModelAttribute("member") Customer member){
 
 		String memberPassword = bettingGroupService.distributeMemberPassword(principal.getName(), Long.parseLong(ID));
-		
 		model.addAttribute("memberPassword", memberPassword);
 
 		return "redirect:/group/members";

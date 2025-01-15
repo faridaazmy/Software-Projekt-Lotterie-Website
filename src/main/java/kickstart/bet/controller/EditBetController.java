@@ -63,7 +63,7 @@ public class EditBetController {
 		int details[] = ulotto.getDetails();
 		Lotto lotto= (Lotto) ulotto.getOriginal();
 
-		ulotto.setTitle("LOTTO: "+ lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | " + details[6] + " STATUS: OFFEN");
+		ulotto.setTitle("LOTTO: "+ lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " | " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | SUPERZAHL: " + details[6] + " STATUS: OFFEN");
 
 		uLottoRepo.save(ulotto);
 

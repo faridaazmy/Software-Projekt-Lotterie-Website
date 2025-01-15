@@ -6,89 +6,130 @@
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
     <title>Customer Transfer</title>
     <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
         table {
-            margin-top: 20px;
-            width: 60%;
+            width: 100%;
             border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
         }
-        table, th, td {
-            border: 1px solid #000;
-            padding: 10px;
-            text-align: left;
-        }
-        th, td {
+
+        table th, table td {
+            padding: 15px;
             text-align: center;
         }
+
+        table th {
+            background-color: #7c2af9;
+        }
+
+        .form-section {
+            margin: 20px 0;
+        }
+
+        .form-section input[type="number"], .form-section input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .error-message {
+            text-align: center;
+            color: red;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .right-align-form {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .right-align-form input {
+            margin-right: 10px;
+        }
+
     </style>
 </head>
-    <body>
-    <div th:insert="~{navbar :: navbar}">  </div>
-    <h1> Kunden Überweisung</h1>
-    <div style="text-align: center;">
-        <span style="color: red; font-weight: bold;" th:text="${error}"></span>
-    </div>
-    <table class="ui celled table">
+<body>
+<div th:insert="~{navbar :: navbar}"></div>
+<div class="container">
+    <h1>Kunden Überweisung</h1>
+    <div class="error-message" th:text="${error}"></div>
+
+    <table>
         <thead>
         <tr>
             <th>Kundeninfo</th>
-            <th>Balance Manager</th>
+            <th>Finanz Manager</th>
         </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>
-                    <span th:text="${userName}"></span><br>
-                    <span th:text="${userEmail}"></span><br>
-                    <span th:text="${balance}"></span>
-
-                </td>
-                <td>
-                    <table class="ui celled table"  style="width: 100%;">
-                        <thead>
-                        <tr>
-                            <td colspan="3">Einzahlung und Abzug vom Saldo</td>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr>
-                            <td>Amount</td>
-                            <td><form action="/customerTransferWithdrawal" method="post">
-                                <label for="amount"></label>
-                                <input type="number" id="amount" name="amount" step="0.01" required><br><br>
-                                <button type="submit">Geld abheben</button>
-                            </form></td>
-                            <td><form action="/customerTransferDeposit" method="post">
-                                <label for="deposit"></label>
-                                <input type="number" id="deposit" name="amount" step="0.01" required><br><br>
-                                <button type="submit">Geld einzahlen</button>
-                            </form></td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </td>
-            </tr>
+        <tr>
+            <td>
+                <p><strong>Name:</strong> <span th:text="${userName}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${userEmail}"></span></p>
+                <p><strong>Saldo:</strong> <span th:text="${balance}"></span></p>
+            </td>
+            <td>
+                <div class="form-section">
+                    <form action="/customerTransferWithdrawal" method="post">
+                        <label for="amount">Betrag abheben:</label><br>
+                        <input style="background: #2e2a3b;color: ghostwhite" type="number" id="amount" name="amount" step="0.01" required>
+                        <button class="pretty button" type="submit">Geld abheben</button>
+                    </form>
+                </div>
+                <div class="form-section">
+                    <form action="/customerTransferDeposit" method="post">
+                        <label for="deposit">Betrag einzahlen:</label><br>
+                        <input style="background: #2e2a3b;color: ghostwhite" type="number" id="deposit" name="amount" step="0.01" required>
+                        <button class="pretty button" type="submit">Geld einzahlen</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
         </tbody>
     </table>
 
-    <h2> Transaktionen </h2>
+    <h2>Transaktionen</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Datum</th>
+            <th>Beschreibung</th>
+            <th>Betrag</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="transferItem : ${transferArray}">
+            <td th:text="${transferItem.formattedDate}"></td>
+            <td th:text="${transferItem.type.toString().toLowerCase().replace('_', ' ')}"></td>
+            <td th:text="${transferItem.formattedAmount}"></td>
+        </tr>
+        </tbody>
+    </table>
 
-
-        <table class="ui celled table">
-            <thead>
-            <tr>
-                <th>Datum</th>
-                <th>Beschreibung</th>
-                <th>Betrag</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="transferItem, iterStat : ${transferArray}">
-                <td th:text="${transferItem.formattedDate}"></td>
-                <td th:text="${transferItem.type.toString.toLowerCase()}"></td>
-                <td th:text="${transferItem.formattedAmount}"></td>
-            </tr>
-            </tbody>
-        </table>
-
-    </body>
+    <div class="right-align-form">
+        <form action="/customerTransferCoupon" method="post">
+            <label for="coupon">Gutschein eingeben:</label>
+            <input style="background: #2e2a3b;color: ghostwhite" type="text" id="coupon" name="couponCode" required>
+            <button class="button" type="submit">Gutschein einlösen</button>
+        </form>
+    </div>
+</div>
+</body>
 </html>

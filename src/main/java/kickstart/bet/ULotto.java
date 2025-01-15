@@ -29,23 +29,8 @@ public class ULotto extends UBet{
 	private int weeks =0;
 
 	public ULotto(Lotto lotto, int[] details, Consumer consumer,int weeks) {
-		super(lotto, consumer, "LOTTO: "+ lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | " + details[6] + " STATUS: OFFEN" );
+		super(lotto, consumer, "LOTTO: "+ lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " | " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | SUPERZAHL: " + details[6] + " STATUS: OFFEN" );
 		this.weeks = weeks;
-
-
-		// Generiert Zufallszahlen, falls keine angegeben sind
-		if (details == null) {
-			this.details = new int[]{
-					(int) (Math.random() * 50),
-					(int) (Math.random() * 50),
-					(int) (Math.random() * 50),
-					(int) (Math.random() * 50),
-					(int) (Math.random() * 50),
-					(int) (Math.random() * 50),
-					(int) (Math.random() * 10)
-			};
-		} else {
-			this.details = details;
-		}
+		this.details = details;
 	}
 }

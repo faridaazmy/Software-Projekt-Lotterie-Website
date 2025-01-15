@@ -1,6 +1,6 @@
 package kickstart.user.service;
 
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Consumer;
 import kickstart.user.data.Customer;

@@ -15,11 +15,11 @@
         </span>
         <form method="post" role="form" class="ui form" th:action="@{/group/members/warn}">
             <input type="hidden" name="ID" th:value="${user.ID}"/>
-            <button type="submit" class="ui button">Warn Member</button>
+            <button type="submit" class="ui button">Mitglied warnen</button>
         </form>
         <form method="post" role="form" class="ui form" th:action="@{/group/members/password}">
             <input type="hidden" name="ID" th:value="${user.ID}"/>
-            <button type="submit" class="ui button">Generate Member Password</button>
+            <button type="submit" class="ui button"  onclick="hideButton(this)">Mitglieder Passwort erstellen</button>
         </form>
     </div>
 </section>

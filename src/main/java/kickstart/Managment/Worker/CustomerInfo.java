@@ -2,10 +2,13 @@ package kickstart.Managment.Worker;
 
 /**
  * Eine Klasse zur Speicherung von Informationen über einen Kunden, 
- * den ein Mitarbeiter sucht, zur Anzeige auf der Webseite.
+ * der von einem Mitarbeiter gesucht wird, zur Anzeige auf der Webseite.
+ * 
+ * Diese Klasse enthält den Benutzernamen, die E-Mail-Adresse und das 
+ * Guthaben des Kunden.
  * 
  * @author DENIS
- * @version 0.2
+ * @version 1.0
  */
 public class CustomerInfo {
 
@@ -16,7 +19,7 @@ public class CustomerInfo {
     private String email; 
     
     /** Das Guthaben des Kunden. */
-    private double balance;
+    private String balance;
 
     /**
      * Standardkonstruktor. Erstellt eine leere Instanz der Klasse {@code CustomerInfo}.
@@ -31,7 +34,7 @@ public class CustomerInfo {
      * @param email die E-Mail-Adresse des Kunden
      * @param balance das Guthaben des Kunden
      */
-    public CustomerInfo(String username, String email, double balance) {
+    public CustomerInfo(String username, String email, String balance) {
         this.username = username;
         this.email = email;
         this.balance = balance;
@@ -78,7 +81,7 @@ public class CustomerInfo {
      *
      * @return das Guthaben des Kunden
      */
-    public double getBalance() {
+    public String getBalance() {
         return balance;
     }
 
@@ -87,7 +90,7 @@ public class CustomerInfo {
      *
      * @param balance das neue Guthaben des Kunden
      */
-    public void setBalance(double balance) {
+    public void setBalance(String balance) {
         this.balance = balance;
     }
 }

@@ -1,9 +1,11 @@
 package kickstart.Managment.Worker;
 
+import java.text.NumberFormat;
+import java.util.Locale;
 import java.util.Optional;
 
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.TransferService;
+import kickstart.bank.service.CompanyAccountService;
+import kickstart.bank.service.TransferService;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,17 +20,18 @@ import org.springframework.web.bind.annotation.SessionAttributes;
 import org.springframework.ui.Model;
 import lombok.AllArgsConstructor;
 
-
-import kickstart.user.service.UserService;
 import kickstart.user.data.Customer;
 import kickstart.user.repository.CustomerRepository;
 
 /**
- * Controller zur Handhabung der Arbeitsfunktionen für Mitarbeiter.
- * Verwaltet die Interaktionen mit Kundeninformationen, wie das Suchen und Verwalten von Guthaben.
+ * Controller zur Verwaltung der Mitarbeiterfunktionen.
+ * 
+ * Dieser Controller bietet Funktionen für die Interaktion mit Kundeninformationen, 
+ * wie das Suchen von Kunden, das Hinzufügen oder Abziehen von Guthaben und das Anzeigen 
+ * des Mitarbeiter-Menüs.
  * 
  * @author DENIS
- * @version 0.2
+ * @version 1.0
  */
 @Controller
 @AllArgsConstructor
@@ -37,17 +40,16 @@ import kickstart.user.repository.CustomerRepository;
 @RequestMapping("/worker")
 public class WorkerController {
 
-    private final UserService userService;
     @Autowired
     private final UserAccountManagement userAccountManagement;
     private final CompanyAccountService companyAccountService;
     private final CustomerRepository customerRepository;
     private final TransferService transferService;
 
-
+    private final NumberFormat currencyFormatter = NumberFormat.getCurrencyInstance(Locale.GERMANY);
 
     /**
-     * Initialisiert ein neues {@code CustomerInfo}-Objekt und legt es in der Session ab.
+     * Initialisiert ein neues {@code CustomerInfo}-Objekt und speichert es in der Session.
      * 
      * @return ein neues {@code CustomerInfo}-Objekt
      */
@@ -58,10 +60,10 @@ public class WorkerController {
 
     /**
      * Zeigt das Hauptmenü für Mitarbeiter an.
-     * Wenn ein Benutzername angegeben ist, werden entsprechende Kundendaten geladen.
+     * Wenn ein Benutzername angegeben wird, werden die entsprechenden Kundendaten geladen.
      * 
      * @param username der Benutzername des Kunden (optional)
-     * @param model das Model-Objekt für die Übergabe von Daten an die View
+     * @param model das Model-Objekt für die Datenübergabe an die View
      * @return der Name der View "worker_menu"
      */
     @GetMapping("")
@@ -76,30 +78,28 @@ public class WorkerController {
                 user = optionalUser.get();
                 customer = customerRepository.findByUserAccount(user);
             }
-            if(user != null) {
+            if (user != null) {
                 customerInfo.setUsername(username);
                 customerInfo.setEmail(user.getEmail());
-		        double balance = companyAccountService.balanceOfSender(customer);
-                customerInfo.setBalance(balance);
-
+                double balance = companyAccountService.balanceOfSender(customer);
+                String formattedBalance = currencyFormatter.format(balance);
+                customerInfo.setBalance(formattedBalance);
             } else {
-                customerInfo.setUsername("USER WITH USERNAME: " + username);
-                customerInfo.setEmail("NOT FOUNDED");
-                customerInfo.setBalance(80085);
+                customerInfo.setUsername("");
             }
         }
 
         model.addAttribute("customerInfo", customerInfo);
-        model.addAttribute("title", "Mitarbeiter Menü");
+        model.addAttribute("title", "Mitarbeiter-Menü");
         return "worker_menu";
     }
 
     /**
-     * Sucht einen Kunden anhand des angegebenen Benutzernamens.
+     * Sucht einen Kunden basierend auf dem angegebenen Benutzernamen.
      * 
      * @param username der Benutzername des Kunden
      * @param model das Model-Objekt
-     * @return eine Umleitung zur Hauptseite des Mitarbeiters mit dem Benutzernamen als Parameter
+     * @return eine Umleitung zur Mitarbeiter-Hauptseite mit dem Benutzernamen als Parameter
      */
     @PostMapping("/findCustomer")
     public String findCustomer(@RequestParam("username") String username, Model model) {
@@ -107,49 +107,52 @@ public class WorkerController {
     }
 
     /**
-     * Fügt dem Guthaben des Kunden einen angegebenen Betrag hinzu.
+     * Fügt dem Guthaben eines Kunden einen angegebenen Betrag hinzu.
      * 
      * @param value der hinzuzufügende Betrag
      * @param username der Benutzername des Kunden
      * @param model das Model-Objekt
-     * @return eine Umleitung zur Hauptseite des Mitarbeiters mit aktualisiertem Guthaben
+     * @return eine Umleitung zur Mitarbeiter-Hauptseite mit aktualisiertem Guthaben
      */
     @PostMapping("/uploadMoney")
     public String uploadMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
-        
         transferService.processDeposit(value, model, username);
-        
-        model.addAttribute("message", "Added " + value + " to balance");
+
+        model.addAttribute("message", "Es wurden " + value + " zum Guthaben hinzugefügt.");
         model.addAttribute("customer", username);
-        return "redirect:/worker?username=" + username; 
+        return "redirect:/worker?username=" + username;
     }
 
     /**
-     * Zieht einen angegebenen Betrag vom Guthaben des Kunden ab.
+     * Zieht einen angegebenen Betrag vom Guthaben eines Kunden ab.
      * 
      * @param value der abzuziehende Betrag
      * @param username der Benutzername des Kunden
      * @param model das Model-Objekt
-     * @return eine Umleitung zur Hauptseite des Mitarbeiters mit aktualisiertem Guthaben
+     * @return eine Umleitung zur Mitarbeiter-Hauptseite mit aktualisiertem Guthaben
      */
     @PostMapping("/removeMoney")
     public String removeMoney(@RequestParam("value") double value, @RequestParam(value = "username") String username, Model model) {
-            
-        transferService.processWithdrawal(value, username, model);
+        String result = transferService.processWithdrawal(value, username, model);
 
-        model.addAttribute("message", "Deducted " + value + " from balance");
+        if ("error".equals(result)) {
+            getWorkerMenu(username, model);
+            return "worker_menu";
+        }
+
+        model.addAttribute("message", "Es wurden " + value + " vom Guthaben abgezogen.");
         model.addAttribute("customer", username);
-        return "redirect:/worker?username=" + username; 
+        return "redirect:/worker?username=" + username;
     }
 
     /**
-     * Lädt den Kontostand des Kunden neu.
+     * Aktualisiert den Kontostand eines Kunden.
      * 
      * @param username der Benutzername des Kunden
-     * @return eine Umleitung zur Hauptseite des Mitarbeiters
+     * @return eine Umleitung zur Mitarbeiter-Hauptseite
      */
     @PostMapping("/reloadBalance")
     public String reloadMoney(@RequestParam(value = "username") String username) {
-        return "redirect:/worker?username=" + username; 
+        return "redirect:/worker?username=" + username;
     }
 }

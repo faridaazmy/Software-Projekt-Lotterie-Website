@@ -10,6 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
@@ -19,6 +20,8 @@ import java.time.LocalDateTime;
 public class TimeManipulationController {
 
 	private static final String TIME_VIEW = "TimeManipulation";
+
+	private final LottoService lottoService;
 
 	private final BetInit betInit;
 
@@ -31,9 +34,10 @@ public class TimeManipulationController {
 	}
 
 	@PostMapping("/advance-day")
-	public String advanceOneDay(Model model) throws IOException {
+	public String advanceOneDay(@RequestParam(value = "test",defaultValue = "false") boolean test, Model model) throws IOException {
 		// Zeit im TimeManager um einen Tag vorspulen
 		TimeManager.getInstance().advanceOneDay();
+		lottoService.getLottoList().getLast().setTesting(test);
 		betInit.updateLotto();
 		betInit.updateBets();
 		LocalDateTime currentTime = TimeManager.getInstance().getCurrentTime();

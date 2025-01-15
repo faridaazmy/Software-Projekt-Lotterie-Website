@@ -1,9 +1,6 @@
 package kickstart.user.data;
 
 import jakarta.persistence.*;
-import kickstart.bank.CompanyAccountService;
-import kickstart.bank.Transfer;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -39,6 +36,7 @@ public class CustomerToBettingGroup {
 	 * Prüft ob der Customer bereits aus der Gruppe entfernt wurde. Falls true, kann er der Gruppe nicht erneut beitreten
 	 */
 	private boolean wasKicked;
+
 
 	@OneToMany
 	private List<CBGToBet> bets;

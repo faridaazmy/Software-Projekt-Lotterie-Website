@@ -1,0 +1,436 @@
+[
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 2.74,
+            "name": "FC St. Pauli"
+          },
+          {
+            "price": 2.82,
+            "name": "VfL Bochum"
+          },
+          {
+            "price": 3.38,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "3f82d602de2d88bde4d44f52cd30fb67",
+    "home_team": "VfL Bochum",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-15T17:30:00Z",
+    "away_team": "FC St. Pauli"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 4.93,
+            "name": "1. FC Heidenheim"
+          },
+          {
+            "price": 1.71,
+            "name": "Werder Bremen"
+          },
+          {
+            "price": 4.37,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "a0142c934fd1fc7fcc20da4fa9482f86",
+    "home_team": "Werder Bremen",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-15T19:30:00Z",
+    "away_team": "1. FC Heidenheim"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 4.21,
+            "name": "Augsburg"
+          },
+          {
+            "price": 2.03,
+            "name": "Union Berlin"
+          },
+          {
+            "price": 3.49,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "f394cbe6c3914cd0db626e75dd48fe0c",
+    "home_team": "Union Berlin",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-15T19:30:00Z",
+    "away_team": "Augsburg"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 1.13,
+            "name": "Bayern Munich"
+          },
+          {
+            "price": 22,
+            "name": "TSG Hoffenheim"
+          },
+          {
+            "price": 11.6,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "40ce89769aab539fc5b3e45a6ae28c39",
+    "home_team": "Bayern Munich",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-15T19:30:00Z",
+    "away_team": "TSG Hoffenheim"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 4,
+            "name": "RB Leipzig"
+          },
+          {
+            "price": 1.95,
+            "name": "VfB Stuttgart"
+          },
+          {
+            "price": 3.98,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "0b63e6526940c1c9e0aba2b37cb49969",
+    "home_team": "VfB Stuttgart",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-15T19:30:00Z",
+    "away_team": "RB Leipzig"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 3.15,
+            "name": "Borussia Dortmund"
+          },
+          {
+            "price": 2.2,
+            "name": "Eintracht Frankfurt"
+          },
+          {
+            "price": 4.09,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "e0869ae78fbbd80ac1c521cda3741210",
+    "home_team": "Eintracht Frankfurt",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-17T19:30:00Z",
+    "away_team": "Borussia Dortmund"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 2.66,
+            "name": "1. FC Heidenheim"
+          },
+          {
+            "price": 2.77,
+            "name": "FC St. Pauli"
+          },
+          {
+            "price": 3.6,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "dbd0ef15f25e63b3014d9a45afb25644",
+    "home_team": "1. FC Heidenheim",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "FC St. Pauli"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 1.2,
+            "name": "Bayern Munich"
+          },
+          {
+            "price": 15,
+            "name": "VfL Wolfsburg"
+          },
+          {
+            "price": 8.65,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "dd27a53693a36959d4adfef474143f45",
+    "home_team": "Bayern Munich",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "VfL Wolfsburg"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 2.99,
+            "name": "Holstein Kiel"
+          },
+          {
+            "price": 2.37,
+            "name": "TSG Hoffenheim"
+          },
+          {
+            "price": 3.87,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "0fcc6d1415c69f20f791e3bbcf73a304",
+    "home_team": "Holstein Kiel",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "TSG Hoffenheim"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 1.77,
+            "name": "RB Leipzig"
+          },
+          {
+            "price": 4.53,
+            "name": "VfL Bochum"
+          },
+          {
+            "price": 4.37,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "947e80e00468d248b1411b9b21ffeef5",
+    "home_team": "VfL Bochum",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "RB Leipzig"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 5,
+            "name": "SC Freiburg"
+          },
+          {
+            "price": 1.69,
+            "name": "VfB Stuttgart"
+          },
+          {
+            "price": 4.48,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "d23a8702b0f2a25f39029832d8248ff7",
+    "home_team": "VfB Stuttgart",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T14:30:00Z",
+    "away_team": "SC Freiburg"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 1.33,
+            "name": "Bayer Leverkusen"
+          },
+          {
+            "price": 9.55,
+            "name": "Borussia Monchengladbach"
+          },
+          {
+            "price": 6.3,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "878130c26160353b2a6930bdd0cd7c73",
+    "home_team": "Bayer Leverkusen",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-18T17:30:00Z",
+    "away_team": "Borussia Monchengladbach"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 2.84,
+            "name": "FSV Mainz 05"
+          },
+          {
+            "price": 2.66,
+            "name": "Union Berlin"
+          },
+          {
+            "price": 3.48,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "9f6d22412804d6cc55ffb37164c689b1",
+    "home_team": "Union Berlin",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-19T14:30:00Z",
+    "away_team": "FSV Mainz 05"
+  },
+  {
+    "bookmakers": [{
+      "markets": [{
+        "outcomes": [
+          {
+            "price": 4.84,
+            "name": "Augsburg"
+          },
+          {
+            "price": 1.77,
+            "name": "Werder Bremen"
+          },
+          {
+            "price": 4.09,
+            "name": "Draw"
+          }
+        ],
+        "last_update": "2025-01-15T09:30:33Z",
+        "key": "h2h"
+      }],
+      "last_update": "2025-01-15T09:30:33Z",
+      "title": "1xBet",
+      "key": "onexbet"
+    }],
+    "sport_key": "soccer_germany_bundesliga",
+    "id": "5d87e064b887d4fe4699d47846331b99",
+    "home_team": "Werder Bremen",
+    "sport_title": "Bundesliga - Germany",
+    "commence_time": "2025-01-19T16:30:00Z",
+    "away_team": "Augsburg"
+  }
+]

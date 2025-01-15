@@ -1,10 +1,13 @@
 package kickstart.user.controller;
 
 import jakarta.validation.Valid;
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
+import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
 import kickstart.user.data.Role;
 import kickstart.user.data.UserForm;
+import kickstart.user.repository.BettingGroupRepository;
+import kickstart.user.repository.CustomerRepository;
 import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import kickstart.user.service.CustomerService;
@@ -16,12 +19,11 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.NoSuchElementException;
+import java.util.Objects;
 
 @AllArgsConstructor
 @Controller
@@ -57,14 +59,37 @@ public class UserController {
 	}
 
 	@PostMapping("/register")
-	public String register(@Valid @ModelAttribute("userForm") UserForm userForm, Errors result) {
-
+	public String register(@Valid @ModelAttribute("userForm") UserForm userForm, Errors result, @RequestParam String referralName) {
+		 for(Customer customer : customerService.findAll()) {
+			 if(customer.getUserAccount().getUsername().equals(userForm.getName())) {
+				 result.rejectValue("name", "error.userForm", "Name bereits vergeben");
+				 return "register";
+			 }
+		 }
+		for(Customer customer : customerService.findAll()) {
+			if(customer.getUserAccount().getEmail().equals(userForm.getEmail())) {
+				result.rejectValue("email", "error.userForm", "Email bereits vergeben");
+				return "register";
+			}
+		}
+		for(BettingGroup bettingGroup: bettingGroupService.findAll()) {
+			if(bettingGroup.getUserAccount().getUsername().equals(userForm.getName())) {
+				result.rejectValue("name", "error.userForm", "Name bereits vergeben");
+				return "register";
+			}
+		}
+		for(BettingGroup bettingGroup : bettingGroupService.findAll()) {
+			if(bettingGroup.getUserAccount().getEmail().equals(userForm.getEmail())) {
+				result.rejectValue("email", "error.userForm", "Email bereits vergeben");
+				return "register";
+			}
+		}
 		UserAccount userAccount = userService.createUser(userForm);
-
+		Customer customer = new Customer();
 
 		switch (userForm.getRole()){
 			case Role.CUSTOMER:
-				Customer customer = customerService.createCustomer(userAccount);
+				customer = customerService.createCustomer(userAccount);
 
 				break;
 			case Role.BETTING_GROUP:
@@ -74,9 +99,23 @@ public class UserController {
 				return "register";
 		}
 
+
 		if (result.hasErrors()) {
 			return "register";
 		}
+
+
+		if(!Objects.equals(referralName, "")) {
+			try{
+				customerService.findByUsername(referralName);
+			}catch (NoSuchElementException e){return "redirect:/login";}
+
+			if (userForm.getRole() == Role.CUSTOMER) {
+				companyAccountService.deposit(customerService.findByUsername(referralName), 20);
+				companyAccountService.deposit(customer, 10);
+			}
+		}
+
 
 		return "redirect:/login";
 	}

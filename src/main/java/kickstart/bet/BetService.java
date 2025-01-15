@@ -1,6 +1,6 @@
 package kickstart.bet;
 
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.SoccerBetResultRepo;
 import kickstart.bet.repository.USoccerBetRepo;
@@ -136,31 +136,38 @@ public class BetService {
 			String homeTeam = match.getString("home_team");
 			String awayTeam = match.getString("away_team");
 			String commence_time = match.getString("commence_time");
-
 			JSONArray bookmakers = match.getJSONArray("bookmakers");
+			boolean alrExisting = false;
+			for(SoccerBet existing : findSoccerBets()){
+				if (id.equals(existing.getJsonId())) {
+					alrExisting = true;
+					break;
+				}
+			}
+			if(!alrExisting){
+				for (int i = 0; i < bookmakers.length(); i++) {
+					JSONObject bookmaker = bookmakers.getJSONObject(i);
 
-			for (int i = 0; i < bookmakers.length(); i++) {
-				JSONObject bookmaker = bookmakers.getJSONObject(i);
+					JSONArray markets = bookmaker.getJSONArray("markets");
+					for (int j = 0; j < markets.length(); j++) {
+						JSONObject market = markets.getJSONObject(j);
+						JSONArray outcomes = market.getJSONArray("outcomes");
+						if(outcomes.getJSONObject(0).getString("name").equals(homeTeam)) {
+							double homeTeamPrice = outcomes.getJSONObject(0).getDouble("price");
+							double awayTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+							double drawPrice = outcomes.getJSONObject(2).getDouble("price");
+							SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
+							this.betRepository.save(new_element);
+						}else{
+							double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
+							double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
+							double drawPrice = outcomes.getJSONObject(2).getDouble("price");
+							SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
+							this.betRepository.save(new_element);
 
-				JSONArray markets = bookmaker.getJSONArray("markets");
-				for (int j = 0; j < markets.length(); j++) {
-					JSONObject market = markets.getJSONObject(j);
-					JSONArray outcomes = market.getJSONArray("outcomes");
-					if(outcomes.getJSONObject(0).getString("name").equals(homeTeam)) {
-						double homeTeamPrice = outcomes.getJSONObject(0).getDouble("price");
-						double awayTeamPrice = outcomes.getJSONObject(1).getDouble("price");
-						double drawPrice = outcomes.getJSONObject(2).getDouble("price");
-						SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
-						this.betRepository.save(new_element);
-					}else{
-						double homeTeamPrice = outcomes.getJSONObject(1).getDouble("price");
-						double awayTeamPrice = outcomes.getJSONObject(0).getDouble("price");
-						double drawPrice = outcomes.getJSONObject(2).getDouble("price");
-						SoccerBet new_element = new SoccerBet(id, homeTeam, awayTeam, homeTeamPrice, awayTeamPrice, drawPrice, commence_time, sportKey);
-						this.betRepository.save(new_element);
+						}
 
 					}
-
 				}
 			}
 		}
@@ -237,7 +244,6 @@ public class BetService {
 				String team1 = scores.getJSONObject(1).getString("name");
 				int team2Score = scores.getJSONObject(0).getInt("score");
 				String team2 = scores.getJSONObject(0).getString("name");
-				System.out.println(id + " Team1: " + team1 + " " + team1Score + " Team2: " + team2 + " " + team2Score);
 				SoccerBetResult result = new SoccerBetResult(id, team1, team2, team1Score, team2Score);
 				this.soccerBetResultRepository.save(result);
 			}
@@ -245,11 +251,7 @@ public class BetService {
 	}
 
 	public void payOutSoccerBets() {
-		System.out.println("payOutSoccerBets");
 		List<USoccerBet> uSoccerBets = uSoccerBetRepository.findAll().stream().filter(uSoccerBet -> uSoccerBet.getOriginal().isActive()).toList();
-		for(USoccerBet uSoccerBet : uSoccerBets){
-			System.out.println("SoccerBet: " + uSoccerBet.getOriginal().getName());
-		}
 		List<SoccerBetResult> soccerBetResults = soccerBetResultRepository.findAll();
 		List<SoccerBet> soccerBets = findSoccerBets();
 		for (SoccerBetResult result : soccerBetResults) {
@@ -267,31 +269,31 @@ public class BetService {
 				winning = 3;
 			}
 			for (SoccerBet soccerBet : soccerBets) {
-				if (soccerBet.getJsonId().equals(jsonID)) {
+				if (soccerBet.getJsonId().equals(jsonID) && soccerBet.isActive()) {
 					boolean fetch = result.getTeam1().equals(soccerBet.getHomeTeam());
 					for (USoccerBet unit : uSoccerBets) {
 						if (unit.getJsonId().equals(jsonID)) {
 							unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Loss " + team1Score + " | " + team2Score + " Verlust: - " + unit.getMoneyBet());
 							int bet = unit.getBet();
 							if (bet == winning && bet == 2) {
-								transferService.pay(unit.getConsumer(), unit.getWin());
-								unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Won with Draw " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
+								transferService.payOut(unit.getConsumer(), unit.getWin());
+								unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Won with Draw " + team1Score + " | " + team2Score + " Gewinn: " + String.format("%.2f", unit.getWin()));
 							}
 							if ((bet == 1 && fetch) || (bet == 3 && !fetch)) {
 								int tip = 1;
 								if (tip == winning) {
 									//HomeTeam won
-									transferService.pay(unit.getConsumer(), unit.getWin());
-									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Won with " + soccerBet.getHomeTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
+									transferService.payOut(unit.getConsumer(), unit.getWin());
+									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet() + " You Won with " + soccerBet.getHomeTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + String.format("%.2f", unit.getWin()));
 								}
 							}
 							if ((bet == 3 && fetch) || (bet == 1 && !fetch)) {
 								int tip = 3;
 								if (tip == winning) {
 									//AwayTeam won
-									transferService.pay(unit.getConsumer(), unit.getWin());
+									transferService.payOut(unit.getConsumer(), unit.getWin());
 									unit.setTitle(soccerBet.getHomeTeam() + " Vs. " + soccerBet.getAwayTeam() + " Wetteinsatz: " + unit.getMoneyBet()
-										+ " You Won with " + soccerBet.getAwayTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + unit.getWin());
+										+ " You Won with " + soccerBet.getAwayTeam() + " " + team1Score + " | " + team2Score + " Gewinn: " + String.format("%.2f", unit.getWin()));
 									System.out.println(unit.getTitle());
 								}
 							}

@@ -1,7 +1,7 @@
 package kickstart.bet;
 
-import kickstart.bank.CompanyAccountRepository;
-import kickstart.bank.CompanyAccountService;
+import kickstart.bank.repository.CompanyAccountRepository;
+import kickstart.bank.service.CompanyAccountService;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.ULottoRepo;
 import kickstart.user.service.ConsumerService;
@@ -10,6 +10,7 @@ import org.javamoney.moneta.Money;
 import org.springframework.stereotype.Service;
 
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -44,17 +45,16 @@ public class ULottoService {
 
 		for (ULotto bet : uLottos) {
 			int[] details = bet.getDetails();
+			int[] detailsnum = Arrays.copyOfRange(details, 0,6);
 			int correct = 0;
 			boolean superCorrect = false;
 
-			for (int i = 0; i < 6; i++) {
-				for (int j = 0; j < 6; j++) {
-					if (details[i] == lotteryDrawing.get(j)) {
-						correct++;
-					}
+			for (int number : detailsnum) {
+				if (lotteryDrawing.subList(0, 6).contains(number)) {
+					correct++;
 				}
-
 			}
+
 			if (details[6] == lotteryDrawing.get(6)) {
 				superCorrect = true;
 			}
@@ -86,7 +86,7 @@ public class ULottoService {
 
 			}
 			companyAccountService.payOut(bet.getConsumer(), win.getNumber().doubleValue());
-			bet.setTitle("LOTTO: " + lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | " + details[6] + " GEWINNZAHL: " + lotto.getWinningNumbers().get(0) + " | " + lotto.getWinningNumbers().get(1) + " | " + lotto.getWinningNumbers().get(2) + " | " + lotto.getWinningNumbers().get(3) + " | " + lotto.getWinningNumbers().get(4) + " | " + lotto.getWinningNumbers().get(5) + " | " + lotto.getWinningNumbers().get(6) + "  GEWINN: " + win);
+			bet.setTitle("LOTTO: "+ lotto.getEndDate().format(DateTimeFormatter.ofPattern("dd-MM-yy")) + " | " + details[0] + " | " + details[1] + " | " + details[2] + " | " + details[3] + " | " + details[4] + " | " + details[5] + " | SUPERZAHL: " + details[6] + " GEWINNZAHL: " + lotto.getWinningNumbers().get(0) + " | " + lotto.getWinningNumbers().get(1) + " | " + lotto.getWinningNumbers().get(2) + " | " + lotto.getWinningNumbers().get(3) + " | " + lotto.getWinningNumbers().get(4) + " | " + lotto.getWinningNumbers().get(5) + " | " + lotto.getWinningNumbers().get(6) + "  GEWINN: " + win);
 			save(bet);
 		}
 	}
