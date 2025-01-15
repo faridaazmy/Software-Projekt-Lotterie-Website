@@ -115,7 +115,7 @@ public class CustomerController {
 		BettingGroup bettingGroup = bettingGroupService.findByID(groupID);
 		System.out.println(uBetService.getUBetsbyConsumer(bettingGroup));
 		model.addAttribute("bettingGroup", bettingGroup);
-		model.addAttribute("bets", uBetService.getUBetsbyConsumer(bettingGroup));
+		model.addAttribute("bets", uBetService.getUSoccerBetsbyConsumer(bettingGroup));
 		return "groupBetDetails";
 	}
 

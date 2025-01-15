@@ -27,6 +27,13 @@ public class UBetService {
 		return uBets;
 	}
 
+	public List<UBet> getUSoccerBetsbyConsumer(Consumer consumer) {
+		List<UBet> uSoccerBets = new ArrayList<>();
+
+		uSoccerBets.addAll(uSoccerBetRepo.findByConsumer(consumer));
+		return uSoccerBets;
+	}
+
 	public UBet getUBetById(long id) {
 		List<UBet> uBets = new ArrayList<>();
 		uBets.addAll(uSoccerBetRepo.findAll());
