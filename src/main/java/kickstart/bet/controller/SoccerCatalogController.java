@@ -143,7 +143,7 @@ public class SoccerCatalogController {
 		}
 		if (transferService.pay(consumer, amount)) {
 			uSoccerBetRepo.save(userBet);
-			return "redirect:/soccer/" + league + "/?a=true&at=1&selectedDate=" + selectedDate;
+			return "redirect:/soccer/" + league + "/?a=true&at=2&selectedDate=" + selectedDate;
 		}
 		return "redirect:/soccer/" + league + "/?a=true&selectedDate=" + selectedDate;
 	}
