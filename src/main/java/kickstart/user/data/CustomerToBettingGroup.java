@@ -37,6 +37,7 @@ public class CustomerToBettingGroup {
 	 */
 	private boolean wasKicked;
 
+
 	@OneToMany
 	private List<CBGToBet> bets;
 
