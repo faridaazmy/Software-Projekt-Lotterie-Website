@@ -55,7 +55,7 @@ public class LottoController {
 		@RequestParam(name="selectedNumbers", required = false) List<Integer> selectedNumbers,
  		Model model) {
 
-		bets= (Lotto) betRepository.findAll().filter(b -> b instanceof Lotto).toList().getLast();
+		Lotto bet = (Lotto) betRepository.findAll().filter(b -> b instanceof Lotto).toList().getLast();
 
 		if (selectedNumbers == null || selectedNumbers.isEmpty()) {
 			model.addAttribute("error", "Du musst Zahlen auswählen.");
@@ -84,10 +84,10 @@ public class LottoController {
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
 
 		if(consumerService.getConsumer(principal.getName()).getUserAccount().hasRole(Role.of("ROLE_BETTING_GROUP"))){
-			ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
+			ULotto ulotto = new ULotto(bet, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
 			ulottoService.save(ulotto);
 		} else if(transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10)){
-			ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
+			ULotto ulotto = new ULotto(bet, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
 			ulottoService.save(ulotto);
 			model.addAttribute("message", "Tipp erfolgreich übermittelt!");
 		}
