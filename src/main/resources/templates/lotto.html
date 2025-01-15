@@ -34,7 +34,7 @@
 
     .additional-numbers .grid {
         display: grid;
-        grid-template-columns: repeat(9, 1fr); /* 7 Spalten */
+        grid-template-columns: repeat(9, 1fr); /* 9 Spalten */
         gap: 10px; /* Abstand zwischen den Checkboxen */
         max-width: 400px;
         margin: 20px auto;
@@ -65,6 +65,13 @@
     button:hover {
         background-color: #5e1db3;
     }
+
+    .error {
+        color: red;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+    }
 </style>
 <head>
     <meta charset="utf-8">
@@ -83,7 +90,7 @@
     <h3 class="center">Preis pro Schein: 10€ </h3>
     <br>
     <form th:action="@{/lotto/submit}" th:object="${bets}" method="post">
-        <p class="center" th:text="${error}"></p>
+        <p class="error" th:text="${error}"></p>
         <p class="center" th:text="${message}"></p>
         <div class="grid">
             <div th:each="i : ${#numbers.sequence(1, 49)}">
@@ -94,10 +101,10 @@
         <div class="additional-numbers">
             <label>Zusatzzahl 1 aus 9:</label><br>
             <div class="grid">
-            <div th:each="i : ${#numbers.sequence(1, 9)}">
-                <input class="styled-checkbox" type="radio" th:id="'supernum' + ${i}" th:name="superNumber" th:value="${i}" required />
-                <label class="styled-label" th:for="'supernum' + ${i}" th:text="${i}"></label>
-            </div>
+                <div th:each="i : ${#numbers.sequence(1, 9)}">
+                    <input class="styled-checkbox" type="radio" th:id="'supernum' + ${i}" th:name="superNumber" th:value="${i}" required />
+                    <label class="styled-label" th:for="'supernum' + ${i}" th:text="${i}"></label>
+                </div>
             </div>
         </div>
         <input type="hidden" th:name="lottos" th:value="${bets}">
