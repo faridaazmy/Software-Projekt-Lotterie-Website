@@ -79,7 +79,12 @@
 <div class="content">
     <h1 class="center">Lotterie</h1>
     <h2 class="center">Deine Glückszahlen:</h2>
+    <br>
+    <h3 class="center">Preis pro Schein: 10€ </h3>
+    <br>
     <form th:action="@{/lotto/submit}" th:object="${bets}" method="post">
+        <p class="center" th:text="${error}"></p>
+        <p class="center" th:text="${message}"></p>
         <div class="grid">
             <div th:each="i : ${#numbers.sequence(1, 49)}">
                 <input class="styled-checkbox" type="checkbox" th:id="'num' + ${i}" th:name="selectedNumbers" th:value="${i}">
@@ -106,8 +111,6 @@
         <div class="actions">
             <button type="submit">Tipp abgeben</button>
         </div>
-        <p class="error" th:text="${error}"></p>
-        <p class="success" th:text="${message}"></p>
     </form>
     <br>
     <div class="center" th:text="'Ziehungsdatum: ' + ${bets.getEndDate().getDayOfMonth() +'.'+ bets.getEndDate().getMonthValue() + '.' + bets.getEndDate().getYear()}"></div>
