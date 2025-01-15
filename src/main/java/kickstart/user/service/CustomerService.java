@@ -21,6 +21,7 @@ import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static kickstart.bank.data.Type.BET_FOR_BETTING_GROUP;
 
@@ -131,5 +132,8 @@ public class CustomerService {
 
 	 public Customer findByUsername(String customer_username) {
 		return customerRepository.findByUserAccount(userAccountManagement.findByUsername(customer_username).get());
+	}
+	public List<Customer> findAll(){
+		return customerRepository.findAll();
 	}
 }
