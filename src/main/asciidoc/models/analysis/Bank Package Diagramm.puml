@@ -5,74 +5,156 @@ skinparam linetype ortho
 
 package Bank{
 
-    CompanyAccountService --> "1" CompanyAccountRepository : -companyAccountRepository
-    TransferController --> Transfer
 
 
-    class Transfer{
-        -id: Long
-        -details: String
-        -amount: double
 
-        + Transfer(sender: UserAccount, details: String, date: LocalDateTime, amount: double)
-        + setSender(sender: UserAccount): void
-        + getSender(): UserAccount
-        + getAmount(): double
-        + getDate(): LocalDateTime
-        + getDetails(): String
+    package controller{
+
+        class TransferController{
+                + makeWithdrawal(@PathVariable id: Long, @RequestParam amount: double, @RequestParam details: String)
+        }
     }
 
-    class TransferController{
-        + makeWithdrawal(@PathVariable id: Long, @RequestParam amount: double, @RequestParam details: String)
+    package data{
+
+        TransferController --> Transfer
+
+        Transfer --> Type : -type
+
+        class Coupon{
+             -id: Long
+             -code: String
+             -value: double
+             -redeemed: boolean
+             -formattedValue: String
+
+             + Coupon(code: String, value: double, redeemed: boolean)
+        }
+
+        class Transfer{
+            -id: Long
+            -sender: Consumer
+            -amount: double
+            +formattedDate: String
+            +formattedAmount: String
+
+            + Transfer(sender Consumer, type Type, date LocalDateTime, amount double)
+        }
+
+        enum Type{
+            WITHDRAWAL,
+        	DEPOSIT,
+        	BET_DEPOSIT,
+        	BET_WITHDRAWAL,
+            BETTING_GROUP,
+        	WARNING,
+        	GIFT_CARD,
+        	BET_FOR_BETTING_GROUP,
+        	LOTTO_FOR_BETTING_GROUP,
+        	LOTTO_WIN_FROM_BETTING_GROUP
+        }
     }
 
-    interface CompanyAccountRepository
+    package repository{
 
-    class CompanyAccountService{
-        - companyAccountRepository: CompanyAccountRepository
+        interface CompanyAccountRepository{
 
-        + CompanyAccountService(companyAccountRepository : CompanyAccountRepository)
-        + save(transfer: Transfer): void
-        + findAll(): List<Transfer>
-        + findById(Id int): Transfer
+            +findBySender(sender Consumer) : List<Transfer>
+        }
 
+        interface CouponRepository{
+
+            + findByCode(code String) : List<Coupon>
+        }
     }
 
-    class CompanyAccountDataInitializer{
-        + initialize()
-    }
+    package service{
 
+        CompanyAccountService --> "1" CompanyAccountRepository : #companyAccountRepository
+
+        class CompanyAccountService{
+
+            + CompanyAccountService(companyAccountRepository : CompanyAccountRepository)
+            + save(transfer: Transfer): boolean
+            + findAll(): List<Transfer>
+            + findBySender(sender Consumer): Transfer
+            + balance(): double
+            + balanceOfSender(sender Consumer): double
+            + withdrawal(sender Consumer, amount double): boolean
+            + deposit(sender Consumer, amount double): boolean
+            + pay(sender Consumer, amount double): boolean
+            + payOut(sender Consumer, amount double): boolean
+        }
+
+        CouponService --> "1" CouponRepository: #couponRepository
+        CouponService --> "1" CompanyAccountService: #companyAccountService
+
+
+        class CouponService{
+
+            + CouponService(couponRepository CouponRepository, companyAccountService CompanyAccountService, consumerService ConsumerService)
+            + createCoupon(code String, value double, redeemed boolean): void
+            + getUnredeemedCoupons(): Optional<Coupon>
+            + showCoupon(model Model): void
+            + getCoupon(code String): List<Coupon>
+            + oneTimeCode(consumerUsername String, model Model, code String)
+        }
+
+        TransferService --> "1" CompanyAccountService: #companyAccountService
+
+
+        class TransferService{
+
+            + processWithdrawal(amount double, consumerUsername String, model Model): String
+            + processDeposit(amount, model Model, consumerUsername String): String
+            + TransferPage(sender Consumer, model Model): void
+            + transferHistoryTable( (model Model, consumerUsername String): void
+            + payOutBettingGroups(): void
+            + payOutLottoGroup(): void
+        }
+    }
 }
 
 package Spring{
 
-    CompanyAccountRepository "T-> Transfer, Integer -> int" ..> JpaRepository
+    CompanyAccountRepository "T -> Transfer, Integer -> int" ..> JpaRepository
     CompanyAccountRepository --|> JpaRepository
 
+    CouponRepository "T -> Coupon, Integer -> int" ..> JpaRepository
+    CouponRepository --|> JpaRepository
+
     interface JpaRepository <T, int>
-
 }
 
-package Salespoint{
-
-    Transfer --> "1" UserAccount : -sender
-    CompanyAccountDataInitializer ..|> DataInitializer
-
-    interface DataInitializer
-
-
-}
 
 package time{
 
-    Transfer --> "1" LocalDateTime : -date
+    Transfer --> "1" LocalDateTime: -date
+}
+
+package user{
+
+    package service{
+        CouponService --> "1" ConsumerService: #consumerService
+
+        TransferService --> "1" ConsumerService: #consumerService
+        TransferService --> "1" BettingGroupService: #bettingGroupService
+    }
+
+    package repository{
+        TransferService --> "1" CBGToBetRepository: #cBGToBetRepository
+    }
+
+    package data{
+        TransferController --> "1" Customer: -consumer
+        Transfer --> "1" Customer: -sender
+
+        class Customer
 
 }
 
-package user.data{
-
-    TransferController --> "1" Customer : -consumer
-
+package bet.repository{
+    TransferService --> "1" ULottoRepo: uLottoRepo
 }
 
 
