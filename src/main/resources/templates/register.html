@@ -3,59 +3,103 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="de">
 <head>
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
-    <title th:text="#{register.title}"></title>
+    <title th:text="#{register.title}">Registrierung</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+        .field label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .field input, .field select {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .button {
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .negative.message {
+            background-color: #ffdddd;
+            color: #d8000c;
+            padding: 1rem;
+            border-left: 5px solid #d8000c;
+            margin-bottom: 1rem;
+        }
+    </style>
 </head>
 <body>
-<div th:insert="~{navbar :: navbar}">  </div>
-<div class="content">
-    <form method="post" role="form" class="ui form" id="form" th:action="@{/register}" th:object="${userForm}">
+<div th:insert="~{navbar :: navbar}" class="navbar">  </div>
+<div class="container">
+    <form method="post" role="form" class="form" id="form" th:action="@{/register}" th:object="${userForm}">
 
         <h3 th:text="#{register.userdata}">Nutzerdaten</h3>
 
-        <div class="ui negative message" th:if="${#fields.hasErrors('*')}">
+        <div class="negative message" th:if="${#fields.hasErrors('*')}">
             <p>Einige Angaben sind nicht korrekt.</p>
         </div>
 
         <div class="field">
             <label for="name">Name</label>
-            <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required"/><br/>
-            <div class="ui negative message" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">
+            <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required" placeholder="Geben Sie Ihren Namen ein"/><br/>
+            <div class="negative message" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">
                 <p>Der Name darf nicht leer sein.</p>
             </div>
         </div>
 
         <div class="field">
             <label th:text="#{register.password}" for="password">Passwort</label>
-            <input id="password" name="password" th:field="*{password}" th:errorclass="fieldError" type="password"
-                   required="required"/><br/>
-            <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Das Passwort darf
-                nicht leer sein.</p>
+            <input id="password" name="password" th:field="*{password}" th:errorclass="fieldError" type="password" required="required" placeholder="Passwort eingeben"/><br/>
+            <p class="negative message" th:if="${#fields.hasErrors('password')}">Das Passwort darf nicht leer sein.</p>
         </div>
 
         <div class="field">
             <label th:text="#{register.email}" for="email">Email</label>
-            <input id="email" name="email" th:field="*{email}" th:errorclass="fieldError" type="text"
-                   required="required"/><br/>
-            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Die E-Mail darf
-                nicht leer sein.</p>
+            <input id="email" name="email" th:field="*{email}" th:errorclass="fieldError" type="text" required="required" placeholder="E-Mail Adresse eingeben"/><br/>
+            <p class="negative message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Die E-Mail darf nicht leer sein.</p>
         </div>
 
         <div class="field">
             <label for="referral">Referral</label>
-            <input id="referral" name="referralName" type="text"
+            <input id="referral" name="referralName" type="text" placeholder="Empfehlungsname eingeben"
                    /><br/>
         </div>
 
-
-        <label>
-            <select th:field="*{role}">
+        <div class="field">
+            <label for="role">Rolle</label>
+            <select id="role" th:field="*{role}">
+                <option value="" disabled selected>Rolle auswählen</option>
                 <option th:value="'CUSTOMER'" th:text="Kunde"></option>
                 <option th:value="'BETTING_GROUP'" th:text="Wettgemeinschaft"></option>
             </select>
-        </label>
+        </div>
 
-
-        <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>
+        <button type="submit" class="button" th:text="#{register.submit}">Registrieren</button>
 
     </form>
 </div>
