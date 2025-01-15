@@ -19,6 +19,7 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.Objects;
 
 @AllArgsConstructor
 @Controller
@@ -76,10 +77,14 @@ public class UserController {
 			return "register";
 		}
 
-		if(customerService.findByUsername(referralName) != null && userForm.getRole() == Role.CUSTOMER){
-			companyAccountService.deposit(customerService.findByUsername(referralName), 20);
-			companyAccountService.deposit(customer, 10);
+
+		if(!referralName.isEmpty()) {
+			if (customerService.findByUsername(referralName) != null && userForm.getRole() == Role.CUSTOMER) {
+				companyAccountService.deposit(customerService.findByUsername(referralName), 20);
+				companyAccountService.deposit(customer, 10);
+			}
 		}
+
 
 		return "redirect:/login";
 	}
