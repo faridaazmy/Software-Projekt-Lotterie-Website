@@ -61,14 +61,26 @@ public class UserController {
 	@PostMapping("/register")
 	public String register(@Valid @ModelAttribute("userForm") UserForm userForm, Errors result, @RequestParam String referralName) {
 		 for(Customer customer : customerService.findAll()) {
-			 if(customer.getUserAccount().getUsername().equals(userForm.getName())){
+			 if(customer.getUserAccount().getUsername().equals(userForm.getName())) {
 				 result.rejectValue("name", "error.userForm", "Name bereits vergeben");
 				 return "register";
 			 }
 		 }
+		for(Customer customer : customerService.findAll()) {
+			if(customer.getUserAccount().getEmail().equals(userForm.getEmail())) {
+				result.rejectValue("email", "error.userForm", "Email bereits vergeben");
+				return "register";
+			}
+		}
 		for(BettingGroup bettingGroup: bettingGroupService.findAll()) {
-			if(bettingGroup.getUserAccount().getUsername().equals(userForm.getName())){
+			if(bettingGroup.getUserAccount().getUsername().equals(userForm.getName())) {
 				result.rejectValue("name", "error.userForm", "Name bereits vergeben");
+				return "register";
+			}
+		}
+		for(BettingGroup bettingGroup : bettingGroupService.findAll()) {
+			if(bettingGroup.getUserAccount().getEmail().equals(userForm.getEmail())) {
+				result.rejectValue("email", "error.userForm", "Email bereits vergeben");
 				return "register";
 			}
 		}
