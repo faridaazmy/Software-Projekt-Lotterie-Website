@@ -295,3 +295,71 @@ input[type="radio"]:checked:hover{
     color: white;
 }
 
+.alert {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centers the element relative to its position */
+    display: flex; /* Ensure content is centered within the alert */
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    opacity: 0;
+    width: 30vh;
+    height: 5vh;
+    color: ghostwhite;
+    background: linear-gradient(to right, rgba(217, 119, 6, 0.4) -1%, rgba(230, 57, 70, 0.4) 10%, rgba(154, 43, 49, 0.4) 100%), #7c2af9;
+    backdrop-filter: blur(10px);
+    font-size: large;
+    font-weight: bold;
+    font-family: Ubuntu;
+    animation:fadeOut 10s ease-in-out forwards;
+    z-index: 1; /* Ensure content stays above the pseudo-element */
+}
+
+.alert::before {
+    content: '';
+    position: absolute;
+    top: -20%; /* Adjust based on how far the "shadow" should extend */
+    left: -10%;
+    width: 120%; /* Slightly larger to simulate shadow spreading */
+    height: 140%;
+    border-radius: 10px; /* Match the border-radius of .alert */
+
+    background: linear-gradient(to right, rgba(217, 119, 6, 0.4) -1%, rgba(230, 57, 70, 0.4) 10%, rgba(154, 43, 49, 0.4) 100%), #7c2af9;
+    /*
+    background: linear-gradient(#a163ff, #7c2af9, #a163ff);
+     */
+    z-index: -1; /* Place gradient "shadow" behind the element */
+    opacity: 0.1;
+    filter: blur(20px); /* Create the shadow effect */ /* Adjust transparency for subtlety */
+    animation: fadeOutShadow 10s ease-in-out forwards; /* Ensure it fades out with the alert */
+}
+
+/* Fade-out animation keyframes */
+@keyframes fadeOut {
+    0% {
+        opacity: 0; /* Fully visible */
+    }
+    20% {
+        opacity: 1; /* Fully visible */
+    }
+    80% {
+        opacity: 0; /* Fully transparent */
+    }
+}
+
+@keyframes fadeOutShadow {
+    0% {
+        opacity: 0; /* Fully visible */
+    }
+    50% {
+        opacity: 0.8; /* Fully visible */
+    }
+    100% {
+        opacity: 0; /* Fully transparent */
+    }
+}
+
+
+

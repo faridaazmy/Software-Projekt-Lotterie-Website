@@ -53,6 +53,7 @@
 
 </script>
 <body>
+<div th:if="${money_alert}" class="alert" >Nicht genügend Guthaben</div>
 <div th:insert="~{navbar :: navbar}"></div>
 <div class="content">
     <div class="date-selection">

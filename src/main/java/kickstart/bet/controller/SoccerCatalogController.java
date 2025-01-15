@@ -1,7 +1,9 @@
 package kickstart.bet.controller;
 
 import kickstart.bank.service.CompanyAccountService;
-import kickstart.bet.*;
+import kickstart.bet.BetService;
+import kickstart.bet.SoccerBet;
+import kickstart.bet.USoccerBet;
 import kickstart.bet.repository.BetRepository;
 import kickstart.bet.repository.USoccerBetRepo;
 import kickstart.user.data.Consumer;
@@ -9,6 +11,7 @@ import kickstart.user.service.BettingGroupService;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
 import org.salespointframework.catalog.Product;
+import org.salespointframework.useraccount.Role;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -51,6 +54,7 @@ public class SoccerCatalogController{
 		model.addAttribute("bets", bets);
 		model.addAttribute("selectedDate", selectedDate);
 		model.addAttribute("lockBet", lockBet);
+		model.addAttribute("money_alert", true);
 		model.addAttribute(ATTRIBUTE_TIME, LocalDateTime.now());
 		return SOCCER_CATALOG_VIEW;
 	}
@@ -115,15 +119,13 @@ public class SoccerCatalogController{
 		SoccerBet bet = betRepository.findBetById(id);
 		Consumer consumer = consumerService.getConsumer(principal.getName());
 		USoccerBet userBet = new USoccerBet(amount, bet, button, consumer);
-		if(transferService.pay(consumerService.getConsumer(principal.getName()), amount)){
+		if(consumer.getUserAccount().hasRole(Role.of("ROLE_BETTING_GROUP"))){
+			uSoccerBetRepo.save(userBet);
+			return "redirect:/soccer/" + league + "/";
+		}
+		if(transferService.pay(consumer, amount)){
 			uSoccerBetRepo.save(userBet);
 		}
-
-
-
-
-
-
 		return "redirect:/soccer/" + league + "/";
 	}
 

@@ -5,6 +5,7 @@ import kickstart.bet.*;
 import kickstart.bet.repository.BetRepository;
 import kickstart.user.service.ConsumerService;
 import lombok.RequiredArgsConstructor;
+import org.salespointframework.useraccount.Role;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -82,8 +83,10 @@ public class LottoController {
 
 		selectedNumbersArray[selectedNumbers.size()] = superNumber;
 
-
-		if(transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10)){
+		if(consumerService.getConsumer(principal.getName()).getUserAccount().hasRole(Role.of("ROLE_BETTING_GROUP"))){
+			ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
+			ulottoService.save(ulotto);
+		} else if(transferService.withdrawal(consumerService.getConsumer(principal.getName()), 10)){
 			ULotto ulotto = new ULotto(bets, selectedNumbersArray, consumerService.getConsumer(principal.getName()),weeks);
 			ulottoService.save(ulotto);
 			model.addAttribute("message", "Tipp erfolgreich übermittelt!");
