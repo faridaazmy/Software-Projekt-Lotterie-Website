@@ -51,17 +51,6 @@ public class CouponService {
 	}
 
 
-	//return boolean is if the balance of the sender + the new transfer is bigger than zero
-	public boolean save(Coupon coupon) {
-
-		if (coupon.getValue() < 0){
-			return false;
-		}
-
-		couponRepository.save(coupon);
-		return true;
-	}
-
 	public List<Coupon> getCoupon(String code) {
 		return couponRepository.findByCode(code);
 	}

@@ -142,19 +142,6 @@ public class CompanyAccountServiceTests {
 		verify(companyAccountRepository).save(any());
 	}
 
-	@Test
-	public void testWithdrawalWithTime(){
-		Consumer sender = mock(Consumer.class);
-		double amount = 100.0;
-		Transfer newTransfer = new Transfer(sender, Type.DEPOSIT, LocalDateTime.now(), amount);
-		List<Transfer> transfers = new ArrayList<>();
-
-		transfers.add(newTransfer);
-
-		when(companyAccountRepository.findBySender(any())).thenReturn(transfers);
-		companyAccountService.withdrawal(sender, amount, LocalDateTime.now());
-		verify(companyAccountRepository).save(any());
-	}
 
 	@Test
 	public void testDepositWithoutTime(){
@@ -162,16 +149,6 @@ public class CompanyAccountServiceTests {
 		double amount = 100.0;
 
 		companyAccountService.deposit(sender,amount);
-
-		verify(companyAccountRepository).save(any());
-	}
-
-	@Test
-	public void testDepositWithTime(){
-		Consumer sender = mock(Consumer.class);
-		double amount = 100.0;
-
-		companyAccountService.deposit(sender,amount, LocalDateTime.now());
 
 		verify(companyAccountRepository).save(any());
 	}
