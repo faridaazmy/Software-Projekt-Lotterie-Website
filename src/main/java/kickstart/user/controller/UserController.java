@@ -79,7 +79,7 @@ public class UserController {
 		}
 
 
-		if(!referralName.isEmpty()) {
+		if(!Objects.equals(referralName, "")) {
 			try{
 				customerService.findByUsername(referralName);
 			}catch (NoSuchElementException e){return "redirect:/login";}
