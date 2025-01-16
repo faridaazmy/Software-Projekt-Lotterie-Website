@@ -85,9 +85,9 @@ public class BetService {
 		String fileName = currentDate + "_bundesliga.txt";
 		File file = new File(historyDir, fileName);
 		if (!file.exists()) {
-			System.out.println("creating Soccerbet-Files");
-			URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
-			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=09448b0b2e8e24a18c9843f8c12d4689&regions=eu");
+			System.out.println("creating Soccerbe453f0cbad6da064b8353c09518d44d07t-Files");
+			URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/odds?markets=h2h&bookmakers=onexbet&apiKey=453f0cbad6da064b8353c09518d44d07&regions=eu");
+			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/odds?markets=h2h&bookmakers=onexbet&apiKey=453f0cbad6da064b8353c09518d44d07&regions=eu");
 			JSONArray bl1Data = stream(bundesliga_1);
 			JSONArray bl2Data = stream(bundesliga_2);
 			if (!historyDir.exists()) {
@@ -211,8 +211,8 @@ public class BetService {
 		File file = new File(historyDir, fileName);
 		if (!file.exists()) {
 			System.out.println("creating SoccerbetResult-Files");
-			URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/scores?apiKey=09448b0b2e8e24a18c9843f8c12d4689&daysFrom=3&dateFormat=iso");
-			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/scores?apiKey=09448b0b2e8e24a18c9843f8c12d4689&daysFrom=3&dateFormat=iso");
+			URL bundesliga_1 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga/scores?apiKey=453f0cbad6da064b8353c09518d44d07&daysFrom=3&dateFormat=iso");
+			URL bundesliga_2 = new URL("https://api.the-odds-api.com/v4/sports/soccer_germany_bundesliga2/scores?apiKey=453f0cbad6da064b8353c09518d44d07&daysFrom=3&dateFormat=iso");
 			JSONArray bl1Data = stream(bundesliga_1);
 			JSONArray bl2Data = stream(bundesliga_2);
 			if (!historyDir.exists()) {
