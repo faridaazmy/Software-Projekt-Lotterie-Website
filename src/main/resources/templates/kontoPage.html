@@ -45,24 +45,22 @@
     </style>
 </head>
 <body>
-<div th:insert="~{navbar :: navbar}">  </div>
+<div th:insert="~{navbar :: navbar}"></div>
 <h1>Konto</h1>
 <div class="container" th:object="${user}">
 
-    <div class="balance">
+    <div class="balance" sec:authorize="hasRole('CUSTOMER')">
         <p>Guthaben</p>
         <h1 th:text="${user.balance}"></h1>
         <p>verfügbar</p>
         <a href="customerTransfer">
-        <button class="button pretty">Geld überweisen</button>
+            <button class="button pretty">Geld überweisen</button>
         </a>
     </div>
-
 
     <div class="community">
         <p>Benutzer Name:</p>
         <h1 th:text="${user.userAccount.username}"></h1>
-        <!--<input type="text" value="Kevin" readonly>-->
         <p>E-Mail-Adresse:</p>
         <label>
             <h1 th:text="${user.userAccount.email}"></h1>
@@ -77,8 +75,5 @@
         </div>
     </div>
 </div>
-
-
-
 </body>
 </html>
