@@ -1,0 +1,46 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2024/25
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:** Denis Jakovlev
+
+**Gruppe:** 24
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+// Ausführung der positiven und negativen Erfahrungen, die im Softwarepraktikum gesammelt wurden
+
+=== Positive Erfahrung
+
+- Erfahrung mit Java, Spring und Thymeleaf +
+- Verbesserung der Fähigkeiten in HTML und CSS +
+- Erfahrung in der Arbeit im Team an einem großen Projekt +
+- Arbeit an meiner Zeitplanung
+
+=== Negative Erfahrung
+
+- Von Anfang an fehlte mir das Wissen, um mit Frameworks zu arbeiten, daher musste ich schnell aufholen +
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+// Kurze Beschreibung der Zusammenarbeit im Team. Was lief gut? Was war verbesserungswürdig? Was würden Sie das nächste Mal anders machen?
+
+- Trotz der Kommunikationsprobleme aufgrund der Sprachbarriere war jedes Teammitglied freundlich und hilfsbereit +
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+// Einschätzung der Arbeit mit den bereitgestellten und zusätzlich genutzten Frameworks. Was War gut? Was war verbesserungswürdig?
+
+- Nachdem ich mit dem Spring-Framework gearbeitet habe, habe ich erkannt, wie sehr es die Erstellung von Projekten erleichtert +
+- Salespoint war ein nützliches Framework, aber es passte nicht sehr gut zu unserem Projekt MachDeinGlück +
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+// Möglichst mit Beschreibung, warum die Umsetzung des von Ihnen angebrachten Vorschlages nötig ist.
+
+- Verbesserung der Vorbereitung auf das Projekt, um den Stress zu Beginn des Projekts zu verringern +
+
+== Feedback für den Tutor
+// Fühlten Sie sich durch den vom Lehrstuhl bereitgestellten Tutor gut betreut? Was war positiv? Was war verbesserungswürdig?
+
+- Verbesserung der Vorbereitung auf das Projekt, um den Stress zu Beginn des Projekts zu verringern +
+
+== Sonstiges und Anmerkungen
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
