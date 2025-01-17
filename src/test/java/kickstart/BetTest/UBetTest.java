@@ -41,12 +41,12 @@ class UBetTest {
 
 	@Test
 	void getTitle() {
-		assertEquals("TEAM1 Vs. TEAM2 Wetteinsatz 2 Status: Offen",bet.getTitle());
+		assertEquals("TEAM1 Vs. TEAM2 Wetteinsatz 2.0 Status: Offen",bet.getTitle());
 	}
 
 	@Test
 	void getWin() {
-		assertEquals(0, bet.getWin());
+		assertEquals(2.0, bet.getWin());
 	}
 
 	@Test
