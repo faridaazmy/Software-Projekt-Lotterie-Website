@@ -7,7 +7,7 @@ import kickstart.bank.service.CompanyAccountService;
 import kickstart.bank.service.TransferService;
 import kickstart.bet.Bet;
 import kickstart.bet.UBet;
-import kickstart.bet.ULotto;
+//import kickstart.bet.ULotto;
 import kickstart.user.data.*;
 import kickstart.user.repository.CBGToBetRepository;
 import kickstart.user.service.ConsumerService;
