@@ -19,7 +19,7 @@ class UBetTest {
 
 	@BeforeEach
 	void setUp() {
-		soccerBet = mock(SoccerBet.class);
+		soccerBet = new SoccerBet("123", "TEAM1", "TEAM2", 1,2,1.5,"2025-01-12T00:11:39Z","soccer");
 		consumer = mock(Consumer.class);
 		bet = new USoccerBet(2, soccerBet, 1,consumer );
 	}
