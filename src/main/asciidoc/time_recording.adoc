@@ -18,7 +18,7 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 |9      |400     |700         |…       |…      |…        |450      |800     |30
 |10     |300     |330         |…       |…      |…        |600      |300     |60
 |11     |530     |550         |…       |…      |…        |300      |600     |55
-|12     |…       |620         |…       |…      |…        |…      |161     |
+|12     |…       |220         |…       |…      |…        |…      |161     |
 |===
 
 Bitte tragen Sie am Ende des Praktikums noch folgende weitere Werte ein:
