@@ -1,7 +1,8 @@
 = Entwicklerdokumentation
 :project_name: Mach dein Glück
-//:toc: left
+:toc: left
 :numbered:
+:toc-title: Inhaltsverzeichnis
 
 [options="header"]
 [cols="1, 3, 3"]
@@ -175,7 +176,7 @@ image::./models/analysis/Grobentwurf.png[]
 
 === Management
 
-image::./models/design/managment_diagramm.png[]
+image::./models/design/managment_diagramm2.png[]
 
 === User
 
@@ -223,4 +224,35 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 == Laufzeitsicht
 * Darstellung der Komponenteninteraktion anhand eines Sequenzdiagramms, welches die relevantesten Interaktionen darstellt.
 
+=== User 
 
+image::./models/design/AT0100.png[]
+
+image::./models/design/AT0200.png[]
+
+image::./models/design/Wettgruppe beitreten sequenzdiagramm.png[]
+
+image::./models/design/Wette für Wettgruppe abgeben sequenzdiagramm.png[]
+
+
+=== Bet 
+
+image::./models/analysis/AT0600_AT0700.png[]
+
+image::./models/analysis/AT0800_AT0900.png[]
+
+image::./models/design/Lotto sequenzdiagramm.png[]
+
+=== Bank 
+
+image::./models/design/AT0300_Sequenz.png[]
+
+image::./models/design/AT0500_Sequenz.png[]
+
+=== Management 
+
+image::./models/design/WettenDaten_anzeigen_sequenzdiagramm.png[]
+
+image::./models/design/Transferhistorie_anzeigen_sequenzdiagramm.png[]
+
+image::./models/design/Admin_prüft_Kundendaten_sequenzdiagramm.png[]

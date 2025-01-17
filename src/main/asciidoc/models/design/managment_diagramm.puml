@@ -3,73 +3,78 @@ skinparam linetype ortho
 
 package "Managment" {
 
-     package "Admin" {
-           class AdminController {
-               +initializeLottoStats(): LottoStats
-               +initializeSoccerStats(): LottoStats
-               +getAdminPanel(model: Model): String
-               +inputWinningValues(int number1, int number2, int number3, int number4, int number5, int number6): String
-           }
-           class LottoStats {
-                -ticketCount: int
-                -contributionCount: int
-                -winningTicketCount: int
-                -winnings: double
-                --
-                +LottoStats(int ticketCount, int contributionCount, int winningTicketCount, double winnings)
-                +getTicketCount(): int
-                +setTicketCount(int ticketCount): void
-                +getContributionCount(): int
-                +setContributionCount(int contributionCount): void
-                +getWinningTicketCount(): int
-                +setWinningTicketCount(int winningTicketCount): void
-                +getWinnings(): double
-                +setWinnings(double winnings): void
-                +getStats(): List<String>
-           }
-           class SoccerStats{
-                -memberCount: int
-                -contributionCount: int
-                -winningTicketCount: int
-                -winnings: double
-                --
-                +LottoStats(int ticketCount, int contributionCount, int winningTicketCount, double winnings)
-                +getMemberCount(): int
-                +setMemberCount(int memberCount): void
-                +getContributionCount(): int
-                +setContributionCount(int contributionCount): void
-                +getWinningTicketCount(): int
-                +setWinningTicketCount(int winningTicketCount): void
-                +getWinnings(): double
-                +setWinnings(double winnings): void
-                +getStats(): List<String>
-           }
-       }
-
-    package "Worker" {
-      class CustomerInfo {
-                  -username: String
-                  -emaiL: String
-                  -balance: float
-                  --
-                  +CustomerInfo(username: String, email: String, balance: float)
-                  +getUsername(): String
-                  +setIsername(username: String): void
-                  +getEmail(): String
-                  +setEmail(String email): void
-                  +getBalance(): float
-                  +setBalance(balance: float): void
-              }
-        class WorkerController {
-       +initzialieCustomer(): CustomerInfo
-       +getWorkerMenu(model: Model): String
-       +findCustomer(username: String, model: Model): String
-       +uploadMoney(value: double, model: Model): String
-       +removeMoney(value: double, model: Model): String
-       +reloadMoney(): String
+    package "Admin" {
+        class AdminController {
+            +initializeLottoStats(): LottoStats
+            +initializeSoccerStats(): SoccerStats
+            +getAdminPanel(model: Model): String
+            +getAdminCreationPanel(model: Model): String
+            +getWorkerCreationPanel(model: Model): String
+            +createNewAdmin(model: Model, username: String, password: String, email: String): String
+            +createNewWorker(model: Model, username: String, password: String, email: String): String
+            +getTransferHistory(model: Model, username: String): String
         }
 
-}
+        class LottoStats {
+            -ticketCount: int
+            -contributionCount: String
+            -winningTicketCount: int
+            -winnings: String
+            --
+            +LottoStats(int ticketCount, String contributionCount, int winningTicketCount, String winnings)
+            +getTicketCount(): int
+            +setTicketCount(int ticketCount): void
+            +getContributionCount(): String
+            +setContributionCount(String contributionCount): void
+            +getWinningTicketCount(): int
+            +setWinningTicketCount(int winningTicketCount): void
+            +getWinnings(): String
+            +setWinnings(String winnings): void
+        }
+
+        class SoccerStats {
+            -memberCount: int
+            -contributionCount: String
+            -winningTicketCount: int
+            -winnings: String
+            --
+            +SoccerStats(int memberCount, String contributionCount, int winningTicketCount, String winnings)
+            +getMemberCount(): int
+            +setMemberCount(int memberCount): void
+            +getContributionCount(): String
+            +setContributionCount(String contributionCount): void
+            +getWinningTicketCount(): int
+            +setWinningTicketCount(int winningTicketCount): void
+            +getWinnings(): String
+            +setWinnings(String winnings): void
+        }
+    }
+
+     package "Worker" {
+
+            class CustomerInfo {
+                -username: String
+                -email: String
+                -balance: String
+                --
+                +CustomerInfo(username: String, email: String, balance: String)
+                +getUsername(): String
+                +setUsername(username: String): void
+                +getEmail(): String
+                +setEmail(String email): void
+                +getBalance(): String
+                +setBalance(balance: float): void
+            }
+
+            class WorkerController {
+                +initializeCustomer(): CustomerInfo
+                +getWorkerMenu(username: String, model: Model): String
+                +findCustomer(username: String, model: Model): String
+                +uploadMoney(value: double, username: String, model: Model): String
+                +removeMoney(value: double, username: String, model: Model): String
+                +reloadMoney(username: String): String
+            }
+        }
 
 package "spring" {
 
