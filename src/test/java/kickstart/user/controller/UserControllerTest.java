@@ -45,33 +45,32 @@ public class UserControllerTest {
 
 	private MockMvc mockMvc;
 
-    @Mock
-    private UserService userService;
+	@Mock
+	private UserService userService;
 
-    @Mock
-    private BettingGroupService bettingGroupService;
+	@Mock
+	private BettingGroupService bettingGroupService;
 
-    @Mock
-    private CustomerService customerService;
+	@Mock
+	private CustomerService customerService;
 
-    @Mock
-    private UserAccountManagement userAccountManagement;
+	@Mock
+	private UserAccountManagement userAccountManagement;
 
-    @Mock
-    private ConsumerService consumerService;
+	@Mock
+	private ConsumerService consumerService;
 
-    @Mock
-    private Model model;
+	@Mock
+	private Model model;
 
-    @Mock
-    private Errors errors;
+	@Mock
+	private Errors errors;
 
-    @InjectMocks
-    private UserController userController;
+	@InjectMocks
+	private UserController userController;
 
 	@BeforeEach
 	public void setup() {
-
 		mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
 
 		SecurityContext securityContext = mock(SecurityContext.class);
@@ -81,78 +80,63 @@ public class UserControllerTest {
 		SecurityContextHolder.setContext(securityContext);
 	}
 
-    // @Test
-    // public void testGetIndex() {
-    //     SecurityContext securityContext = mock(SecurityContext.class);
-    //     SecurityContextHolder.setContext(securityContext);
-    //     Principal principal = mock(Principal.class);
-    //     when(securityContext.getAuthentication().getPrincipal()).thenReturn(principal);
-    //     when(principal.getName()).thenReturn("testUser");
+	@Test
+	public void testLoginPage() {
+		String result = userController.loginPage();
+		assertEquals("login", result);
+	}
 
-    //     String result = userController.getIndex();
-    //     assertEquals("welcome", result);
-    // }
+	@Test
+	public void testRegisterPage() {
+		String result = userController.registerPage(model);
+		verify(model, times(1)).addAttribute(eq("userForm"), any(UserForm.class));
+		assertEquals("register", result);
+	}
 
-    @Test
-    public void testLoginPage() {
-        String result = userController.loginPage();
-        assertEquals("login", result);
-    }
+	@Test
+	public void testRegister() {
+		UserForm userForm = new UserForm();
+		userForm.setRole(Role.CUSTOMER);
 
-    @Test
-    public void testRegisterPage() {
-        String result = userController.registerPage(model);
-        verify(model, times(1)).addAttribute(eq("userForm"), any(UserForm.class));
-        assertEquals("register", result);
-    }
-
-    @Test
-    public void testRegister() {
-        UserForm userForm = new UserForm();
-        userForm.setRole(Role.CUSTOMER);
-
-        when(userService.createUser(any(UserForm.class))).thenReturn(mock(UserAccount.class));
-        when(customerService.createCustomer(any(UserAccount.class))).thenReturn(mock(Customer.class));
+		when(userService.createUser(any(UserForm.class))).thenReturn(mock(UserAccount.class));
+		when(customerService.createCustomer(any(UserAccount.class))).thenReturn(mock(Customer.class));
 		when(customerService.findByUsername(anyString())).thenThrow(NoSuchElementException.class);
 
- 		String result = userController.register(userForm, errors, "testName");
-        assertEquals("redirect:/login", result);
-    }
+		String result = userController.register(userForm, errors, "testName");
+		assertEquals("redirect:/login", result);
+	}
 
-    @Test
-    public void testRegisterWithErrors() {
-        UserForm userForm = new UserForm();
-        userForm.setRole(Role.CUSTOMER);
+	@Test
+	public void testRegisterWithErrors() {
+		UserForm userForm = new UserForm();
+		userForm.setRole(Role.CUSTOMER);
 
-        when(errors.hasErrors()).thenReturn(true);
+		when(errors.hasErrors()).thenReturn(true);
 
-        String result = userController.register(userForm, errors, null);
-        assertEquals("register", result);
-    }
+		String result = userController.register(userForm, errors, null);
+		assertEquals("register", result);
+	}
 
-    // @Test
-    // public void testKontoPage() {
-    //     SecurityContext securityContext = mock(SecurityContext.class);
-    //     SecurityContextHolder.setContext(securityContext);
-    //     when(securityContext.getAuthentication().getName()).thenReturn("testUser");
+	@Test
+	public void testKontoPage() {
+		when(consumerService.getConsumer("testUser")).thenReturn(mock(Consumer.class));
 
-    //     when(consumerService.getConsumer("testUser")).thenReturn(mock(Consumer.class));
+		String result = userController.kontoPage(model);
+		verify(model, times(1)).addAttribute(eq("user"), any());
+		assertEquals("kontoPage", result);
+	}
 
-    //     String result = userController.kontoPage(model);
-    //     verify(model, times(1)).addAttribute(eq("user"), any());
-    //     assertEquals("kontoPage", result);
-    // }
+	@Test
+	public void testGewinngemeinschaft() {
+		String result = userController.gewinngemeinschaft();
+		assertEquals("gewinngemeinschaft", result);
+	}
 
-    @Test
-    public void testGewinngemeinschaft() {
-        String result = userController.gewinngemeinschaft();
-        assertEquals("gewinngemeinschaft", result);
-    }
-
-    @Test
-    public void testUpdateUser() {
-        UserForm userForm = new UserForm();
-        String result = userController.updateUser(userForm, errors);
-        assertEquals("/", result);
-    }
+	@Test
+	public void testUpdateUser() {
+		UserForm userForm = new UserForm();
+		String result = userController.updateUser(userForm, errors);
+		assertEquals("/", result);
+	}
 }
+
