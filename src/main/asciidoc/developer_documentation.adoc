@@ -244,8 +244,14 @@ image::./models/design/Lotto sequenzdiagramm.png[]
 
 === Bank 
 
-image::./models/analysis/AT0300_Sequenz.png[]
+image::./models/design/AT0300_Sequenz.png[]
 
-image::./models/analysis/AT0500_Sequenz.png[]
+image::./models/design/AT0500_Sequenz.png[]
 
+=== Management 
 
+image::./models/design/WettenDaten_anzeigen_sequenzdiagramm.png[]
+
+image::./models/design/Transferhistorie_anzeigen_sequenzdiagramm.png[]
+
+image::./models/design/Admin_prüft_Kundendaten_sequenzdiagramm.png[]
