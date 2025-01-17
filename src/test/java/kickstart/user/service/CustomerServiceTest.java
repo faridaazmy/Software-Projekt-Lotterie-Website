@@ -46,8 +46,6 @@ public class CustomerServiceTest {
 	@InjectMocks
 	private CustomerService customerService;
 
-
-
 	@BeforeEach
 	void setUp() {
 		MockitoAnnotations.openMocks(this);
