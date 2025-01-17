@@ -40,6 +40,9 @@ public class CustomerServiceTest {
 	@Mock
 	private BettingGroup bettingGroup;
 
+	@Mock
+	private UserAccount userAccount;
+
 	@InjectMocks
 	private CustomerService customerService;
 
@@ -52,7 +55,6 @@ public class CustomerServiceTest {
 
 	@Test
 	void testAddBettingGroup() {
-		UserAccount userAccount = mock(UserAccount.class);
 		Long bettingGroupId = 1L;
 
 		when(customerRepository.findByUserAccount(userAccount)).thenReturn(customer);
@@ -69,7 +71,6 @@ public class CustomerServiceTest {
 
 	@Test
 	void testRemoveBettingGroup() {
-		UserAccount userAccount = mock(UserAccount.class);
 		Long bettingGroupId = 1L;
 		CustomerToBettingGroup cbg = mock(CustomerToBettingGroup.class);
 
@@ -87,8 +88,6 @@ public class CustomerServiceTest {
 
 	@Test
 	void testCreateCustomer() {
-		UserAccount userAccount = mock(UserAccount.class);
-
 		when(customerRepository.save(any(Customer.class))).thenReturn(customer);
 
 		Customer result = customerService.createCustomer(userAccount);
@@ -100,7 +99,6 @@ public class CustomerServiceTest {
 	@Test
 	void testFindByUsername() {
 		String customerUsername = "a";
-		UserAccount userAccount = mock(UserAccount.class);
 
 		when(userAccountManagement.findByUsername(customerUsername)).thenReturn(Optional.of(userAccount));
 		when(customerRepository.findByUserAccount(userAccount)).thenReturn(customer);
