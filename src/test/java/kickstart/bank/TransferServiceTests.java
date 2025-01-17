@@ -7,10 +7,8 @@ import kickstart.bank.service.CompanyAccountService;
 import kickstart.bank.service.TransferService;
 import kickstart.bet.Bet;
 import kickstart.bet.UBet;
-import kickstart.user.data.CBGToBet;
-import kickstart.user.data.Consumer;
-import kickstart.user.data.Customer;
-import kickstart.user.data.CustomerToBettingGroup;
+import kickstart.bet.ULotto;
+import kickstart.user.data.*;
 import kickstart.user.repository.CBGToBetRepository;
 import kickstart.user.service.ConsumerService;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.ui.Model;
 
+import javax.money.Monetary;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +46,7 @@ public class TransferServiceTests {
 	@Mock
 	private CustomerToBettingGroup customerToBettingGroup;
 	@Mock
-	private CBGToBet cbgToBets;
+	private CBGToBet cbgToBet;
 	@Mock
 	private CBGToBetRepository cBGToBetRepository;
 
@@ -123,7 +122,7 @@ public class TransferServiceTests {
 		Consumer sender = mock(Consumer.class);
 		when(companyAccountService.balanceOfSender(sender)).thenReturn(4150.50);
 		when(consumerService.getConsumer(userName)).thenReturn(sender);
-		transferService.transferHistoryTable(model, userName);
+		transferService.TransferPage(sender, model);
 	}
 
 	@Test
@@ -158,25 +157,47 @@ public class TransferServiceTests {
 
 	}
 
+	@Test
+	void testPayOutBettingGroups() {
+		List<CBGToBet> cbgToBets = new ArrayList<>();
+		cbgToBets.add(cbgToBet);
+
+		when(cBGToBetRepository.findAll()).thenReturn(cbgToBets);
+		when(cbgToBet.getCustomerToBettingGroup()).thenReturn(customerToBettingGroup);
+		when(customerToBettingGroup.getCustomer()).thenReturn(customer);
+		when(cbgToBet.getLeverage()).thenReturn(1);
+		when(cbgToBet.getUBet()).thenReturn(uBet);
+		when(uBet.getWin()).thenReturn(100.0);
+		when(uBet.getOriginal()).thenReturn(bet);
+		when(bet.getPrice()).thenReturn(Monetary.getDefaultAmountFactory().setCurrency("EUR").setNumber(50).create());
+
+		transferService.payOutBettingGroups();
+
+		verify(companyAccountService, times(1)).save(any(Transfer.class));
+	}
+
 //	@Test
-//	public void payOutBettingGroups_ShouldSaveTransfer_WhenWinIsNonZero() {
-//		when(cbgToBets.getUBet()).thenReturn(uBet);
-//		when(cbgToBets.getLeverage()).thenReturn((int) 2.0);
-//		when(uBet.getWin()).thenReturn(50.0);  // Non-zero win
-//		when(customerToBettingGroup.getCustomer()).thenReturn(customer);
-//		when(cbgToBets.getCustomerToBettingGroup()).thenReturn(customerToBettingGroup);
-////		when(uBet.getOriginal()).thenReturn(bet);
-////		when(bet.getPrice()).thenReturn(100.0);
+//	void testPayOutLottoGroup() {
+//		List<ULotto> uLottos = new ArrayList<>();
+//		ULotto uLotto = mock(ULotto.class);
+//		BettingGroup bettingGroup = mock(BettingGroup.class);
+//		Consumer consumer = mock(Consumer.class);
+//		uLottos.add(uLotto);
 //
-//		// Mock the repository to return the list
-//		when(cBGToBetRepository.findAll()).thenReturn(List.of(cbgToBets));
-//		transferService.payOutBettingGroups();
-//		double expectedAmount = Math.floor(50.0 * 100 * 2.0) / 100.0;  // Expected amount calculation
-//		verify(companyAccountRepository).save(argThat(transfer ->
-//				transfer.getAmount() == expectedAmount &&
-//						transfer.getType() == Type.BETTING_GROUP &&
-//						transfer.getSender() == customer
-//		));
+//		when(uLottoRepo.findAll()).thenReturn(uLottos);
+//		when(uLotto.getConsumer()).thenReturn(bettingGroup);
+//		when(bettingGroup.getMembers()).thenReturn(List.of(mock(CustomerToBettingGroup.class)));
+//		when(bettingGroup.getMembers().get(0).getCustomer()).thenReturn(consumer);
+//		when(uLotto.getOriginal()).thenReturn(bet);
+//		when(uLotto.getOriginal().isActive()).thenReturn(true);
+//		when(bet.getPrice()).thenReturn(Monetary.getDefaultAmountFactory().setCurrency("EUR").setNumber(50).create());
+//		when(uLotto.getWin()).thenReturn(200.0);
+//		when(companyAccountService.balanceOfSender(consumer)).thenReturn(100.0);
+//
+//		transferService.payOutLottoGroup();
+//
+//		// Verify that multiple transfers were saved
+//		verify(companyAccountService, atLeastOnce()).save(any(Transfer.class));
 //	}
 }
 
