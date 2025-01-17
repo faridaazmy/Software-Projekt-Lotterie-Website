@@ -5,12 +5,12 @@
 
 == Was habe ich gelernt / was habe ich nicht gelernt?
 
-*Arbeiten mit dem Aufbau aus Controller-, Service- und Repository-Klassen* +  
-*HTML, CSS, Thymeleaf* +  
-*Einarbeitung in ein bestehendes Framework* +  
-*Entwicklung von Tests* +  
-*Zeitmanagement* +  
-*Teamplanung* +  
+- Arbeiten mit dem Aufbau aus Controller-, Service- und Repository-Klassen +  
+- HTML, CSS, Thymeleaf +  
+- Einarbeitung in ein bestehendes Framework* +  
+- Entwicklung von Tests +  
+- Zeitmanagement +  
+- Teamplanung +  
 
 === Positive und negative Erfahrungen im Softwarepraktikum  
 
