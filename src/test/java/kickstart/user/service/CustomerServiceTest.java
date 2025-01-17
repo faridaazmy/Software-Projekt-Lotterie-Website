@@ -35,9 +35,16 @@ public class CustomerServiceTest {
 	@Mock
 	private CustomerToBettingGroupRepository cbgRepository;
 
+	@Mock
+	private Customer customer;
+
+	@Mock
+	private BettingGroup bettingGroup;
 
 	@InjectMocks
 	private CustomerService customerService;
+
+
 
 	@BeforeEach
 	void setUp() {
@@ -48,8 +55,6 @@ public class CustomerServiceTest {
 	void testAddBettingGroup() {
 		UserAccount userAccount = mock(UserAccount.class);
 		Long bettingGroupId = 1L;
-		Customer customer = mock(Customer.class);
-		BettingGroup bettingGroup = mock(BettingGroup.class);
 
 		when(customerRepository.findByUserAccount(userAccount)).thenReturn(customer);
 		when(bettingGroupRepository.findById(bettingGroupId)).thenReturn(Optional.of(bettingGroup));
@@ -65,22 +70,16 @@ public class CustomerServiceTest {
 
 	@Test
 	void testRemoveBettingGroup() {
-		// Mock dependencies
 		UserAccount userAccount = mock(UserAccount.class);
 		Long bettingGroupId = 1L;
-		Customer customer = mock(Customer.class);
-		BettingGroup bettingGroup = mock(BettingGroup.class);
 		CustomerToBettingGroup cbg = mock(CustomerToBettingGroup.class);
 
-		// Mock repository behaviors
 		when(customerRepository.findByUserAccount(userAccount)).thenReturn(customer);
 		when(bettingGroupRepository.findById(bettingGroupId)).thenReturn(Optional.of(bettingGroup));
 		when(cbgRepository.save(any(CustomerToBettingGroup.class))).thenReturn(cbg);
 
-		// Execute the method under test
 		customerService.removeBettingGroup(userAccount, bettingGroupId);
 
-		// Verify interactions
 		verify(customer).removeBettingGroup(cbg);
 		verify(customerRepository).save(customer);
 	}
@@ -90,7 +89,6 @@ public class CustomerServiceTest {
 	@Test
 	void testCreateCustomer() {
 		UserAccount userAccount = mock(UserAccount.class);
-		Customer customer = new Customer(userAccount);
 
 		when(customerRepository.save(any(Customer.class))).thenReturn(customer);
 
@@ -104,7 +102,6 @@ public class CustomerServiceTest {
 	void testFindByUsername() {
 		String customerUsername = "a";
 		UserAccount userAccount = mock(UserAccount.class);
-		Customer customer = mock(Customer.class);
 
 		when(userAccountManagement.findByUsername(customerUsername)).thenReturn(Optional.of(userAccount));
 		when(customerRepository.findByUserAccount(userAccount)).thenReturn(customer);
