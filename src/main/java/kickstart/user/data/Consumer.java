@@ -74,11 +74,7 @@ public abstract class Consumer {
 		//payoutAmount = balance;
 		this.balance -=balance;
 	}
-
 	public void updateBets(List<UBet> bets) {
-		for (UBet bet : bets) {
-			System.out.println(bet.getTitle());
-		}
 		this.bets = bets;
 	}
 }
