@@ -1,7 +1,8 @@
 = Entwicklerdokumentation
 :project_name: Mach dein Glück
-//:toc: left
+:toc: left
 :numbered:
+:toc-title: Inhaltsverzeichnis
 
 [options="header"]
 [cols="1, 3, 3"]
