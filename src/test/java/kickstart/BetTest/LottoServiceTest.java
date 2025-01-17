@@ -37,12 +37,12 @@ class LottoServiceTest {
         MockitoAnnotations.openMocks(this);
     }
 
-/*     @Test
+	@Test
     void testGetLottoList() {
         // Arrange
-        Lotto lotto1 = new Lotto(Money.of(10, "EUR"), Money.of(1000, "EUR"), "Lotto1", LocalDateTime.now().plusDays(5));
-        Lotto lotto2 = new Lotto(Money.of(10, "EUR"), Money.of(2000, "EUR"), "Lotto2", LocalDateTime.now().plusDays(10));
-        List<Bet> bets = List.of(lotto1, lotto2);
+        Lotto lotto1 = mock(Lotto.class);
+		Lotto lotto2 = mock(Lotto.class);
+		List<Bet> bets = List.of(lotto1, lotto2);
         when(betRepository.findAll()).thenReturn(Streamable.of(bets));
 
         // Act
@@ -50,12 +50,12 @@ class LottoServiceTest {
 
         // Assert
         assertEquals(2, result.size());
-        assertEquals("Lotto1", result.get(0).getName());
-        assertEquals("Lotto2", result.get(1).getName());
+        assertEquals(lotto1, result.get(0));
+        assertEquals(lotto2, result.get(1));
         verify(betRepository, times(1)).findAll();
     }
 
-
+/*
     @Test
     void testInitLottoGeneratesWinningNumbers() {
         // Arrange
