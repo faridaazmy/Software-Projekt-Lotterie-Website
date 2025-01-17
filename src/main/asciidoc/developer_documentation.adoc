@@ -175,7 +175,7 @@ image::./models/analysis/Grobentwurf.png[]
 
 === Management
 
-image::./models/design/managment_diagramm.png[]
+image::./models/design/managment_diagramm2.png[]
 
 === User
 
