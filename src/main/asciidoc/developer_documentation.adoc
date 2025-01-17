@@ -222,7 +222,9 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 
 == Laufzeitsicht
 * Darstellung der Komponenteninteraktion anhand eines Sequenzdiagramms, welches die relevantesten Interaktionen darstellt.
+
 === User 
+
 image::./models/design/AT0100.png[]
 
 image::./models/design/AT0200.png[]
@@ -232,6 +234,18 @@ image::./models/design/Wettgruppe beitreten sequenzdiagramm.png[]
 image::./models/design/Wette für Wettgruppe abgeben sequenzdiagramm.png[]
 
 
+=== Bet 
 
+image::./models/analysis/AT0600_AT0700.png[]
+
+image::./models/analysis/AT0800_AT0900.png[]
+
+image::./models/design/Lotto sequenzdiagramm.png[]
+
+=== Bank 
+
+image::./models/analysis/AT0300_Sequenz.png[]
+
+image::./models/analysis/AT0500_Sequenz.png[]
 
 
