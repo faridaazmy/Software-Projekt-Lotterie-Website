@@ -123,18 +123,14 @@ class CustomerControllerTest {
 
 		BettingGroup bettingGroup = new BettingGroup();
 		when(ctb.getBettingGroup()).thenReturn(bettingGroup);
-
-
 	}
 
 	@Test
 	void testBettingGroupToRemoveSelectionNoGroups() {
-		// Mocking a customer with no betting groups
 		Customer customer = mock(Customer.class);
 		when(consumerService.getConsumer("testUser")).thenReturn(customer);
-		when(customer.getGroups()).thenReturn(Collections.emptySet()); // No betting groups
+		when(customer.getGroups()).thenReturn(Collections.emptySet());
 
-		// Mocking model to verify attributes
 		String result = customerController.bettingGroupToRemoveSelection(mock(Principal.class), model);
 
 		verify(model).addAttribute(eq("bettingGroups"), any());
@@ -146,7 +142,7 @@ class CustomerControllerTest {
 	@Test
 	void testBettingGroupSelectionNoGroups() {
 		List<BettingGroup> allGroups = new ArrayList<>();
-		when(bettingGroupService.findAll()).thenReturn(allGroups); // No betting groups available
+		when(bettingGroupService.findAll()).thenReturn(allGroups);
 
 		Customer customer = mock(Customer.class);
 		when(consumerService.getConsumer("testUser")).thenReturn(customer);
@@ -165,9 +161,8 @@ class CustomerControllerTest {
 		List<BettingGroup> allGroups = new ArrayList<>(List.of(bettingGroup));
 		when(bettingGroupService.findAll()).thenReturn(allGroups);
 
-		// Mocking customer and their groups
 		Customer customer = mock(Customer.class);
-		Set<CustomerToBettingGroup> groups = Set.of(mock(CustomerToBettingGroup.class)); // User already in a group
+		Set<CustomerToBettingGroup> groups = Set.of(mock(CustomerToBettingGroup.class));
 		when(consumerService.getConsumer("testUser")).thenReturn(customer);
 		when(customer.getGroups()).thenReturn(groups);
 
@@ -181,7 +176,7 @@ class CustomerControllerTest {
 	void testBettingGroupToRemoveSelectionNoBettingGroups() {
 		Customer customer = mock(Customer.class);
 		when(consumerService.getConsumer("testUser")).thenReturn(customer);
-		when(customer.getGroups()).thenReturn(Collections.emptySet()); // No groups
+		when(customer.getGroups()).thenReturn(Collections.emptySet());
 
 		String result = customerController.bettingGroupToRemoveSelection(mock(Principal.class), model);
 
@@ -189,6 +184,3 @@ class CustomerControllerTest {
 		assertEquals("leaveGroup", result);
 	}
 }
-
-
-
