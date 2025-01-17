@@ -1,6 +1,9 @@
 package kickstart.user.controller;
 
+import kickstart.bet.SoccerBet;
+import kickstart.bet.UBet;
 import kickstart.bet.UBetService;
+import kickstart.bet.USoccerBet;
 import kickstart.user.data.BettingGroup;
 import kickstart.user.data.Customer;
 import kickstart.user.data.CustomerToBettingGroup;
@@ -25,6 +28,7 @@ import java.security.Principal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 
 
 @RequiredArgsConstructor
@@ -115,7 +119,26 @@ public class CustomerController {
 		BettingGroup bettingGroup = bettingGroupService.findByID(groupID);
 		System.out.println(uBetService.getUBetsbyConsumer(bettingGroup));
 		model.addAttribute("bettingGroup", bettingGroup);
-		model.addAttribute("bets", uBetService.getUSoccerBetsbyConsumer(bettingGroup));
+		List<UBet> bets = uBetService.getUSoccerBetsbyConsumer(bettingGroup);
+		List<String> teams = bets.stream().map(b -> {
+			if (b instanceof USoccerBet) {
+				USoccerBet soccerBet = (USoccerBet) b;
+				int bet = soccerBet.getBet();
+				if (bet == 1) {
+					return ((SoccerBet) soccerBet.getOriginal()).getHomeTeam();
+				} else if (bet == 2) {
+					return "Draw";
+				} else if (bet == 3) {
+					return ((SoccerBet) soccerBet.getOriginal()).getAwayTeam();
+				}
+			}
+			return "";
+		}).toList();
+		System.out.println(bets);
+		System.out.println(teams);
+		
+		model.addAttribute("bets", bets);
+		model.addAttribute("team", teams);
 		return "groupBetDetails";
 	}
 
